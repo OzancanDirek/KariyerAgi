@@ -26,6 +26,9 @@ services:
       - web
     environment:
       CAREERPATH_DOMAIN: ${CAREERPATH_DOMAIN:-example.invalid}
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
