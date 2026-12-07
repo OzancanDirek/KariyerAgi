@@ -35,9 +35,9 @@ public class CvAnalysisController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<CvAnalysisResponse>> Analyze(Guid cvFileId, CvAnalysisConsentRequest request)
     {
-        var created = await analysis.AnalyzeCvAsync(cvFileId, request.Acknowledged);
+        var created = await analysis.AnalyzeCvAsync(cvFileId, request.Acknowledged, request.Language);
         return StatusCode(201, created);
     }
 }
 
-public sealed record CvAnalysisConsentRequest(bool Acknowledged);
+public sealed record CvAnalysisConsentRequest(bool Acknowledged, string? Language = null);

@@ -5,6 +5,7 @@ using CareerPath.Api.Infrastructure.Supabase;
 using CareerPath.Api.Repositories.Cv;
 using CareerPath.Api.Repositories.CvAnalysis;
 using CareerPath.Api.Security;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Services.CvAnalysis;
 
@@ -39,7 +40,7 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         return await analysisRepository.GetQuotaAsync(identity.AccessToken, currentUser.CancellationToken);
     }
 
-    public async Task<CvAnalysisResponse> AnalyzeCvAsync(Guid cvFileId, bool acknowledged)
+    public async Task<CvAnalysisResponse> AnalyzeCvAsync(Guid cvFileId, bool acknowledged, string? language)
     {
         if (!acknowledged)
         {
@@ -55,7 +56,7 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         {
             throw new ApiException(ErrorCodes.CvDailyLimitReached);
         }
-        var result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, currentUser.CancellationToken);
+        var result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, AiLanguage.Normalize(language), currentUser.CancellationToken);
         var created = await analysisRepository.CreateAsync(identity.UserId, cvFileId, quotaRequestId.Value, GeminiCvAnalyzer.Model, result, acknowledgedAt, identity.AccessToken, currentUser.CancellationToken);
         if (created is null)
         {

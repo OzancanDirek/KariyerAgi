@@ -62,7 +62,7 @@ const Logo = ({
 
       <div className="flex flex-col leading-none">
         <span className={`font-bold tracking-tight ${textSizes[size]} ${textColor}`}>
-          {i18n.t("Career")}<span className="text-[#5276A7] font-semibold">{i18n.t("Path")}</span>
+          Pathora
         </span>
         {showSubtitle && <span className={`text-[10px] tracking-wider uppercase font-medium mt-0.5 ${subtitleColor}`}>
             {i18n.t("Kariyer & Beceri Platformu")}

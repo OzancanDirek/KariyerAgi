@@ -16,21 +16,21 @@ function mentions(text, phrase) {
   return false;
 }
 
-export function explainJob(job, profile, selectedSkills) {
+export function explainJob(job, profile, selectedSkills, language = 'tr', translateSkill = (skill) => skill) {
   if (!profile) { return []; }
   const reasons = [];
   if (mentions(job.title, profile.targetTitle)) {
-    reasons.push(`Hedeflediğin “${profile.targetTitle}” rolü ilan başlığında geçiyor.`);
+    reasons.push(language === 'en' ? `The job title mentions your target role, “${profile.targetTitle}”.` : `Hedeflediğin “${profile.targetTitle}” rolü ilan başlığında geçiyor.`);
   }
   const matchedSkills = selectedSkills.filter((skill) => mentions(`${job.title} ${job.description}`, skill)).slice(0, 4);
   if (matchedSkills.length) {
-    reasons.push(`Kaydettiğin beceriler ilanda geçiyor: ${matchedSkills.join(', ')}.`);
+    reasons.push(language === 'en' ? `The listing mentions your saved skills: ${matchedSkills.map(translateSkill).join(', ')}.` : `Kaydettiğin beceriler ilanda geçiyor: ${matchedSkills.join(', ')}.`);
   }
   if (profile.workModels?.includes(job.workModel)) {
-    reasons.push('İlanın çalışma modeli tercihlerinden biriyle aynı.');
+    reasons.push(language === 'en' ? 'The work model matches one of your preferences.' : 'İlanın çalışma modeli tercihlerinden biriyle aynı.');
   }
   if (profile.preferredLocations?.some((location) => mentions(job.location, location))) {
-    reasons.push('İlanın konumu tercih ettiğin yerlerden biriyle aynı.');
+    reasons.push(language === 'en' ? 'The location matches one of your preferred places.' : 'İlanın konumu tercih ettiğin yerlerden biriyle aynı.');
   }
   return reasons;
 }

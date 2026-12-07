@@ -1,0 +1,590 @@
+{
+  "id": "product-manager",
+  "version": 1,
+  "title": {
+    "tr": "Ürün Yöneticisi",
+    "en": "Product Manager"
+  },
+  "intro": {
+    "tr": "Doğru problemi bulup doğru ürünü yayına çıkarmaya: her aşama bir mini projeyle biter, sonda bir ürün için uçtan uca bir ürün dosyası hazırlarsın. Kod yazman gerekmez.",
+    "en": "From finding the right problem to shipping the right product: each stage ends with a mini project, and at the end you prepare an end-to-end product file. No coding required."
+  },
+  "roles": [
+    "Ürün Yöneticisi",
+    "Product Manager"
+  ],
+  "stages": [
+    {
+      "id": "basics",
+      "title": {
+        "tr": "Ürün yönetimi temelleri",
+        "en": "Product management basics"
+      },
+      "goal": {
+        "tr": "Ürün yöneticisinin ne yaptığını ve ekiple nasıl çalıştığını anlamak.",
+        "en": "Understand what a product manager does and how they work with a team."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "basics-t1",
+          "text": {
+            "tr": "Ürün yöneticisinin rolü: ne yapar, ne yapmaz",
+            "en": "The product manager's role: what they do and do not do"
+          }
+        },
+        {
+          "id": "basics-t2",
+          "text": {
+            "tr": "Ürün yaşam döngüsü: fikirden büyümeye",
+            "en": "The product lifecycle: from idea to growth"
+          }
+        },
+        {
+          "id": "basics-t3",
+          "text": {
+            "tr": "Çevik (Agile) ve Scrum'a giriş",
+            "en": "An intro to Agile and Scrum"
+          }
+        },
+        {
+          "id": "basics-t4",
+          "text": {
+            "tr": "Paydaşlar: kullanıcı, mühendis, tasarımcı ve iş birimleri",
+            "en": "Stakeholders: users, engineers, designers and business teams"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: bir ürünü çözümle",
+          "en": "Mini project: analyse a product"
+        },
+        "steps": [
+          {
+            "id": "basics-p1",
+            "text": {
+              "tr": "Sevdiğin bir uygulamayı seç; kimin hangi problemini çözdüğünü yaz",
+              "en": "Pick an app you like and write whose problem it solves"
+            }
+          },
+          {
+            "id": "basics-p2",
+            "text": {
+              "tr": "Ürünün üç güçlü ve üç zayıf yanını belirle",
+              "en": "Identify its three strengths and three weaknesses"
+            }
+          },
+          {
+            "id": "basics-p3",
+            "text": {
+              "tr": "Sen yönetici olsaydın ilk değiştireceğin şeyi gerekçesiyle yaz",
+              "en": "Write the first thing you would change as its manager, with your reasoning"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Atlassian: Agile rehberi",
+          "url": "https://www.atlassian.com/agile"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": {
+        "tr": "Kullanıcıyı ve problemi keşfetme",
+        "en": "Discovering users and problems"
+      },
+      "goal": {
+        "tr": "Çözüm düşünmeden önce gerçek problemi bulmak.",
+        "en": "Find the real problem before thinking about solutions."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "discovery-t1",
+          "text": {
+            "tr": "Kullanıcı görüşmesi: iyi soru sormak",
+            "en": "User interviews: asking good questions"
+          }
+        },
+        {
+          "id": "discovery-t2",
+          "text": {
+            "tr": "Persona ve yapılacak iş (jobs to be done) yaklaşımı",
+            "en": "Personas and the jobs-to-be-done approach"
+          }
+        },
+        {
+          "id": "discovery-t3",
+          "text": {
+            "tr": "Problem tanımı yazmak",
+            "en": "Writing a problem statement"
+          }
+        },
+        {
+          "id": "discovery-t4",
+          "text": {
+            "tr": "Rakip ve alternatif analizi",
+            "en": "Competitor and alternatives analysis"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: beş kullanıcı görüşmesi",
+          "en": "Mini project: five user interviews"
+        },
+        "steps": [
+          {
+            "id": "discovery-p1",
+            "text": {
+              "tr": "Hedef kullanıcıdan beş kişiyle yarım saatlik görüşme yap",
+              "en": "Hold half-hour interviews with five people from your target group"
+            }
+          },
+          {
+            "id": "discovery-p2",
+            "text": {
+              "tr": "Notlarından üç tekrar eden problemi çıkar",
+              "en": "Extract three recurring problems from your notes"
+            }
+          },
+          {
+            "id": "discovery-p3",
+            "text": {
+              "tr": "En önemli problemi tek cümlelik bir problem tanımına dönüştür",
+              "en": "Turn the most important problem into a one-sentence problem statement"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Nielsen Norman Group: kullanıcı görüşmeleri",
+          "url": "https://www.nngroup.com/articles/interviewing-users/"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "title": {
+        "tr": "Strateji, vizyon ve önceliklendirme",
+        "en": "Strategy, vision and prioritisation"
+      },
+      "goal": {
+        "tr": "Neyi yapacağını, neyi yapmayacağını gerekçesiyle seçmek.",
+        "en": "Choose with reasons what to build and what not to."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "strategy-t1",
+          "text": {
+            "tr": "Ürün vizyonu ve hedefler: OKR",
+            "en": "Product vision and goals: OKRs"
+          }
+        },
+        {
+          "id": "strategy-t2",
+          "text": {
+            "tr": "Önceliklendirme: RICE ve MoSCoW",
+            "en": "Prioritisation: RICE and MoSCoW"
+          }
+        },
+        {
+          "id": "strategy-t3",
+          "text": {
+            "tr": "Çıktı yerine sonuca odaklı yol haritası",
+            "en": "An outcome-based roadmap instead of a feature list"
+          }
+        },
+        {
+          "id": "strategy-t4",
+          "text": {
+            "tr": "İş modeli: değer önerisi ve gelir kaynağı",
+            "en": "Business model: value proposition and revenue source"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: yol haritası taslağı",
+          "en": "Mini project: a roadmap draft"
+        },
+        "steps": [
+          {
+            "id": "strategy-p1",
+            "text": {
+              "tr": "Keşif aşamasındaki problem için bir vizyon cümlesi ve iki hedef yaz",
+              "en": "Write a vision sentence and two goals for your discovery problem"
+            }
+          },
+          {
+            "id": "strategy-p2",
+            "text": {
+              "tr": "Sekiz fikri RICE ile puanlayıp sırala",
+              "en": "Score and rank eight ideas with RICE"
+            }
+          },
+          {
+            "id": "strategy-p3",
+            "text": {
+              "tr": "Üç aylık yol haritasını \"şimdi, sıradaki, sonra\" biçiminde çiz",
+              "en": "Draw a quarterly roadmap in a \"now, next, later\" format"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Atlassian: ürün yol haritası",
+          "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": {
+        "tr": "Gereksinimler ve ürün tanımı",
+        "en": "Requirements and product definition"
+      },
+      "goal": {
+        "tr": "Ekibin aynı şeyi anlayıp geliştirebileceği netlikte yazmak.",
+        "en": "Write clearly enough for the team to build the same thing."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "requirements-t1",
+          "text": {
+            "tr": "Kullanıcı hikâyeleri ve kabul ölçütleri",
+            "en": "User stories and acceptance criteria"
+          }
+        },
+        {
+          "id": "requirements-t2",
+          "text": {
+            "tr": "Ürün gereksinim belgesi (PRD) yazmak",
+            "en": "Writing a product requirements document (PRD)"
+          }
+        },
+        {
+          "id": "requirements-t3",
+          "text": {
+            "tr": "Tasarımcıyla çalışmak: tel kafes (wireframe) ve prototip",
+            "en": "Working with designers: wireframes and prototypes"
+          }
+        },
+        {
+          "id": "requirements-t4",
+          "text": {
+            "tr": "Mühendislerle işi netleştirme ve kapsamı küçültme",
+            "en": "Refining work with engineers and cutting scope"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: bir özelliğin PRD'si",
+          "en": "Mini project: a feature PRD"
+        },
+        "steps": [
+          {
+            "id": "requirements-p1",
+            "text": {
+              "tr": "Seçtiğin özellik için problem, hedef ve kapsam dışı maddeleri yaz",
+              "en": "Write the problem, goal and out-of-scope items for your chosen feature"
+            }
+          },
+          {
+            "id": "requirements-p2",
+            "text": {
+              "tr": "Beş kullanıcı hikâyesini kabul ölçütleriyle yaz",
+              "en": "Write five user stories with acceptance criteria"
+            }
+          },
+          {
+            "id": "requirements-p3",
+            "text": {
+              "tr": "Bir tel kafes çiz ve bir arkadaşına anlat",
+              "en": "Sketch a wireframe and walk a friend through it"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Atlassian: kullanıcı hikâyeleri",
+          "url": "https://www.atlassian.com/agile/project-management/user-stories"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": {
+        "tr": "Metrikler ve veriye dayalı karar",
+        "en": "Metrics and data-informed decisions"
+      },
+      "goal": {
+        "tr": "Ürünün işe yarayıp yaramadığını sayılarla görmek.",
+        "en": "See with numbers whether the product works."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "data-t1",
+          "text": {
+            "tr": "Kuzey yıldızı metriği ve AARRR hunisi",
+            "en": "The north star metric and the AARRR funnel"
+          }
+        },
+        {
+          "id": "data-t2",
+          "text": {
+            "tr": "Huni, elde tutma (retention) ve kohort analizi",
+            "en": "Funnels, retention and cohort analysis"
+          }
+        },
+        {
+          "id": "data-t3",
+          "text": {
+            "tr": "A/B testi: ne zaman, nasıl yorumlanır",
+            "en": "A/B tests: when to run them and how to read them"
+          }
+        },
+        {
+          "id": "data-t4",
+          "text": {
+            "tr": "Ürün yöneticisi için temel SQL",
+            "en": "Basic SQL for product managers"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: metrik planı",
+          "en": "Mini project: a metrics plan"
+        },
+        "steps": [
+          {
+            "id": "data-p1",
+            "text": {
+              "tr": "Ürünün kuzey yıldızı metriğini ve gerekçesini yaz",
+              "en": "Write the product's north star metric and your reasoning"
+            }
+          },
+          {
+            "id": "data-p2",
+            "text": {
+              "tr": "Beş adımlı bir kullanım hunisi çizip her adım için ölçüm tanımla",
+              "en": "Draw a five-step usage funnel and define a measure for each step"
+            }
+          },
+          {
+            "id": "data-p3",
+            "text": {
+              "tr": "Bir özelliğin başarılı sayılması için başarı ölçütünü baştan yaz",
+              "en": "Define up front what success means for one feature"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Google Analytics Academy",
+          "url": "https://skillshop.withgoogle.com/"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": {
+        "tr": "Yayın ve büyüme",
+        "en": "Launch and growth"
+      },
+      "goal": {
+        "tr": "Ürünü kontrollü çıkarıp geri bildirimden öğrenmek.",
+        "en": "Ship in a controlled way and learn from feedback."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "launch-t1",
+          "text": {
+            "tr": "Yayın planı ve pazara çıkış (go-to-market)",
+            "en": "Release plan and go-to-market"
+          }
+        },
+        {
+          "id": "launch-t2",
+          "text": {
+            "tr": "Geri bildirim döngüleri: destek, anket ve kullanım verisi",
+            "en": "Feedback loops: support, surveys and usage data"
+          }
+        },
+        {
+          "id": "launch-t3",
+          "text": {
+            "tr": "Geriye dönük toplantı (retrospektif) yapmak",
+            "en": "Running a retrospective"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: lansman planı",
+          "en": "Mini project: a launch plan"
+        },
+        "steps": [
+          {
+            "id": "launch-p1",
+            "text": {
+              "tr": "Bir özellik için aşamalı yayın planı yaz (iç test, küçük grup, herkes)",
+              "en": "Write a phased release plan for a feature (internal, small group, everyone)"
+            }
+          },
+          {
+            "id": "launch-p2",
+            "text": {
+              "tr": "İlk iki haftada izleyeceğin üç sinyali belirle",
+              "en": "Define the three signals you would watch in the first two weeks"
+            }
+          },
+          {
+            "id": "launch-p3",
+            "text": {
+              "tr": "Bir geriye dönük toplantının gündemini hazırla",
+              "en": "Prepare the agenda for a retrospective"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Atlassian: retrospektif",
+          "url": "https://www.atlassian.com/team-playbook/plays/retrospective"
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "title": {
+        "tr": "İletişim ve liderlik",
+        "en": "Communication and leadership"
+      },
+      "goal": {
+        "tr": "Yetkin olmadan ekibi ikna etmek ve hayır diyebilmek.",
+        "en": "Influence a team without authority and know how to say no."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "leadership-t1",
+          "text": {
+            "tr": "Paydaş yönetimi ve beklentileri hizalamak",
+            "en": "Stakeholder management and aligning expectations"
+          }
+        },
+        {
+          "id": "leadership-t2",
+          "text": {
+            "tr": "Kısa ve net yazılı iletişim: haftalık durum notu",
+            "en": "Short, clear writing: the weekly status note"
+          }
+        },
+        {
+          "id": "leadership-t3",
+          "text": {
+            "tr": "Gerekçeyle hayır demek ve ödünleşimleri açıklamak",
+            "en": "Saying no with reasons and explaining trade-offs"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: sunum ve durum notu",
+          "en": "Mini project: a presentation and a status note"
+        },
+        "steps": [
+          {
+            "id": "leadership-p1",
+            "text": {
+              "tr": "Yol haritanı beş dakikada sunacak bir konuşma planı yaz",
+              "en": "Plan a five-minute talk presenting your roadmap"
+            }
+          },
+          {
+            "id": "leadership-p2",
+            "text": {
+              "tr": "Hayali bir ekip için haftalık durum notu yaz",
+              "en": "Write a weekly status note for an imaginary team"
+            }
+          },
+          {
+            "id": "leadership-p3",
+            "text": {
+              "tr": "Bir özellik talebine gerekçeli bir \"şimdi değil\" yanıtı hazırla",
+              "en": "Prepare a reasoned \"not now\" reply to a feature request"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Atlassian Team Playbook",
+          "url": "https://www.atlassian.com/team-playbook"
+        }
+      ]
+    }
+  ],
+  "finalProject": {
+    "title": {
+      "tr": "Final projesi: uçtan uca ürün dosyası",
+      "en": "Final project: an end-to-end product file"
+    },
+    "description": {
+      "tr": "Seçtiğin bir ürün fikri için keşiften yayına kadar tüm kararlarını tek dosyada, on slaytlık bir sunumla anlatırsın.",
+      "en": "For a product idea you choose, you present every decision from discovery to launch in one file, as a ten-slide deck."
+    },
+    "steps": [
+      {
+        "id": "final-1",
+        "text": {
+          "tr": "Beş kullanıcı görüşmesinden çıkan problem tanımı ve kullanıcı profili",
+          "en": "The problem statement and user profile from five interviews"
+        }
+      },
+      {
+        "id": "final-2",
+        "text": {
+          "tr": "Vizyon, iki hedef ve RICE ile sıralı özellik listesi",
+          "en": "A vision, two goals and a feature list ranked with RICE"
+        }
+      },
+      {
+        "id": "final-3",
+        "text": {
+          "tr": "En öncelikli özellik için PRD, kullanıcı hikâyeleri ve tel kafes",
+          "en": "A PRD, user stories and a wireframe for the top-priority feature"
+        }
+      },
+      {
+        "id": "final-4",
+        "text": {
+          "tr": "Kuzey yıldızı metriği, huni ve başarı ölçütü",
+          "en": "The north star metric, funnel and success criteria"
+        }
+      },
+      {
+        "id": "final-5",
+        "text": {
+          "tr": "Aşamalı lansman planı ve on slaytlık sunum",
+          "en": "A phased launch plan and a ten-slide deck"
+        }
+      }
+    ]
+  }
+}

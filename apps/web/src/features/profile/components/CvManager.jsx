@@ -94,7 +94,7 @@ export function CvManager({ runAuthenticated, previewLimit, onShowAll }) {
   }
 
   async function remove(item) {
-    if (!window.confirm('Bu CV dosyasını silmek istiyor musun?')) {
+    if (!window.confirm(i18n.t("Bu CV dosyasını silmek istiyor musun?"))) {
       return;
     }
     setBusy(true);
@@ -124,10 +124,10 @@ export function CvManager({ runAuthenticated, previewLimit, onShowAll }) {
     {!loading && items.length === 0 && <p className="mt-3 text-center text-xs text-[#98A2B3]">{i18n.t("Henüz CV yüklenmedi.")}</p>}
     <div className="mt-3 space-y-2">{(previewLimit == null ? items : items.slice(0, previewLimit)).map((item) => <div key={item.id} className="flex items-center gap-2 rounded-xl border border-[#E3E7ED] bg-[#F8F9FB] p-3">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#31527F]"><FileText size={18} /></div>
-      <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-[#243B64]" title={item.fileName}>{item.fileName}</p><p className="mt-0.5 text-[11px] text-[#77849A]">{formatSize(item.sizeBytes)}{item.isPrimary ? ' · Birincil CV' : ''}</p></div>
-      {!item.isPrimary && <button type="button" disabled={busy} onClick={() => setPrimary(item)} title="Birincil CV yap" aria-label="Birincil CV yap" className="p-1.5 text-[#5276A7] hover:bg-white"><Star size={15} /></button>}
-      <button type="button" disabled={busy} onClick={() => download(item)} title="CV'yi indir" aria-label="CV'yi indir" className="p-1.5 text-[#5276A7] hover:bg-white"><Download size={15} /></button>
-      <button type="button" disabled={busy} onClick={() => remove(item)} title="CV'yi sil" aria-label="CV'yi sil" className="p-1.5 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button>
+      <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-[#243B64]" title={item.fileName}>{item.fileName}</p><p className="mt-0.5 text-[11px] text-[#77849A]">{formatSize(item.sizeBytes)}{item.isPrimary ? ` · ${i18n.t('Birincil CV')}` : ''}</p></div>
+      {!item.isPrimary && <button type="button" disabled={busy} onClick={() => setPrimary(item)} title={i18n.t("Birincil CV yap")} aria-label={i18n.t("Birincil CV yap")} className="p-1.5 text-[#5276A7] hover:bg-white"><Star size={15} /></button>}
+      <button type="button" disabled={busy} onClick={() => download(item)} title={i18n.t("CV'yi indir")} aria-label={i18n.t("CV'yi indir")} className="p-1.5 text-[#5276A7] hover:bg-white"><Download size={15} /></button>
+      <button type="button" disabled={busy} onClick={() => remove(item)} title={i18n.t("CV'yi sil")} aria-label={i18n.t("CV'yi sil")} className="p-1.5 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button>
     </div>)}</div>
     {onShowAll && !loading && <div className="mt-4 border-t border-[#EDF0F4] pt-3 text-center"><button type="button" onClick={onShowAll} className="text-sm font-semibold text-[#31527F] hover:underline">{i18n.t("Tümünü gör (")}{items.length}) →</button></div>}
   </>;

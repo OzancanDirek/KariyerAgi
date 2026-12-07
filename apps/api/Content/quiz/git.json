@@ -1,0 +1,464 @@
+{
+  "id": "git",
+  "version": 1,
+  "skillName": "Git",
+  "title": {
+    "tr": "Git temelleri",
+    "en": "Git basics"
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "title": {
+        "tr": "Temel döngü: izle, hazırla, kaydet",
+        "en": "The basic loop: track, stage, commit"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Git, proje klasörünün geçmişini tutar. git init klasörü bir depoya çevirir; git status neyin değiştiğini söyler. Değişiklik önce hazırlanır (git add), sonra kaydedilir (git commit).",
+            "en": "Git keeps the history of a project folder. git init turns a folder into a repository; git status tells you what changed. A change is first staged (git add) and then saved (git commit)."
+          },
+          "code": "git init\ngit status\ngit add notes.txt\ngit commit -m \"Add notes\""
+        },
+        {
+          "text": {
+            "tr": "git log commit geçmişini gösterir; --oneline her commit'i tek satırda verir. .gitignore dosyasındaki desenlere uyan dosyalar git tarafından izlenmez.",
+            "en": "git log shows the commit history; --oneline prints each commit on one line. Files matching patterns in .gitignore are not tracked by git."
+          },
+          "code": "git log --oneline\necho \"*.log\" > .gitignore"
+        }
+      ],
+      "questions": [
+        {
+          "id": "git-b1",
+          "prompt": {
+            "tr": "Bir klasörü yeni bir Git deposuna çeviren komut hangisidir?",
+            "en": "Which command turns a folder into a new Git repository?"
+          },
+          "options": [
+            "git start",
+            "git init",
+            "git new",
+            "git create"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "git init, klasörde gizli bir .git dizini oluşturur ve depoyu başlatır. Diğerleri Git komutu değildir.",
+            "en": "git init creates a hidden .git directory and starts the repository. The others are not Git commands."
+          }
+        },
+        {
+          "id": "git-b2",
+          "prompt": {
+            "tr": "Değişikliği bir sonraki commit'e dahil etmek (hazırlamak) için hangi komut kullanılır?",
+            "en": "Which command stages a change so it goes into the next commit?"
+          },
+          "options": [
+            "git push notes.txt",
+            "git fetch notes.txt",
+            "git clone notes.txt",
+            "git add notes.txt"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "git add dosyayı hazırlık alanına (staging area) ekler. push uzağa gönderir, fetch indirir, clone depoyu kopyalar.",
+            "en": "git add puts the file in the staging area. push sends to a remote, fetch downloads, clone copies a repository."
+          }
+        },
+        {
+          "id": "git-b3",
+          "prompt": {
+            "tr": "Yalnızca hazırlanmış değişiklikleri bir mesajla kaydetmek için hangisi doğrudur?",
+            "en": "Which correctly saves the staged changes with a message?"
+          },
+          "options": [
+            "git commit -m \"Add notes\"",
+            "git commit -c \"Add notes\"",
+            "git save -m \"Add notes\"",
+            "git add -m \"Add notes\""
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "-m commit mesajını verir. -c bir commit kimliği bekler; save diye bir komut yoktur; add -m diye bir seçenek yoktur.",
+            "en": "-m gives the commit message. -c expects a commit id; there is no save command; add has no -m option."
+          }
+        },
+        {
+          "id": "git-b4",
+          "prompt": {
+            "tr": "Commit geçmişini her commit tek satır olacak biçimde listeleyen komut hangisidir?",
+            "en": "Which command lists the history with one line per commit?"
+          },
+          "options": [
+            "git history",
+            "git log --compact-view",
+            "git log --oneline",
+            "git list commits"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "git log --oneline her commit için kısa kimlik ve mesajı tek satırda yazar.",
+            "en": "git log --oneline prints the short id and message of each commit on a single line."
+          }
+        },
+        {
+          "id": "git-b5",
+          "prompt": {
+            "tr": "git status çıktısı hangi bilgiyi verir?",
+            "en": "What does git status tell you?"
+          },
+          "options": [
+            {
+              "tr": "Uzak depodaki tüm dalların listesini",
+              "en": "The list of all branches on the remote"
+            },
+            {
+              "tr": "Hangi dosyaların değiştiğini, hazırlandığını ya da izlenmediğini",
+              "en": "Which files are modified, staged or untracked"
+            },
+            {
+              "tr": "Her satırı kimin yazdığını",
+              "en": "Who wrote each line"
+            },
+            {
+              "tr": "Son commit'in tam farkını (diff)",
+              "en": "The full diff of the last commit"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "git status çalışma dizini ve hazırlık alanının durumunu özetler. Satır sahibi için git blame, diff için git show kullanılır.",
+            "en": "git status summarises the working tree and staging area. Use git blame for line authors and git show for a commit diff."
+          }
+        },
+        {
+          "id": "git-b6",
+          "prompt": {
+            "tr": ".gitignore dosyasına *.log yazılırsa ne olur?",
+            "en": "What happens if .gitignore contains *.log?"
+          },
+          "options": [
+            {
+              "tr": ".log dosyaları bilgisayardan silinir",
+              "en": ".log files are deleted from your computer"
+            },
+            {
+              "tr": ".log dosyaları şifrelenerek commit edilir",
+              "en": ".log files are committed in encrypted form"
+            },
+            {
+              "tr": "Yalnızca log adlı klasör yok sayılır",
+              "en": "Only a folder named log is ignored"
+            },
+            {
+              "tr": ".log ile biten dosyalar git add ile eklenmez ve durum çıktısında görünmez",
+              "en": ".log files are not added by git add and do not show in the status"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Desene uyan dosyalar izlenmez ama diskte durur. Dosyalar silinmez, şifrelenmez; desen dosya adlarına uygulanır.",
+            "en": "Files matching the pattern are untracked but stay on disk. They are not deleted or encrypted; the pattern applies to file names."
+          }
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": {
+        "tr": "Dallar ve birleştirme",
+        "en": "Branches and merging"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Dal (branch), geçmişte bağımsız bir çalışma hattıdır. git switch -c yeni bir dal oluşturup ona geçer; git branch yalnızca dalları listeler ya da oluşturur ama geçmez.",
+            "en": "A branch is an independent line of work. git switch -c creates a new branch and switches to it; git branch only lists or creates branches without switching."
+          },
+          "code": "git switch -c feature\ngit branch"
+        },
+        {
+          "text": {
+            "tr": "git merge başka bir dalın commit'lerini bulunduğun dala katar. Hedef dalda yeni commit yoksa Git ileri sarar (fast-forward). İki dal aynı satırı değiştirdiyse çakışma çıkar ve <<<<<<<, =======, >>>>>>> işaretleri görünür.",
+            "en": "git merge brings another branch's commits into the current one. If the target has no new commits Git fast-forwards. If both branches changed the same line a conflict appears with <<<<<<<, =======, >>>>>>> markers."
+          },
+          "code": "git switch main\ngit merge feature"
+        }
+      ],
+      "questions": [
+        {
+          "id": "git-r1",
+          "prompt": {
+            "tr": "Yeni bir dal oluşturup hemen ona geçmek için hangisi kullanılır?",
+            "en": "Which creates a new branch and switches to it at once?"
+          },
+          "options": [
+            "git switch -c feature",
+            "git branch feature",
+            "git merge feature",
+            "git branch -d feature"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "switch -c hem oluşturur hem geçer. branch feature yalnızca oluşturur; merge birleştirir; -d dalı siler.",
+            "en": "switch -c creates and switches. branch feature only creates; merge joins branches; -d deletes a branch."
+          }
+        },
+        {
+          "id": "git-r2",
+          "prompt": {
+            "tr": "Mevcut dalları listeleyen komut hangisidir?",
+            "en": "Which command lists the existing branches?"
+          },
+          "options": [
+            "git branches",
+            "git list-branches",
+            "git branch",
+            "git ls"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "git branch dalları listeler; geçerli dalın başında * görünür.",
+            "en": "git branch lists branches; the current one is marked with *."
+          }
+        },
+        {
+          "id": "git-r3",
+          "prompt": {
+            "tr": "feature dalındaki işi şu an bulunduğun dala katmak için ne yazılır?",
+            "en": "What brings the work of the feature branch into the branch you are on?"
+          },
+          "options": [
+            "git join feature",
+            "git merge feature",
+            "git combine feature",
+            "git pull feature"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "git merge feature, o dalın commit'lerini geçerli dala birleştirir. join ve combine yoktur; pull bir uzak depo adı bekler.",
+            "en": "git merge feature merges that branch into the current one. join and combine do not exist; pull expects a remote name."
+          }
+        },
+        {
+          "id": "git-r4",
+          "prompt": {
+            "tr": "main dalına ayrıldığından beri yeni commit gelmediyse, feature dalını birleştirmek ne üretir?",
+            "en": "If main got no new commits since feature branched off, what does merging feature do?"
+          },
+          "options": [
+            {
+              "tr": "Her zaman çakışma çıkar",
+              "en": "A conflict always appears"
+            },
+            {
+              "tr": "feature dalı otomatik silinir",
+              "en": "The feature branch is deleted automatically"
+            },
+            {
+              "tr": "Geçmiş sıfırlanır ve yalnızca son commit kalır",
+              "en": "History is reset and only the last commit remains"
+            },
+            {
+              "tr": "Fast-forward: main sadece ileri sarılır, ayrı bir merge commit'i oluşmaz",
+              "en": "Fast-forward: main just moves forward, no separate merge commit is created"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Ortak atadan ileri gidilebiliyorsa Git işaretçiyi ileri alır; yeni merge commit'i gerekmez. Çakışma ancak aynı satırlar değişince çıkar.",
+            "en": "When the target can simply be moved forward Git fast-forwards; no merge commit is needed. Conflicts only appear when the same lines changed."
+          }
+        },
+        {
+          "id": "git-r5",
+          "prompt": {
+            "tr": "Çakışma sırasında dosyada hangi işaretler görünür?",
+            "en": "Which markers appear in the file during a merge conflict?"
+          },
+          "options": [
+            "<<<<<<<, =======, >>>>>>>",
+            "/* ... */",
+            "#if, #else, #endif",
+            "--- BEGIN, --- END"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Git çakışan bölümü <<<<<<< (bizim), ======= (ayraç) ve >>>>>>> (gelen) satırlarıyla işaretler; düzeltip commit edersin.",
+            "en": "Git marks the conflicting part with <<<<<<< (ours), ======= (separator) and >>>>>>> (theirs); you fix it and commit."
+          }
+        },
+        {
+          "id": "git-r6",
+          "prompt": {
+            "tr": "Birleştirilmiş bir dalı güvenle silmek için hangisi kullanılır?",
+            "en": "Which safely deletes a branch that has been merged?"
+          },
+          "options": [
+            "git remove feature",
+            "git delete feature",
+            "git branch -d feature",
+            "git branch --rm feature"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "branch -d, yalnızca birleştirilmiş dalı siler; birleşmemişse Git uyarır. remove/delete bu amaçla Git komutu değildir.",
+            "en": "branch -d deletes only a merged branch and warns otherwise. remove/delete are not Git commands for this."
+          }
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "title": {
+        "tr": "Uzak depo ve geri alma",
+        "en": "Remotes and undoing"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Uzak depo (remote) başka bir yerde duran kopyadır. git clone depoyu indirir, git push yerel commit'leri gönderir, git fetch uzaktakini indirir ama birleştirmez, git pull ise fetch + merge yapar.",
+            "en": "A remote is a copy stored elsewhere. git clone downloads a repository, git push sends local commits, git fetch downloads without merging, and git pull does fetch + merge."
+          },
+          "code": "git clone <url>\ngit push origin main\ngit pull"
+        },
+        {
+          "text": {
+            "tr": "Geri alma araçları: git restore --staged hazırlanan dosyayı geri çeker; git commit --amend son commit'i düzeltir; git revert bir commit'i tersleyen yeni bir commit oluşturur ve paylaşılan geçmişi bozmaz.",
+            "en": "Undo tools: git restore --staged unstages a file; git commit --amend fixes the last commit; git revert creates a new commit that reverses an older one and does not rewrite shared history."
+          },
+          "code": "git restore --staged notes.txt\ngit commit --amend\ngit revert abc1234"
+        }
+      ],
+      "questions": [
+        {
+          "id": "git-u1",
+          "prompt": {
+            "tr": "Uzaktaki bir depoyu bilgisayarına kopyalamak için hangisi kullanılır?",
+            "en": "Which copies a remote repository to your computer?"
+          },
+          "options": [
+            "git copy <url>",
+            "git clone <url>",
+            "git download <url>",
+            "git pull-new <url>"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "git clone depoyu tüm geçmişiyle indirir ve yerel bir depo kurar.",
+            "en": "git clone downloads the repository with its full history and sets up a local repo."
+          }
+        },
+        {
+          "id": "git-u2",
+          "prompt": {
+            "tr": "Yerel commit'leri uzak depoya göndermek için hangisi kullanılır?",
+            "en": "Which sends your local commits to the remote?"
+          },
+          "options": [
+            "git fetch origin main",
+            "git clone origin main",
+            "git commit origin main",
+            "git push origin main"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "push yerel dalı uzağa gönderir. fetch indirir, clone depoyu kopyalar, commit uzakla konuşmaz.",
+            "en": "push sends the local branch to the remote. fetch downloads, clone copies a repo, commit does not talk to the remote."
+          }
+        },
+        {
+          "id": "git-u3",
+          "prompt": {
+            "tr": "git pull varsayılan olarak ne yapar?",
+            "en": "What does git pull do by default?"
+          },
+          "options": [
+            {
+              "tr": "Uzaktaki değişiklikleri indirir (fetch) ve geçerli dala birleştirir (merge)",
+              "en": "Downloads remote changes (fetch) and merges them into the current branch"
+            },
+            {
+              "tr": "Yalnızca indirir, hiçbir şeyi birleştirmez",
+              "en": "Only downloads and merges nothing"
+            },
+            {
+              "tr": "Yerel commit'leri uzağa gönderir",
+              "en": "Sends local commits to the remote"
+            },
+            {
+              "tr": "Tüm yerel değişiklikleri siler",
+              "en": "Deletes all local changes"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "pull = fetch + merge. Yalnızca indirme git fetch'tir; göndermek push'tur.",
+            "en": "pull = fetch + merge. Downloading only is git fetch; sending is push."
+          }
+        },
+        {
+          "id": "git-u4",
+          "prompt": {
+            "tr": "Hazırlık alanına eklediğin bir dosyayı (içeriğine dokunmadan) geri çekmek için hangisi kullanılır?",
+            "en": "Which unstages a file you added without touching its content?"
+          },
+          "options": [
+            "git rm notes.txt",
+            "git reset --hard",
+            "git restore --staged notes.txt",
+            "git undo notes.txt"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "restore --staged dosyayı hazırlıktan çıkarır, içeriği korur. rm dosyayı siler, reset --hard değişiklikleri yok eder, undo komutu yoktur.",
+            "en": "restore --staged unstages the file and keeps its content. rm deletes it, reset --hard discards changes, there is no undo command."
+          }
+        },
+        {
+          "id": "git-u5",
+          "prompt": {
+            "tr": "Son commit'in mesajını düzeltmek (henüz paylaşmadıysan) için hangisi kullanılır?",
+            "en": "Which fixes the message of your last commit (if not shared yet)?"
+          },
+          "options": [
+            "git commit --fix",
+            "git commit --amend",
+            "git revert HEAD",
+            "git reset --soft origin"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "--amend son commit'i yeniden yazar. --fix diye seçenek yoktur; revert yeni bir ters commit üretir.",
+            "en": "--amend rewrites the last commit. There is no --fix option; revert creates a new reversing commit."
+          }
+        },
+        {
+          "id": "git-u6",
+          "prompt": {
+            "tr": "Zaten push edilmiş bir commit'i, paylaşılan geçmişi bozmadan geri almanın güvenli yolu hangisidir?",
+            "en": "What is the safe way to undo a commit that was already pushed, without rewriting shared history?"
+          },
+          "options": [
+            {
+              "tr": "git reset --hard HEAD~1 ve ardından git push --force",
+              "en": "git reset --hard HEAD~1 and then git push --force"
+            },
+            "git clean -fd",
+            "git gc",
+            "git revert <commit>"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "revert, o commit'i tersleyen yeni bir commit ekler; ekip arkadaşlarının geçmişi bozulmaz. reset + force push paylaşılan geçmişi yeniden yazar.",
+            "en": "revert adds a new commit that reverses it, so teammates' history stays intact. reset + force push rewrites shared history."
+          }
+        }
+      ]
+    }
+  ]
+}

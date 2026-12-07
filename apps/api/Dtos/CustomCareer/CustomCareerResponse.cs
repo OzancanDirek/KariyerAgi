@@ -12,6 +12,7 @@ public class CustomCareerResponse
 public class CreateCustomCareerRequest
 {
     public string? Title { get; set; }
+    public string? Language { get; set; }
 }
 
 public class ConfirmCustomCareerRequest

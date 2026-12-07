@@ -1,0 +1,348 @@
+{
+  "id": "case-file-management",
+  "version": 1,
+  "skillName": "Dava dosyası yönetimi",
+  "title": {
+    "tr": "Dava dosyası yönetimi",
+    "en": "Case file management"
+  },
+  "published": true,
+  "sections": [
+    {
+      "id": "intake",
+      "title": {
+        "tr": "Dosya açma ve düzen",
+        "en": "Intake and organization"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Bir dava dosyasında müvekkil ve karşı taraf bilgilerini, yetki belgelerini, gelen-giden yazışmaları, delilleri ve işlem geçmişini ayrı başlıklarda düzenle. Her belgeye açıklayıcı ad, tarih, kaynak ve sürüm bilgisi ekle. Kaynağı belirsiz veya okunamayan belgeyi doğrulanmış kayıt gibi sunma; sorumlu avukata bildir. Erişimi görev gereği ihtiyaç duyan kişilerle sınırla.",
+            "en": "Organize client and opposing-party details, authorization documents, correspondence, evidence and action history under separate headings. Give every document a descriptive name, date, source and version. Do not present an unreadable or unverified document as a confirmed record; flag it to the responsible lawyer. Limit access to people who need it for their work."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "intake-01",
+          "prompt": {
+            "tr": "Yeni gelen belge için en yararlı kayıt hangisidir?",
+            "en": "Which record is most useful for a newly received document?"
+          },
+          "options": [
+            {
+              "tr": "Yalnızca dosya adı",
+              "en": "File name only"
+            },
+            {
+              "tr": "Tarih, kaynak, açıklama ve sürüm",
+              "en": "Date, source, description and version"
+            },
+            {
+              "tr": "Sadece gönderenin adı",
+              "en": "Sender name only"
+            },
+            {
+              "tr": "Belgesiz sözlü not",
+              "en": "An undocumented verbal note"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Bu bilgiler belgenin kökenini ve güncel sürümünü izlemeyi sağlar.",
+            "en": "These details help track the document's origin and current version."
+          }
+        },
+        {
+          "id": "intake-02",
+          "prompt": {
+            "tr": "Okunamayan bir delil geldiğinde ilk adım nedir?",
+            "en": "What is the first step when evidence is unreadable?"
+          },
+          "options": [
+            {
+              "tr": "Eksik kısmı tahmin etmek",
+              "en": "Guess the missing part"
+            },
+            {
+              "tr": "Dosyadan sessizce silmek",
+              "en": "Delete it silently"
+            },
+            {
+              "tr": "Sorunu kaydedip sorumlu avukata bildirmek",
+              "en": "Record the issue and alert the responsible lawyer"
+            },
+            {
+              "tr": "Karşı tarafa göndermek",
+              "en": "Send it to the other party"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Belgenin içeriği tahmin edilmemeli; doğrulama için işaretlenmelidir.",
+            "en": "Do not guess the contents; flag the document for verification."
+          }
+        },
+        {
+          "id": "intake-03",
+          "prompt": {
+            "tr": "Dosyadaki bir belgeye erişim kime verilmelidir?",
+            "en": "Who should have access to a document in the case file?"
+          },
+          "options": [
+            {
+              "tr": "Tüm ofise",
+              "en": "The entire office"
+            },
+            {
+              "tr": "Herkese açık bağlantıyla",
+              "en": "Anyone with a public link"
+            },
+            {
+              "tr": "Yalnızca iş gereği ihtiyacı olan yetkili kişilere",
+              "en": "Authorized people who need it for their work"
+            },
+            {
+              "tr": "Belgeyi isteyen herkese",
+              "en": "Anyone who asks"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Görev temelli erişim gizliliği korumaya yardımcı olur.",
+            "en": "Need-based access helps protect confidentiality."
+          }
+        },
+        {
+          "id": "intake-04",
+          "prompt": {
+            "tr": "Aynı belgenin iki farklı sürümü varsa ne yapılır?",
+            "en": "What should happen when two versions of a document exist?"
+          },
+          "options": [
+            {
+              "tr": "Eskisini iz bırakmadan silmek",
+              "en": "Delete the old one without a trace"
+            },
+            {
+              "tr": "Sürümleri tarih ve değişiklik bilgisiyle ayırmak",
+              "en": "Distinguish versions by date and changes"
+            },
+            {
+              "tr": "İkisini aynı adla kaydetmek",
+              "en": "Save both under the same name"
+            },
+            {
+              "tr": "Rastgele birini kullanmak",
+              "en": "Choose one at random"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Sürüm izi yanlış belgenin kullanılmasını önler.",
+            "en": "Version history reduces the chance of using the wrong document."
+          }
+        },
+        {
+          "id": "intake-05",
+          "prompt": {
+            "tr": "Gelen yazışma dosyada nasıl izlenir?",
+            "en": "How should incoming correspondence be tracked?"
+          },
+          "options": [
+            {
+              "tr": "Yalnızca e-posta kutusunda bırakılır",
+              "en": "Leave it only in the inbox"
+            },
+            {
+              "tr": "Tarih, gönderen ve ilişkili işlemle kaydedilir",
+              "en": "Record its date, sender and related action"
+            },
+            {
+              "tr": "Sadece kağıda basılır",
+              "en": "Only print it"
+            },
+            {
+              "tr": "Başlıksız eklenir",
+              "en": "Add it without a title"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Yazışmanın ne zaman ve hangi işlemle ilgili geldiği izlenebilir olmalıdır.",
+            "en": "Its date and connection to the matter should be traceable."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tracking",
+      "title": {
+        "tr": "Takip ve kontrol",
+        "en": "Tracking and review"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Dosya için işlem listesi tut; her işin sorumlusunu, durumunu ve kontrol tarihini belirt. Tebligat, duruşma veya başvuru gibi tarihler görüldüğünde süreyi otomatik varsayma: ilgili belgeyi ve geçerli usulü avukatla teyit et. Tamamlanan işlemin kanıtını dosyaya bağla. Düzenli kontrol listesi, eksik belge veya bekleyen onayı görünür kılar.",
+            "en": "Keep an action list with an owner, status and review date for each item. When a service notice, hearing or filing date appears, do not assume a deadline: confirm the document and applicable procedure with the lawyer. Link evidence of completion to the file. A review checklist makes missing documents and pending approvals visible."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "tracking-01",
+          "prompt": {
+            "tr": "Bir işlem listesinde hangi bilgi birlikte bulunmalıdır?",
+            "en": "Which details belong together in an action list?"
+          },
+          "options": [
+            {
+              "tr": "Yalnızca görev adı",
+              "en": "Task name only"
+            },
+            {
+              "tr": "Görev, sorumlu, durum ve kontrol tarihi",
+              "en": "Task, owner, status and review date"
+            },
+            {
+              "tr": "Sadece renk etiketi",
+              "en": "Color label only"
+            },
+            {
+              "tr": "Yalnızca müvekkil adı",
+              "en": "Client name only"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Bu alanlar işin kimin takibinde ve hangi aşamada olduğunu gösterir.",
+            "en": "These fields show who owns the task and where it stands."
+          }
+        },
+        {
+          "id": "tracking-02",
+          "prompt": {
+            "tr": "Bir tebligatta tarih göründüğünde güvenli yaklaşım hangisidir?",
+            "en": "What is the safe approach when a service notice shows a date?"
+          },
+          "options": [
+            {
+              "tr": "Her dosyada aynı süreyi uygulamak",
+              "en": "Apply the same period to every file"
+            },
+            {
+              "tr": "Süreyi internetten tahmin etmek",
+              "en": "Guess the period online"
+            },
+            {
+              "tr": "Belgeyi ve uygulanacak süreyi sorumlu avukatla teyit etmek",
+              "en": "Confirm the document and applicable deadline with the lawyer"
+            },
+            {
+              "tr": "Tarihi görmezden gelmek",
+              "en": "Ignore the date"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Süreler işleme ve usule göre değişebilir; yetkili incelemesi gerekir.",
+            "en": "Deadlines can vary by action and procedure; an authorized review is needed."
+          }
+        },
+        {
+          "id": "tracking-03",
+          "prompt": {
+            "tr": "Tamamlanan bir iş için en iyi kanıt nedir?",
+            "en": "What is the best evidence that an action was completed?"
+          },
+          "options": [
+            {
+              "tr": "Sözlü hatırlama",
+              "en": "A verbal recollection"
+            },
+            {
+              "tr": "Tarihli gönderim veya alındı kaydı",
+              "en": "A dated submission or receipt record"
+            },
+            {
+              "tr": "Boş kontrol kutusu",
+              "en": "An empty checkbox"
+            },
+            {
+              "tr": "Tahmini not",
+              "en": "An estimated note"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Tarihli kayıt işlemin gerçekleştiğini denetlenebilir kılar.",
+            "en": "A dated record makes completion verifiable."
+          }
+        },
+        {
+          "id": "tracking-04",
+          "prompt": {
+            "tr": "Bekleyen onay nasıl görünür tutulur?",
+            "en": "How should a pending approval remain visible?"
+          },
+          "options": [
+            {
+              "tr": "Tamamlandı işaretlenerek",
+              "en": "Mark it complete"
+            },
+            {
+              "tr": "Sorumlu ve takip tarihiyle açık durumda tutularak",
+              "en": "Keep it open with an owner and follow-up date"
+            },
+            {
+              "tr": "Listeden kaldırılarak",
+              "en": "Remove it from the list"
+            },
+            {
+              "tr": "Yeni dosya açılarak",
+              "en": "Open another file"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Onay gelmeden işlem tamamlanmış sayılmaz.",
+            "en": "An action is not complete before approval arrives."
+          }
+        },
+        {
+          "id": "tracking-05",
+          "prompt": {
+            "tr": "Dosya kontrol listesi en çok neye yarar?",
+            "en": "What is a case-file checklist most useful for?"
+          },
+          "options": [
+            {
+              "tr": "Hukuki sonucu garanti etmek",
+              "en": "Guaranteeing a legal outcome"
+            },
+            {
+              "tr": "Eksik belge ve bekleyen işlemleri fark etmek",
+              "en": "Spotting missing documents and pending actions"
+            },
+            {
+              "tr": "Avukatın kararını otomatik vermek",
+              "en": "Making the lawyer's decision automatically"
+            },
+            {
+              "tr": "Belgeleri herkese açmak",
+              "en": "Making documents public"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Kontrol listesi süreç takibini destekler; hukuki değerlendirme yerine geçmez.",
+            "en": "A checklist supports tracking; it does not replace legal judgment."
+          }
+        }
+      ]
+    }
+  ]
+}

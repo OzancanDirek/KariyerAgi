@@ -128,7 +128,7 @@
   "Benim": "My",
   "becerilerim": "skills",
   "hangi alana ait?": "which field do they belong to?",
-  "CareerPath Platformu": "CareerPath Platform",
+  "Pathora Platformu": "Pathora Platform",
   "Career": "Career",
   "Path": "Path",
   "Kariyer & Beceri Platformu": "Career & Skills Platform",
@@ -156,5 +156,5 @@
   "Değerlendiriliyor...": "Reviewing...",
   "Yanıtlarımı değerlendir": "Review my answers",
   "Sonraki soru": "Next question",
-  "İlan metni ve yanıtlarımın prova için Gemini’ye gönderileceğini anladım. Bunlar CareerPath veritabanına kaydedilmeyecek; bu sayfadan ayrılınca uygulama belleğinden silinecek.": "I understand that the job description and my answers will be sent to Gemini for this practice. They will not be saved to the CareerPath database and will be cleared from app memory when I leave this page."
+  "İlan metni ve yanıtlarımın prova için Gemini’ye gönderileceğini anladım. Bunlar Pathora veritabanına kaydedilmeyecek; bu sayfadan ayrılınca uygulama belleğinden silinecek.": "I understand that the job description and my answers will be sent to Gemini for this practice. They will not be saved to the Pathora database and will be cleared from app memory when I leave this page."
 }

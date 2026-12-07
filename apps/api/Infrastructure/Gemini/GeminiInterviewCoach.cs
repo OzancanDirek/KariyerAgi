@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json;
 using CareerPath.Api.Infrastructure.Gemini.Prompts;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Infrastructure.Gemini;
 
@@ -15,7 +16,7 @@ public sealed class GeminiInterviewCoach(HttpClient client, IConfiguration confi
 
     public async Task<InterviewQuestions> CreateQuestionsAsync(string jobText, string language, CancellationToken cancellationToken)
     {
-        var result = await GenerateAsync(InterviewPrompt.Questions, new { jobText, language }, cancellationToken);
+        var result = await GenerateAsync(InterviewPrompt.Questions + AiLanguage.Instruction(language), new { jobText, language }, cancellationToken);
         var questions = JsonSerializer.Deserialize<InterviewQuestions>(result, JsonOptions);
         if (questions?.Questions is not { Count: 5 } || questions.Questions.Any(string.IsNullOrWhiteSpace))
             throw new InvalidOperationException("Invalid interview questions response.");
@@ -24,7 +25,7 @@ public sealed class GeminiInterviewCoach(HttpClient client, IConfiguration confi
 
     public async Task<InterviewFeedback> ReviewAsync(string jobText, IReadOnlyList<InterviewAnswer> answers, string language, CancellationToken cancellationToken)
     {
-        var result = await GenerateAsync(InterviewPrompt.Feedback, new { jobText, answers, language }, cancellationToken);
+        var result = await GenerateAsync(InterviewPrompt.Feedback + AiLanguage.Instruction(language), new { jobText, answers, language }, cancellationToken);
         var feedback = JsonSerializer.Deserialize<InterviewFeedback>(result, JsonOptions);
         if (feedback?.Feedback?.Count != answers.Count || string.IsNullOrWhiteSpace(feedback.Summary))
             throw new InvalidOperationException("Invalid interview feedback response.");

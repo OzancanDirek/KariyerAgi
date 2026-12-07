@@ -5,6 +5,10 @@ services:
       dockerfile: apps/api/Dockerfile
     env_file:
       - /etc/careerpath/api.env
+    environment:
+      CAREERPATH_QUIZ_DIR: /data/quiz
+    volumes:
+      - quiz_data:/data/quiz
     expose:
       - "10000"
     restart: unless-stopped
@@ -39,5 +43,6 @@ services:
     restart: unless-stopped
 
 volumes:
+  quiz_data:
   caddy_data:
   caddy_config:

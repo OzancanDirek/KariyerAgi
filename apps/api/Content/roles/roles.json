@@ -1,0 +1,1210 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "yazilim",
+   "tr": "Yazılım ve Bilişim",
+   "en": "Software & IT"
+  },
+  {
+   "id": "veri",
+   "tr": "Veri ve Yapay Zekâ",
+   "en": "Data & AI"
+  },
+  {
+   "id": "tasarim",
+   "tr": "Tasarım ve İçerik",
+   "en": "Design & Content"
+  },
+  {
+   "id": "urun",
+   "tr": "Ürün ve Proje Yönetimi",
+   "en": "Product & Project Management"
+  },
+  {
+   "id": "satis",
+   "tr": "Satış ve Pazarlama",
+   "en": "Sales & Marketing"
+  },
+  {
+   "id": "finans",
+   "tr": "Finans ve Muhasebe",
+   "en": "Finance & Accounting"
+  },
+  {
+   "id": "ik",
+   "tr": "İnsan Kaynakları",
+   "en": "Human Resources"
+  },
+  {
+   "id": "musteri",
+   "tr": "Müşteri Hizmetleri",
+   "en": "Customer Service"
+  },
+  {
+   "id": "egitim",
+   "tr": "Eğitim ve Öğretim",
+   "en": "Education & Training"
+  },
+  {
+   "id": "saglik",
+   "tr": "Sağlık ve Bakım",
+   "en": "Healthcare"
+  },
+  {
+   "id": "hukuk",
+   "tr": "Hukuk ve Uyum",
+   "en": "Legal & Compliance"
+  },
+  {
+   "id": "lojistik",
+   "tr": "Lojistik ve Tedarik Zinciri",
+   "en": "Logistics & Supply Chain"
+  },
+  {
+   "id": "uretim",
+   "tr": "Üretim ve Kalite",
+   "en": "Manufacturing & Quality"
+  },
+  {
+   "id": "isletme",
+   "tr": "İşletme ve Strateji",
+   "en": "Business & Strategy"
+  }
+ ],
+ "roles": [
+  {
+   "id": "r001",
+   "group": "yazilim",
+   "tr": "Frontend Geliştirici",
+   "en": "Frontend Developer",
+   "core": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React"
+   ],
+   "rec": [
+    "TypeScript",
+    "Git",
+    "Tailwind CSS"
+   ]
+  },
+  {
+   "id": "r002",
+   "group": "yazilim",
+   "tr": "Full-Stack Geliştirici",
+   "en": "Full-Stack Developer",
+   "core": [
+    "JavaScript",
+    "Node.js",
+    "SQL",
+    "React"
+   ],
+   "rec": [
+    "TypeScript",
+    "RESTful API",
+    "Git",
+    "Docker"
+   ]
+  },
+  {
+   "id": "r003",
+   "group": "yazilim",
+   "tr": "Backend Geliştirici",
+   "en": "Backend Developer",
+   "core": [
+    "RESTful API",
+    "SQL",
+    "Git",
+    "Nesne Yönelimli Programlama"
+   ],
+   "rec": [
+    "Docker",
+    "PostgreSQL",
+    "Birim Testi"
+   ]
+  },
+  {
+   "id": "r004",
+   "group": "yazilim",
+   "tr": "DevOps Mühendisi",
+   "en": "DevOps Engineer",
+   "core": [
+    "Docker",
+    "CI/CD süreçleri",
+    "Git",
+    "Bulut altyapısı"
+   ],
+   "rec": [
+    "Python"
+   ]
+  },
+  {
+   "id": "r005",
+   "group": "tasarim",
+   "tr": "UI/UX Tasarımcısı",
+   "en": "UI/UX Designer",
+   "core": [
+    "UI/UX Tasarımı",
+    "Figma",
+    "Kullanıcı araştırması"
+   ],
+   "rec": [
+    "Prototipleme"
+   ]
+  },
+  {
+   "id": "r006",
+   "group": "urun",
+   "tr": "Ürün Yöneticisi",
+   "en": "Product Manager",
+   "core": [
+    "Pazar araştırması",
+    "Scrum",
+    "İş süreçleri analizi",
+    "Stratejik planlama"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Paydaş yönetimi"
+   ]
+  },
+  {
+   "id": "r007",
+   "group": "veri",
+   "tr": "Veri Analisti",
+   "en": "Data Analyst",
+   "core": [
+    "Veri analizi",
+    "SQL",
+    "Veri görselleştirme",
+    "Python"
+   ],
+   "rec": [
+    "Performans göstergeleri belirleme"
+   ]
+  },
+  {
+   "id": "r008",
+   "group": "yazilim",
+   "tr": "Mobil Uygulama Geliştirici (Flutter)",
+   "en": "Mobile Developer (Flutter)",
+   "core": [
+    "Flutter",
+    "Dart",
+    "Nesne Yönelimli Programlama",
+    "Git"
+   ],
+   "rec": [
+    "RESTful API",
+    "Birim Testi"
+   ]
+  },
+  {
+   "id": "r009",
+   "group": "yazilim",
+   "tr": "Java Geliştirici",
+   "en": "Java Developer",
+   "core": [
+    "Java",
+    "Nesne Yönelimli Programlama",
+    "SQL",
+    "Git"
+   ],
+   "rec": [
+    "RESTful API",
+    "Birim Testi"
+   ]
+  },
+  {
+   "id": "r010",
+   "group": "yazilim",
+   "tr": ".NET (C#) Geliştirici",
+   "en": ".NET (C#) Developer",
+   "core": [
+    "C#",
+    "Nesne Yönelimli Programlama",
+    "SQL",
+    "RESTful API"
+   ],
+   "rec": [
+    "Git",
+    "Birim Testi"
+   ]
+  },
+  {
+   "id": "r011",
+   "group": "yazilim",
+   "tr": "Yazılım Test Mühendisi",
+   "en": "QA / Test Engineer",
+   "core": [
+    "Birim Testi",
+    "Problem Çözme",
+    "Git"
+   ],
+   "rec": [
+    "SQL",
+    "Scrum",
+    "Kalite kontrol"
+   ]
+  },
+  {
+   "id": "r012",
+   "group": "yazilim",
+   "tr": "Teknik Destek Uzmanı (BT)",
+   "en": "IT Support Specialist",
+   "core": [
+    "Teknik destek",
+    "Problem Çözme",
+    "Müşteri ilişkileri yönetimi"
+   ],
+   "rec": [
+    "Aktif dinleme",
+    "Hizmet kalitesi takibi"
+   ]
+  },
+  {
+   "id": "r013",
+   "group": "yazilim",
+   "tr": "Bulut Mühendisi",
+   "en": "Cloud Engineer",
+   "core": [
+    "Bulut altyapısı",
+    "Docker",
+    "CI/CD süreçleri"
+   ],
+   "rec": [
+    "Python",
+    "Git"
+   ]
+  },
+  {
+   "id": "r014",
+   "group": "yazilim",
+   "tr": "Veritabanı Yöneticisi",
+   "en": "Database Administrator",
+   "core": [
+    "SQL",
+    "PostgreSQL",
+    "Problem Çözme"
+   ],
+   "rec": [
+    "Bütçe takibi",
+    "Kişisel veri koruma"
+   ]
+  },
+  {
+   "id": "r015",
+   "group": "veri",
+   "tr": "Veri Bilimci",
+   "en": "Data Scientist",
+   "core": [
+    "Python",
+    "Makine Öğrenmesi",
+    "Veri analizi",
+    "SQL"
+   ],
+   "rec": [
+    "Veri görselleştirme",
+    "Git"
+   ]
+  },
+  {
+   "id": "r016",
+   "group": "veri",
+   "tr": "Makine Öğrenmesi Mühendisi",
+   "en": "Machine Learning Engineer",
+   "core": [
+    "Makine Öğrenmesi",
+    "Python",
+    "Docker"
+   ],
+   "rec": [
+    "Git",
+    "SQL"
+   ]
+  },
+  {
+   "id": "r017",
+   "group": "veri",
+   "tr": "İş Zekâsı Analisti",
+   "en": "Business Intelligence Analyst",
+   "core": [
+    "Veri analizi",
+    "Veri görselleştirme",
+    "SQL",
+    "Performans göstergeleri belirleme"
+   ],
+   "rec": [
+    "Finansal raporlama"
+   ]
+  },
+  {
+   "id": "r018",
+   "group": "veri",
+   "tr": "Veri Mühendisi",
+   "en": "Data Engineer",
+   "core": [
+    "SQL",
+    "Python",
+    "PostgreSQL"
+   ],
+   "rec": [
+    "Docker",
+    "Bulut altyapısı"
+   ]
+  },
+  {
+   "id": "r019",
+   "group": "veri",
+   "tr": "Pazar Araştırma Analisti",
+   "en": "Market Research Analyst",
+   "core": [
+    "Pazar araştırması",
+    "Veri analizi",
+    "Rekabet analizi"
+   ],
+   "rec": [
+    "Veri görselleştirme",
+    "Proje raporlama"
+   ]
+  },
+  {
+   "id": "r020",
+   "group": "tasarim",
+   "tr": "Grafik Tasarımcı",
+   "en": "Graphic Designer",
+   "core": [
+    "Grafik tasarım",
+    "Görsel kimlik tasarımı",
+    "Fotoğraf düzenleme"
+   ],
+   "rec": [
+    "Sunum tasarımı"
+   ]
+  },
+  {
+   "id": "r021",
+   "group": "tasarim",
+   "tr": "İçerik Editörü",
+   "en": "Content Editor",
+   "core": [
+    "İçerik stratejisi",
+    "Metin yazarlığı",
+    "Yayın planlama"
+   ],
+   "rec": [
+    "SEO",
+    "Sosyal medya yönetimi"
+   ]
+  },
+  {
+   "id": "r022",
+   "group": "tasarim",
+   "tr": "Metin Yazarı",
+   "en": "Copywriter",
+   "core": [
+    "Metin yazarlığı",
+    "İçerik stratejisi"
+   ],
+   "rec": [
+    "SEO",
+    "E-posta pazarlaması"
+   ]
+  },
+  {
+   "id": "r023",
+   "group": "tasarim",
+   "tr": "Video Editörü",
+   "en": "Video Editor",
+   "core": [
+    "Video kurgu",
+    "Görsel kimlik tasarımı",
+    "Yayın planlama"
+   ],
+   "rec": [
+    "Fotoğraf düzenleme"
+   ]
+  },
+  {
+   "id": "r024",
+   "group": "tasarim",
+   "tr": "Sosyal Medya Yöneticisi",
+   "en": "Social Media Manager",
+   "core": [
+    "Sosyal medya yönetimi",
+    "İçerik stratejisi",
+    "Kampanya analizi"
+   ],
+   "rec": [
+    "Grafik tasarım",
+    "Metin yazarlığı"
+   ]
+  },
+  {
+   "id": "r025",
+   "group": "urun",
+   "tr": "Proje Yöneticisi",
+   "en": "Project Manager",
+   "core": [
+    "Proje planlama",
+    "Zaman çizelgesi yönetimi",
+    "Paydaş yönetimi",
+    "Risk yönetimi"
+   ],
+   "rec": [
+    "Bütçe takibi",
+    "Kaynak planlama",
+    "Proje raporlama"
+   ]
+  },
+  {
+   "id": "r026",
+   "group": "urun",
+   "tr": "Scrum Master",
+   "en": "Scrum Master",
+   "core": [
+    "Scrum",
+    "Takım Çalışması",
+    "Paydaş yönetimi"
+   ],
+   "rec": [
+    "Proje planlama",
+    "Risk yönetimi"
+   ]
+  },
+  {
+   "id": "r027",
+   "group": "urun",
+   "tr": "İş Analisti",
+   "en": "Business Analyst",
+   "core": [
+    "İş süreçleri analizi",
+    "Paydaş yönetimi",
+    "Veri analizi"
+   ],
+   "rec": [
+    "Süreç iyileştirme",
+    "Proje raporlama"
+   ]
+  },
+  {
+   "id": "r028",
+   "group": "urun",
+   "tr": "Proje Koordinatörü",
+   "en": "Project Coordinator",
+   "core": [
+    "Proje planlama",
+    "Zaman çizelgesi yönetimi",
+    "Proje raporlama"
+   ],
+   "rec": [
+    "Kaynak planlama",
+    "Takım Çalışması"
+   ]
+  },
+  {
+   "id": "r029",
+   "group": "satis",
+   "tr": "Satış Temsilcisi",
+   "en": "Sales Representative",
+   "core": [
+    "Satış görüşmesi yürütme",
+    "Müzakere",
+    "Müşteri ihtiyaç analizi"
+   ],
+   "rec": [
+    "CRM yönetimi",
+    "Teklif hazırlama"
+   ]
+  },
+  {
+   "id": "r030",
+   "group": "satis",
+   "tr": "Satış Müdürü",
+   "en": "Sales Manager",
+   "core": [
+    "Satış görüşmesi yürütme",
+    "Müzakere",
+    "CRM yönetimi",
+    "Stratejik planlama"
+   ],
+   "rec": [
+    "Performans göstergeleri belirleme",
+    "Teklif hazırlama"
+   ]
+  },
+  {
+   "id": "r031",
+   "group": "satis",
+   "tr": "Dijital Pazarlama Uzmanı",
+   "en": "Digital Marketing Specialist",
+   "core": [
+    "Dijital pazarlama",
+    "SEO",
+    "Kampanya analizi",
+    "Sosyal medya yönetimi"
+   ],
+   "rec": [
+    "E-posta pazarlaması",
+    "Veri analizi"
+   ]
+  },
+  {
+   "id": "r032",
+   "group": "satis",
+   "tr": "Pazarlama Uzmanı",
+   "en": "Marketing Specialist",
+   "core": [
+    "Dijital pazarlama",
+    "Pazar araştırması",
+    "Kampanya analizi"
+   ],
+   "rec": [
+    "E-posta pazarlaması",
+    "Metin yazarlığı"
+   ]
+  },
+  {
+   "id": "r033",
+   "group": "satis",
+   "tr": "Hesap Yöneticisi",
+   "en": "Account Manager",
+   "core": [
+    "Müşteri ilişkileri yönetimi",
+    "CRM yönetimi",
+    "Müzakere"
+   ],
+   "rec": [
+    "Teklif hazırlama",
+    "Müşteri memnuniyeti ölçümü"
+   ]
+  },
+  {
+   "id": "r034",
+   "group": "satis",
+   "tr": "E-ticaret Uzmanı",
+   "en": "E-commerce Specialist",
+   "core": [
+    "Dijital pazarlama",
+    "SEO",
+    "Stok yönetimi"
+   ],
+   "rec": [
+    "Kampanya analizi",
+    "Müşteri ihtiyaç analizi"
+   ]
+  },
+  {
+   "id": "r035",
+   "group": "finans",
+   "tr": "Muhasebe Uzmanı",
+   "en": "Accountant",
+   "core": [
+    "Ön muhasebe",
+    "Finansal raporlama",
+    "Fatura yönetimi",
+    "Vergi mevzuatı takibi"
+   ],
+   "rec": [
+    "Bilanço analizi",
+    "Denetim hazırlığı"
+   ]
+  },
+  {
+   "id": "r036",
+   "group": "finans",
+   "tr": "Finansal Analist",
+   "en": "Financial Analyst",
+   "core": [
+    "Finansal modelleme",
+    "Bilanço analizi",
+    "Finansal raporlama"
+   ],
+   "rec": [
+    "Bütçe hazırlama",
+    "Veri analizi"
+   ]
+  },
+  {
+   "id": "r037",
+   "group": "finans",
+   "tr": "Bütçe ve Planlama Uzmanı",
+   "en": "Budgeting & Planning Specialist",
+   "core": [
+    "Bütçe hazırlama",
+    "Maliyet analizi",
+    "Finansal raporlama"
+   ],
+   "rec": [
+    "Nakit akışı yönetimi",
+    "Finansal modelleme"
+   ]
+  },
+  {
+   "id": "r038",
+   "group": "finans",
+   "tr": "İç Denetçi",
+   "en": "Internal Auditor",
+   "core": [
+    "Denetim hazırlığı",
+    "Risk değerlendirmesi",
+    "Uyum denetimi"
+   ],
+   "rec": [
+    "Finansal raporlama",
+    "Süreç denetimi"
+   ]
+  },
+  {
+   "id": "r039",
+   "group": "finans",
+   "tr": "Maliyet Muhasebecisi",
+   "en": "Cost Accountant",
+   "core": [
+    "Maliyet analizi",
+    "Ön muhasebe",
+    "Bütçe takibi"
+   ],
+   "rec": [
+    "Finansal raporlama",
+    "Nakit akışı yönetimi"
+   ]
+  },
+  {
+   "id": "r040",
+   "group": "ik",
+   "tr": "İnsan Kaynakları Uzmanı",
+   "en": "HR Specialist",
+   "core": [
+    "İşe alım",
+    "Performans değerlendirme",
+    "İş hukuku uygulamaları"
+   ],
+   "rec": [
+    "Bordro süreçleri",
+    "Çalışan bağlılığı yönetimi"
+   ]
+  },
+  {
+   "id": "r041",
+   "group": "ik",
+   "tr": "İşe Alım Uzmanı",
+   "en": "Recruiter",
+   "core": [
+    "İşe alım",
+    "Mülakat yürütme",
+    "Aday değerlendirme"
+   ],
+   "rec": [
+    "Aktif dinleme",
+    "Müzakere"
+   ]
+  },
+  {
+   "id": "r042",
+   "group": "ik",
+   "tr": "Bordro Uzmanı",
+   "en": "Payroll Specialist",
+   "core": [
+    "Bordro süreçleri",
+    "İş hukuku uygulamaları",
+    "Ön muhasebe"
+   ],
+   "rec": [
+    "Vergi mevzuatı takibi"
+   ]
+  },
+  {
+   "id": "r043",
+   "group": "ik",
+   "tr": "Eğitim ve Gelişim Uzmanı",
+   "en": "Learning & Development Specialist",
+   "core": [
+    "Eğitim ihtiyacı analizi",
+    "Eğitim programı tasarlama",
+    "Öğretim materyali hazırlama"
+   ],
+   "rec": [
+    "Performans değerlendirme",
+    "Ölçme ve değerlendirme"
+   ]
+  },
+  {
+   "id": "r044",
+   "group": "musteri",
+   "tr": "Müşteri Temsilcisi",
+   "en": "Customer Service Representative",
+   "core": [
+    "Aktif dinleme",
+    "Şikayet çözümü",
+    "Zor müşterilerle iletişim"
+   ],
+   "rec": [
+    "Çağrı yönetimi",
+    "Müşteri memnuniyeti ölçümü"
+   ]
+  },
+  {
+   "id": "r045",
+   "group": "musteri",
+   "tr": "Çağrı Merkezi Uzmanı",
+   "en": "Call Center Agent",
+   "core": [
+    "Çağrı yönetimi",
+    "Aktif dinleme",
+    "Şikayet çözümü"
+   ],
+   "rec": [
+    "Hizmet kalitesi takibi"
+   ]
+  },
+  {
+   "id": "r046",
+   "group": "musteri",
+   "tr": "Müşteri Başarı Yöneticisi",
+   "en": "Customer Success Manager",
+   "core": [
+    "Müşteri ilişkileri yönetimi",
+    "Müşteri memnuniyeti ölçümü",
+    "CRM yönetimi"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Müzakere"
+   ]
+  },
+  {
+   "id": "r047",
+   "group": "musteri",
+   "tr": "Teknik Destek Mühendisi",
+   "en": "Technical Support Engineer",
+   "core": [
+    "Teknik destek",
+    "Problem Çözme",
+    "Şikayet çözümü"
+   ],
+   "rec": [
+    "SQL",
+    "Aktif dinleme"
+   ]
+  },
+  {
+   "id": "r048",
+   "group": "egitim",
+   "tr": "Öğretmen",
+   "en": "Teacher",
+   "core": [
+    "Ders planlama",
+    "Sınıf yönetimi",
+    "Ölçme ve değerlendirme",
+    "Öğretim materyali hazırlama"
+   ],
+   "rec": [
+    "Öğrenci geri bildirimi verme"
+   ]
+  },
+  {
+   "id": "r049",
+   "group": "egitim",
+   "tr": "Eğitmen",
+   "en": "Trainer / Instructor",
+   "core": [
+    "Eğitim programı tasarlama",
+    "Çevrim içi eğitim verme",
+    "Öğrenme hedefleri belirleme"
+   ],
+   "rec": [
+    "Öğrenci geri bildirimi verme",
+    "Öğretim materyali hazırlama"
+   ]
+  },
+  {
+   "id": "r050",
+   "group": "egitim",
+   "tr": "Eğitim Programı Tasarımcısı",
+   "en": "Instructional Designer",
+   "core": [
+    "Eğitim programı tasarlama",
+    "Öğrenme hedefleri belirleme",
+    "Öğretim materyali hazırlama"
+   ],
+   "rec": [
+    "Ölçme ve değerlendirme",
+    "Sunum tasarımı"
+   ]
+  },
+  {
+   "id": "r051",
+   "group": "egitim",
+   "tr": "Rehber Öğretmen",
+   "en": "School Counselor",
+   "core": [
+    "Aktif dinleme",
+    "Öğrenci geri bildirimi verme",
+    "Sınıf yönetimi"
+   ],
+   "rec": [
+    "Ölçme ve değerlendirme"
+   ]
+  },
+  {
+   "id": "r052",
+   "group": "saglik",
+   "tr": "Hemşire",
+   "en": "Nurse",
+   "core": [
+    "Hasta iletişimi",
+    "Bakım planı hazırlama",
+    "Enfeksiyon kontrolü",
+    "Temel yaşam desteği"
+   ],
+   "rec": [
+    "Klinik dokümantasyon",
+    "Tıbbi ekipman kullanımı"
+   ]
+  },
+  {
+   "id": "r053",
+   "group": "saglik",
+   "tr": "Tıbbi Sekreter",
+   "en": "Medical Secretary",
+   "core": [
+    "Hasta kayıt yönetimi",
+    "Klinik dokümantasyon",
+    "Hasta iletişimi"
+   ],
+   "rec": [
+    "Kişisel veri koruma"
+   ]
+  },
+  {
+   "id": "r054",
+   "group": "saglik",
+   "tr": "Sağlık Eğitimcisi",
+   "en": "Health Educator",
+   "core": [
+    "Sağlık eğitimi verme",
+    "Hasta iletişimi",
+    "Aktif dinleme"
+   ],
+   "rec": [
+    "Eğitim programı tasarlama"
+   ]
+  },
+  {
+   "id": "r055",
+   "group": "saglik",
+   "tr": "Hasta Bakım Uzmanı",
+   "en": "Patient Care Specialist",
+   "core": [
+    "Bakım planı hazırlama",
+    "Temel yaşam desteği",
+    "Hasta iletişimi"
+   ],
+   "rec": [
+    "Enfeksiyon kontrolü",
+    "Tıbbi ekipman kullanımı"
+   ]
+  },
+  {
+   "id": "r056",
+   "group": "saglik",
+   "tr": "Sağlık Bilgi Sistemleri Uzmanı",
+   "en": "Health Information Specialist",
+   "core": [
+    "Hasta kayıt yönetimi",
+    "Klinik dokümantasyon",
+    "Kişisel veri koruma"
+   ],
+   "rec": [
+    "SQL",
+    "Veri analizi"
+   ]
+  },
+  {
+   "id": "r057",
+   "group": "hukuk",
+   "tr": "Hukuk Danışmanı",
+   "en": "Legal Counsel",
+   "core": [
+    "Sözleşme inceleme",
+    "Mevzuat araştırması",
+    "Hukuki yazışma"
+   ],
+   "rec": [
+    "Dava dosyası yönetimi",
+    "Risk değerlendirmesi"
+   ]
+  },
+  {
+   "id": "r058",
+   "group": "hukuk",
+   "tr": "Avukat Asistanı",
+   "en": "Paralegal",
+   "core": [
+    "Dava dosyası yönetimi",
+    "Hukuki yazışma",
+    "Mevzuat araştırması"
+   ],
+   "rec": [
+    "Sözleşme inceleme"
+   ]
+  },
+  {
+   "id": "r059",
+   "group": "hukuk",
+   "tr": "Uyum Uzmanı",
+   "en": "Compliance Specialist",
+   "core": [
+    "Uyum denetimi",
+    "Politika hazırlama",
+    "Risk değerlendirmesi"
+   ],
+   "rec": [
+    "Kişisel veri koruma",
+    "Mevzuat araştırması"
+   ]
+  },
+  {
+   "id": "r060",
+   "group": "hukuk",
+   "tr": "Kişisel Veri Koruma Uzmanı (KVKK)",
+   "en": "Data Protection Officer",
+   "core": [
+    "Kişisel veri koruma",
+    "Politika hazırlama",
+    "Uyum denetimi"
+   ],
+   "rec": [
+    "Risk değerlendirmesi",
+    "Mevzuat araştırması"
+   ]
+  },
+  {
+   "id": "r061",
+   "group": "lojistik",
+   "tr": "Lojistik Uzmanı",
+   "en": "Logistics Specialist",
+   "core": [
+    "Sevkiyat planlama",
+    "Depo operasyonları",
+    "Stok yönetimi"
+   ],
+   "rec": [
+    "Operasyonel raporlama",
+    "Tedarikçi yönetimi"
+   ]
+  },
+  {
+   "id": "r062",
+   "group": "lojistik",
+   "tr": "Tedarik Zinciri Planlama Uzmanı",
+   "en": "Supply Chain Planner",
+   "core": [
+    "Tedarik zinciri planlama",
+    "Talep tahmini",
+    "Stok yönetimi"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Tedarikçi yönetimi"
+   ]
+  },
+  {
+   "id": "r063",
+   "group": "lojistik",
+   "tr": "Satın Alma Uzmanı",
+   "en": "Procurement Specialist",
+   "core": [
+    "Satın alma",
+    "Tedarikçi yönetimi",
+    "Müzakere"
+   ],
+   "rec": [
+    "Maliyet analizi",
+    "Sözleşme inceleme"
+   ]
+  },
+  {
+   "id": "r064",
+   "group": "lojistik",
+   "tr": "Depo Sorumlusu",
+   "en": "Warehouse Supervisor",
+   "core": [
+    "Depo operasyonları",
+    "Stok yönetimi",
+    "İş sağlığı ve güvenliği"
+   ],
+   "rec": [
+    "Operasyonel raporlama",
+    "Takım Çalışması"
+   ]
+  },
+  {
+   "id": "r065",
+   "group": "lojistik",
+   "tr": "Operasyon Uzmanı",
+   "en": "Operations Specialist",
+   "core": [
+    "Operasyonel raporlama",
+    "Süreç iyileştirme",
+    "Sevkiyat planlama"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Kalite kontrol"
+   ]
+  },
+  {
+   "id": "r066",
+   "group": "uretim",
+   "tr": "Kalite Kontrol Uzmanı",
+   "en": "Quality Control Specialist",
+   "core": [
+    "Kalite kontrol",
+    "Kalite dokümantasyonu",
+    "Kök neden analizi"
+   ],
+   "rec": [
+    "Süreç denetimi",
+    "Yalın üretim"
+   ]
+  },
+  {
+   "id": "r067",
+   "group": "uretim",
+   "tr": "Üretim Planlama Uzmanı",
+   "en": "Production Planner",
+   "core": [
+    "Üretim planlama",
+    "Stok yönetimi",
+    "Talep tahmini"
+   ],
+   "rec": [
+    "Yalın üretim",
+    "Bakım planlama"
+   ]
+  },
+  {
+   "id": "r068",
+   "group": "uretim",
+   "tr": "İş Sağlığı ve Güvenliği Uzmanı",
+   "en": "Occupational Health & Safety Specialist",
+   "core": [
+    "İş sağlığı ve güvenliği",
+    "Risk değerlendirmesi",
+    "Süreç denetimi"
+   ],
+   "rec": [
+    "Kalite dokümantasyonu",
+    "Eğitim programı tasarlama"
+   ]
+  },
+  {
+   "id": "r069",
+   "group": "uretim",
+   "tr": "Bakım Planlama Mühendisi",
+   "en": "Maintenance Planner",
+   "core": [
+    "Bakım planlama",
+    "Kök neden analizi",
+    "İş sağlığı ve güvenliği"
+   ],
+   "rec": [
+    "Üretim planlama"
+   ]
+  },
+  {
+   "id": "r070",
+   "group": "uretim",
+   "tr": "Süreç Geliştirme Mühendisi",
+   "en": "Process Improvement Engineer",
+   "core": [
+    "Süreç iyileştirme",
+    "Yalın üretim",
+    "Kök neden analizi"
+   ],
+   "rec": [
+    "Kalite kontrol",
+    "Veri analizi"
+   ]
+  },
+  {
+   "id": "r071",
+   "group": "isletme",
+   "tr": "İş Geliştirme Uzmanı",
+   "en": "Business Development Specialist",
+   "core": [
+    "İş modeli geliştirme",
+    "Pazar araştırması",
+    "Müzakere"
+   ],
+   "rec": [
+    "Stratejik planlama",
+    "Rekabet analizi"
+   ]
+  },
+  {
+   "id": "r072",
+   "group": "isletme",
+   "tr": "Strateji Uzmanı",
+   "en": "Strategy Analyst",
+   "core": [
+    "Stratejik planlama",
+    "Rekabet analizi",
+    "Performans göstergeleri belirleme"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Değişim yönetimi"
+   ]
+  },
+  {
+   "id": "r073",
+   "group": "isletme",
+   "tr": "Operasyon Yöneticisi",
+   "en": "Operations Manager",
+   "core": [
+    "Süreç iyileştirme",
+    "İş süreçleri analizi",
+    "Performans göstergeleri belirleme"
+   ],
+   "rec": [
+    "Bütçe takibi",
+    "Kaynak planlama"
+   ]
+  },
+  {
+   "id": "r074",
+   "group": "isletme",
+   "tr": "Girişimci / Kurucu",
+   "en": "Entrepreneur / Founder",
+   "core": [
+    "İş modeli geliştirme",
+    "Pazar araştırması",
+    "Nakit akışı yönetimi"
+   ],
+   "rec": [
+    "Satış görüşmesi yürütme",
+    "Stratejik planlama"
+   ]
+  },
+  {
+   "id": "r075",
+   "group": "isletme",
+   "tr": "Yönetim Danışmanı",
+   "en": "Management Consultant",
+   "core": [
+    "İş süreçleri analizi",
+    "Stratejik planlama",
+    "Değişim yönetimi"
+   ],
+   "rec": [
+    "Veri analizi",
+    "Sunum tasarımı"
+   ]
+  }
+ ]
+}

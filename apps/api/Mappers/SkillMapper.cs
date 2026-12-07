@@ -10,8 +10,8 @@ public static class SkillMapper
         var active = data.Selections.Where(row => !row.IsDeleted).ToList();
         var activeCatalog = active.Where(row => row.SkillId.HasValue).ToDictionary(row => row.SkillId!.Value);
         var activeCustomNames = active.Where(row => !string.IsNullOrWhiteSpace(row.CustomName)).Select(row => row.CustomName!).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var dismissedIds = data.Selections.Where(row => row.IsDeleted && row.SkillId.HasValue).Select(row => row.SkillId!.Value).ToHashSet();
-        var dismissedNames = data.Selections.Where(row => row.IsDeleted && !string.IsNullOrWhiteSpace(row.CustomName)).Select(row => row.CustomName!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var dismissedIds = data.Selections.Where(row => row.IsDeleted && row.IsDismissed && row.SkillId.HasValue).Select(row => row.SkillId!.Value).ToHashSet();
+        var dismissedNames = data.Selections.Where(row => row.IsDeleted && row.IsDismissed && !string.IsNullOrWhiteSpace(row.CustomName)).Select(row => row.CustomName!).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var suggested = data.CvSkills.Select(name => name.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var aliases = data.Aliases.GroupBy(row => row.SkillId).ToDictionary(group => group.Key, group => group.Select(row => row.Name).ToHashSet(StringComparer.OrdinalIgnoreCase));
         var catalogNames = data.Skills.SelectMany(row => new[] { row.Name, row.EnglishName }).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name!).ToHashSet(StringComparer.OrdinalIgnoreCase);

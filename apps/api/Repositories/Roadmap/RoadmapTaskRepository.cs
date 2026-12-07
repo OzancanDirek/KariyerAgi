@@ -6,7 +6,7 @@ namespace CareerPath.Api.Repositories.Roadmap;
 
 public class RoadmapTaskRepository
 {
-    private const string Columns = "id,beceri_id,hafta,son_tarih,baslik,aciklama,tur,oncelik,tahmini_saat,tamamlandi_mi";
+    private const string Columns = "id,beceri_id,hafta,son_tarih,baslik,aciklama,tur,oncelik,tahmini_saat,tamamlandi_mi,detay";
     private readonly SupabaseRestClient client;
 
     public RoadmapTaskRepository(SupabaseRestClient client)
@@ -31,7 +31,8 @@ public class RoadmapTaskRepository
             aciklama = task.Description,
             tur = task.Type,
             oncelik = task.Priority,
-            tahmini_saat = task.EstimatedHours
+            tahmini_saat = task.EstimatedHours,
+            detay = new { steps = task.Steps, why = task.Why, expectedOutput = task.ExpectedOutput, resources = task.Resources, quizSkillId = task.QuizSkillId }
         }).ToList();
         using var result = await client.SendAsync(HttpMethod.Post, "rpc/aday_yol_haritasi_plani_kaydet", new { p_meslek_id = roleId, p_gorevler = values }, token, cancellationToken);
     }
@@ -61,4 +62,5 @@ public class RoadmapTaskRow
     [JsonPropertyName("oncelik")] public string Priority { get; set; } = string.Empty;
     [JsonPropertyName("tahmini_saat")] public int EstimatedHours { get; set; }
     [JsonPropertyName("tamamlandi_mi")] public bool Completed { get; set; }
+    [JsonPropertyName("detay")] public System.Text.Json.JsonElement? Detail { get; set; }
 }

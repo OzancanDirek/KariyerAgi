@@ -41,9 +41,11 @@ public class SessionRepository
         {
             throw new ApiException(ErrorCodes.AccountClosed);
         }
-        using var roles = await restClient.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{user.Id}&select=roller(kod)&limit=1", null, accessToken, cancellationToken);
-        var assignment = SupabaseResponseReader.ReadSingle<UserRoleRow>(roles.RootElement);
-        user.Role = assignment?.Role?.Code;
+        using var roles = await restClient.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{user.Id}&select=roller(kod)", null, accessToken, cancellationToken);
+        var assignments = System.Text.Json.JsonSerializer.Deserialize<List<UserRoleRow>>(roles.RootElement.GetRawText());
+        user.Role = assignments?.Select(item => item.Role?.Code)
+            .OrderBy(code => code switch { "yonetici" => 0, "isveren" => 1, "aday" => 2, _ => 3 })
+            .FirstOrDefault();
         if (Guid.TryParse(user.Id, out var userId))
         {
             var profile = await profiles.GetByIdAsync(userId, accessToken, cancellationToken);

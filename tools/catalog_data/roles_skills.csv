@@ -1,0 +1,384 @@
+role_id,sector_id,role_tr,role_en,exists_in_meslekler,skill_id,skill_name_tr,importance
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,af3d0a97-7cd7-4352-ad53-5e4639e0cb72,HTML,core
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,71d436a0-319a-46a9-b611-c3dcd287474e,CSS,core
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,8e2c05c3-2f45-4e6d-b3f6-077eb72f1e61,JavaScript,core
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,04749f63-95bc-4f60-9342-dee78a125043,React,core
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,3a74f487-85c3-4bfc-917d-4bc491d10ccd,TypeScript,recommended
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r001,yazilim,Frontend Geliştirici,Frontend Developer,true,925223c4-3c4d-4f8b-95e1-7887f83c90bb,Tailwind CSS,recommended
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,8e2c05c3-2f45-4e6d-b3f6-077eb72f1e61,JavaScript,core
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,95bcbb66-18b0-4168-ad7e-d2f4de37a787,Node.js,core
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,04749f63-95bc-4f60-9342-dee78a125043,React,core
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,3a74f487-85c3-4bfc-917d-4bc491d10ccd,TypeScript,recommended
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,e81f7628-5227-4968-84bb-59b27e413b0b,RESTful API,recommended
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r002,yazilim,Full-Stack Geliştirici,Full-Stack Developer,true,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,recommended
+r003,yazilim,Backend Geliştirici,Backend Developer,true,e81f7628-5227-4968-84bb-59b27e413b0b,RESTful API,core
+r003,yazilim,Backend Geliştirici,Backend Developer,true,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r003,yazilim,Backend Geliştirici,Backend Developer,true,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,core
+r003,yazilim,Backend Geliştirici,Backend Developer,true,abdb2d85-fcac-4175-bcde-ca122f00a410,Nesne Yönelimli Programlama,core
+r003,yazilim,Backend Geliştirici,Backend Developer,true,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,recommended
+r003,yazilim,Backend Geliştirici,Backend Developer,true,bfc17faf-f871-4abf-90c3-b1e835831552,PostgreSQL,recommended
+r003,yazilim,Backend Geliştirici,Backend Developer,true,1c8cf0d9-7658-4d92-a661-68f47af27be3,Birim Testi,recommended
+r004,yazilim,DevOps Mühendisi,DevOps Engineer,true,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,core
+r004,yazilim,DevOps Mühendisi,DevOps Engineer,true,a8edb5bf-6b96-4854-9681-cbebfd6fa45d,CI/CD süreçleri,core
+r004,yazilim,DevOps Mühendisi,DevOps Engineer,true,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,core
+r004,yazilim,DevOps Mühendisi,DevOps Engineer,true,61c7546f-6b64-4c1b-ba71-1ab02cd011ab,Bulut altyapısı,core
+r004,yazilim,DevOps Mühendisi,DevOps Engineer,true,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,recommended
+r005,tasarim,UI/UX Tasarımcısı,UI/UX Designer,true,1329427c-c4f1-4022-9c8a-49af33688c3b,UI/UX Tasarımı,core
+r005,tasarim,UI/UX Tasarımcısı,UI/UX Designer,true,845d9450-8a61-4c25-be01-95b09ae3b211,Figma,core
+r005,tasarim,UI/UX Tasarımcısı,UI/UX Designer,true,ea33a6da-7d58-4646-a3c7-d0cc6801eb02,Kullanıcı araştırması,core
+r005,tasarim,UI/UX Tasarımcısı,UI/UX Designer,true,76b523d6-9962-4d8d-a4d5-566e17649061,Prototipleme,recommended
+r006,urun,Ürün Yöneticisi,Product Manager,true,0f3eeed2-6f3d-4d5a-bcb8-ddc7751e5c5a,Pazar araştırması,core
+r006,urun,Ürün Yöneticisi,Product Manager,true,d1f2cdb9-463d-40f1-b604-1faafaf6da2a,Scrum,core
+r006,urun,Ürün Yöneticisi,Product Manager,true,50d9d84d-c2a0-4a4b-940d-d8d4e333777a,İş süreçleri analizi,core
+r006,urun,Ürün Yöneticisi,Product Manager,true,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,core
+r006,urun,Ürün Yöneticisi,Product Manager,true,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r006,urun,Ürün Yöneticisi,Product Manager,true,232fe840-f275-4f05-9e80-5ddb468c1f53,Paydaş yönetimi,recommended
+r007,veri,Veri Analisti,Data Analyst,true,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,core
+r007,veri,Veri Analisti,Data Analyst,true,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r007,veri,Veri Analisti,Data Analyst,true,16cdd0c5-7d03-4741-b0a4-aa1f0e535467,Veri görselleştirme,core
+r007,veri,Veri Analisti,Data Analyst,true,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,core
+r007,veri,Veri Analisti,Data Analyst,true,2e84b933-cfc1-4301-8945-35b6cf293a5b,Performans göstergeleri belirleme,recommended
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,49eccf1a-2647-4387-92be-e1d1e937c5af,Flutter,core
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,81c977ff-e79b-452e-a8f6-2e327004087d,Dart,core
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,abdb2d85-fcac-4175-bcde-ca122f00a410,Nesne Yönelimli Programlama,core
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,core
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,e81f7628-5227-4968-84bb-59b27e413b0b,RESTful API,recommended
+r008,yazilim,Mobil Uygulama Geliştirici (Flutter),Mobile Developer (Flutter),false,1c8cf0d9-7658-4d92-a661-68f47af27be3,Birim Testi,recommended
+r009,yazilim,Java Geliştirici,Java Developer,false,3781a7c2-32e3-4bb5-b553-f8b23389b740,Java,core
+r009,yazilim,Java Geliştirici,Java Developer,false,abdb2d85-fcac-4175-bcde-ca122f00a410,Nesne Yönelimli Programlama,core
+r009,yazilim,Java Geliştirici,Java Developer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r009,yazilim,Java Geliştirici,Java Developer,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,core
+r009,yazilim,Java Geliştirici,Java Developer,false,e81f7628-5227-4968-84bb-59b27e413b0b,RESTful API,recommended
+r009,yazilim,Java Geliştirici,Java Developer,false,1c8cf0d9-7658-4d92-a661-68f47af27be3,Birim Testi,recommended
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,70c49998-44d8-4ed7-b4d5-946ac43de85a,C#,core
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,abdb2d85-fcac-4175-bcde-ca122f00a410,Nesne Yönelimli Programlama,core
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,e81f7628-5227-4968-84bb-59b27e413b0b,RESTful API,core
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r010,yazilim,.NET (C#) Geliştirici,.NET (C#) Developer,false,1c8cf0d9-7658-4d92-a661-68f47af27be3,Birim Testi,recommended
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,1c8cf0d9-7658-4d92-a661-68f47af27be3,Birim Testi,core
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,a5b9e375-6a24-4840-a591-1a448bc19f9b,Problem Çözme,core
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,core
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,recommended
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,d1f2cdb9-463d-40f1-b604-1faafaf6da2a,Scrum,recommended
+r011,yazilim,Yazılım Test Mühendisi,QA / Test Engineer,false,0e773fa3-0da2-4ce7-8249-1883baed90f4,Kalite kontrol,recommended
+r012,yazilim,Teknik Destek Uzmanı (BT),IT Support Specialist,false,205dae90-8f79-4b91-bb6e-48faa8e7d5f2,Teknik destek,core
+r012,yazilim,Teknik Destek Uzmanı (BT),IT Support Specialist,false,a5b9e375-6a24-4840-a591-1a448bc19f9b,Problem Çözme,core
+r012,yazilim,Teknik Destek Uzmanı (BT),IT Support Specialist,false,8199c5a1-5a08-4e85-ac7d-947c44e7d014,Müşteri ilişkileri yönetimi,core
+r012,yazilim,Teknik Destek Uzmanı (BT),IT Support Specialist,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,recommended
+r012,yazilim,Teknik Destek Uzmanı (BT),IT Support Specialist,false,48a4b854-856d-4a97-906f-b8a796fdc509,Hizmet kalitesi takibi,recommended
+r013,yazilim,Bulut Mühendisi,Cloud Engineer,false,61c7546f-6b64-4c1b-ba71-1ab02cd011ab,Bulut altyapısı,core
+r013,yazilim,Bulut Mühendisi,Cloud Engineer,false,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,core
+r013,yazilim,Bulut Mühendisi,Cloud Engineer,false,a8edb5bf-6b96-4854-9681-cbebfd6fa45d,CI/CD süreçleri,core
+r013,yazilim,Bulut Mühendisi,Cloud Engineer,false,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,recommended
+r013,yazilim,Bulut Mühendisi,Cloud Engineer,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r014,yazilim,Veritabanı Yöneticisi,Database Administrator,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r014,yazilim,Veritabanı Yöneticisi,Database Administrator,false,bfc17faf-f871-4abf-90c3-b1e835831552,PostgreSQL,core
+r014,yazilim,Veritabanı Yöneticisi,Database Administrator,false,a5b9e375-6a24-4840-a591-1a448bc19f9b,Problem Çözme,core
+r014,yazilim,Veritabanı Yöneticisi,Database Administrator,false,944e0417-f46f-4a69-9ed8-48cd27a5790a,Bütçe takibi,recommended
+r014,yazilim,Veritabanı Yöneticisi,Database Administrator,false,6bb6df5c-923f-40d1-96a7-88db762c595b,Kişisel veri koruma,recommended
+r015,veri,Veri Bilimci,Data Scientist,false,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,core
+r015,veri,Veri Bilimci,Data Scientist,false,53d65f64-f6fd-4591-8382-767d2b607c5d,Makine Öğrenmesi,core
+r015,veri,Veri Bilimci,Data Scientist,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,core
+r015,veri,Veri Bilimci,Data Scientist,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r015,veri,Veri Bilimci,Data Scientist,false,16cdd0c5-7d03-4741-b0a4-aa1f0e535467,Veri görselleştirme,recommended
+r015,veri,Veri Bilimci,Data Scientist,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r016,veri,Makine Öğrenmesi Mühendisi,Machine Learning Engineer,false,53d65f64-f6fd-4591-8382-767d2b607c5d,Makine Öğrenmesi,core
+r016,veri,Makine Öğrenmesi Mühendisi,Machine Learning Engineer,false,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,core
+r016,veri,Makine Öğrenmesi Mühendisi,Machine Learning Engineer,false,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,core
+r016,veri,Makine Öğrenmesi Mühendisi,Machine Learning Engineer,false,a36ae97a-c0e8-4563-8b3d-37144ae43da1,Git,recommended
+r016,veri,Makine Öğrenmesi Mühendisi,Machine Learning Engineer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,recommended
+r017,veri,İş Zekâsı Analisti,Business Intelligence Analyst,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,core
+r017,veri,İş Zekâsı Analisti,Business Intelligence Analyst,false,16cdd0c5-7d03-4741-b0a4-aa1f0e535467,Veri görselleştirme,core
+r017,veri,İş Zekâsı Analisti,Business Intelligence Analyst,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r017,veri,İş Zekâsı Analisti,Business Intelligence Analyst,false,2e84b933-cfc1-4301-8945-35b6cf293a5b,Performans göstergeleri belirleme,core
+r017,veri,İş Zekâsı Analisti,Business Intelligence Analyst,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,recommended
+r018,veri,Veri Mühendisi,Data Engineer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,core
+r018,veri,Veri Mühendisi,Data Engineer,false,d1d6969b-3088-4d64-8d58-3343634ccdae,Python,core
+r018,veri,Veri Mühendisi,Data Engineer,false,bfc17faf-f871-4abf-90c3-b1e835831552,PostgreSQL,core
+r018,veri,Veri Mühendisi,Data Engineer,false,74e91a2c-ea3f-40ac-9216-7de4886e7e2f,Docker,recommended
+r018,veri,Veri Mühendisi,Data Engineer,false,61c7546f-6b64-4c1b-ba71-1ab02cd011ab,Bulut altyapısı,recommended
+r019,veri,Pazar Araştırma Analisti,Market Research Analyst,false,0f3eeed2-6f3d-4d5a-bcb8-ddc7751e5c5a,Pazar araştırması,core
+r019,veri,Pazar Araştırma Analisti,Market Research Analyst,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,core
+r019,veri,Pazar Araştırma Analisti,Market Research Analyst,false,8849a9c4-f9be-4ccf-983d-67dd1947f9fb,Rekabet analizi,core
+r019,veri,Pazar Araştırma Analisti,Market Research Analyst,false,16cdd0c5-7d03-4741-b0a4-aa1f0e535467,Veri görselleştirme,recommended
+r019,veri,Pazar Araştırma Analisti,Market Research Analyst,false,ed5f104e-a780-476d-bc80-80cee0ba0fcb,Proje raporlama,recommended
+r020,tasarim,Grafik Tasarımcı,Graphic Designer,false,0a88f870-5bcf-4d1d-a48f-8f81f88d0862,Grafik tasarım,core
+r020,tasarim,Grafik Tasarımcı,Graphic Designer,false,9212ac29-9988-4ae5-94c4-9971d18d2e4a,Görsel kimlik tasarımı,core
+r020,tasarim,Grafik Tasarımcı,Graphic Designer,false,0e395b8a-2214-4d1b-b250-597dcc1b0f1a,Fotoğraf düzenleme,core
+r020,tasarim,Grafik Tasarımcı,Graphic Designer,false,bdbbd827-d752-43c6-acb0-6256074fe064,Sunum tasarımı,recommended
+r021,tasarim,İçerik Editörü,Content Editor,false,9241cc04-7263-418c-b095-2dcb26382910,İçerik stratejisi,core
+r021,tasarim,İçerik Editörü,Content Editor,false,92c8e915-066a-4e6c-b6c6-0da0451b53a2,Metin yazarlığı,core
+r021,tasarim,İçerik Editörü,Content Editor,false,39111025-8116-4d96-b92e-c66b30c41a1d,Yayın planlama,core
+r021,tasarim,İçerik Editörü,Content Editor,false,bc0968bd-f599-46f9-9aec-950d4aa3dc62,SEO,recommended
+r021,tasarim,İçerik Editörü,Content Editor,false,b56ce720-3b67-496f-a3dc-0857b3f57bc9,Sosyal medya yönetimi,recommended
+r022,tasarim,Metin Yazarı,Copywriter,false,92c8e915-066a-4e6c-b6c6-0da0451b53a2,Metin yazarlığı,core
+r022,tasarim,Metin Yazarı,Copywriter,false,9241cc04-7263-418c-b095-2dcb26382910,İçerik stratejisi,core
+r022,tasarim,Metin Yazarı,Copywriter,false,bc0968bd-f599-46f9-9aec-950d4aa3dc62,SEO,recommended
+r022,tasarim,Metin Yazarı,Copywriter,false,336605f9-29f2-44bf-b9ba-7c50b2f658db,E-posta pazarlaması,recommended
+r023,tasarim,Video Editörü,Video Editor,false,93e360b6-a1ad-41b6-b214-07bb7976db67,Video kurgu,core
+r023,tasarim,Video Editörü,Video Editor,false,9212ac29-9988-4ae5-94c4-9971d18d2e4a,Görsel kimlik tasarımı,core
+r023,tasarim,Video Editörü,Video Editor,false,39111025-8116-4d96-b92e-c66b30c41a1d,Yayın planlama,core
+r023,tasarim,Video Editörü,Video Editor,false,0e395b8a-2214-4d1b-b250-597dcc1b0f1a,Fotoğraf düzenleme,recommended
+r024,tasarim,Sosyal Medya Yöneticisi,Social Media Manager,false,b56ce720-3b67-496f-a3dc-0857b3f57bc9,Sosyal medya yönetimi,core
+r024,tasarim,Sosyal Medya Yöneticisi,Social Media Manager,false,9241cc04-7263-418c-b095-2dcb26382910,İçerik stratejisi,core
+r024,tasarim,Sosyal Medya Yöneticisi,Social Media Manager,false,8d97abc3-398b-4562-bb46-03c4414ea570,Kampanya analizi,core
+r024,tasarim,Sosyal Medya Yöneticisi,Social Media Manager,false,0a88f870-5bcf-4d1d-a48f-8f81f88d0862,Grafik tasarım,recommended
+r024,tasarim,Sosyal Medya Yöneticisi,Social Media Manager,false,92c8e915-066a-4e6c-b6c6-0da0451b53a2,Metin yazarlığı,recommended
+r025,urun,Proje Yöneticisi,Project Manager,false,815cfee5-a296-4d5b-9a6f-a0b5019ab05d,Proje planlama,core
+r025,urun,Proje Yöneticisi,Project Manager,false,34cdfe0d-a847-4f59-a1ba-e9d7743aa64d,Zaman çizelgesi yönetimi,core
+r025,urun,Proje Yöneticisi,Project Manager,false,232fe840-f275-4f05-9e80-5ddb468c1f53,Paydaş yönetimi,core
+r025,urun,Proje Yöneticisi,Project Manager,false,479e2c5b-8bac-4558-a6d2-e2bbc365bc4c,Risk yönetimi,core
+r025,urun,Proje Yöneticisi,Project Manager,false,944e0417-f46f-4a69-9ed8-48cd27a5790a,Bütçe takibi,recommended
+r025,urun,Proje Yöneticisi,Project Manager,false,a1c6dbef-2913-421e-bf4f-46bbc4ffc8a5,Kaynak planlama,recommended
+r025,urun,Proje Yöneticisi,Project Manager,false,ed5f104e-a780-476d-bc80-80cee0ba0fcb,Proje raporlama,recommended
+r026,urun,Scrum Master,Scrum Master,false,d1f2cdb9-463d-40f1-b604-1faafaf6da2a,Scrum,core
+r026,urun,Scrum Master,Scrum Master,false,7f608d1d-f077-4ca9-812a-897051dcae68,Takım Çalışması,core
+r026,urun,Scrum Master,Scrum Master,false,232fe840-f275-4f05-9e80-5ddb468c1f53,Paydaş yönetimi,core
+r026,urun,Scrum Master,Scrum Master,false,815cfee5-a296-4d5b-9a6f-a0b5019ab05d,Proje planlama,recommended
+r026,urun,Scrum Master,Scrum Master,false,479e2c5b-8bac-4558-a6d2-e2bbc365bc4c,Risk yönetimi,recommended
+r027,urun,İş Analisti,Business Analyst,false,50d9d84d-c2a0-4a4b-940d-d8d4e333777a,İş süreçleri analizi,core
+r027,urun,İş Analisti,Business Analyst,false,232fe840-f275-4f05-9e80-5ddb468c1f53,Paydaş yönetimi,core
+r027,urun,İş Analisti,Business Analyst,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,core
+r027,urun,İş Analisti,Business Analyst,false,196d96f0-2fb3-4508-946b-a3f37c9a6025,Süreç iyileştirme,recommended
+r027,urun,İş Analisti,Business Analyst,false,ed5f104e-a780-476d-bc80-80cee0ba0fcb,Proje raporlama,recommended
+r028,urun,Proje Koordinatörü,Project Coordinator,false,815cfee5-a296-4d5b-9a6f-a0b5019ab05d,Proje planlama,core
+r028,urun,Proje Koordinatörü,Project Coordinator,false,34cdfe0d-a847-4f59-a1ba-e9d7743aa64d,Zaman çizelgesi yönetimi,core
+r028,urun,Proje Koordinatörü,Project Coordinator,false,ed5f104e-a780-476d-bc80-80cee0ba0fcb,Proje raporlama,core
+r028,urun,Proje Koordinatörü,Project Coordinator,false,a1c6dbef-2913-421e-bf4f-46bbc4ffc8a5,Kaynak planlama,recommended
+r028,urun,Proje Koordinatörü,Project Coordinator,false,7f608d1d-f077-4ca9-812a-897051dcae68,Takım Çalışması,recommended
+r029,satis,Satış Temsilcisi,Sales Representative,false,193d1f04-5ad4-46a2-a91c-fa86d464871f,Satış görüşmesi yürütme,core
+r029,satis,Satış Temsilcisi,Sales Representative,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,core
+r029,satis,Satış Temsilcisi,Sales Representative,false,830bc013-94de-43dd-8c08-f545498e76a1,Müşteri ihtiyaç analizi,core
+r029,satis,Satış Temsilcisi,Sales Representative,false,3a842217-1d85-40d6-9c3d-2670cfc63823,CRM yönetimi,recommended
+r029,satis,Satış Temsilcisi,Sales Representative,false,834c9749-5c4b-48db-8d80-f7fb083a802b,Teklif hazırlama,recommended
+r030,satis,Satış Müdürü,Sales Manager,false,193d1f04-5ad4-46a2-a91c-fa86d464871f,Satış görüşmesi yürütme,core
+r030,satis,Satış Müdürü,Sales Manager,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,core
+r030,satis,Satış Müdürü,Sales Manager,false,3a842217-1d85-40d6-9c3d-2670cfc63823,CRM yönetimi,core
+r030,satis,Satış Müdürü,Sales Manager,false,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,core
+r030,satis,Satış Müdürü,Sales Manager,false,2e84b933-cfc1-4301-8945-35b6cf293a5b,Performans göstergeleri belirleme,recommended
+r030,satis,Satış Müdürü,Sales Manager,false,834c9749-5c4b-48db-8d80-f7fb083a802b,Teklif hazırlama,recommended
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,146e6a8b-2fbc-486c-aadc-e274e66bb553,Dijital pazarlama,core
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,bc0968bd-f599-46f9-9aec-950d4aa3dc62,SEO,core
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,8d97abc3-398b-4562-bb46-03c4414ea570,Kampanya analizi,core
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,b56ce720-3b67-496f-a3dc-0857b3f57bc9,Sosyal medya yönetimi,core
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,336605f9-29f2-44bf-b9ba-7c50b2f658db,E-posta pazarlaması,recommended
+r031,satis,Dijital Pazarlama Uzmanı,Digital Marketing Specialist,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r032,satis,Pazarlama Uzmanı,Marketing Specialist,false,146e6a8b-2fbc-486c-aadc-e274e66bb553,Dijital pazarlama,core
+r032,satis,Pazarlama Uzmanı,Marketing Specialist,false,0f3eeed2-6f3d-4d5a-bcb8-ddc7751e5c5a,Pazar araştırması,core
+r032,satis,Pazarlama Uzmanı,Marketing Specialist,false,8d97abc3-398b-4562-bb46-03c4414ea570,Kampanya analizi,core
+r032,satis,Pazarlama Uzmanı,Marketing Specialist,false,336605f9-29f2-44bf-b9ba-7c50b2f658db,E-posta pazarlaması,recommended
+r032,satis,Pazarlama Uzmanı,Marketing Specialist,false,92c8e915-066a-4e6c-b6c6-0da0451b53a2,Metin yazarlığı,recommended
+r033,satis,Hesap Yöneticisi,Account Manager,false,8199c5a1-5a08-4e85-ac7d-947c44e7d014,Müşteri ilişkileri yönetimi,core
+r033,satis,Hesap Yöneticisi,Account Manager,false,3a842217-1d85-40d6-9c3d-2670cfc63823,CRM yönetimi,core
+r033,satis,Hesap Yöneticisi,Account Manager,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,core
+r033,satis,Hesap Yöneticisi,Account Manager,false,834c9749-5c4b-48db-8d80-f7fb083a802b,Teklif hazırlama,recommended
+r033,satis,Hesap Yöneticisi,Account Manager,false,0c66ea89-9438-4c05-a179-b75e8651602a,Müşteri memnuniyeti ölçümü,recommended
+r034,satis,E-ticaret Uzmanı,E-commerce Specialist,false,146e6a8b-2fbc-486c-aadc-e274e66bb553,Dijital pazarlama,core
+r034,satis,E-ticaret Uzmanı,E-commerce Specialist,false,bc0968bd-f599-46f9-9aec-950d4aa3dc62,SEO,core
+r034,satis,E-ticaret Uzmanı,E-commerce Specialist,false,100e3d64-d222-4c57-9931-26b3e837736b,Stok yönetimi,core
+r034,satis,E-ticaret Uzmanı,E-commerce Specialist,false,8d97abc3-398b-4562-bb46-03c4414ea570,Kampanya analizi,recommended
+r034,satis,E-ticaret Uzmanı,E-commerce Specialist,false,830bc013-94de-43dd-8c08-f545498e76a1,Müşteri ihtiyaç analizi,recommended
+r035,finans,Muhasebe Uzmanı,Accountant,false,8afbc557-5d20-4926-8a30-4f9acfbf2761,Ön muhasebe,core
+r035,finans,Muhasebe Uzmanı,Accountant,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,core
+r035,finans,Muhasebe Uzmanı,Accountant,false,cbf79908-0f38-463b-b24a-b2185d5cf8ee,Fatura yönetimi,core
+r035,finans,Muhasebe Uzmanı,Accountant,false,ca94b37d-af6e-4313-a351-c1c830d1669f,Vergi mevzuatı takibi,core
+r035,finans,Muhasebe Uzmanı,Accountant,false,20d6a8c9-98ab-4cb9-8709-9ac8ded26366,Bilanço analizi,recommended
+r035,finans,Muhasebe Uzmanı,Accountant,false,23de8710-1774-4e2d-9d0d-745f41d09fef,Denetim hazırlığı,recommended
+r036,finans,Finansal Analist,Financial Analyst,false,39e1077e-9575-44ef-a4fe-328060b22e4b,Finansal modelleme,core
+r036,finans,Finansal Analist,Financial Analyst,false,20d6a8c9-98ab-4cb9-8709-9ac8ded26366,Bilanço analizi,core
+r036,finans,Finansal Analist,Financial Analyst,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,core
+r036,finans,Finansal Analist,Financial Analyst,false,c9bf89e2-c1d8-41f3-bb44-1aadc16db139,Bütçe hazırlama,recommended
+r036,finans,Finansal Analist,Financial Analyst,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r037,finans,Bütçe ve Planlama Uzmanı,Budgeting & Planning Specialist,false,c9bf89e2-c1d8-41f3-bb44-1aadc16db139,Bütçe hazırlama,core
+r037,finans,Bütçe ve Planlama Uzmanı,Budgeting & Planning Specialist,false,5bc9ba96-d3b3-4e7d-bafc-35b5f6341d24,Maliyet analizi,core
+r037,finans,Bütçe ve Planlama Uzmanı,Budgeting & Planning Specialist,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,core
+r037,finans,Bütçe ve Planlama Uzmanı,Budgeting & Planning Specialist,false,d70c4d31-863a-40c8-bb74-85ff55c92f23,Nakit akışı yönetimi,recommended
+r037,finans,Bütçe ve Planlama Uzmanı,Budgeting & Planning Specialist,false,39e1077e-9575-44ef-a4fe-328060b22e4b,Finansal modelleme,recommended
+r038,finans,İç Denetçi,Internal Auditor,false,23de8710-1774-4e2d-9d0d-745f41d09fef,Denetim hazırlığı,core
+r038,finans,İç Denetçi,Internal Auditor,false,e7d7bfa0-3ece-47a2-b97b-50ae47291ef9,Risk değerlendirmesi,core
+r038,finans,İç Denetçi,Internal Auditor,false,c93edc0f-f0de-4ef9-8adc-caae4cc686d4,Uyum denetimi,core
+r038,finans,İç Denetçi,Internal Auditor,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,recommended
+r038,finans,İç Denetçi,Internal Auditor,false,5689beba-cce3-4902-80c3-7a3a87606daf,Süreç denetimi,recommended
+r039,finans,Maliyet Muhasebecisi,Cost Accountant,false,5bc9ba96-d3b3-4e7d-bafc-35b5f6341d24,Maliyet analizi,core
+r039,finans,Maliyet Muhasebecisi,Cost Accountant,false,8afbc557-5d20-4926-8a30-4f9acfbf2761,Ön muhasebe,core
+r039,finans,Maliyet Muhasebecisi,Cost Accountant,false,944e0417-f46f-4a69-9ed8-48cd27a5790a,Bütçe takibi,core
+r039,finans,Maliyet Muhasebecisi,Cost Accountant,false,eb132425-9339-4687-889b-11e89608b3ec,Finansal raporlama,recommended
+r039,finans,Maliyet Muhasebecisi,Cost Accountant,false,d70c4d31-863a-40c8-bb74-85ff55c92f23,Nakit akışı yönetimi,recommended
+r040,ik,İnsan Kaynakları Uzmanı,HR Specialist,false,d55d7b47-fec2-4402-8069-fa96b6083a0b,İşe alım,core
+r040,ik,İnsan Kaynakları Uzmanı,HR Specialist,false,1a1c8938-1ef7-4e21-90c7-5867e9a31863,Performans değerlendirme,core
+r040,ik,İnsan Kaynakları Uzmanı,HR Specialist,false,ee42318b-6e66-49e0-92e8-a87210fff03b,İş hukuku uygulamaları,core
+r040,ik,İnsan Kaynakları Uzmanı,HR Specialist,false,5b2cb60e-c62b-45d8-984d-88c189d70ab9,Bordro süreçleri,recommended
+r040,ik,İnsan Kaynakları Uzmanı,HR Specialist,false,f31c3624-209a-4976-ba99-e8e7a1019eff,Çalışan bağlılığı yönetimi,recommended
+r041,ik,İşe Alım Uzmanı,Recruiter,false,d55d7b47-fec2-4402-8069-fa96b6083a0b,İşe alım,core
+r041,ik,İşe Alım Uzmanı,Recruiter,false,0ff6db35-2475-4dcf-a6ac-c6f0ed8a09a9,Mülakat yürütme,core
+r041,ik,İşe Alım Uzmanı,Recruiter,false,d49ff0d9-ae3a-4852-8f69-60a250507449,Aday değerlendirme,core
+r041,ik,İşe Alım Uzmanı,Recruiter,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,recommended
+r041,ik,İşe Alım Uzmanı,Recruiter,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,recommended
+r042,ik,Bordro Uzmanı,Payroll Specialist,false,5b2cb60e-c62b-45d8-984d-88c189d70ab9,Bordro süreçleri,core
+r042,ik,Bordro Uzmanı,Payroll Specialist,false,ee42318b-6e66-49e0-92e8-a87210fff03b,İş hukuku uygulamaları,core
+r042,ik,Bordro Uzmanı,Payroll Specialist,false,8afbc557-5d20-4926-8a30-4f9acfbf2761,Ön muhasebe,core
+r042,ik,Bordro Uzmanı,Payroll Specialist,false,ca94b37d-af6e-4313-a351-c1c830d1669f,Vergi mevzuatı takibi,recommended
+r043,ik,Eğitim ve Gelişim Uzmanı,Learning & Development Specialist,false,02579541-5efe-4995-8047-20e5c6be8b12,Eğitim ihtiyacı analizi,core
+r043,ik,Eğitim ve Gelişim Uzmanı,Learning & Development Specialist,false,2936ab99-f2ba-4113-88be-b9006c050559,Eğitim programı tasarlama,core
+r043,ik,Eğitim ve Gelişim Uzmanı,Learning & Development Specialist,false,01a64123-f279-4f6b-a1be-aebf5c46c797,Öğretim materyali hazırlama,core
+r043,ik,Eğitim ve Gelişim Uzmanı,Learning & Development Specialist,false,1a1c8938-1ef7-4e21-90c7-5867e9a31863,Performans değerlendirme,recommended
+r043,ik,Eğitim ve Gelişim Uzmanı,Learning & Development Specialist,false,9e05ea0b-ef3b-4bfc-8215-bc0c029b17d0,Ölçme ve değerlendirme,recommended
+r044,musteri,Müşteri Temsilcisi,Customer Service Representative,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,core
+r044,musteri,Müşteri Temsilcisi,Customer Service Representative,false,16f66ee4-603f-4caa-b857-a80dd0055806,Şikayet çözümü,core
+r044,musteri,Müşteri Temsilcisi,Customer Service Representative,false,69f282b1-628d-427e-8024-d58930ac8035,Zor müşterilerle iletişim,core
+r044,musteri,Müşteri Temsilcisi,Customer Service Representative,false,a97481ce-df73-43ee-9e82-37960e85b942,Çağrı yönetimi,recommended
+r044,musteri,Müşteri Temsilcisi,Customer Service Representative,false,0c66ea89-9438-4c05-a179-b75e8651602a,Müşteri memnuniyeti ölçümü,recommended
+r045,musteri,Çağrı Merkezi Uzmanı,Call Center Agent,false,a97481ce-df73-43ee-9e82-37960e85b942,Çağrı yönetimi,core
+r045,musteri,Çağrı Merkezi Uzmanı,Call Center Agent,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,core
+r045,musteri,Çağrı Merkezi Uzmanı,Call Center Agent,false,16f66ee4-603f-4caa-b857-a80dd0055806,Şikayet çözümü,core
+r045,musteri,Çağrı Merkezi Uzmanı,Call Center Agent,false,48a4b854-856d-4a97-906f-b8a796fdc509,Hizmet kalitesi takibi,recommended
+r046,musteri,Müşteri Başarı Yöneticisi,Customer Success Manager,false,8199c5a1-5a08-4e85-ac7d-947c44e7d014,Müşteri ilişkileri yönetimi,core
+r046,musteri,Müşteri Başarı Yöneticisi,Customer Success Manager,false,0c66ea89-9438-4c05-a179-b75e8651602a,Müşteri memnuniyeti ölçümü,core
+r046,musteri,Müşteri Başarı Yöneticisi,Customer Success Manager,false,3a842217-1d85-40d6-9c3d-2670cfc63823,CRM yönetimi,core
+r046,musteri,Müşteri Başarı Yöneticisi,Customer Success Manager,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r046,musteri,Müşteri Başarı Yöneticisi,Customer Success Manager,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,recommended
+r047,musteri,Teknik Destek Mühendisi,Technical Support Engineer,false,205dae90-8f79-4b91-bb6e-48faa8e7d5f2,Teknik destek,core
+r047,musteri,Teknik Destek Mühendisi,Technical Support Engineer,false,a5b9e375-6a24-4840-a591-1a448bc19f9b,Problem Çözme,core
+r047,musteri,Teknik Destek Mühendisi,Technical Support Engineer,false,16f66ee4-603f-4caa-b857-a80dd0055806,Şikayet çözümü,core
+r047,musteri,Teknik Destek Mühendisi,Technical Support Engineer,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,recommended
+r047,musteri,Teknik Destek Mühendisi,Technical Support Engineer,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,recommended
+r048,egitim,Öğretmen,Teacher,false,4552c345-89ec-4010-bbe0-0323f9793068,Ders planlama,core
+r048,egitim,Öğretmen,Teacher,false,93d2d7e9-1c83-41cd-8f5a-a8e7e1d3ec62,Sınıf yönetimi,core
+r048,egitim,Öğretmen,Teacher,false,9e05ea0b-ef3b-4bfc-8215-bc0c029b17d0,Ölçme ve değerlendirme,core
+r048,egitim,Öğretmen,Teacher,false,01a64123-f279-4f6b-a1be-aebf5c46c797,Öğretim materyali hazırlama,core
+r048,egitim,Öğretmen,Teacher,false,06c4c7ca-96a6-4aef-a821-e675d43e5da6,Öğrenci geri bildirimi verme,recommended
+r049,egitim,Eğitmen,Trainer / Instructor,false,2936ab99-f2ba-4113-88be-b9006c050559,Eğitim programı tasarlama,core
+r049,egitim,Eğitmen,Trainer / Instructor,false,387e3f2a-209d-4567-8a5b-684ef6385c4e,Çevrim içi eğitim verme,core
+r049,egitim,Eğitmen,Trainer / Instructor,false,b00c6bc2-ef5a-4a91-bda3-e81628f56501,Öğrenme hedefleri belirleme,core
+r049,egitim,Eğitmen,Trainer / Instructor,false,06c4c7ca-96a6-4aef-a821-e675d43e5da6,Öğrenci geri bildirimi verme,recommended
+r049,egitim,Eğitmen,Trainer / Instructor,false,01a64123-f279-4f6b-a1be-aebf5c46c797,Öğretim materyali hazırlama,recommended
+r050,egitim,Eğitim Programı Tasarımcısı,Instructional Designer,false,2936ab99-f2ba-4113-88be-b9006c050559,Eğitim programı tasarlama,core
+r050,egitim,Eğitim Programı Tasarımcısı,Instructional Designer,false,b00c6bc2-ef5a-4a91-bda3-e81628f56501,Öğrenme hedefleri belirleme,core
+r050,egitim,Eğitim Programı Tasarımcısı,Instructional Designer,false,01a64123-f279-4f6b-a1be-aebf5c46c797,Öğretim materyali hazırlama,core
+r050,egitim,Eğitim Programı Tasarımcısı,Instructional Designer,false,9e05ea0b-ef3b-4bfc-8215-bc0c029b17d0,Ölçme ve değerlendirme,recommended
+r050,egitim,Eğitim Programı Tasarımcısı,Instructional Designer,false,bdbbd827-d752-43c6-acb0-6256074fe064,Sunum tasarımı,recommended
+r051,egitim,Rehber Öğretmen,School Counselor,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,core
+r051,egitim,Rehber Öğretmen,School Counselor,false,06c4c7ca-96a6-4aef-a821-e675d43e5da6,Öğrenci geri bildirimi verme,core
+r051,egitim,Rehber Öğretmen,School Counselor,false,93d2d7e9-1c83-41cd-8f5a-a8e7e1d3ec62,Sınıf yönetimi,core
+r051,egitim,Rehber Öğretmen,School Counselor,false,9e05ea0b-ef3b-4bfc-8215-bc0c029b17d0,Ölçme ve değerlendirme,recommended
+r052,saglik,Hemşire,Nurse,false,a4bea485-964f-40ce-afcb-cc399b894290,Hasta iletişimi,core
+r052,saglik,Hemşire,Nurse,false,31d2dc5b-5b7f-4945-ac60-372d2aabe67d,Bakım planı hazırlama,core
+r052,saglik,Hemşire,Nurse,false,720f5023-e873-4862-a5c1-210e62e3d05c,Enfeksiyon kontrolü,core
+r052,saglik,Hemşire,Nurse,false,eea93870-c3d6-4198-8e00-62f2fdd192f4,Temel yaşam desteği,core
+r052,saglik,Hemşire,Nurse,false,dcec4678-6cfd-4a93-a48f-1e462db566aa,Klinik dokümantasyon,recommended
+r052,saglik,Hemşire,Nurse,false,cdd51258-69ae-43cd-b22d-1115985cc6cd,Tıbbi ekipman kullanımı,recommended
+r053,saglik,Tıbbi Sekreter,Medical Secretary,false,b796c379-a060-4099-be06-da41d0af77e7,Hasta kayıt yönetimi,core
+r053,saglik,Tıbbi Sekreter,Medical Secretary,false,dcec4678-6cfd-4a93-a48f-1e462db566aa,Klinik dokümantasyon,core
+r053,saglik,Tıbbi Sekreter,Medical Secretary,false,a4bea485-964f-40ce-afcb-cc399b894290,Hasta iletişimi,core
+r053,saglik,Tıbbi Sekreter,Medical Secretary,false,6bb6df5c-923f-40d1-96a7-88db762c595b,Kişisel veri koruma,recommended
+r054,saglik,Sağlık Eğitimcisi,Health Educator,false,bdbef90a-bf28-4be4-b3e5-0e3b719f590c,Sağlık eğitimi verme,core
+r054,saglik,Sağlık Eğitimcisi,Health Educator,false,a4bea485-964f-40ce-afcb-cc399b894290,Hasta iletişimi,core
+r054,saglik,Sağlık Eğitimcisi,Health Educator,false,3ed765bc-6aa1-422a-bcca-39d30ee3fdfb,Aktif dinleme,core
+r054,saglik,Sağlık Eğitimcisi,Health Educator,false,2936ab99-f2ba-4113-88be-b9006c050559,Eğitim programı tasarlama,recommended
+r055,saglik,Hasta Bakım Uzmanı,Patient Care Specialist,false,31d2dc5b-5b7f-4945-ac60-372d2aabe67d,Bakım planı hazırlama,core
+r055,saglik,Hasta Bakım Uzmanı,Patient Care Specialist,false,eea93870-c3d6-4198-8e00-62f2fdd192f4,Temel yaşam desteği,core
+r055,saglik,Hasta Bakım Uzmanı,Patient Care Specialist,false,a4bea485-964f-40ce-afcb-cc399b894290,Hasta iletişimi,core
+r055,saglik,Hasta Bakım Uzmanı,Patient Care Specialist,false,720f5023-e873-4862-a5c1-210e62e3d05c,Enfeksiyon kontrolü,recommended
+r055,saglik,Hasta Bakım Uzmanı,Patient Care Specialist,false,cdd51258-69ae-43cd-b22d-1115985cc6cd,Tıbbi ekipman kullanımı,recommended
+r056,saglik,Sağlık Bilgi Sistemleri Uzmanı,Health Information Specialist,false,b796c379-a060-4099-be06-da41d0af77e7,Hasta kayıt yönetimi,core
+r056,saglik,Sağlık Bilgi Sistemleri Uzmanı,Health Information Specialist,false,dcec4678-6cfd-4a93-a48f-1e462db566aa,Klinik dokümantasyon,core
+r056,saglik,Sağlık Bilgi Sistemleri Uzmanı,Health Information Specialist,false,6bb6df5c-923f-40d1-96a7-88db762c595b,Kişisel veri koruma,core
+r056,saglik,Sağlık Bilgi Sistemleri Uzmanı,Health Information Specialist,false,13f8df09-9139-43df-a3ca-7bcfac2a4e86,SQL,recommended
+r056,saglik,Sağlık Bilgi Sistemleri Uzmanı,Health Information Specialist,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r057,hukuk,Hukuk Danışmanı,Legal Counsel,false,0363cf8f-5341-4c8a-98a4-aeb589ea4578,Sözleşme inceleme,core
+r057,hukuk,Hukuk Danışmanı,Legal Counsel,false,d039f96b-6d3f-429a-bffe-e6a4fc48ce4f,Mevzuat araştırması,core
+r057,hukuk,Hukuk Danışmanı,Legal Counsel,false,b0a5e5a2-3a36-438b-8b58-e24a2611d0f6,Hukuki yazışma,core
+r057,hukuk,Hukuk Danışmanı,Legal Counsel,false,e81cbbbe-9a2c-4045-b160-d4f2d7550c00,Dava dosyası yönetimi,recommended
+r057,hukuk,Hukuk Danışmanı,Legal Counsel,false,e7d7bfa0-3ece-47a2-b97b-50ae47291ef9,Risk değerlendirmesi,recommended
+r058,hukuk,Avukat Asistanı,Paralegal,false,e81cbbbe-9a2c-4045-b160-d4f2d7550c00,Dava dosyası yönetimi,core
+r058,hukuk,Avukat Asistanı,Paralegal,false,b0a5e5a2-3a36-438b-8b58-e24a2611d0f6,Hukuki yazışma,core
+r058,hukuk,Avukat Asistanı,Paralegal,false,d039f96b-6d3f-429a-bffe-e6a4fc48ce4f,Mevzuat araştırması,core
+r058,hukuk,Avukat Asistanı,Paralegal,false,0363cf8f-5341-4c8a-98a4-aeb589ea4578,Sözleşme inceleme,recommended
+r059,hukuk,Uyum Uzmanı,Compliance Specialist,false,c93edc0f-f0de-4ef9-8adc-caae4cc686d4,Uyum denetimi,core
+r059,hukuk,Uyum Uzmanı,Compliance Specialist,false,bed71ecd-a3cc-4564-bc04-7a1a99ca1af7,Politika hazırlama,core
+r059,hukuk,Uyum Uzmanı,Compliance Specialist,false,e7d7bfa0-3ece-47a2-b97b-50ae47291ef9,Risk değerlendirmesi,core
+r059,hukuk,Uyum Uzmanı,Compliance Specialist,false,6bb6df5c-923f-40d1-96a7-88db762c595b,Kişisel veri koruma,recommended
+r059,hukuk,Uyum Uzmanı,Compliance Specialist,false,d039f96b-6d3f-429a-bffe-e6a4fc48ce4f,Mevzuat araştırması,recommended
+r060,hukuk,Kişisel Veri Koruma Uzmanı (KVKK),Data Protection Officer,false,6bb6df5c-923f-40d1-96a7-88db762c595b,Kişisel veri koruma,core
+r060,hukuk,Kişisel Veri Koruma Uzmanı (KVKK),Data Protection Officer,false,bed71ecd-a3cc-4564-bc04-7a1a99ca1af7,Politika hazırlama,core
+r060,hukuk,Kişisel Veri Koruma Uzmanı (KVKK),Data Protection Officer,false,c93edc0f-f0de-4ef9-8adc-caae4cc686d4,Uyum denetimi,core
+r060,hukuk,Kişisel Veri Koruma Uzmanı (KVKK),Data Protection Officer,false,e7d7bfa0-3ece-47a2-b97b-50ae47291ef9,Risk değerlendirmesi,recommended
+r060,hukuk,Kişisel Veri Koruma Uzmanı (KVKK),Data Protection Officer,false,d039f96b-6d3f-429a-bffe-e6a4fc48ce4f,Mevzuat araştırması,recommended
+r061,lojistik,Lojistik Uzmanı,Logistics Specialist,false,8f4b712a-3724-4718-8939-bfbb5d68a9cd,Sevkiyat planlama,core
+r061,lojistik,Lojistik Uzmanı,Logistics Specialist,false,f43984f1-24be-4adc-b0c9-1d59ec8e4bb1,Depo operasyonları,core
+r061,lojistik,Lojistik Uzmanı,Logistics Specialist,false,100e3d64-d222-4c57-9931-26b3e837736b,Stok yönetimi,core
+r061,lojistik,Lojistik Uzmanı,Logistics Specialist,false,b276d2fa-dc14-473e-a20f-4b3da90ae933,Operasyonel raporlama,recommended
+r061,lojistik,Lojistik Uzmanı,Logistics Specialist,false,3e52194e-48e2-47bc-aebd-48a0c0808dfd,Tedarikçi yönetimi,recommended
+r062,lojistik,Tedarik Zinciri Planlama Uzmanı,Supply Chain Planner,false,91f3e74b-5e33-4a55-bf84-ace1f6f9df02,Tedarik zinciri planlama,core
+r062,lojistik,Tedarik Zinciri Planlama Uzmanı,Supply Chain Planner,false,c8e2b2b6-a6ba-49e6-a577-fb066a183966,Talep tahmini,core
+r062,lojistik,Tedarik Zinciri Planlama Uzmanı,Supply Chain Planner,false,100e3d64-d222-4c57-9931-26b3e837736b,Stok yönetimi,core
+r062,lojistik,Tedarik Zinciri Planlama Uzmanı,Supply Chain Planner,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r062,lojistik,Tedarik Zinciri Planlama Uzmanı,Supply Chain Planner,false,3e52194e-48e2-47bc-aebd-48a0c0808dfd,Tedarikçi yönetimi,recommended
+r063,lojistik,Satın Alma Uzmanı,Procurement Specialist,false,681dab5e-6a57-4e2c-9a25-3d6053f05f95,Satın alma,core
+r063,lojistik,Satın Alma Uzmanı,Procurement Specialist,false,3e52194e-48e2-47bc-aebd-48a0c0808dfd,Tedarikçi yönetimi,core
+r063,lojistik,Satın Alma Uzmanı,Procurement Specialist,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,core
+r063,lojistik,Satın Alma Uzmanı,Procurement Specialist,false,5bc9ba96-d3b3-4e7d-bafc-35b5f6341d24,Maliyet analizi,recommended
+r063,lojistik,Satın Alma Uzmanı,Procurement Specialist,false,0363cf8f-5341-4c8a-98a4-aeb589ea4578,Sözleşme inceleme,recommended
+r064,lojistik,Depo Sorumlusu,Warehouse Supervisor,false,f43984f1-24be-4adc-b0c9-1d59ec8e4bb1,Depo operasyonları,core
+r064,lojistik,Depo Sorumlusu,Warehouse Supervisor,false,100e3d64-d222-4c57-9931-26b3e837736b,Stok yönetimi,core
+r064,lojistik,Depo Sorumlusu,Warehouse Supervisor,false,5d88cc45-8589-4da9-81c9-62734756cd32,İş sağlığı ve güvenliği,core
+r064,lojistik,Depo Sorumlusu,Warehouse Supervisor,false,b276d2fa-dc14-473e-a20f-4b3da90ae933,Operasyonel raporlama,recommended
+r064,lojistik,Depo Sorumlusu,Warehouse Supervisor,false,7f608d1d-f077-4ca9-812a-897051dcae68,Takım Çalışması,recommended
+r065,lojistik,Operasyon Uzmanı,Operations Specialist,false,b276d2fa-dc14-473e-a20f-4b3da90ae933,Operasyonel raporlama,core
+r065,lojistik,Operasyon Uzmanı,Operations Specialist,false,196d96f0-2fb3-4508-946b-a3f37c9a6025,Süreç iyileştirme,core
+r065,lojistik,Operasyon Uzmanı,Operations Specialist,false,8f4b712a-3724-4718-8939-bfbb5d68a9cd,Sevkiyat planlama,core
+r065,lojistik,Operasyon Uzmanı,Operations Specialist,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r065,lojistik,Operasyon Uzmanı,Operations Specialist,false,0e773fa3-0da2-4ce7-8249-1883baed90f4,Kalite kontrol,recommended
+r066,uretim,Kalite Kontrol Uzmanı,Quality Control Specialist,false,0e773fa3-0da2-4ce7-8249-1883baed90f4,Kalite kontrol,core
+r066,uretim,Kalite Kontrol Uzmanı,Quality Control Specialist,false,72444a59-9efe-43f2-b69d-5c65d440b0c9,Kalite dokümantasyonu,core
+r066,uretim,Kalite Kontrol Uzmanı,Quality Control Specialist,false,e0763818-1cde-4e26-a4b7-e5bbf14f7608,Kök neden analizi,core
+r066,uretim,Kalite Kontrol Uzmanı,Quality Control Specialist,false,5689beba-cce3-4902-80c3-7a3a87606daf,Süreç denetimi,recommended
+r066,uretim,Kalite Kontrol Uzmanı,Quality Control Specialist,false,035d0c7e-7b0d-469b-88ef-af0978920c15,Yalın üretim,recommended
+r067,uretim,Üretim Planlama Uzmanı,Production Planner,false,7d5c4135-2bb0-4c71-9bfb-a166376b9bab,Üretim planlama,core
+r067,uretim,Üretim Planlama Uzmanı,Production Planner,false,100e3d64-d222-4c57-9931-26b3e837736b,Stok yönetimi,core
+r067,uretim,Üretim Planlama Uzmanı,Production Planner,false,c8e2b2b6-a6ba-49e6-a577-fb066a183966,Talep tahmini,core
+r067,uretim,Üretim Planlama Uzmanı,Production Planner,false,035d0c7e-7b0d-469b-88ef-af0978920c15,Yalın üretim,recommended
+r067,uretim,Üretim Planlama Uzmanı,Production Planner,false,db5a83a0-3c06-4f10-833c-3c7170f47b83,Bakım planlama,recommended
+r068,uretim,İş Sağlığı ve Güvenliği Uzmanı,Occupational Health & Safety Specialist,false,5d88cc45-8589-4da9-81c9-62734756cd32,İş sağlığı ve güvenliği,core
+r068,uretim,İş Sağlığı ve Güvenliği Uzmanı,Occupational Health & Safety Specialist,false,e7d7bfa0-3ece-47a2-b97b-50ae47291ef9,Risk değerlendirmesi,core
+r068,uretim,İş Sağlığı ve Güvenliği Uzmanı,Occupational Health & Safety Specialist,false,5689beba-cce3-4902-80c3-7a3a87606daf,Süreç denetimi,core
+r068,uretim,İş Sağlığı ve Güvenliği Uzmanı,Occupational Health & Safety Specialist,false,72444a59-9efe-43f2-b69d-5c65d440b0c9,Kalite dokümantasyonu,recommended
+r068,uretim,İş Sağlığı ve Güvenliği Uzmanı,Occupational Health & Safety Specialist,false,2936ab99-f2ba-4113-88be-b9006c050559,Eğitim programı tasarlama,recommended
+r069,uretim,Bakım Planlama Mühendisi,Maintenance Planner,false,db5a83a0-3c06-4f10-833c-3c7170f47b83,Bakım planlama,core
+r069,uretim,Bakım Planlama Mühendisi,Maintenance Planner,false,e0763818-1cde-4e26-a4b7-e5bbf14f7608,Kök neden analizi,core
+r069,uretim,Bakım Planlama Mühendisi,Maintenance Planner,false,5d88cc45-8589-4da9-81c9-62734756cd32,İş sağlığı ve güvenliği,core
+r069,uretim,Bakım Planlama Mühendisi,Maintenance Planner,false,7d5c4135-2bb0-4c71-9bfb-a166376b9bab,Üretim planlama,recommended
+r070,uretim,Süreç Geliştirme Mühendisi,Process Improvement Engineer,false,196d96f0-2fb3-4508-946b-a3f37c9a6025,Süreç iyileştirme,core
+r070,uretim,Süreç Geliştirme Mühendisi,Process Improvement Engineer,false,035d0c7e-7b0d-469b-88ef-af0978920c15,Yalın üretim,core
+r070,uretim,Süreç Geliştirme Mühendisi,Process Improvement Engineer,false,e0763818-1cde-4e26-a4b7-e5bbf14f7608,Kök neden analizi,core
+r070,uretim,Süreç Geliştirme Mühendisi,Process Improvement Engineer,false,0e773fa3-0da2-4ce7-8249-1883baed90f4,Kalite kontrol,recommended
+r070,uretim,Süreç Geliştirme Mühendisi,Process Improvement Engineer,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r071,isletme,İş Geliştirme Uzmanı,Business Development Specialist,false,f31913e1-1c0e-4218-ac0b-ae05993b956c,İş modeli geliştirme,core
+r071,isletme,İş Geliştirme Uzmanı,Business Development Specialist,false,0f3eeed2-6f3d-4d5a-bcb8-ddc7751e5c5a,Pazar araştırması,core
+r071,isletme,İş Geliştirme Uzmanı,Business Development Specialist,false,b6157917-74bd-49bf-8fec-c4c815d95eeb,Müzakere,core
+r071,isletme,İş Geliştirme Uzmanı,Business Development Specialist,false,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,recommended
+r071,isletme,İş Geliştirme Uzmanı,Business Development Specialist,false,8849a9c4-f9be-4ccf-983d-67dd1947f9fb,Rekabet analizi,recommended
+r072,isletme,Strateji Uzmanı,Strategy Analyst,false,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,core
+r072,isletme,Strateji Uzmanı,Strategy Analyst,false,8849a9c4-f9be-4ccf-983d-67dd1947f9fb,Rekabet analizi,core
+r072,isletme,Strateji Uzmanı,Strategy Analyst,false,2e84b933-cfc1-4301-8945-35b6cf293a5b,Performans göstergeleri belirleme,core
+r072,isletme,Strateji Uzmanı,Strategy Analyst,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r072,isletme,Strateji Uzmanı,Strategy Analyst,false,db24d589-baee-414d-ac24-ed445cee1d56,Değişim yönetimi,recommended
+r073,isletme,Operasyon Yöneticisi,Operations Manager,false,196d96f0-2fb3-4508-946b-a3f37c9a6025,Süreç iyileştirme,core
+r073,isletme,Operasyon Yöneticisi,Operations Manager,false,50d9d84d-c2a0-4a4b-940d-d8d4e333777a,İş süreçleri analizi,core
+r073,isletme,Operasyon Yöneticisi,Operations Manager,false,2e84b933-cfc1-4301-8945-35b6cf293a5b,Performans göstergeleri belirleme,core
+r073,isletme,Operasyon Yöneticisi,Operations Manager,false,944e0417-f46f-4a69-9ed8-48cd27a5790a,Bütçe takibi,recommended
+r073,isletme,Operasyon Yöneticisi,Operations Manager,false,a1c6dbef-2913-421e-bf4f-46bbc4ffc8a5,Kaynak planlama,recommended
+r074,isletme,Girişimci / Kurucu,Entrepreneur / Founder,false,f31913e1-1c0e-4218-ac0b-ae05993b956c,İş modeli geliştirme,core
+r074,isletme,Girişimci / Kurucu,Entrepreneur / Founder,false,0f3eeed2-6f3d-4d5a-bcb8-ddc7751e5c5a,Pazar araştırması,core
+r074,isletme,Girişimci / Kurucu,Entrepreneur / Founder,false,d70c4d31-863a-40c8-bb74-85ff55c92f23,Nakit akışı yönetimi,core
+r074,isletme,Girişimci / Kurucu,Entrepreneur / Founder,false,193d1f04-5ad4-46a2-a91c-fa86d464871f,Satış görüşmesi yürütme,recommended
+r074,isletme,Girişimci / Kurucu,Entrepreneur / Founder,false,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,recommended
+r075,isletme,Yönetim Danışmanı,Management Consultant,false,50d9d84d-c2a0-4a4b-940d-d8d4e333777a,İş süreçleri analizi,core
+r075,isletme,Yönetim Danışmanı,Management Consultant,false,b0a40ca0-4e10-48f4-874d-c23eb7e9f07d,Stratejik planlama,core
+r075,isletme,Yönetim Danışmanı,Management Consultant,false,db24d589-baee-414d-ac24-ed445cee1d56,Değişim yönetimi,core
+r075,isletme,Yönetim Danışmanı,Management Consultant,false,9d4dd16f-3926-4435-87aa-02364714f519,Veri analizi,recommended
+r075,isletme,Yönetim Danışmanı,Management Consultant,false,bdbbd827-d752-43c6-acb0-6256074fe064,Sunum tasarımı,recommended

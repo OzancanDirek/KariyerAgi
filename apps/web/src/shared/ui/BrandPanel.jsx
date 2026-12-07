@@ -125,7 +125,7 @@ const BrandPanel = ({
   }
       <div className="relative z-10 pt-4 border-t border-[#E3E7ED]/70 flex items-center justify-between text-xs text-[#667085]">
         <span>{i18n.t("Kariyer gelişimin için tasarlandı")}</span>
-        <span className="text-[#5276A7] font-medium">{i18n.t("CareerPath Platformu")}</span>
+        <span className="text-[#5276A7] font-medium">{i18n.t("Pathora Platformu")}</span>
       </div>
     </div>;
 };

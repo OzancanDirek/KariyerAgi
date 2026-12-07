@@ -1,4 +1,5 @@
 import { request } from '../../../shared/api/request.js';
+import i18n from '../../../i18n.js';
 
 function toAnalysis(record) {
   if (!record) {
@@ -33,6 +34,6 @@ export const cvAnalysisApi = {
     return toAnalysis(await request('cv', `${cvFileId}/analysis`, { token }));
   },
   async analyze(token, cvFileId) {
-    return toAnalysis(await request('cv', `${cvFileId}/analysis`, { method: 'POST', token, body: { acknowledged: true } }));
+    return toAnalysis(await request('cv', `${cvFileId}/analysis`, { method: 'POST', token, body: { acknowledged: true, language: i18n.language === 'en' ? 'en' : 'tr' } }));
   },
 };

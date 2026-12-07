@@ -3,6 +3,9 @@ using CareerPath.Api.Exceptions;
 using CareerPath.Api.Repositories.Skill;
 using CareerPath.Api.Security;
 using CareerPath.Api.Mappers;
+using CareerPath.Api.Infrastructure.Supabase;
+using System.Text.Json;
+using CareerPath.Api.Services.Quiz;
 
 namespace CareerPath.Api.Services.Skill;
 
@@ -10,11 +13,15 @@ public class SkillServiceImpl : ISkillService
 {
     private readonly SkillRepository repository;
     private readonly CurrentUserContextProvider currentUser;
+    private readonly SupabaseRestClient client;
+    private readonly QuizBankStore quizStore;
 
-    public SkillServiceImpl(SkillRepository repository, CurrentUserContextProvider currentUser)
+    public SkillServiceImpl(SkillRepository repository, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore)
     {
         this.repository = repository;
         this.currentUser = currentUser;
+        this.client = client;
+        this.quizStore = quizStore;
     }
 
     public async Task<SkillMapResponse> GetSkillMapAsync()
@@ -36,6 +43,17 @@ public class SkillServiceImpl : ISkillService
         if (selected.Any(item => item.SkillId == skillId && !item.IsDeleted))
         {
             return;
+        }
+
+        var catalog = await repository.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
+        var skill = catalog.FirstOrDefault(item => item.Id == skillId);
+        if (skill is null) throw new ApiException(ErrorCodes.SkillNotFound);
+        if (HasBank(skill.Name))
+        {
+            using var passed = await client.SendAsync(HttpMethod.Get,
+                $"dogrulanmis_quiz_sonuclari?beceri_id=eq.{skillId:D}&sinav_turu=eq.skill_gate&gecti_mi=eq.true&select=id&limit=1",
+                null, identity.AccessToken, currentUser.CancellationToken);
+            if (passed.RootElement.GetArrayLength() == 0) throw new ApiException(ErrorCodes.SkillQuizRequired);
         }
 
         if (!await repository.SkillExistsAsync(skillId, identity.AccessToken, currentUser.CancellationToken) ||
@@ -96,7 +114,7 @@ public class SkillServiceImpl : ISkillService
         var name = request.Name is null ? null : NormalizeName(request.Name);
         var identity = await currentUser.ResolveAsync();
         var selected = await repository.GetSelectionsAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        if (selected.Any(item => item.IsDeleted && (request.SkillId.HasValue ? item.SkillId == request.SkillId : string.Equals(item.CustomName, name, StringComparison.OrdinalIgnoreCase))))
+        if (selected.Any(item => item.IsDeleted && item.IsDismissed && (request.SkillId.HasValue ? item.SkillId == request.SkillId : string.Equals(item.CustomName, name, StringComparison.OrdinalIgnoreCase))))
         {
             return;
         }
@@ -113,5 +131,17 @@ public class SkillServiceImpl : ISkillService
         }
 
         return normalized;
+    }
+
+    private bool HasBank(string? name)
+    {
+        foreach (var id in quizStore.Ids())
+        {
+            if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
+            using var bank = quizStore.ReadDocument(id)!;
+            if (string.Equals(bank.RootElement.GetProperty("skillName").GetString(), name, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
     }
 }

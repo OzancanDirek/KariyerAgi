@@ -4,6 +4,9 @@ export const jobApi = {
   published(token) {
     return request('jobs', '', { token });
   },
+  matches(token) { return request('jobs', 'matches', { token }); },
+  feedback(token, targetId, useful) { return request('recommendation-feedback', '', { method: 'PUT', token, body: { type: 'ilan', targetId, useful } }); },
+  draftCoverLetter(token, jobId, language) { return request('cover-letter', 'draft', { method: 'POST', token, body: { jobId, language } }); },
   get(token, id) {
     return request('jobs', id, { token });
   },

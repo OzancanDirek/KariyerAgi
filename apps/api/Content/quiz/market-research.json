@@ -1,0 +1,623 @@
+{
+  "id": "market-research",
+  "version": 1,
+  "skillName": "Pazar araştırması",
+  "title": {
+    "tr": "Pazar araştırması (senaryolar)",
+    "en": "Market research (scenarios)"
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "title": {
+        "tr": "Temeller: hedef ve veri kaynağı",
+        "en": "Basics: goal and data sources"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Pazar araştırması bir karara hizmet eder: \"Bu ürünü kime, hangi fiyata, hangi mesajla satacağız?\" gibi. Önce araştırma sorusu yazılır, sonra yöntem seçilir.",
+            "en": "Market research serves a decision, such as \"Who do we sell this to, at what price, with what message?\" You write the research question first and choose the method afterwards."
+          }
+        },
+        {
+          "text": {
+            "tr": "Birincil veri doğrudan senin topladığındır (anket, görüşme). İkincil veri başkasının hazırladığıdır (sektör raporu, istatistik kurumu, rakip siteleri).",
+            "en": "Primary data is what you collect yourself (surveys, interviews). Secondary data is prepared by others (industry reports, statistics offices, competitor sites)."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mr-b1",
+          "prompt": {
+            "tr": "Yeni bir ürün için pazar araştırmasına başlıyorsun. İlk adım ne olmalı?",
+            "en": "You are starting market research for a new product. What should the first step be?"
+          },
+          "options": [
+            {
+              "tr": "Hemen 1000 kişilik anket yayınlamak",
+              "en": "Immediately publish a 1,000-person survey"
+            },
+            {
+              "tr": "Hangi kararı vermek istediğini ve cevaplanacak araştırma sorusunu yazmak",
+              "en": "Write down which decision you need to make and the research question to answer"
+            },
+            {
+              "tr": "Rakiplerin fiyatlarını kopyalamak",
+              "en": "Copy competitors' prices"
+            },
+            {
+              "tr": "Reklam bütçesini belirlemek",
+              "en": "Set the advertising budget"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Net bir soru olmadan toplanan veri kararla ilişkisiz kalır. Yöntem ve örneklem sorudan sonra gelir.",
+            "en": "Data collected without a clear question is unrelated to the decision. Method and sample come after the question."
+          }
+        },
+        {
+          "id": "mr-b2",
+          "prompt": {
+            "tr": "Aşağıdakilerden hangisi birincil veridir?",
+            "en": "Which of these is primary data?"
+          },
+          "options": [
+            {
+              "tr": "Bir sektör derneğinin yayımladığı yıllık rapor",
+              "en": "An annual report published by an industry association"
+            },
+            {
+              "tr": "İstatistik kurumunun nüfus tablosu",
+              "en": "A population table from a statistics office"
+            },
+            {
+              "tr": "Bir haber sitesindeki pazar özeti",
+              "en": "A market summary on a news site"
+            },
+            {
+              "tr": "Müşterilerle kendi yaptığın yüz yüze görüşmelerin notları",
+              "en": "Notes from face-to-face interviews you did with customers"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Birincil veri, bilgiyi doğrudan sen topladığında oluşur. Diğerleri başkasının hazırladığı ikincil kaynaklardır.",
+            "en": "Primary data arises when you collect information yourself. The rest are secondary sources prepared by others."
+          }
+        },
+        {
+          "id": "mr-b3",
+          "prompt": {
+            "tr": "Bütçen az ve zamanın kısa. Başlangıç için en mantıklı yaklaşım hangisidir?",
+            "en": "Your budget is small and time is short. What is the most sensible way to start?"
+          },
+          "options": [
+            {
+              "tr": "Önce mevcut ikincil kaynakları tarayıp boşluğu küçük bir birincil çalışmayla doldurmak",
+              "en": "First scan existing secondary sources and fill the gap with a small primary study"
+            },
+            {
+              "tr": "Pahalı bir araştırma firmasıyla büyük bir çalışma yaptırmak",
+              "en": "Hire a research firm for a large study"
+            },
+            {
+              "tr": "Yalnızca kendi sezgine güvenmek",
+              "en": "Rely on your own intuition alone"
+            },
+            {
+              "tr": "Hiç araştırma yapmadan ürünü satışa çıkarmak",
+              "en": "Launch the product without any research"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "İkincil veri ucuz ve hızlıdır; eksik kalan kısmı küçük bir birincil çalışmayla tamamlamak maliyeti düşürür.",
+            "en": "Secondary data is cheap and fast; filling the remaining gap with a small primary study keeps cost down."
+          }
+        },
+        {
+          "id": "mr-b4",
+          "prompt": {
+            "tr": "\"Hedef kitle\" ile ne kastedilir?",
+            "en": "What is meant by \"target audience\"?"
+          },
+          "options": [
+            {
+              "tr": "Ürünü bir şekilde gören ya da duyan herkes",
+              "en": "Everyone who happens to see or hear about the product"
+            },
+            {
+              "tr": "Yalnızca şirketin mevcut çalışanları ve aileleri",
+              "en": "Only the company's current employees and their families"
+            },
+            {
+              "tr": "Ürünün öncelikle ulaşmak istediğin, ortak ihtiyaç ya da özelliklere sahip insan grubu",
+              "en": "The group of people with shared needs or traits that you mainly want to reach"
+            },
+            {
+              "tr": "Rakiplerin bugüne kadarki tüm müşterileri",
+              "en": "All of the competitors' customers to date"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Hedef kitle sınırlıdır ve tanımlıdır; herkese hitap etmeye çalışmak mesajı bulanıklaştırır.",
+            "en": "A target audience is limited and defined; trying to speak to everyone blurs the message."
+          }
+        },
+        {
+          "id": "mr-b5",
+          "prompt": {
+            "tr": "Pazar segmentasyonu nedir?",
+            "en": "What is market segmentation?"
+          },
+          "options": [
+            {
+              "tr": "Pazarı fiyatı en yüksek ürüne göre tek parça yapmak",
+              "en": "Treating the market as one block based on the highest-priced product"
+            },
+            {
+              "tr": "Pazarı ihtiyaç, davranış ya da özelliklere göre benzer gruplara ayırmak",
+              "en": "Dividing the market into similar groups by needs, behaviour or traits"
+            },
+            {
+              "tr": "Ürünü ikiye bölmek",
+              "en": "Splitting the product in two"
+            },
+            {
+              "tr": "Rakiplerin adlarını alfabetik sıralamak",
+              "en": "Sorting competitors' names alphabetically"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Segmentler farklı ihtiyaçlara farklı mesaj ve ürün sunmayı kolaylaştırır.",
+            "en": "Segments make it easier to offer different messages and products to different needs."
+          }
+        },
+        {
+          "id": "mr-b6",
+          "prompt": {
+            "tr": "Araştırma sonucunda beklediğinin tersi bir bulgu çıktı. En doğru davranış hangisi?",
+            "en": "The research shows the opposite of what you expected. What is the right behaviour?"
+          },
+          "options": [
+            {
+              "tr": "Bulguyu çıkarıp yalnızca işine gelenleri sunmak",
+              "en": "Drop the finding and present only what suits you"
+            },
+            {
+              "tr": "Aynı anketi cevaplar değişene kadar tekrarlamak",
+              "en": "Repeat the same survey until the answers change"
+            },
+            {
+              "tr": "Araştırmayı tamamen iptal etmek",
+              "en": "Cancel the research entirely"
+            },
+            {
+              "tr": "Bulguyu olduğu gibi raporlayıp varsayımını gözden geçirmek",
+              "en": "Report the finding as it is and revisit your assumption"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Araştırmanın değeri varsayımları sınamasındadır. Seçici raporlama karar kalitesini düşürür.",
+            "en": "Research is valuable because it tests assumptions. Selective reporting lowers decision quality."
+          }
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": {
+        "tr": "Anket ve görüşme",
+        "en": "Surveys and interviews"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Nicel yöntem (anket) \"kaç kişi, ne kadar\" sorusunu sayılarla cevaplar. Nitel yöntem (derinlemesine görüşme) \"neden\" sorusunu anlamaya yarar. İkisi birbirini tamamlar.",
+            "en": "Quantitative methods (surveys) answer \"how many, how much\" with numbers. Qualitative methods (in-depth interviews) help understand \"why\". They complement each other."
+          }
+        },
+        {
+          "text": {
+            "tr": "İyi soru tek bir şey sorar, yönlendirmez ve herkesin aynı anladığı sözcüklerle yazılır. Örneklem hedef kitleyi temsil etmelidir.",
+            "en": "A good question asks one thing, does not lead, and uses words everyone understands the same way. The sample must represent the target audience."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mr-m1",
+          "prompt": {
+            "tr": "Müşterilerin bir özelliği NEDEN kullanmadığını anlamak istiyorsun. En uygun yöntem hangisi?",
+            "en": "You want to understand WHY customers do not use a feature. Which method fits best?"
+          },
+          "options": [
+            {
+              "tr": "Birkaç kullanıcıyla derinlemesine görüşme",
+              "en": "A few in-depth user interviews"
+            },
+            {
+              "tr": "Yalnızca indirme sayılarına bakıp nedenini tahmin etmek",
+              "en": "Looking only at download counts and guessing the reason"
+            },
+            {
+              "tr": "Rakibin fiyat listesini inceleyip kendi fiyatını düşürmek",
+              "en": "Studying the competitor's price list and lowering your own prices"
+            },
+            {
+              "tr": "Her müşteriye aynı indirim kuponunu göndermek",
+              "en": "Sending every customer the same discount coupon"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "\"Neden\" sorusu nitel bir sorudur; görüşme motivasyon ve engelleri ortaya çıkarır. Sayılar ne olduğunu gösterir, nedenini değil.",
+            "en": "\"Why\" is a qualitative question; interviews reveal motives and barriers. Numbers show what happens, not why."
+          }
+        },
+        {
+          "id": "mr-m2",
+          "prompt": {
+            "tr": "Hangi anket sorusu yönlendirici DEĞİLDİR?",
+            "en": "Which survey question is NOT leading?"
+          },
+          "options": [
+            {
+              "tr": "Harika kullanım kolaylığımızı beğendiniz, değil mi?",
+              "en": "You liked our great ease of use, didn't you?"
+            },
+            {
+              "tr": "Bu kadar kullanışlı bir ürünü neden almıyorsunuz?",
+              "en": "Why don't you buy such a useful product?"
+            },
+            {
+              "tr": "Ürünümüzü kullanım kolaylığı açısından nasıl değerlendirirsiniz? (1 çok zor – 5 çok kolay)",
+              "en": "How would you rate our product's ease of use? (1 very hard – 5 very easy)"
+            },
+            {
+              "tr": "Çoğu kişi ürünü çok seviyor; siz de seviyor musunuz?",
+              "en": "Most people love the product; do you too?"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Tarafsız, ölçekli bir soru cevabı yönlendirmez. Diğerleri beklenen cevabı soruda söyler.",
+            "en": "A neutral, scaled question does not push the answer. The others put the expected answer in the question."
+          }
+        },
+        {
+          "id": "mr-m3",
+          "prompt": {
+            "tr": "\"Ürünümüzün fiyatını ve kalitesini nasıl buluyorsunuz?\" sorusunun sorunu nedir?",
+            "en": "What is wrong with \"How do you find our product's price and quality?\""
+          },
+          "options": [
+            {
+              "tr": "Soru metninin gereğinden kısa olması",
+              "en": "The question text is shorter than it should be"
+            },
+            {
+              "tr": "İki ayrı şeyi tek soruda soruyor; kişi biri iyi diğeri kötü ise cevaplayamaz",
+              "en": "It asks two things at once; someone who likes one and not the other cannot answer"
+            },
+            {
+              "tr": "Anket sorusunun Türkçe yazılmış olması",
+              "en": "The survey question being written in Turkish"
+            },
+            {
+              "tr": "Sonunda soru işareti kullanılmış olması",
+              "en": "It ends with a question mark"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Tek soru tek şey ölçmelidir. Fiyat ve kalite ayrı sorulmalıdır.",
+            "en": "One question should measure one thing. Price and quality should be asked separately."
+          }
+        },
+        {
+          "id": "mr-m4",
+          "prompt": {
+            "tr": "Üniversite öğrencilerine yönelik bir ürün için yalnızca emekli kulübünde anket yapılırsa ne olur?",
+            "en": "What happens if, for a product aimed at university students, you survey only a retirement club?"
+          },
+          "options": [
+            {
+              "tr": "Sonuçlar daha güvenilir olur",
+              "en": "The results become more reliable"
+            },
+            {
+              "tr": "Sonuçlar otomatik olarak düzelir",
+              "en": "The results automatically correct themselves"
+            },
+            {
+              "tr": "Hiçbir şey değişmez",
+              "en": "Nothing changes"
+            },
+            {
+              "tr": "Örneklem hedef kitleyi temsil etmediği için sonuçlar yanıltıcı olur",
+              "en": "The sample does not represent the target audience, so the results mislead"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Örneklem hedef kitleye benzemiyorsa, ne kadar kişi sorulursa sorulsun sonuç hedef için geçerli olmaz.",
+            "en": "If the sample does not resemble the target, results are not valid for it no matter how many people are asked."
+          }
+        },
+        {
+          "id": "mr-m5",
+          "prompt": {
+            "tr": "Görüşme yaparken en doğru davranış hangisidir?",
+            "en": "What is the best behaviour during an interview?"
+          },
+          "options": [
+            {
+              "tr": "Açık uçlu sorular sorup kişinin konuşmasına izin vermek ve not almak",
+              "en": "Ask open-ended questions, let the person talk, and take notes"
+            },
+            {
+              "tr": "Kendi fikrini uzun uzun savunmak",
+              "en": "Defend your own opinion at length"
+            },
+            {
+              "tr": "Cevabı sen tamamlayıp ilerlemek",
+              "en": "Finish their answers yourself and move on"
+            },
+            {
+              "tr": "Yalnızca evet/hayır soruları sormak",
+              "en": "Ask only yes/no questions"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Açık uçlu sorular beklenmedik bilgiyi ortaya çıkarır. Konuşan sen olursan veri toplamış olmazsın.",
+            "en": "Open-ended questions surface unexpected information. If you do the talking you are not collecting data."
+          }
+        },
+        {
+          "id": "mr-m6",
+          "prompt": {
+            "tr": "Anket sonucu: 200 kişiden 150'si \"ürünü ilginç buluyorum\" dedi. Bu veriden en doğru çıkarım hangisi?",
+            "en": "Survey result: 150 of 200 said \"I find the product interesting\". What is the most accurate conclusion?"
+          },
+          "options": [
+            {
+              "tr": "Satışların kesinlikle %75 olacağı",
+              "en": "Sales will certainly be 75%"
+            },
+            {
+              "tr": "Ürünün herkes tarafından satın alınacağı",
+              "en": "Everyone will buy the product"
+            },
+            {
+              "tr": "%75 ilgi bildirdi; ancak ilgi satın alma niyeti değildir, bunu ayrıca sormak gerekir",
+              "en": "75% expressed interest; but interest is not purchase intent, which needs to be asked separately"
+            },
+            {
+              "tr": "Anketin geçersiz olduğu",
+              "en": "The survey is invalid"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "İlgi ile satın alma arasında fark vardır; niyet ve fiyat ayrıca sınanmalıdır.",
+            "en": "There is a gap between interest and buying; intent and price must be tested separately."
+          }
+        }
+      ]
+    },
+    {
+      "id": "competition",
+      "title": {
+        "tr": "Rakip ve pazar büyüklüğü",
+        "en": "Competitors and market size"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Rakip analizi; rakiplerin kim olduğunu, neyi nasıl sunduğunu, güçlü ve zayıf yanlarını inceler. SWOT, kendi güçlü/zayıf yanlarını ve fırsat/tehditleri tek tabloda toplar.",
+            "en": "Competitor analysis studies who competitors are, what they offer and how, and their strengths and weaknesses. SWOT puts your own strengths/weaknesses and opportunities/threats in one table."
+          }
+        },
+        {
+          "text": {
+            "tr": "Pazar büyüklüğü katmanlarla düşünülür: toplam talep (TAM), ulaşabileceğin kısım (SAM) ve gerçekçi alabileceğin pay (SOM).",
+            "en": "Market size is thought of in layers: total demand (TAM), the part you can reach (SAM), and the share you can realistically win (SOM)."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mr-c1",
+          "prompt": {
+            "tr": "Doğrudan ve dolaylı rakip arasındaki fark nedir?",
+            "en": "What is the difference between a direct and an indirect competitor?"
+          },
+          "options": [
+            {
+              "tr": "Doğrudan rakip her zaman daha büyük, dolaylı rakip daha küçüktür",
+              "en": "A direct competitor is always bigger and an indirect one is smaller"
+            },
+            {
+              "tr": "Doğrudan rakip aynı ihtiyacı benzer ürünle karşılar; dolaylı rakip aynı ihtiyacı farklı bir yolla karşılar",
+              "en": "A direct competitor meets the same need with a similar product; an indirect one meets it in a different way"
+            },
+            {
+              "tr": "Dolaylı rakip yalnızca yurt dışında faaliyet gösteren firmadır",
+              "en": "An indirect competitor is only a firm operating abroad"
+            },
+            {
+              "tr": "İkisi arasında pazar analizi açısından hiçbir fark yoktur",
+              "en": "There is no difference between them in market analysis"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Örneğin bir taksi uygulaması için başka bir taksi uygulaması doğrudan, toplu taşıma dolaylı rakiptir.",
+            "en": "For a taxi app, another taxi app is a direct competitor and public transport an indirect one."
+          }
+        },
+        {
+          "id": "mr-c2",
+          "prompt": {
+            "tr": "SWOT analizinde \"zayıf yön\" hangisidir?",
+            "en": "In a SWOT analysis, which is a \"weakness\"?"
+          },
+          "options": [
+            {
+              "tr": "Pazara yeni bir düzenlemenin gelmesi (dış etken)",
+              "en": "A new regulation entering the market (an external factor)"
+            },
+            {
+              "tr": "Rakibin fiyat indirmesi (dış etken)",
+              "en": "A competitor cutting prices (an external factor)"
+            },
+            {
+              "tr": "Sektörün hızla büyümesi (dış fırsat)",
+              "en": "The sector growing fast (an external opportunity)"
+            },
+            {
+              "tr": "Ekibimizin henüz müşteri destek deneyimi olmaması (şirket içi eksik)",
+              "en": "Our team has no customer support experience yet (an internal gap)"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Güçlü/zayıf yönler şirketin kendi içindedir; fırsat/tehditler dış etkenlerdir.",
+            "en": "Strengths/weaknesses are internal to the company; opportunities/threats are external."
+          }
+        },
+        {
+          "id": "mr-c3",
+          "prompt": {
+            "tr": "Rakibin ürününü incelerken en yararlı soru hangisidir?",
+            "en": "Which question is most useful when studying a competitor's product?"
+          },
+          "options": [
+            {
+              "tr": "Müşterileri neyi seviyor, neyden şikâyetçi ve biz hangi boşluğu doldurabiliriz?",
+              "en": "What do their customers like, what do they complain about, and what gap can we fill?"
+            },
+            {
+              "tr": "Logolarında hangi renkleri kullanıyorlar, tasarımları güzel mi?",
+              "en": "Which colours do they use in their logo, and is the design nice?"
+            },
+            {
+              "tr": "Kurucuları hangi şehirde yaşıyor ve kaç yaşındalar?",
+              "en": "Which city do the founders live in and how old are they?"
+            },
+            {
+              "tr": "Çalışanları öğle yemeğinde nereye gidiyor ve ne yiyor?",
+              "en": "Where do their employees go for lunch and what do they eat?"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Müşteri yorumları, rakibin güçlü ve zayıf yanlarını ve senin için fırsatları gösterir.",
+            "en": "Customer reviews show a competitor's strengths and weaknesses and your opportunities."
+          }
+        },
+        {
+          "id": "mr-c4",
+          "prompt": {
+            "tr": "TAM, SAM ve SOM sırasıyla neyi anlatır?",
+            "en": "What do TAM, SAM and SOM describe in order?"
+          },
+          "options": [
+            {
+              "tr": "Takım, strateji ve mali durum raporları",
+              "en": "Team, strategy and financial status reports"
+            },
+            {
+              "tr": "Teknoloji, satış ve operasyon birimlerinin adları",
+              "en": "The names of the technology, sales and operations units"
+            },
+            {
+              "tr": "Toplam pazar, ulaşılabilir pazar, gerçekçi olarak alınabilecek pay",
+              "en": "Total market, reachable market, the share you can realistically win"
+            },
+            {
+              "tr": "Üç rakibin adı",
+              "en": "The names of three competitors"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "TAM en geniş, SOM en dar katmandır; yatırımcıya ve plana gerçekçi bir hedef verir.",
+            "en": "TAM is the widest layer and SOM the narrowest; it gives investors and your plan a realistic target."
+          }
+        },
+        {
+          "id": "mr-c5",
+          "prompt": {
+            "tr": "Bir kafe açacaksın. Mahalledeki 10.000 kişinin %30'u kahve içiyor, bunların %20'si seni tercih edebilir. Gerçekçi hedef pazar kaç kişidir?",
+            "en": "You will open a café. Of 10,000 people in the neighbourhood, 30% drink coffee out, and 20% of them might choose you. What is the realistic target?"
+          },
+          "options": [
+            {
+              "tr": "10.000 kişi",
+              "en": "10,000 people"
+            },
+            {
+              "tr": "600 kişi (10.000 × 0,30 × 0,20)",
+              "en": "600 people (10,000 × 0.30 × 0.20)"
+            },
+            {
+              "tr": "3.000 kişi",
+              "en": "3,000 people"
+            },
+            {
+              "tr": "200 kişi",
+              "en": "200 people"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Katmanlar çarpılır: 10.000 × 0,30 = 3.000 (kahve içenler), × 0,20 = 600 (seni tercih edebilecekler).",
+            "en": "Layers multiply: 10,000 × 0.30 = 3,000 coffee drinkers, × 0.20 = 600 who might choose you."
+          }
+        },
+        {
+          "id": "mr-c6",
+          "prompt": {
+            "tr": "Rakip analizi sonucunu doğru kullanmak ne demektir?",
+            "en": "What does using a competitor analysis correctly mean?"
+          },
+          "options": [
+            {
+              "tr": "Rakibin her özelliğini birebir kopyalamak",
+              "en": "Copying every feature of the competitor"
+            },
+            {
+              "tr": "Rakibi görmezden gelmek",
+              "en": "Ignoring the competitor"
+            },
+            {
+              "tr": "Yalnızca fiyatı rakipten düşük tutmak",
+              "en": "Simply pricing lower than the competitor"
+            },
+            {
+              "tr": "Farklılaşacağın noktayı belirlemek ve kendi konumunu buna göre seçmek",
+              "en": "Deciding where you will differ and choosing your position accordingly"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Amaç taklit değil, müşteriye farklı ve değerli bir şey sunduğun konumu bulmaktır.",
+            "en": "The aim is not imitation but finding a position where you offer something different and valuable."
+          }
+        }
+      ]
+    }
+  ]
+}

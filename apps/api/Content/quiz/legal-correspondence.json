@@ -1,0 +1,348 @@
+{
+  "id": "legal-correspondence",
+  "version": 1,
+  "skillName": "Hukuki yazışma",
+  "title": {
+    "tr": "Hukuki yazışma",
+    "en": "Legal correspondence"
+  },
+  "published": true,
+  "sections": [
+    {
+      "id": "drafting",
+      "title": {
+        "tr": "Taslak hazırlama",
+        "en": "Preparing a draft"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Hukuki yazışmada muhatabı, amacı ve istenen işlemi açık belirt. Olayları kronolojik ve doğrulanabilir şekilde özetle; iddia ile belgelenmiş olguyu ayır. İsim, dosya numarası, tarih ve ekleri kaynak belgelerle karşılaştır. Asistanın hazırladığı taslak, yetkili avukatın kontrol ve onayından sonra gönderilir.",
+            "en": "State the recipient, purpose and requested action clearly. Summarize events in chronological, verifiable order and separate allegations from documented facts. Compare names, case numbers, dates and attachments against source documents. A draft prepared by an assistant is sent only after review and approval by the authorized lawyer."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "drafting-01",
+          "prompt": {
+            "tr": "Bir yazışmanın girişinde en önemli bilgiler hangileridir?",
+            "en": "Which details matter most at the start of a letter?"
+          },
+          "options": [
+            {
+              "tr": "Muhatap, konu ve amaç",
+              "en": "Recipient, subject and purpose"
+            },
+            {
+              "tr": "Yalnızca uzun alıntılar",
+              "en": "Only long quotations"
+            },
+            {
+              "tr": "Kişisel yorumlar",
+              "en": "Personal opinions"
+            },
+            {
+              "tr": "Belirsiz bir başlık",
+              "en": "A vague heading"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Okuyucu yazının kime, hangi konuda ve neden gönderildiğini anlamalıdır.",
+            "en": "The reader should understand who it is for, what it concerns and why it was sent."
+          }
+        },
+        {
+          "id": "drafting-02",
+          "prompt": {
+            "tr": "Doğrulanmamış bir bilgi taslakta nasıl gösterilir?",
+            "en": "How should unverified information appear in a draft?"
+          },
+          "options": [
+            {
+              "tr": "Kesin olgu gibi",
+              "en": "As a confirmed fact"
+            },
+            {
+              "tr": "Kaynağı ve doğrulama ihtiyacı belirtilerek",
+              "en": "With its source and need for verification noted"
+            },
+            {
+              "tr": "Hiç kaynak olmadan",
+              "en": "Without any source"
+            },
+            {
+              "tr": "Belge numarası uydurularak",
+              "en": "With a fabricated document number"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "İddia ile doğrulanmış olgu ayrılmalıdır.",
+            "en": "An allegation must be distinguished from a verified fact."
+          }
+        },
+        {
+          "id": "drafting-03",
+          "prompt": {
+            "tr": "Taslakta tarih ve dosya numarası nasıl kontrol edilir?",
+            "en": "How should dates and case numbers be checked?"
+          },
+          "options": [
+            {
+              "tr": "Hafızadan yazılır",
+              "en": "Write them from memory"
+            },
+            {
+              "tr": "Kaynak belgelerle karşılaştırılır",
+              "en": "Compare them with source documents"
+            },
+            {
+              "tr": "Önceki dosyadan kopyalanır",
+              "en": "Copy them from another case"
+            },
+            {
+              "tr": "Tahmin edilir",
+              "en": "Guess them"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Kimlik ve dosya bilgileri kaynak kayıtlarla teyit edilmelidir.",
+            "en": "Identifying and case details should be checked against source records."
+          }
+        },
+        {
+          "id": "drafting-04",
+          "prompt": {
+            "tr": "Asistanın yazdığı taslak ne zaman gönderilir?",
+            "en": "When may an assistant's draft be sent?"
+          },
+          "options": [
+            {
+              "tr": "Yazıldığı anda",
+              "en": "Immediately after drafting"
+            },
+            {
+              "tr": "Yetkili avukat inceleyip onayladıktan sonra",
+              "en": "After the authorized lawyer reviews and approves it"
+            },
+            {
+              "tr": "Ekler olmadan",
+              "en": "Without attachments"
+            },
+            {
+              "tr": "Herhangi bir çalışan okuyunca",
+              "en": "After any employee reads it"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Gönderim öncesi yetkili inceleme gerekir.",
+            "en": "Authorized review is required before sending."
+          }
+        },
+        {
+          "id": "drafting-05",
+          "prompt": {
+            "tr": "Olayları anlatırken hangi sıralama takip etmeyi kolaylaştırır?",
+            "en": "Which ordering makes events easier to follow?"
+          },
+          "options": [
+            {
+              "tr": "Rastgele",
+              "en": "Random"
+            },
+            {
+              "tr": "Kronolojik",
+              "en": "Chronological"
+            },
+            {
+              "tr": "En uzun belgeden başlayarak",
+              "en": "Starting with the longest document"
+            },
+            {
+              "tr": "Alfabetik",
+              "en": "Alphabetical"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Kronolojik anlatım olay akışını görünür kılar.",
+            "en": "A chronological account makes the sequence of events clear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sending",
+      "title": {
+        "tr": "Son kontrol ve gönderim",
+        "en": "Final review and sending"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Gönderimden önce muhatap adresini, ek listesini, belge sürümünü ve gizlilik düzeyini kontrol et. Eklerin gerçekten eklendiğini ve dosya adlarının doğru olduğunu doğrula. Onay ve gönderim kayıtlarını sakla; yanlış alıcı veya yanlış ek fark edilirse süreci durdurup sorumlu kişiye bildir. Yazışmanın hukuki içeriğini değiştiren son dakika düzenlemelerini yeniden onaya gönder.",
+            "en": "Before sending, check the recipient address, attachment list, document version and confidentiality level. Verify that the intended files are actually attached and correctly named. Keep approval and dispatch records; if a wrong recipient or attachment is spotted, stop and notify the responsible person. Submit last-minute changes to legal substance for renewed approval."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "sending-01",
+          "prompt": {
+            "tr": "Gönderim öncesi hangi kontrol gerekir?",
+            "en": "Which check is needed before dispatch?"
+          },
+          "options": [
+            {
+              "tr": "Alıcı, ekler ve sürüm",
+              "en": "Recipient, attachments and version"
+            },
+            {
+              "tr": "Yalnızca yazı tipi",
+              "en": "Font only"
+            },
+            {
+              "tr": "Sadece e-posta konusu",
+              "en": "Email subject only"
+            },
+            {
+              "tr": "Hiçbiri",
+              "en": "None"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Yanlış alıcı, eksik ek ve eski sürüm önemli hatalara yol açabilir.",
+            "en": "A wrong recipient, missing attachment or outdated version can cause serious errors."
+          }
+        },
+        {
+          "id": "sending-02",
+          "prompt": {
+            "tr": "Yanlış alıcı fark edilirse ne yapılır?",
+            "en": "What should you do if the recipient is wrong?"
+          },
+          "options": [
+            {
+              "tr": "Yine de gönder",
+              "en": "Send anyway"
+            },
+            {
+              "tr": "Gönderimi durdur ve sorumluya bildir",
+              "en": "Stop the send and notify the responsible person"
+            },
+            {
+              "tr": "Alıcıyı gizle",
+              "en": "Hide the recipient"
+            },
+            {
+              "tr": "Sonra düzelt",
+              "en": "Correct it later"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Gönderim durdurularak olası gizlilik ihlali önlenebilir.",
+            "en": "Stopping dispatch can prevent a confidentiality incident."
+          }
+        },
+        {
+          "id": "sending-03",
+          "prompt": {
+            "tr": "Onaydan sonra içeriğin esası değişirse ne gerekir?",
+            "en": "What is needed if the substance changes after approval?"
+          },
+          "options": [
+            {
+              "tr": "Eski onay yeter",
+              "en": "The old approval is enough"
+            },
+            {
+              "tr": "Yeniden yetkili onayı",
+              "en": "Renewed authorized approval"
+            },
+            {
+              "tr": "Sadece dosya adını değiştirmek",
+              "en": "Only rename the file"
+            },
+            {
+              "tr": "Değişikliği gizlemek",
+              "en": "Conceal the change"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Esaslı değişiklik önceki onayın kapsamını aşabilir.",
+            "en": "A material change can exceed the scope of the earlier approval."
+          }
+        },
+        {
+          "id": "sending-04",
+          "prompt": {
+            "tr": "Gönderim kaydı neden saklanır?",
+            "en": "Why keep a dispatch record?"
+          },
+          "options": [
+            {
+              "tr": "Yazıyı uzatmak için",
+              "en": "To lengthen the letter"
+            },
+            {
+              "tr": "Ne zaman, neyin ve kime gönderildiğini izlemek için",
+              "en": "To track what was sent, when and to whom"
+            },
+            {
+              "tr": "Ekleri silmek için",
+              "en": "To delete attachments"
+            },
+            {
+              "tr": "Şifreleri paylaşmak için",
+              "en": "To share passwords"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "İzlenebilirlik için tarihli gönderim kaydı gerekir.",
+            "en": "A dated dispatch record supports traceability."
+          }
+        },
+        {
+          "id": "sending-05",
+          "prompt": {
+            "tr": "Ek listesi yazıda varsa ne doğrulanır?",
+            "en": "What should be verified when a letter lists attachments?"
+          },
+          "options": [
+            {
+              "tr": "Eklerin gerçekten eklendiği",
+              "en": "That the files are actually attached"
+            },
+            {
+              "tr": "Yalnızca liste numarası",
+              "en": "Only the list number"
+            },
+            {
+              "tr": "Eklerin herkesle paylaşıldığı",
+              "en": "That files are shared with everyone"
+            },
+            {
+              "tr": "Eklerin başka dosyadan olduğu",
+              "en": "That files belong to another case"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Liste ile gönderilen dosyalar aynı olmalıdır.",
+            "en": "The list and the files sent must match."
+          }
+        }
+      ]
+    }
+  ]
+}

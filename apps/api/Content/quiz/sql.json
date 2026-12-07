@@ -1,0 +1,1147 @@
+{
+  "id": "sql",
+  "version": 2,
+  "skillName": "SQL",
+  "title": { "tr": "SQL temelleri", "en": "SQL basics" },
+  "sections": [
+    {
+      "id": "select",
+      "title": { "tr": "SELECT: veri okuma", "en": "SELECT: reading data" },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "SQL, tablolarda duran veriyle konuşma dilidir. Veri okumak için SELECT yazılır: SELECT'ten sonra istenen sütunlar, FROM'dan sonra tablo adı gelir. Örneklerdeki tablo: employees (name, city, salary).",
+            "en": "SQL is the language for working with data stored in tables. You read data with SELECT: list the columns you want after SELECT and the table after FROM. The table in these examples is employees (name, city, salary)."
+          },
+          "code": "SELECT name, salary FROM employees;"
+        },
+        {
+          "text": {
+            "tr": "Sütunlar virgülle ayrılır. Tüm sütunlar için * kullanılır.",
+            "en": "Separate columns with commas. Use * for all columns."
+          },
+          "code": "SELECT * FROM employees;"
+        },
+        {
+          "text": {
+            "tr": "AS, sonuçta görünen sütun adını değiştirir; tablodaki ad ve veri değişmez. Hesap da yapılabilir. AS yazılmasa da olur; bu yüzden unutulan bir virgül, ikinci adı birincinin takma adı yapar.",
+            "en": "AS changes the column name shown in the result; the table and its data stay the same. You can also calculate. AS is optional, so a forgotten comma turns the second name into an alias of the first."
+          },
+          "code": "SELECT name, salary * 12 AS yearly_salary FROM employees;"
+        },
+        {
+          "text": {
+            "tr": "DISTINCT tekrar eden satırları bir kez gösterir. LIMIT en fazla kaç satır döneceğini söyler (PostgreSQL, MySQL, SQLite). ORDER BY yazılmadıkça satırların sırası garanti değildir.",
+            "en": "DISTINCT shows repeated rows only once. LIMIT sets the maximum number of rows returned (PostgreSQL, MySQL, SQLite). Without ORDER BY, row order is not guaranteed."
+          },
+          "code": "SELECT DISTINCT city FROM employees LIMIT 10;"
+        }
+      ],
+      "questions": [
+        {
+          "id": "select-01",
+          "prompt": { "tr": "Bir tablodan veri okumak için hangi komut kullanılır?", "en": "Which command reads data from a table?" },
+          "options": ["INSERT", "SELECT", "UPDATE", "DELETE"],
+          "answer": 1,
+          "explanation": { "tr": "SELECT okur; INSERT ekler, UPDATE değiştirir, DELETE siler.", "en": "SELECT reads; INSERT adds, UPDATE changes and DELETE removes." }
+        },
+        {
+          "id": "select-02",
+          "prompt": { "tr": "employees tablosunun tüm sütunlarını hangisi getirir?", "en": "Which query returns every column of the employees table?" },
+          "options": ["SELECT * FROM employees;", "SELECT employees;", "GET * FROM employees;", "SELECT * IN employees;"],
+          "answer": 0,
+          "explanation": { "tr": "* tüm sütunlar demektir; tablo adı FROM'dan sonra yazılır.", "en": "* means all columns; the table name comes after FROM." }
+        },
+        {
+          "id": "select-03",
+          "prompt": { "tr": "Yalnızca name ve salary sütunlarını hangisi getirir?", "en": "Which query returns only the name and salary columns?" },
+          "options": ["SELECT name; salary FROM employees;", "SELECT name, salary IN employees;", "SELECT name, salary FROM employees;", "FROM name, salary SELECT employees;"],
+          "answer": 2,
+          "explanation": { "tr": "Sütunlar virgülle ayrılır, ardından FROM ve tablo adı gelir.", "en": "Columns are separated by commas, followed by FROM and the table name." }
+        },
+        {
+          "id": "select-04",
+          "prompt": { "tr": "Bu sorgudaki AS ne yapar?", "en": "What does AS do in this query?" },
+          "code": "SELECT salary AS monthly_pay FROM employees;",
+          "options": [
+            { "tr": "Tablodaki sütunun adını kalıcı olarak değiştirir", "en": "Renames the column in the table permanently" },
+            { "tr": "Tabloya monthly_pay adlı yeni bir sütun ekler", "en": "Adds a new monthly_pay column to the table" },
+            { "tr": "Yalnızca maaşı aylık olan satırları getirir", "en": "Returns only rows that are paid monthly" },
+            { "tr": "Sütunu yalnızca sonuçta monthly_pay adıyla gösterir", "en": "Shows the column as monthly_pay in the result only" }
+          ],
+          "answer": 3,
+          "explanation": { "tr": "Takma ad yalnız sorgu sonucunda geçerlidir; tablo değişmez.", "en": "An alias applies only to the query result; the table does not change." }
+        },
+        {
+          "id": "select-05",
+          "prompt": { "tr": "city sütununda sırayla Ankara, İzmir, Ankara, Bursa, İzmir yazıyor. Bu sorgu kaç satır döndürür?", "en": "The city column holds Ankara, İzmir, Ankara, Bursa, İzmir. How many rows does this query return?" },
+          "code": "SELECT DISTINCT city FROM employees;",
+          "options": ["5", "3", "2", "1"],
+          "answer": 1,
+          "explanation": { "tr": "DISTINCT tekrarları atar: Ankara, İzmir, Bursa.", "en": "DISTINCT removes repeats: Ankara, İzmir, Bursa." }
+        },
+        {
+          "id": "select-06",
+          "prompt": { "tr": "Bu sorgu çalışınca tablodaki salary değerlerine ne olur?", "en": "What happens to the stored salary values when this query runs?" },
+          "code": "SELECT name, salary * 12 AS yearly FROM employees;",
+          "options": [
+            { "tr": "Hiçbir şey; hesap yalnızca sonuçta görünür", "en": "Nothing; the calculation appears only in the result" },
+            { "tr": "Hepsi 12 ile çarpılıp kaydedilir", "en": "They are all multiplied by 12 and saved" },
+            { "tr": "salary sütununun adı yearly olur", "en": "The salary column is renamed to yearly" },
+            { "tr": "12'den küçük değerler silinir", "en": "Values below 12 are deleted" }
+          ],
+          "answer": 0,
+          "explanation": { "tr": "SELECT veriyi değiştirmez; değiştirmek için UPDATE gerekir.", "en": "SELECT never changes data; that needs UPDATE." }
+        },
+        {
+          "id": "select-07",
+          "prompt": { "tr": "Bu sorgu ne döndürür? (PostgreSQL, MySQL, SQLite)", "en": "What does this query return? (PostgreSQL, MySQL, SQLite)" },
+          "code": "SELECT name FROM employees LIMIT 3;",
+          "options": [
+            { "tr": "Yalnızca üçüncü satırı", "en": "Only the third row" },
+            { "tr": "İlk üç sütunu", "en": "The first three columns" },
+            { "tr": "En fazla üç satır", "en": "At most three rows" },
+            { "tr": "Tablo küçük olsa da tam üç satır", "en": "Exactly three rows, even if the table is smaller" }
+          ],
+          "answer": 2,
+          "explanation": { "tr": "LIMIT üst sınırdır; tabloda iki satır varsa iki satır döner.", "en": "LIMIT is an upper bound; a two-row table returns two rows." }
+        },
+        {
+          "id": "select-08",
+          "prompt": { "tr": "ORDER BY yazılmayan bir SELECT sorgusunda satır sırası için hangisi doğrudur?", "en": "Which is true about row order in a SELECT without ORDER BY?" },
+          "options": [
+            { "tr": "Her zaman eklenme sırasındadır", "en": "It is always the insertion order" },
+            { "tr": "Her zaman ilk sütuna göre alfabetiktir", "en": "It is always alphabetical by the first column" },
+            { "tr": "Her zaman en yeni satır en üsttedir", "en": "The newest row is always first" },
+            { "tr": "Sıra garanti edilmez", "en": "No order is guaranteed" }
+          ],
+          "answer": 3,
+          "explanation": { "tr": "Belirli bir sıra isteniyorsa ORDER BY yazılmalıdır.", "en": "If you need a specific order, write ORDER BY." }
+        },
+        {
+          "id": "select-09",
+          "prompt": { "tr": "Tablo kullanmayan bu sorgunun sonucu nedir? (PostgreSQL, MySQL, SQLite)", "en": "What is the result of this query that uses no table? (PostgreSQL, MySQL, SQLite)" },
+          "code": "SELECT 2 + 3 AS total;",
+          "options": [
+            { "tr": "Hata verir, çünkü FROM yoktur", "en": "An error, because there is no FROM" },
+            { "tr": "total sütununda 5 yazan tek satır", "en": "One row with 5 in the total column" },
+            { "tr": "2 ve 3 yazan iki satır", "en": "Two rows containing 2 and 3" },
+            { "tr": "total sütununda \"2 + 3\" metni", "en": "The text \"2 + 3\" in the total column" }
+          ],
+          "answer": 1,
+          "explanation": { "tr": "SELECT bir ifadeyi hesaplayıp tek satır olarak döndürebilir.", "en": "SELECT can evaluate an expression and return it as a single row." }
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": {
+        "tr": "WHERE: satır filtreleme",
+        "en": "WHERE: filtering rows"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "WHERE, koşula uyan satırları seçer. Metin tek tırnakla yazılır; sayı tırnaksız.",
+            "en": "WHERE keeps the rows that match a condition. Text goes in single quotes; numbers don't."
+          },
+          "code": "SELECT name FROM employees WHERE city = 'Ankara';"
+        },
+        {
+          "text": {
+            "tr": "Koşullar AND (ikisi de) ve OR (en az biri) ile birleşir. AND, OR'dan önce işlenir; karışıklığı parantez giderir. IN listeden birine eşitliği, BETWEEN iki uç dahil aralığı, LIKE 'A%' A ile başlamayı sınar.",
+            "en": "Combine conditions with AND (both) and OR (at least one). AND is evaluated before OR; use parentheses to be clear. IN tests membership in a list, BETWEEN a range including both ends, LIKE 'A%' text starting with A."
+          },
+          "code": "SELECT * FROM employees\nWHERE (city = 'Ankara' OR city = 'Bursa')\n  AND salary BETWEEN 40000 AND 60000;"
+        },
+        {
+          "text": {
+            "tr": "NULL \"değer yok\" demektir; hiçbir şeye eşit değildir. Bu yüzden = ile değil IS NULL ile aranır.",
+            "en": "NULL means \"no value\"; it is not equal to anything. Search for it with IS NULL, not with =."
+          },
+          "code": "SELECT name FROM employees WHERE department_id IS NULL;"
+        }
+      ],
+      "questions": [
+        {
+          "id": "where-01",
+          "prompt": {
+            "tr": "Satırları bir koşula göre hangi ifade süzer?",
+            "en": "Which clause filters rows by a condition?"
+          },
+          "options": [
+            "ORDER BY",
+            "WHERE",
+            "GROUP BY",
+            "SELECT"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "WHERE yalnız koşulu sağlayan satırları bırakır; ORDER BY sıralar.",
+            "en": "WHERE keeps only matching rows; ORDER BY sorts."
+          }
+        },
+        {
+          "id": "where-02",
+          "prompt": {
+            "tr": "Bu sorgu hangi adları döndürür?",
+            "en": "Which names does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT name FROM employees WHERE salary > 50000;",
+          "options": [
+            {
+              "tr": "Zeynep ve Elif",
+              "en": "Zeynep and Elif"
+            },
+            {
+              "tr": "Ayşe, Zeynep ve Elif",
+              "en": "Ayşe, Zeynep and Elif"
+            },
+            {
+              "tr": "Mehmet ve Can",
+              "en": "Mehmet and Can"
+            },
+            {
+              "tr": "Yalnız Zeynep",
+              "en": "Only Zeynep"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "> kesin büyüktür: 50000 alan Ayşe girmez.",
+            "en": "> means strictly greater: Ayşe with 50000 is not included."
+          }
+        },
+        {
+          "id": "where-03",
+          "prompt": {
+            "tr": "Ankara'da çalışanları hangi koşul doğru seçer?",
+            "en": "Which condition correctly selects people in Ankara?"
+          },
+          "options": [
+            "WHERE city = 'Ankara'",
+            "WHERE city = Ankara",
+            "WHERE 'city' = Ankara",
+            "IF city = 'Ankara'"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Metin değeri tek tırnak içinde, sütun adı tırnaksız yazılır.",
+            "en": "The text value goes in single quotes; the column name doesn't."
+          }
+        },
+        {
+          "id": "where-04",
+          "prompt": {
+            "tr": "Bu sorgunun sonucu nedir?",
+            "en": "What does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT name FROM employees\nWHERE city = 'Ankara' AND salary > 60000;",
+          "options": [
+            {
+              "tr": "Yalnız Zeynep",
+              "en": "Only Zeynep"
+            },
+            {
+              "tr": "Ayşe ve Zeynep",
+              "en": "Ayşe and Zeynep"
+            },
+            {
+              "tr": "Zeynep ve Elif",
+              "en": "Zeynep and Elif"
+            },
+            {
+              "tr": "Hiç satır",
+              "en": "No rows"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "AND iki koşulu da ister: Ankara ve 60000'den fazla.",
+            "en": "AND needs both: Ankara and more than 60000."
+          }
+        },
+        {
+          "id": "where-05",
+          "prompt": {
+            "tr": "department_id değeri olmayan satırları hangisi bulur?",
+            "en": "Which finds rows with no department_id?"
+          },
+          "options": [
+            "WHERE department_id = NULL",
+            "WHERE department_id IS NULL",
+            "WHERE department_id == NULL",
+            "WHERE department_id IS EMPTY"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "NULL hiçbir şeye eşit sayılmaz; IS NULL kullanılır.",
+            "en": "NULL is never equal to anything; use IS NULL."
+          }
+        },
+        {
+          "id": "where-06",
+          "prompt": {
+            "tr": "LIKE 'A%' neyi eşler?",
+            "en": "What does LIKE 'A%' match?"
+          },
+          "options": [
+            {
+              "tr": "A ile başlayan metinleri",
+              "en": "Text starting with A"
+            },
+            {
+              "tr": "A ile biten metinleri",
+              "en": "Text ending with A"
+            },
+            {
+              "tr": "Yalnız \"A%\" metnini",
+              "en": "Only the text \"A%\""
+            },
+            {
+              "tr": "İçinde yüzde işareti olanları",
+              "en": "Text containing a percent sign"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "% herhangi sayıda karakter demektir.",
+            "en": "% stands for any number of characters."
+          }
+        },
+        {
+          "id": "where-07",
+          "prompt": {
+            "tr": "salary BETWEEN 40000 AND 50000 hangi maaşları kapsar?",
+            "en": "Which salaries does salary BETWEEN 40000 AND 50000 include?"
+          },
+          "options": [
+            {
+              "tr": "40000 ve 50000 dahil aradakiler",
+              "en": "Everything from 40000 to 50000, both included"
+            },
+            {
+              "tr": "Yalnız aradakiler, uçlar hariç",
+              "en": "Only values strictly between them"
+            },
+            {
+              "tr": "40000 dahil, 50000 hariç",
+              "en": "40000 included, 50000 excluded"
+            },
+            {
+              "tr": "Yalnız 40000 ve 50000",
+              "en": "Only 40000 and 50000"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "BETWEEN iki ucu da kapsar.",
+            "en": "BETWEEN includes both ends."
+          }
+        },
+        {
+          "id": "where-08",
+          "prompt": {
+            "tr": "city IN ('Ankara', 'Bursa') ile aynı anlamdaki koşul hangisi?",
+            "en": "Which condition means the same as city IN ('Ankara', 'Bursa')?"
+          },
+          "options": [
+            "city = 'Ankara' AND city = 'Bursa'",
+            "city = 'Ankara' OR city = 'Bursa'",
+            "city BETWEEN 'Ankara' AND 'Bursa'",
+            "city = 'Ankara, Bursa'"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "IN, listedeki değerlerden herhangi birine eşitliktir.",
+            "en": "IN means equal to any value in the list."
+          }
+        },
+        {
+          "id": "where-09",
+          "prompt": {
+            "tr": "Parantez olmayan bu koşul hangi adları döndürür?",
+            "en": "Without parentheses, which names are returned?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT name FROM employees\nWHERE city = 'Ankara'\n   OR city = 'İzmir' AND salary > 50000;",
+          "options": [
+            {
+              "tr": "Ayşe, Zeynep ve Elif",
+              "en": "Ayşe, Zeynep and Elif"
+            },
+            {
+              "tr": "Zeynep ve Elif",
+              "en": "Zeynep and Elif"
+            },
+            {
+              "tr": "Yalnız Zeynep",
+              "en": "Only Zeynep"
+            },
+            {
+              "tr": "Ayşe, Mehmet, Zeynep ve Elif",
+              "en": "Ayşe, Mehmet, Zeynep and Elif"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "AND önce işlenir: Ankara'dakilerin hepsi, İzmir'dekilerden yalnız 50000 üstü.",
+            "en": "AND binds first: everyone in Ankara, plus people in İzmir above 50000."
+          }
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "title": {
+        "tr": "JOIN: tabloları birleştirme",
+        "en": "JOIN: combining tables"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Veri çoğu zaman birkaç tabloya bölünür. JOIN, iki tablonun satırlarını bir koşulla eşler; koşul ON'dan sonra yazılır.",
+            "en": "Data is often split across tables. JOIN matches rows of two tables using a condition written after ON."
+          },
+          "code": "SELECT e.name, d.name\nFROM employees AS e\nJOIN departments AS d ON e.department_id = d.id;"
+        },
+        {
+          "text": {
+            "tr": "JOIN (INNER JOIN) yalnız eşleşen satırları verir. LEFT JOIN soldaki tablonun tüm satırlarını korur; eşi olmayanda sağdaki sütunlar NULL olur.",
+            "en": "JOIN (INNER JOIN) returns only matching rows. LEFT JOIN keeps every row of the left table; where there is no match, the right-hand columns are NULL."
+          },
+          "code": "SELECT e.name, d.name\nFROM employees AS e\nLEFT JOIN departments AS d ON e.department_id = d.id;"
+        },
+        {
+          "text": {
+            "tr": "Koşul unutulursa her satır her satırla eşleşir. İki tabloda aynı adlı sütun varsa hangi tablodan istendiği yazılır (e.name).",
+            "en": "Forget the condition and every row pairs with every row. If both tables have a column with the same name, say which one you mean (e.name)."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "join-01",
+          "prompt": {
+            "tr": "INNER JOIN hangi satırları döndürür?",
+            "en": "Which rows does INNER JOIN return?"
+          },
+          "options": [
+            {
+              "tr": "İki tabloda eşleşenleri",
+              "en": "Rows that match in both tables"
+            },
+            {
+              "tr": "Sol tablonun tümünü",
+              "en": "Every row of the left table"
+            },
+            {
+              "tr": "İki tablonun tüm satırlarını alt alta",
+              "en": "All rows of both tables stacked"
+            },
+            {
+              "tr": "Yalnız eşleşmeyenleri",
+              "en": "Only rows without a match"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Eşi olmayan satır sonuçta görünmez.",
+            "en": "A row without a match is left out."
+          }
+        },
+        {
+          "id": "join-02",
+          "prompt": {
+            "tr": "Çalışanı bölümüne bağlayan doğru koşul hangisi?",
+            "en": "Which condition links an employee to their department?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\n",
+          "options": [
+            "ON e.department_id = d.id",
+            "ON e.id = d.name",
+            "ON e.name = d.id",
+            "WHERE d = e"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Çalışandaki department_id, bölümün id değerine eşlenir.",
+            "en": "The employee's department_id matches the department's id."
+          }
+        },
+        {
+          "id": "join-03",
+          "prompt": {
+            "tr": "Bu sorgu kaç satır döndürür?",
+            "en": "How many rows does this query return?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT e.name, d.name FROM employees e\nJOIN departments d ON e.department_id = d.id;",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "15"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Can'ın bölümü NULL olduğu için eşleşmez: 4 satır.",
+            "en": "Can has a NULL department, so no match: 4 rows."
+          }
+        },
+        {
+          "id": "join-04",
+          "prompt": {
+            "tr": "LEFT JOIN ile aynı sorgu kaç satır döndürür?",
+            "en": "With LEFT JOIN, how many rows are returned?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT e.name, d.name FROM employees e\nLEFT JOIN departments d ON e.department_id = d.id;",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Sol tablonun (employees) 5 satırının hepsi korunur.",
+            "en": "All 5 rows of the left table (employees) are kept."
+          }
+        },
+        {
+          "id": "join-05",
+          "prompt": {
+            "tr": "LEFT JOIN sonucunda Can'ın bölüm adı ne olur?",
+            "en": "In the LEFT JOIN result, what is Can's department name?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\n",
+          "options": [
+            "NULL",
+            "İK",
+            "0",
+            {
+              "tr": "Can sonuçta yoktur",
+              "en": "Can is not in the result"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Eşi olmayan satırda sağ tablonun sütunları NULL gelir.",
+            "en": "Unmatched rows get NULL in the right table's columns."
+          }
+        },
+        {
+          "id": "join-06",
+          "prompt": {
+            "tr": "Soldaki tablo departments olunca kaç satır döner?",
+            "en": "With departments on the left, how many rows are returned?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT d.name, e.name FROM departments d\nLEFT JOIN employees e ON e.department_id = d.id;",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "4 eşleşen satır ve çalışanı olmayan İK için 1 satır.",
+            "en": "4 matching rows plus 1 row for İK, which has no employees."
+          }
+        },
+        {
+          "id": "join-07",
+          "prompt": {
+            "tr": "Birleştirme koşulu olmayan bu sorgu kaç satır döndürür?",
+            "en": "How many rows does this query without a join condition return?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT * FROM employees, departments;",
+          "options": [
+            "5",
+            "3",
+            "8",
+            "15"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Her çalışan her bölümle eşleşir: 5 × 3 = 15.",
+            "en": "Every employee pairs with every department: 5 × 3 = 15."
+          }
+        },
+        {
+          "id": "join-08",
+          "prompt": {
+            "tr": "FROM employees AS e ifadesinde e nedir?",
+            "en": "In FROM employees AS e, what is e?"
+          },
+          "options": [
+            {
+              "tr": "Bu sorguda tablonun kısa adı",
+              "en": "A short name for the table in this query"
+            },
+            {
+              "tr": "Yeni bir tablo",
+              "en": "A new table"
+            },
+            {
+              "tr": "Bir sütun adı",
+              "en": "A column name"
+            },
+            {
+              "tr": "Tablonun kalıcı yeni adı",
+              "en": "The table's permanent new name"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Takma ad yalnız o sorguda geçerlidir.",
+            "en": "An alias only applies inside that query."
+          }
+        },
+        {
+          "id": "join-09",
+          "prompt": {
+            "tr": "İki tabloda da name sütunu varken SELECT name yazılırsa ne olur?",
+            "en": "Both tables have a name column. What happens with SELECT name?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT name FROM employees e\nJOIN departments d ON e.department_id = d.id;",
+          "options": [
+            {
+              "tr": "Belirsiz sütun hatası alınır",
+              "en": "You get an ambiguous column error"
+            },
+            {
+              "tr": "Her zaman soldaki tablonunki gelir",
+              "en": "The left table's column is always used"
+            },
+            {
+              "tr": "İki ad birleştirilir",
+              "en": "The two names are concatenated"
+            },
+            {
+              "tr": "İki ayrı sütun döner",
+              "en": "Two separate columns are returned"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Hangi tablonun sütunu olduğu yazılmalı: e.name ya da d.name.",
+            "en": "Say which table you mean: e.name or d.name."
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-by",
+      "title": {
+        "tr": "GROUP BY: özetleme",
+        "en": "GROUP BY: summarising"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "COUNT, SUM, AVG, MIN, MAX birçok satırdan tek değer üretir. COUNT(*) satırları, COUNT(sütun) o sütunda değeri olan satırları sayar.",
+            "en": "COUNT, SUM, AVG, MIN and MAX turn many rows into one value. COUNT(*) counts rows; COUNT(column) counts rows that have a value there."
+          },
+          "code": "SELECT COUNT(*), AVG(salary) FROM employees;"
+        },
+        {
+          "text": {
+            "tr": "GROUP BY aynı değeri taşıyan satırları gruplar; hesap her grup için ayrı yapılır. SELECT'te gruplanan sütun ve toplama işlevleri yazılır.",
+            "en": "GROUP BY groups rows that share a value, and the calculation runs per group. Select the grouped column and aggregate functions."
+          },
+          "code": "SELECT city, COUNT(*)\nFROM employees\nGROUP BY city;"
+        },
+        {
+          "text": {
+            "tr": "WHERE gruplamadan önce satırları, HAVING gruplamadan sonra grupları süzer.",
+            "en": "WHERE filters rows before grouping; HAVING filters groups after grouping."
+          },
+          "code": "SELECT city FROM employees\nGROUP BY city\nHAVING COUNT(*) > 1;"
+        }
+      ],
+      "questions": [
+        {
+          "id": "group-by-01",
+          "prompt": {
+            "tr": "Bu sorgu ne döndürür?",
+            "en": "What does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT COUNT(*) FROM employees;",
+          "options": [
+            "5",
+            "3",
+            "4",
+            "265000"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "COUNT(*) satır sayısıdır.",
+            "en": "COUNT(*) is the number of rows."
+          }
+        },
+        {
+          "id": "group-by-02",
+          "prompt": {
+            "tr": "Bu sorgu kaç satır döndürür?",
+            "en": "How many rows does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT city, COUNT(*) FROM employees GROUP BY city;",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Her şehir için bir satır: Ankara, İzmir, Bursa.",
+            "en": "One row per city: Ankara, İzmir, Bursa."
+          }
+        },
+        {
+          "id": "group-by-03",
+          "prompt": {
+            "tr": "Ankara için ortalama maaş nedir?",
+            "en": "What is the average salary for Ankara?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT city, AVG(salary) FROM employees GROUP BY city;",
+          "options": [
+            "50000",
+            "60000",
+            "70000",
+            "120000"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "(50000 + 70000) / 2 = 60000.",
+            "en": "(50000 + 70000) / 2 = 60000."
+          }
+        },
+        {
+          "id": "group-by-04",
+          "prompt": {
+            "tr": "Grupları bir koşula göre hangisi süzer?",
+            "en": "Which one filters groups by a condition?"
+          },
+          "options": [
+            "WHERE",
+            "HAVING",
+            "ORDER BY",
+            "DISTINCT"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "HAVING gruplamadan sonra çalışır.",
+            "en": "HAVING runs after grouping."
+          }
+        },
+        {
+          "id": "group-by-05",
+          "prompt": {
+            "tr": "Bu sorgu hangi şehirleri döndürür?",
+            "en": "Which cities does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT city FROM employees\nGROUP BY city HAVING COUNT(*) > 1;",
+          "options": [
+            {
+              "tr": "Ankara ve İzmir",
+              "en": "Ankara and İzmir"
+            },
+            {
+              "tr": "Yalnız Bursa",
+              "en": "Only Bursa"
+            },
+            {
+              "tr": "Üç şehri de",
+              "en": "All three cities"
+            },
+            {
+              "tr": "Yalnız Ankara",
+              "en": "Only Ankara"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Birden çok çalışanı olan gruplar kalır.",
+            "en": "Only groups with more than one employee remain."
+          }
+        },
+        {
+          "id": "group-by-06",
+          "prompt": {
+            "tr": "Bu sorgu ne döndürür?",
+            "en": "What does this query return?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT COUNT(department_id) FROM employees;",
+          "options": [
+            "5",
+            "4",
+            "3",
+            "2"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "COUNT(sütun) NULL değerleri saymaz.",
+            "en": "COUNT(column) ignores NULL values."
+          }
+        },
+        {
+          "id": "group-by-07",
+          "prompt": {
+            "tr": "İzmir için toplam maaş nedir?",
+            "en": "What is the total salary for İzmir?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT city, SUM(salary) FROM employees GROUP BY city;",
+          "options": [
+            "50000",
+            "60000",
+            "100000",
+            "40000"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "40000 + 60000 = 100000.",
+            "en": "40000 + 60000 = 100000."
+          }
+        },
+        {
+          "id": "group-by-08",
+          "prompt": {
+            "tr": "WHERE ile GROUP BY birlikte yazılırsa önce hangisi uygulanır?",
+            "en": "With both WHERE and GROUP BY, which is applied first?"
+          },
+          "options": [
+            {
+              "tr": "WHERE: satırlar süzülür, sonra gruplanır",
+              "en": "WHERE: rows are filtered, then grouped"
+            },
+            {
+              "tr": "GROUP BY: önce gruplanır",
+              "en": "GROUP BY: grouping happens first"
+            },
+            {
+              "tr": "Aynı anda uygulanır",
+              "en": "They run at the same time"
+            },
+            {
+              "tr": "Yazılış sırası serbesttir, sonuç değişir",
+              "en": "You can write them in any order"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "WHERE gruplamadan önce satırları eler.",
+            "en": "WHERE removes rows before grouping."
+          }
+        },
+        {
+          "id": "group-by-09",
+          "prompt": {
+            "tr": "En yüksek maaşı hangi işlev verir?",
+            "en": "Which function returns the highest salary?"
+          },
+          "options": [
+            "MAX(salary)",
+            "TOP(salary)",
+            "SUM(salary)",
+            "COUNT(salary)"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "MAX en büyük değeri verir.",
+            "en": "MAX returns the largest value."
+          }
+        }
+      ]
+    },
+    {
+      "id": "subquery",
+      "title": {
+        "tr": "Alt sorgu",
+        "en": "Subqueries"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Alt sorgu, başka bir sorgunun içine parantezle yazılan sorgudur. Tek değer döndüren alt sorgu bir karşılaştırmada kullanılabilir.",
+            "en": "A subquery is a query written in parentheses inside another query. A subquery that returns one value can be used in a comparison."
+          },
+          "code": "SELECT name FROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"
+        },
+        {
+          "text": {
+            "tr": "Birden çok değer döndürüyorsa IN kullanılır. EXISTS, alt sorgu en az bir satır döndürüyorsa doğrudur.",
+            "en": "If it returns several values, use IN. EXISTS is true when the subquery returns at least one row."
+          },
+          "code": "SELECT name FROM departments d\nWHERE EXISTS (SELECT 1 FROM employees e\n              WHERE e.department_id = d.id);"
+        },
+        {
+          "text": {
+            "tr": "Dikkat: NOT IN'e verilen listede NULL varsa hiçbir satır dönmez. Böyle durumda NOT EXISTS daha güvenlidir.",
+            "en": "Careful: if the list given to NOT IN contains NULL, no rows are returned. NOT EXISTS is safer then."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "subquery-01",
+          "prompt": {
+            "tr": "Alt sorgu nedir?",
+            "en": "What is a subquery?"
+          },
+          "options": [
+            {
+              "tr": "Başka bir sorgunun içindeki sorgu",
+              "en": "A query inside another query"
+            },
+            {
+              "tr": "Sorgunun ikinci satırı",
+              "en": "The second line of a query"
+            },
+            {
+              "tr": "Yalnız tek sütunlu tablo",
+              "en": "A table with a single column"
+            },
+            {
+              "tr": "Kayıtlı bir tablo kopyası",
+              "en": "A saved copy of a table"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Parantez içinde yazılır ve sonucu dış sorgu kullanır.",
+            "en": "It is written in parentheses and the outer query uses its result."
+          }
+        },
+        {
+          "id": "subquery-02",
+          "prompt": {
+            "tr": "Bu sorgu hangi adları döndürür? (ortalama 53000)",
+            "en": "Which names are returned? (the average is 53000)"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT name FROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+          "options": [
+            {
+              "tr": "Zeynep ve Elif",
+              "en": "Zeynep and Elif"
+            },
+            {
+              "tr": "Ayşe, Zeynep ve Elif",
+              "en": "Ayşe, Zeynep and Elif"
+            },
+            {
+              "tr": "Yalnız Zeynep",
+              "en": "Only Zeynep"
+            },
+            {
+              "tr": "Mehmet ve Can",
+              "en": "Mehmet and Can"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "53000'den büyük maaşlar: 70000 ve 60000.",
+            "en": "Salaries above 53000: 70000 and 60000."
+          }
+        },
+        {
+          "id": "subquery-03",
+          "prompt": {
+            "tr": "Bu sorgunun sonucu kimdir?",
+            "en": "Who does this query return?"
+          },
+          "code": "-- employees: name, city, salary\n-- Ayşe Ankara 50000 · Mehmet İzmir 40000\n-- Zeynep Ankara 70000 · Can Bursa 45000\n-- Elif İzmir 60000\nSELECT name FROM employees\nWHERE salary = (SELECT MAX(salary) FROM employees);",
+          "options": [
+            "Zeynep",
+            "Elif",
+            "Ayşe",
+            {
+              "tr": "Hiç kimse",
+              "en": "Nobody"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "İç sorgu en yüksek maaşı (70000) bulur.",
+            "en": "The inner query finds the highest salary (70000)."
+          }
+        },
+        {
+          "id": "subquery-04",
+          "prompt": {
+            "tr": "Bu sorgu hangi adları döndürür?",
+            "en": "Which names does this query return?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT name FROM employees WHERE department_id IN\n  (SELECT id FROM departments WHERE name = 'Satış');",
+          "options": [
+            {
+              "tr": "Mehmet ve Elif",
+              "en": "Mehmet and Elif"
+            },
+            {
+              "tr": "Ayşe ve Zeynep",
+              "en": "Ayşe and Zeynep"
+            },
+            {
+              "tr": "Yalnız Mehmet",
+              "en": "Only Mehmet"
+            },
+            {
+              "tr": "Herkesi",
+              "en": "Everyone"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "İç sorgu Satış'ın id değerini (2) verir.",
+            "en": "The inner query returns the id of Satış (2)."
+          }
+        },
+        {
+          "id": "subquery-05",
+          "prompt": {
+            "tr": "= ile karşılaştırılan alt sorgu birden çok satır döndürürse? (PostgreSQL, MySQL)",
+            "en": "A subquery compared with = returns several rows. What happens? (PostgreSQL, MySQL)"
+          },
+          "options": [
+            {
+              "tr": "Hata alınır",
+              "en": "You get an error"
+            },
+            {
+              "tr": "İlk satır sessizce kullanılır",
+              "en": "The first row is silently used"
+            },
+            {
+              "tr": "Hepsiyle eşleşir",
+              "en": "It matches all of them"
+            },
+            {
+              "tr": "Boş sonuç döner",
+              "en": "The result is empty"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "= tek değer bekler; birden çok değer için IN yazılır.",
+            "en": "= expects one value; use IN for several."
+          }
+        },
+        {
+          "id": "subquery-06",
+          "prompt": {
+            "tr": "EXISTS (…) ne zaman doğrudur?",
+            "en": "When is EXISTS (…) true?"
+          },
+          "options": [
+            {
+              "tr": "Alt sorgu en az bir satır döndürdüğünde",
+              "en": "When the subquery returns at least one row"
+            },
+            {
+              "tr": "Alt sorgu tam bir satır döndürdüğünde",
+              "en": "When it returns exactly one row"
+            },
+            {
+              "tr": "Alt sorgu boş döndüğünde",
+              "en": "When it returns nothing"
+            },
+            {
+              "tr": "Tablo var olduğunda",
+              "en": "When the table exists"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "EXISTS yalnız satır olup olmadığına bakar.",
+            "en": "EXISTS only checks whether there is a row."
+          }
+        },
+        {
+          "id": "subquery-07",
+          "prompt": {
+            "tr": "Bu sorgu hangi bölümü döndürür?",
+            "en": "Which department does this query return?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT name FROM departments d\nWHERE NOT EXISTS (SELECT 1 FROM employees e\n  WHERE e.department_id = d.id);",
+          "options": [
+            "İK",
+            "Satış",
+            "Yazılım",
+            {
+              "tr": "Hiçbirini",
+              "en": "None"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Çalışanı olmayan tek bölüm İK'dır.",
+            "en": "İK is the only department without employees."
+          }
+        },
+        {
+          "id": "subquery-08",
+          "prompt": {
+            "tr": "Alt sorgunun listesinde NULL var. Sonuç ne olur?",
+            "en": "The subquery's list contains NULL. What is returned?"
+          },
+          "code": "-- employees: name, department_id\n-- Ayşe 1 · Mehmet 2 · Zeynep 1\n-- Can NULL · Elif 2\n-- departments: id, name\n-- 1 Yazılım · 2 Satış · 3 İK\nSELECT name FROM departments\nWHERE id NOT IN (SELECT department_id FROM employees);",
+          "options": [
+            "İK",
+            {
+              "tr": "Hiç satır dönmez",
+              "en": "No rows at all"
+            },
+            {
+              "tr": "Üç bölüm de döner",
+              "en": "All three departments"
+            },
+            {
+              "tr": "Hata alınır",
+              "en": "An error"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "NULL ile karşılaştırma \"bilinmiyor\" olduğu için NOT IN hiçbir satırı geçirmez.",
+            "en": "Comparing with NULL is \"unknown\", so NOT IN lets no row through."
+          }
+        },
+        {
+          "id": "subquery-09",
+          "prompt": {
+            "tr": "Dış sorguya bağlı olmayan bir alt sorgu için hangisi doğru?",
+            "en": "What is true for a subquery that doesn't depend on the outer query?"
+          },
+          "options": [
+            {
+              "tr": "Tek başına da çalıştırılabilir",
+              "en": "It can also be run on its own"
+            },
+            {
+              "tr": "Yalnız SELECT * ile yazılır",
+              "en": "It must use SELECT *"
+            },
+            {
+              "tr": "Her zaman tabloyu değiştirir",
+              "en": "It always changes the table"
+            },
+            {
+              "tr": "Parantezsiz yazılır",
+              "en": "It is written without parentheses"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Bağımsız alt sorgu kendi başına anlamlı bir sorgudur.",
+            "en": "An independent subquery is a complete query by itself."
+          }
+        }
+      ]
+    }
+  ]
+}

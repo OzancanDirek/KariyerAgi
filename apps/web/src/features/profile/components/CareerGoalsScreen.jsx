@@ -15,7 +15,7 @@ const models = [
 const levels = [
   { value: 'stajyer', label: 'Stajyer', description: 'İlk iş deneyimi' },
   { value: 'baslangic', label: 'Junior', description: 'Kariyerinin ilk yılları' },
-  { value: 'orta', label: 'Senior', description: 'Deneyimli uzman' },
+  { value: 'orta', label: 'Orta (Mid-level)', description: 'Deneyimli uzman' },
   { value: 'kidemli', label: 'Kıdemli', description: 'Kıdemli uzman' },
   { value: 'lider', label: 'Lider', description: 'Ekip / teknik lider' },
 ];

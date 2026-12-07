@@ -10,7 +10,8 @@ public static class RoadmapPrompt
             - Her eksik beceriye en az bir somut, ölçülebilir görev ver. Gerekirse bir beceriye artan zorlukta birden fazla görev ver.
             - Görevler haftalara önkoşul sırasıyla yayılsın. Haftada en fazla iki görev olsun ve toplam iş yükü weeklyHours değerini aşmasın.
             - Her görev açıklamasında ne yapılacağını ve teslim edilecek çıktıyı açıkça yaz. Mesleğe uygun gerçekçi örnekler kullan; yazılım dışı meslekler için kodlama görevi verme.
+            - Her görev için steps (3-5 kısa adım), why (neden önemli), expectedOutput (teslim edilecek somut çıktı) alanlarını üret. Kaynağın gerçek ve doğrulanabilir bağlantısından emin değilsen resources alanını boş liste bırak; URL uydurma. quizSkillId alanını yalnızca bir test bankası olduğundan emin olduğun eksik beceri için kullan, diğerlerinde atla.
             - Başlık 10-100, açıklama 30-400 karakter olsun. Sertifika, işe alınma, ATS veya beceri kazanma garantisi verme.
-            - Yalnızca Türkçe yaz; kişisel veri ekleme. Veriler:
+            - İstenen dilde yaz; kişisel veri ekleme. Veriler:
             """;
 }

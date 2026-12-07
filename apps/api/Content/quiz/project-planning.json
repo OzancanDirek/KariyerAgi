@@ -1,0 +1,623 @@
+{
+  "id": "project-planning",
+  "version": 1,
+  "skillName": "Proje planlama",
+  "title": {
+    "tr": "Proje planlama (senaryolar)",
+    "en": "Project planning (scenarios)"
+  },
+  "sections": [
+    {
+      "id": "scope",
+      "title": {
+        "tr": "Kapsam ve plan",
+        "en": "Scope and plan"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "İyi bir plan önce kapsamı (neyi yapıyoruz, neyi yapmıyoruz) netleştirir. Kapsamı küçük işlere bölmek (iş kırılım yapısı) süre ve kaynak tahminini kolaylaştırır.",
+            "en": "A good plan first clarifies scope (what we do and do not do). Breaking scope into small tasks (a work breakdown structure) makes time and resource estimates easier."
+          }
+        },
+        {
+          "text": {
+            "tr": "Başarı ölçütü, işin bittiğinin nasıl anlaşılacağını söyler. Ölçütü olmayan görev ya hiç bitmez ya da herkes farklı yerde bitmiş sayar.",
+            "en": "A success criterion says how you will know the work is done. A task without one never ends, or everyone calls it done at a different point."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "pm-s1",
+          "prompt": {
+            "tr": "Müşteri projenin ortasında \"bir de mobil uygulama olsun\" diyor; bu, ilk anlaşmada yok. En uygun ilk adım nedir?",
+            "en": "Mid-project the client says \"let's add a mobile app too\"; it was not in the original agreement. What is the best first step?"
+          },
+          "options": [
+            {
+              "tr": "Hemen kabul et; müşteri memnun kalsın, ekip yetişir",
+              "en": "Accept right away so the client is happy; the team will catch up"
+            },
+            {
+              "tr": "İsteği not al, süre ve maliyet etkisini hesapla, kapsam değişikliği olarak onaya sun",
+              "en": "Note the request, estimate its time and cost impact, and submit it as a scope change for approval"
+            },
+            {
+              "tr": "Sessizce reddet ve konuyu bir daha açma",
+              "en": "Quietly refuse and never bring it up again"
+            },
+            {
+              "tr": "Mevcut işin bir kısmını sessizce kısarak yeni işe zaman aç",
+              "en": "Quietly cut part of the existing work to make room for the new one"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Kapsam değişikliği etkisiyle birlikte görünür ve onaylanmalıdır. Sessizce kabul etmek bütçeyi/zamanı bozar; reddetmek ilişkiyi zedeler; gizlice kısmak kaliteyi düşürür.",
+            "en": "A scope change should be visible, with its impact, and approved. Accepting silently breaks budget and time; refusing hurts the relationship; secretly cutting hurts quality."
+          }
+        },
+        {
+          "id": "pm-s2",
+          "prompt": {
+            "tr": "Ekibin \"web sitesini yenilemek\" gibi büyük bir görevi var ve kimse ne kadar süreceğini kestiremiyor. Ne yapılmalı?",
+            "en": "Your team has a large task like \"renew the website\" and nobody can estimate how long it takes. What should you do?"
+          },
+          "options": [
+            {
+              "tr": "En iyimser tahmini al ve ona göre söz ver",
+              "en": "Take the most optimistic guess and promise accordingly"
+            },
+            {
+              "tr": "Tahmin yapmadan başla; bitince ne kadar sürdüğünü yazarız",
+              "en": "Start without an estimate; we will record how long it took afterwards"
+            },
+            {
+              "tr": "Görevi en kıdemsiz kişiye ver; ne kadar sürerse sürsün",
+              "en": "Give it to the most junior person, however long it takes"
+            },
+            {
+              "tr": "Görevi daha küçük, tahmin edilebilir parçalara böl (iş kırılım yapısı)",
+              "en": "Break it into smaller, estimable pieces (a work breakdown structure)"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Küçük parçaların süresi tahmin edilebilir; toplamı gerçekçi bir plan verir. İyimser söz vermek ve tahminsiz başlamak plan kaymasının yaygın nedenleridir.",
+            "en": "Small pieces can be estimated; their sum gives a realistic plan. Optimistic promises and starting without estimates are common causes of slipping plans."
+          }
+        },
+        {
+          "id": "pm-s3",
+          "prompt": {
+            "tr": "Bir görev için \"tasarımı bitir\" yazıyor ama ne zaman bitmiş sayılacağı belli değil. Ne eklemelisin?",
+            "en": "A task says \"finish the design\" but it is unclear when it counts as done. What should you add?"
+          },
+          "options": [
+            {
+              "tr": "Net bir bitti ölçütü (ör. \"üç ekran müşteri tarafından onaylandı\")",
+              "en": "A clear done criterion (e.g. \"three screens approved by the client\")"
+            },
+            {
+              "tr": "Daha uzun bir süre",
+              "en": "A longer duration"
+            },
+            {
+              "tr": "Görevi başka bir kişiye de ata",
+              "en": "Assign the task to a second person as well"
+            },
+            {
+              "tr": "Görev adını daha kısa yaz",
+              "en": "Write a shorter task name"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Ölçülebilir bitti ölçütü herkesin aynı noktayı hedeflemesini sağlar. Süre veya kişi eklemek belirsizliği çözmez.",
+            "en": "A measurable done criterion gets everyone aiming at the same point. Adding time or people does not remove the ambiguity."
+          }
+        },
+        {
+          "id": "pm-s4",
+          "prompt": {
+            "tr": "Planında bir görev diğerinin bitmesine bağlı (temel atılmadan duvar örülemez). Bu neden önemlidir?",
+            "en": "In your plan, one task depends on another finishing (you cannot build walls before the foundation). Why does this matter?"
+          },
+          "options": [
+            {
+              "tr": "Bağımlı görevler plandan çıkarılabilir",
+              "en": "Dependent tasks can be removed from the plan"
+            },
+            {
+              "tr": "Bağımlılık yalnızca bütçeyi etkiler, zamanı etkilemez",
+              "en": "Dependencies only affect the budget, not the time"
+            },
+            {
+              "tr": "Bağımlılık kritik yolu belirler; bağımlı iş gecikirse bütün bitiş tarihi kayar",
+              "en": "Dependencies set the critical path; if the dependent task slips, the whole end date slips"
+            },
+            {
+              "tr": "Bağımlı görevlere her zaman daha fazla kişi atanmalıdır",
+              "en": "Dependent tasks should always get more people"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Kritik yoldaki bir gecikme bitiş tarihini doğrudan öteler. Bu yüzden bağımlılıklar planda görünür olmalı ve yakından izlenmelidir.",
+            "en": "A delay on the critical path moves the end date directly. That is why dependencies must be visible in the plan and watched closely."
+          }
+        },
+        {
+          "id": "pm-s5",
+          "prompt": {
+            "tr": "Plana \"yapılmayacaklar\" listesi eklemek neden yararlıdır?",
+            "en": "Why is it useful to add an \"out of scope\" list to the plan?"
+          },
+          "options": [
+            {
+              "tr": "Ekibi işten kaçmaya teşvik eder",
+              "en": "It encourages the team to avoid work"
+            },
+            {
+              "tr": "Beklentileri baştan netleştirir ve sonradan çıkacak \"bu da dahildi sanmıştık\" tartışmalarını azaltır",
+              "en": "It sets expectations early and reduces later \"we thought this was included\" arguments"
+            },
+            {
+              "tr": "Müşteriden gizli tutulması gereken bir listedir",
+              "en": "It is a list to keep hidden from the client"
+            },
+            {
+              "tr": "Plan sunumunu uzatmak için eklenir",
+              "en": "It is added only to make the plan longer"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Kapsam dışı maddeler yazılı olunca anlaşmazlık azalır. Gizlemek tam tersine sürpriz ve güven kaybı üretir.",
+            "en": "When out-of-scope items are written down, disputes drop. Hiding them creates surprises and loss of trust."
+          }
+        },
+        {
+          "id": "pm-s6",
+          "prompt": {
+            "tr": "Proje kickoff toplantısında en az hangisi netleştirilmelidir?",
+            "en": "What should a project kickoff meeting clarify at the very least?"
+          },
+          "options": [
+            {
+              "tr": "Yalnızca ekip üyelerinin sevdiği araçlar",
+              "en": "Only the tools team members like"
+            },
+            {
+              "tr": "Sadece bütçenin kime ait olduğu",
+              "en": "Only who owns the budget"
+            },
+            {
+              "tr": "Bir sonraki proje fikirleri",
+              "en": "Ideas for the next project"
+            },
+            {
+              "tr": "Hedef, kapsam, roller, ana tarihler ve iletişim düzeni",
+              "en": "Goal, scope, roles, key dates and the communication routine"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Kickoff'un amacı ortak anlayıştır: neyi, kim, ne zamana kadar, nasıl iletişim kurarak yapacak.",
+            "en": "The point of a kickoff is shared understanding: what gets done, by whom, by when, and how people communicate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": {
+        "tr": "Paydaşlar ve iletişim",
+        "en": "Stakeholders and communication"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Paydaş, projeden etkilenen ya da projeyi etkileyen herkestir (müşteri, yönetici, kullanıcı, ekip). Her paydaşın beklentisi ve etkisi farklıdır; iletişim sıklığı buna göre seçilir.",
+            "en": "A stakeholder is anyone affected by or able to affect the project (client, manager, users, team). Each has different expectations and influence, so how often you communicate should differ."
+          }
+        },
+        {
+          "text": {
+            "tr": "Durum raporu kısa, düzenli ve karar gerektiren konuları öne çıkarmalıdır. Kötü haber erken verildiğinde çözüm için zaman kalır.",
+            "en": "A status report should be short, regular and highlight decisions needed. Bad news shared early leaves time to solve it."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "pm-p1",
+          "prompt": {
+            "tr": "Üst yönetici projeyle yakından ilgilenmiyor ama bütçeyi o onaylıyor. Onunla iletişimin nasıl olmalı?",
+            "en": "A senior executive is not closely involved but approves the budget. How should you communicate with them?"
+          },
+          "options": [
+            {
+              "tr": "Kısa, düzenli özet ve yalnızca karar gerektiren konularda net talep",
+              "en": "A short, regular summary and clear requests only for decisions"
+            },
+            {
+              "tr": "Her günlük detayı uzun e-postalarla göndermek",
+              "en": "Sending every daily detail in long emails"
+            },
+            {
+              "tr": "Hiç bilgi vermemek, bitince haber vermek",
+              "en": "Sharing nothing and reporting only at the end"
+            },
+            {
+              "tr": "Yalnızca sorun çıkınca iletişime geçmek",
+              "en": "Contacting them only when problems occur"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Etkisi yüksek, ilgisi düşük paydaş kısa ve düzenli bilgi ister. Aşırı detay boğar, hiç bilgi vermemek ise sürpriz yaratır.",
+            "en": "A high-influence, low-interest stakeholder wants short, regular information. Too much detail overwhelms; none creates surprises."
+          }
+        },
+        {
+          "id": "pm-p2",
+          "prompt": {
+            "tr": "Ekipten bir kişi görevinin iki gün gecikeceğini sana bugün söyledi. İlk tepkin ne olmalı?",
+            "en": "A team member tells you today that their task will be two days late. What should your first reaction be?"
+          },
+          "options": [
+            {
+              "tr": "Kişiyi herkesin önünde uyarıp bir daha geç kalmamasını istemek",
+              "en": "Reprimand the person in front of everyone and demand it never happens again"
+            },
+            {
+              "tr": "Gecikmeyi şimdilik gizleyip haftalık raporda küçük bir not olarak yazmak",
+              "en": "Hide the delay for now and mention it as a small note in the weekly report"
+            },
+            {
+              "tr": "Nedeni dinle, planın geri kalanına etkisini değerlendir, gerekiyorsa paydaşları bilgilendir",
+              "en": "Listen to the cause, assess the effect on the rest of the plan, and inform stakeholders if needed"
+            },
+            {
+              "tr": "Görevi kimseye haber vermeden sessizce başka birine devretmek",
+              "en": "Quietly hand the task to someone else without telling anyone"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Erken haber değerlidir; amacı suçlamak değil etkiyi yönetmektir. Gizlemek ve alenen uyarmak kimsenin bir daha erken haber vermemesine yol açar.",
+            "en": "Early news is valuable; the aim is managing impact, not blaming. Hiding it or reprimanding publicly makes people stop reporting early."
+          }
+        },
+        {
+          "id": "pm-p3",
+          "prompt": {
+            "tr": "İki paydaş birbiriyle çelişen şeyler istiyor. Ne yapmalısın?",
+            "en": "Two stakeholders ask for conflicting things. What should you do?"
+          },
+          "options": [
+            {
+              "tr": "Hangisi daha yüksek sesle konuşuyorsa onu dinlemek",
+              "en": "Follow whoever speaks the loudest"
+            },
+            {
+              "tr": "İkisini bir araya getirip öncelikleri ve proje hedefiyle uyumu birlikte netleştirmek",
+              "en": "Bring them together and clarify priorities and fit with the project goal"
+            },
+            {
+              "tr": "İkisine de \"evet\" deyip çözümü ekibe bırakmak",
+              "en": "Say \"yes\" to both and leave the solution to the team"
+            },
+            {
+              "tr": "Çatışmayı görmezden gelip beklemek",
+              "en": "Ignore the conflict and wait"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Çelişkiyi şeffaf biçimde, proje hedefi çerçevesinde çözmek gerekir. İki tarafa da evet demek ekibi imkânsız bir işe sokar.",
+            "en": "Conflicts should be resolved openly against the project goal. Saying yes to both puts the team in an impossible position."
+          }
+        },
+        {
+          "id": "pm-p4",
+          "prompt": {
+            "tr": "Haftalık durum raporunda en çok hangisi öne çıkarılmalıdır?",
+            "en": "What should a weekly status report highlight most?"
+          },
+          "options": [
+            {
+              "tr": "Herkesin yaptığı her işin dakikası",
+              "en": "The minutes spent on every task by everyone"
+            },
+            {
+              "tr": "Yalnızca iyi haberler",
+              "en": "Good news only"
+            },
+            {
+              "tr": "Teknik terimlerle dolu uzun bir anlatım",
+              "en": "A long narrative full of technical terms"
+            },
+            {
+              "tr": "Ne bitti, ne risk altında, kimden hangi karar bekleniyor",
+              "en": "What is done, what is at risk, and which decisions are needed from whom"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Rapor okuyanın karar vermesine yardım etmelidir. Yalnız iyi haber sunmak sorunları görünmez kılar.",
+            "en": "A report should help the reader decide. Showing only good news hides problems."
+          }
+        },
+        {
+          "id": "pm-p5",
+          "prompt": {
+            "tr": "Yeni bir ekip üyesi katıldı ama kimin neyden sorumlu olduğunu bilmiyor. En iyi çözüm nedir?",
+            "en": "A new team member joined but does not know who is responsible for what. What is the best solution?"
+          },
+          "options": [
+            {
+              "tr": "Sorumlulukları gösteren basit bir rol tablosu paylaşıp ona kısa bir tanışma yapmak",
+              "en": "Share a simple role table and give them a short introduction"
+            },
+            {
+              "tr": "\"Zamanla öğrenir\" deyip kendi başına çözmesini beklemek",
+              "en": "Say \"they will learn in time\" and wait for them to figure it out alone"
+            },
+            {
+              "tr": "Rol ayırmadan herkesin her işi yapmasını istemek",
+              "en": "Ask everyone to do every task without separating roles"
+            },
+            {
+              "tr": "Sorumlulukları sözlü bırakıp hiçbir yerde yazmamak",
+              "en": "Leave responsibilities verbal and never write them down anywhere"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Yazılı ve görünür roller karışıklığı azaltır. Belirsiz sorumluluk, işin sahipsiz kalmasının ilk nedenidir.",
+            "en": "Written, visible roles reduce confusion. Unclear ownership is the first reason work is left without an owner."
+          }
+        },
+        {
+          "id": "pm-p6",
+          "prompt": {
+            "tr": "Toplantılar uzuyor ve karar çıkmıyor. Hangisi en etkili düzeltmedir?",
+            "en": "Meetings run long and produce no decisions. Which is the most effective fix?"
+          },
+          "options": [
+            {
+              "tr": "Toplantıyı iki katı uzatmak",
+              "en": "Making the meeting twice as long"
+            },
+            {
+              "tr": "Herkesi her toplantıya çağırmak",
+              "en": "Inviting everyone to every meeting"
+            },
+            {
+              "tr": "Önceden gündem, süre sınırı ve sonunda kimin ne yapacağını yazan kısa bir özet",
+              "en": "An agenda in advance, a time limit, and a short wrap-up listing who does what"
+            },
+            {
+              "tr": "Toplantıları tamamen kaldırıp hiçbir şey konuşmamak",
+              "en": "Dropping all meetings and discussing nothing"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Gündem, süre ve eylem listesi toplantıyı karara bağlar. Uzatmak ve kalabalığı artırmak verimi düşürür.",
+            "en": "An agenda, time limit and action list turn a meeting into decisions. Lengthening and adding people lowers efficiency."
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": {
+        "tr": "Risk, süre ve bütçe",
+        "en": "Risk, time and budget"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Risk, henüz olmamış ama olursa projeyi etkileyecek durumdur. Riskler olasılık ve etkiye göre sıralanır; önemlilerin bir önleme ya da yedek planı olur.",
+            "en": "A risk is something that has not happened yet but would affect the project if it did. Risks are ranked by likelihood and impact; important ones get a prevention or a backup plan."
+          }
+        },
+        {
+          "text": {
+            "tr": "Plan ve bütçe bir kez yazılıp bırakılmaz: gerçekleşenle karşılaştırılır, sapma erken görülür ve gerekçeyle güncellenir.",
+            "en": "Plan and budget are not written once and forgotten: they are compared with actuals, deviations are caught early and updated with reasons."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "pm-r1",
+          "prompt": {
+            "tr": "Projenin kritik bir parçası tek bir kişiye bağlı ve o kişi hastalanabilir. Bu bir riskse ne yapmalısın?",
+            "en": "A critical part of the project depends on a single person who might fall ill. As a risk, what should you do?"
+          },
+          "options": [
+            {
+              "tr": "Riski yok saymak; belki hiç olmaz",
+              "en": "Ignore it; maybe it never happens"
+            },
+            {
+              "tr": "Bilgiyi paylaştırıp yedek bir kişi belirlemek",
+              "en": "Spread the knowledge and name a backup person"
+            },
+            {
+              "tr": "O kişiye hiç izin vermemek",
+              "en": "Never allow that person any time off"
+            },
+            {
+              "tr": "Riski listeye yazıp hiçbir şey yapmamak",
+              "en": "Write the risk down and do nothing"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Önleme/yedek plan riski azaltır. Yok saymak ya da yalnız listelemek riski yönetmek değildir.",
+            "en": "A prevention or backup plan reduces the risk. Ignoring or just listing it is not managing it."
+          }
+        },
+        {
+          "id": "pm-r2",
+          "prompt": {
+            "tr": "Riskleri öncelendirirken hangi iki özelliğe bakılır?",
+            "en": "Which two properties do you use to prioritise risks?"
+          },
+          "options": [
+            {
+              "tr": "Adlarının uzunluğu ve harf sayısı",
+              "en": "Name length and letter count"
+            },
+            {
+              "tr": "Riski ilk kimin bulduğu ve yaşı",
+              "en": "Who found it first and their age"
+            },
+            {
+              "tr": "Hangi gün eklendiği ve rengi",
+              "en": "The day it was added and its colour"
+            },
+            {
+              "tr": "Gerçekleşme olasılığı ve etkisi",
+              "en": "Likelihood and impact"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Olasılığı ve etkisi yüksek riskler önce ele alınır; ikisi düşükse yalnızca izlenebilir.",
+            "en": "Risks with high likelihood and impact are handled first; if both are low they can just be watched."
+          }
+        },
+        {
+          "id": "pm-r3",
+          "prompt": {
+            "tr": "Proje yarısında bütçenin %70'i harcandı ama iş yalnızca %40 tamam. İlk adımın ne olmalı?",
+            "en": "Halfway through, 70% of the budget is spent but only 40% of the work is done. What should your first step be?"
+          },
+          "options": [
+            {
+              "tr": "Sapmanın nedenini bulup güncel bir tahminle yöneticiyi ve paydaşları erken bilgilendirmek",
+              "en": "Find the cause of the deviation and inform the manager and stakeholders early with an updated forecast"
+            },
+            {
+              "tr": "Harcamaları kayıtlardan silmek",
+              "en": "Delete the expenses from the records"
+            },
+            {
+              "tr": "Bitişe kadar kimseye söylememek",
+              "en": "Tell nobody until the end"
+            },
+            {
+              "tr": "Ekibi daha uzun mesaiye zorlayarak sorunun kendiliğinden geçmesini beklemek",
+              "en": "Force longer hours and hope the problem fixes itself"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Sapma erken görülür ve gerekçeyle paylaşılırsa seçenekler (kapsam, süre, bütçe) hâlâ konuşulabilir. Gizlemek seçenekleri yok eder.",
+            "en": "If a deviation is caught early and shared with reasons, options (scope, time, budget) can still be discussed. Hiding removes the options."
+          }
+        },
+        {
+          "id": "pm-r4",
+          "prompt": {
+            "tr": "Tedarikçi teslimatı bir hafta geciktirdi ve bu görev kritik yolda. En mantıklı hamle hangisi?",
+            "en": "A supplier delayed delivery by a week and the task is on the critical path. What is the most sensible move?"
+          },
+          "options": [
+            {
+              "tr": "Gecikmeyi görmezden gelip müşteriye eski tarihi söylemeye devam etmek",
+              "en": "Ignore the delay and keep promising the client the old date"
+            },
+            {
+              "tr": "Etkiyi hesaplamadan tedarikçiyi hemen sözleşmeden çıkarmak",
+              "en": "Immediately drop the supplier from the contract without calculating the impact"
+            },
+            {
+              "tr": "Etkiyi hesaplayıp paralel çalışılabilecek işleri öne çekmek ya da hızlandırma seçeneklerini paydaşla konuşmak",
+              "en": "Calculate the impact and pull forward work that can run in parallel, or discuss speed-up options with stakeholders"
+            },
+            {
+              "tr": "Hiçbir işi değiştirmeden bütün ekibi bir hafta beklemeye almak",
+              "en": "Put the whole team on hold for a week without changing any work"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Kritik yoldaki gecikme tarihe yansır; etkiyi bilip seçenekleri (paralel iş, hızlandırma) açık konuşmak gerekir.",
+            "en": "A delay on the critical path hits the date; know the impact and discuss options (parallel work, speed-up) openly."
+          }
+        },
+        {
+          "id": "pm-r5",
+          "prompt": {
+            "tr": "Proje bittiğinde \"alınan dersler\" toplantısı yapmanın amacı nedir?",
+            "en": "What is the purpose of a \"lessons learned\" session when a project ends?"
+          },
+          "options": [
+            {
+              "tr": "Hataları yapan kişiyi bulup sorumlu tutmak",
+              "en": "Find the person who made mistakes and hold them responsible"
+            },
+            {
+              "tr": "Neyin iyi gittiğini ve neyin geliştirilebileceğini yazıp sonraki projelere taşımak",
+              "en": "Record what went well and what to improve, and carry it into future projects"
+            },
+            {
+              "tr": "Kapanan projenin bütçesini yeniden artırmak için gerekçe bulmak",
+              "en": "Find reasons to increase the closed project's budget again"
+            },
+            {
+              "tr": "Hiçbir şey kaydetmeden yalnızca kutlama yapıp dağılmak",
+              "en": "Only celebrate and disperse without recording anything"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Amaç suçlamak değil öğrenmektir. Yazılı dersler bir sonraki planı daha gerçekçi yapar.",
+            "en": "The aim is learning, not blaming. Written lessons make the next plan more realistic."
+          }
+        },
+        {
+          "id": "pm-r6",
+          "prompt": {
+            "tr": "Tahminlerin sürekli düşük çıktığını fark ettin (işler hep planlanandan uzun sürüyor). En doğru düzeltme nedir?",
+            "en": "You notice your estimates are always too low (tasks keep taking longer than planned). What is the best correction?"
+          },
+          "options": [
+            {
+              "tr": "Aynı tahminleri yapmaya devam edip ekipten daha hızlı çalışmasını istemek",
+              "en": "Keep estimating the same way and ask the team to work faster"
+            },
+            {
+              "tr": "Tahmin yapmayı bırakmak",
+              "en": "Stop estimating"
+            },
+            {
+              "tr": "Tahminleri her zaman yarıya bölmek",
+              "en": "Always halve the estimates"
+            },
+            {
+              "tr": "Geçmiş işlerin gerçek sürelerini kaydedip yeni tahminleri onlarla kalibre etmek",
+              "en": "Record actual durations of past tasks and calibrate new estimates with them"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Gerçekleşen veri tahmin kalitesini artırır. Aynı yöntemi sürdürüp hız beklemek sorunu çözmez.",
+            "en": "Actual data improves estimate quality. Keeping the same method and expecting speed does not fix it."
+          }
+        }
+      ]
+    }
+  ]
+}

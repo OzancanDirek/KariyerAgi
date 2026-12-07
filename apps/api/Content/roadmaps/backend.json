@@ -1,0 +1,590 @@
+{
+  "id": "backend",
+  "version": 1,
+  "title": {
+    "tr": "Backend Geliştirici",
+    "en": "Backend Developer"
+  },
+  "intro": {
+    "tr": "Sıfırdan, güvenli ve test edilmiş bir API yayınlamaya: her aşama bir mini projeyle biter, sonda hepsini birleştiren bir final projesi vardır. Dili sen seçersin (ör. Python, C#, Node.js); konular dilden bağımsızdır.",
+    "en": "From zero to a secure, tested API in production: each stage ends with a mini project, and a final project ties them together. You pick the language (e.g. Python, C#, Node.js); the topics are language-independent."
+  },
+  "roles": [
+    "Backend Geliştirici",
+    "Backend Developer"
+  ],
+  "stages": [
+    {
+      "id": "tools",
+      "title": {
+        "tr": "Araçlar ve Git",
+        "en": "Tools and Git"
+      },
+      "goal": {
+        "tr": "Kodunu güvenle saklayıp ekiple paylaşabilmek.",
+        "en": "Store your code safely and share it with a team."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "tools-t1",
+          "text": {
+            "tr": "Terminalde dosya ve klasör işlemleri",
+            "en": "Files and folders in the terminal"
+          }
+        },
+        {
+          "id": "tools-t2",
+          "text": {
+            "tr": "Git: commit, dal (branch) ve birleştirme",
+            "en": "Git: commits, branches and merging"
+          }
+        },
+        {
+          "id": "tools-t3",
+          "text": {
+            "tr": "Pull request ve kod incelemesi akışı",
+            "en": "The pull request and code review flow"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: not defteri deposu",
+          "en": "Mini project: a notes repository"
+        },
+        "steps": [
+          {
+            "id": "tools-p1",
+            "text": {
+              "tr": "README'li bir depo aç ve en az 5 anlamlı commit yap",
+              "en": "Create a repository with a README and make at least 5 meaningful commits"
+            }
+          },
+          {
+            "id": "tools-p2",
+            "text": {
+              "tr": "Bir dalda değişiklik yapıp pull request ile ana dala birleştir",
+              "en": "Make a change on a branch and merge it into main with a pull request"
+            }
+          },
+          {
+            "id": "tools-p3",
+            "text": {
+              "tr": "Bilerek bir birleştirme çakışması oluştur ve çöz",
+              "en": "Create a merge conflict on purpose and resolve it"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Pro Git",
+          "url": "https://git-scm.com/book"
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "title": {
+        "tr": "Bir backend dili ve temel programlama",
+        "en": "A backend language and programming basics"
+      },
+      "goal": {
+        "tr": "Seçtiğin dilde küçük programları kendin yazabilmek.",
+        "en": "Write small programs yourself in your chosen language."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "language-t1",
+          "text": {
+            "tr": "Değişkenler, koşullar, döngüler ve fonksiyonlar",
+            "en": "Variables, conditions, loops and functions"
+          }
+        },
+        {
+          "id": "language-t2",
+          "text": {
+            "tr": "Liste, sözlük (map) ve küme gibi veri yapıları",
+            "en": "Data structures such as lists, maps and sets"
+          }
+        },
+        {
+          "id": "language-t3",
+          "text": {
+            "tr": "Hata yönetimi: istisnalar ve anlamlı hata mesajları",
+            "en": "Error handling: exceptions and meaningful messages"
+          }
+        },
+        {
+          "id": "language-t4",
+          "text": {
+            "tr": "Paket yönetimi ve bağımlılıklar (sanal ortam, NuGet, npm vb.)",
+            "en": "Package management and dependencies (virtual env, NuGet, npm, etc.)"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: komut satırı görev listesi",
+          "en": "Mini project: a command-line task list"
+        },
+        "steps": [
+          {
+            "id": "language-p1",
+            "text": {
+              "tr": "Görev ekle, listele ve tamamla komutlarını yaz",
+              "en": "Write add, list and complete commands"
+            }
+          },
+          {
+            "id": "language-p2",
+            "text": {
+              "tr": "Görevleri bir JSON dosyasında sakla",
+              "en": "Store the tasks in a JSON file"
+            }
+          },
+          {
+            "id": "language-p3",
+            "text": {
+              "tr": "Hatalı girdiyi yakalayıp kullanıcıya açık bir mesaj ver",
+              "en": "Catch invalid input and show a clear message"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "MDN: Sunucu tarafı web programlamaya giriş",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps"
+        }
+      ]
+    },
+    {
+      "id": "http-api",
+      "title": {
+        "tr": "HTTP ve REST API",
+        "en": "HTTP and REST APIs"
+      },
+      "goal": {
+        "tr": "Bir istemcinin konuşabileceği temiz bir API tasarlamak.",
+        "en": "Design a clean API a client can talk to."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "http-api-t1",
+          "text": {
+            "tr": "HTTP yöntemleri, durum kodları ve başlıklar",
+            "en": "HTTP methods, status codes and headers"
+          }
+        },
+        {
+          "id": "http-api-t2",
+          "text": {
+            "tr": "REST kaynak tasarımı: adresler ve isimlendirme",
+            "en": "REST resource design: URLs and naming"
+          }
+        },
+        {
+          "id": "http-api-t3",
+          "text": {
+            "tr": "JSON ile veri alışverişi ve girdi doğrulama",
+            "en": "Exchanging JSON and validating input"
+          }
+        },
+        {
+          "id": "http-api-t4",
+          "text": {
+            "tr": "API belgelendirme: OpenAPI / Swagger",
+            "en": "Documenting an API: OpenAPI / Swagger"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: kitap listesi API'si",
+          "en": "Mini project: a book list API"
+        },
+        "steps": [
+          {
+            "id": "http-api-p1",
+            "text": {
+              "tr": "Kitap için oluştur, oku, güncelle ve sil uçlarını yaz",
+              "en": "Write create, read, update and delete endpoints for books"
+            }
+          },
+          {
+            "id": "http-api-p2",
+            "text": {
+              "tr": "Geçersiz girdide doğru durum kodunu (400, 404) döndür",
+              "en": "Return the right status code (400, 404) for invalid input"
+            }
+          },
+          {
+            "id": "http-api-p3",
+            "text": {
+              "tr": "API'yi OpenAPI belgesiyle belgelendir",
+              "en": "Document the API with an OpenAPI file"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "MDN: HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "title": {
+        "tr": "Veritabanı ve SQL",
+        "en": "Databases and SQL"
+      },
+      "goal": {
+        "tr": "Veriyi doğru modelleyip hızlı sorgulayabilmek.",
+        "en": "Model data correctly and query it fast."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "database-t1",
+          "text": {
+            "tr": "İlişkisel model: tablo, anahtar ve ilişkiler",
+            "en": "The relational model: tables, keys and relationships"
+          }
+        },
+        {
+          "id": "database-t2",
+          "text": {
+            "tr": "SQL: SELECT, JOIN ve GROUP BY",
+            "en": "SQL: SELECT, JOIN and GROUP BY"
+          }
+        },
+        {
+          "id": "database-t3",
+          "text": {
+            "tr": "İndeksler ve sorgu performansına giriş",
+            "en": "Indexes and an intro to query performance"
+          }
+        },
+        {
+          "id": "database-t4",
+          "text": {
+            "tr": "İşlemler (transaction) ve veritabanı göçleri (migration)",
+            "en": "Transactions and database migrations"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: blog veritabanı",
+          "en": "Mini project: a blog database"
+        },
+        "steps": [
+          {
+            "id": "database-p1",
+            "text": {
+              "tr": "Yazar, yazı ve yorum tablolarını ilişkileriyle tasarla",
+              "en": "Design author, post and comment tables with their relationships"
+            }
+          },
+          {
+            "id": "database-p2",
+            "text": {
+              "tr": "En çok yorum alan 5 yazıyı bulan bir sorgu yaz",
+              "en": "Write a query for the 5 posts with the most comments"
+            }
+          },
+          {
+            "id": "database-p3",
+            "text": {
+              "tr": "Şemayı bir migration dosyasıyla oluştur",
+              "en": "Create the schema with a migration file"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "PostgreSQL eğitimi",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ]
+    },
+    {
+      "id": "auth-security",
+      "title": {
+        "tr": "Kimlik doğrulama ve güvenlik",
+        "en": "Authentication and security"
+      },
+      "goal": {
+        "tr": "Kullanıcıyı tanıyan ve veriyi koruyan bir API kurmak.",
+        "en": "Build an API that knows its users and protects data."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "auth-security-t1",
+          "text": {
+            "tr": "Parola saklama: tuzlu özet (hash) kullanımı",
+            "en": "Storing passwords: salted hashing"
+          }
+        },
+        {
+          "id": "auth-security-t2",
+          "text": {
+            "tr": "Oturum ve token (JWT) ile kimlik doğrulama",
+            "en": "Authentication with sessions and tokens (JWT)"
+          }
+        },
+        {
+          "id": "auth-security-t3",
+          "text": {
+            "tr": "Yetkilendirme: roller ve sahiplik kontrolü",
+            "en": "Authorization: roles and ownership checks"
+          }
+        },
+        {
+          "id": "auth-security-t4",
+          "text": {
+            "tr": "OWASP Top 10: SQL enjeksiyonu ve diğer yaygın açıklar",
+            "en": "OWASP Top 10: SQL injection and other common flaws"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: girişli API",
+          "en": "Mini project: an API with sign-in"
+        },
+        "steps": [
+          {
+            "id": "auth-security-p1",
+            "text": {
+              "tr": "Kayıt ve giriş uçlarını yaz; parolayı asla düz metin saklama",
+              "en": "Write sign-up and sign-in endpoints; never store plain-text passwords"
+            }
+          },
+          {
+            "id": "auth-security-p2",
+            "text": {
+              "tr": "Bir ucu yalnızca giriş yapmış kullanıcıya aç",
+              "en": "Restrict an endpoint to signed-in users"
+            }
+          },
+          {
+            "id": "auth-security-p3",
+            "text": {
+              "tr": "Başkasının kaydına erişimi engelle ve bunu bir testle göster",
+              "en": "Block access to someone else's record and prove it with a test"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": {
+        "tr": "Test",
+        "en": "Testing"
+      },
+      "goal": {
+        "tr": "Değişiklik yaparken bir şeyi bozmadığını bilmek.",
+        "en": "Know you did not break anything when you change code."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "testing-t1",
+          "text": {
+            "tr": "Birim testi ve test yazma alışkanlığı",
+            "en": "Unit tests and the habit of writing them"
+          }
+        },
+        {
+          "id": "testing-t2",
+          "text": {
+            "tr": "Entegrasyon testi: API ve veritabanı birlikte",
+            "en": "Integration tests: API and database together"
+          }
+        },
+        {
+          "id": "testing-t3",
+          "text": {
+            "tr": "Test verisi ve izole test veritabanı",
+            "en": "Test data and an isolated test database"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: testli API",
+          "en": "Mini project: a tested API"
+        },
+        "steps": [
+          {
+            "id": "testing-p1",
+            "text": {
+              "tr": "Kitap API'sinin temel akışları için testler yaz",
+              "en": "Write tests for the main flows of the book API"
+            }
+          },
+          {
+            "id": "testing-p2",
+            "text": {
+              "tr": "Hata durumlarını (400, 401, 404) da test et",
+              "en": "Test the error cases (400, 401, 404) too"
+            }
+          },
+          {
+            "id": "testing-p3",
+            "text": {
+              "tr": "Testleri tek komutla çalıştır ve sonucu README'ye yaz",
+              "en": "Run the tests with a single command and note it in the README"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Pratik test piramidi (Martin Fowler)",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "title": {
+        "tr": "Docker ve yayın",
+        "en": "Docker and deployment"
+      },
+      "goal": {
+        "tr": "Uygulamayı kendi bilgisayarın dışında çalıştırmak.",
+        "en": "Run your app somewhere other than your own computer."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "deploy-t1",
+          "text": {
+            "tr": "Docker: imaj ve konteyner",
+            "en": "Docker: images and containers"
+          }
+        },
+        {
+          "id": "deploy-t2",
+          "text": {
+            "tr": "Ortam değişkenleri ve gizli bilgilerin yönetimi",
+            "en": "Environment variables and managing secrets"
+          }
+        },
+        {
+          "id": "deploy-t3",
+          "text": {
+            "tr": "Günlükleme (log) ve sağlık kontrolü ucu",
+            "en": "Logging and a health check endpoint"
+          }
+        },
+        {
+          "id": "deploy-t4",
+          "text": {
+            "tr": "Sürekli tümleştirme (CI): her pushta test",
+            "en": "Continuous integration (CI): tests on every push"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: yayınlanan API",
+          "en": "Mini project: a deployed API"
+        },
+        "steps": [
+          {
+            "id": "deploy-p1",
+            "text": {
+              "tr": "API'yi bir Dockerfile ile konteynere al",
+              "en": "Package the API into a container with a Dockerfile"
+            }
+          },
+          {
+            "id": "deploy-p2",
+            "text": {
+              "tr": "Gizli bilgileri koddan çıkarıp ortam değişkenine taşı",
+              "en": "Move secrets out of the code into environment variables"
+            }
+          },
+          {
+            "id": "deploy-p3",
+            "text": {
+              "tr": "Bir bulut hizmetine yayınla ve sağlık ucunu aç",
+              "en": "Deploy to a cloud service and expose the health endpoint"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Docker: Başlangıç",
+          "url": "https://docs.docker.com/get-started/"
+        }
+      ]
+    }
+  ],
+  "finalProject": {
+    "title": {
+      "tr": "Final projesi: çok kullanıcılı görev yönetimi API'si",
+      "en": "Final project: a multi-user task management API"
+    },
+    "description": {
+      "tr": "Kullanıcıların kayıt olup yalnızca kendi görevlerini yönettiği, belgelenmiş, testli ve yayınlanmış bir API.",
+      "en": "A documented, tested and deployed API where users sign up and manage only their own tasks."
+    },
+    "steps": [
+      {
+        "id": "final-1",
+        "text": {
+          "tr": "Kayıt, giriş ve token ile kimlik doğrulama",
+          "en": "Sign-up, sign-in and token authentication"
+        }
+      },
+      {
+        "id": "final-2",
+        "text": {
+          "tr": "Görevler için CRUD uçları; her kullanıcı yalnızca kendi görevini görür",
+          "en": "CRUD endpoints for tasks; each user sees only their own tasks"
+        }
+      },
+      {
+        "id": "final-3",
+        "text": {
+          "tr": "Migration'larla kurulan şema ve sık sorgulanan alanlarda indeks",
+          "en": "A schema built with migrations and indexes on frequently queried fields"
+        }
+      },
+      {
+        "id": "final-4",
+        "text": {
+          "tr": "Kritik akışlar için otomatik testler ve her pushta çalışan CI",
+          "en": "Automated tests for critical flows and CI that runs on every push"
+        }
+      },
+      {
+        "id": "final-5",
+        "text": {
+          "tr": "Docker ile yayın, OpenAPI belgesi ve kurulum adımlarını anlatan README",
+          "en": "Docker deployment, an OpenAPI document and a README with setup steps"
+        }
+      }
+    ]
+  }
+}

@@ -5,6 +5,10 @@ using CareerPath.Api.Repositories.CareerProfile;
 using CareerPath.Api.Repositories.Roadmap;
 using CareerPath.Api.Security;
 using CareerPath.Api.Mappers;
+using CareerPath.Api.Validation;
+using CareerPath.Api.Infrastructure.Supabase;
+using System.Text.Json;
+using CareerPath.Api.Services.Quiz;
 
 namespace CareerPath.Api.Services.Roadmap;
 
@@ -16,8 +20,10 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
     private readonly IRoadmapService roadmap;
     private readonly GeminiRoadmapPlanner planner;
     private readonly CurrentUserContextProvider currentUser;
+    private readonly SupabaseRestClient client;
+    private readonly QuizBankStore quizStore;
 
-    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser)
+    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore)
     {
         this.tasks = tasks;
         this.customTasks = customTasks;
@@ -25,6 +31,8 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         this.roadmap = roadmap;
         this.planner = planner;
         this.currentUser = currentUser;
+        this.client = client;
+        this.quizStore = quizStore;
     }
 
     public async Task<List<RoadmapTaskResponse>> GetTasksAsync(Guid roleId)
@@ -54,7 +62,7 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         }
 
         var profile = await profiles.GetByIdAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, map.Skills, request.Weeks, request.WeeklyHours, currentUser.CancellationToken);
+        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, map.Skills, request.Weeks, request.WeeklyHours, AiLanguage.Normalize(request.Language), currentUser.CancellationToken);
         ValidatePlan(generated, missing, request.Weeks, request.WeeklyHours);
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
@@ -77,6 +85,26 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
     {
         var identity = await currentUser.ResolveAsync();
         var map = await roadmap.GetRoadmapAsync(roleId);
+        if (completed)
+        {
+            var rows = map.IsCustomRole
+                ? await customTasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken)
+                : await tasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken);
+            var target = rows.FirstOrDefault(item => item.Id == taskId);
+            if (target is null) throw new ApiException(ErrorCodes.Validation);
+            if (target.Week > 1)
+            {
+                var previous = rows.Where(item => item.Week == target.Week - 1).ToList();
+                if (previous.Any(item => !item.Completed)) throw new ApiException(ErrorCodes.RoadmapPreviousWeekIncomplete);
+                if (previous.Count > 0 && previous.Any(item => map.Skills.Any(skill => skill.Id == item.SkillId && HasQuizBank(skill.Name))))
+                {
+                    using var result = await client.SendAsync(HttpMethod.Get,
+                        $"dogrulanmis_quiz_sonuclari?meslek_id=eq.{roleId:D}&hafta=eq.{target.Week - 1}&sinav_turu=eq.weekly&gecti_mi=eq.true&select=id&limit=1",
+                        null, identity.AccessToken, currentUser.CancellationToken);
+                    if (result.RootElement.GetArrayLength() == 0) throw new ApiException(ErrorCodes.RoadmapWeeklyQuizRequired);
+                }
+            }
+        }
         var updated = map.IsCustomRole
             ? await customTasks.SetCompletedAsync(identity.UserId, roleId, taskId, completed, identity.AccessToken, currentUser.CancellationToken)
             : await tasks.SetCompletedAsync(identity.UserId, roleId, taskId, completed, identity.AccessToken, currentUser.CancellationToken);
@@ -84,6 +112,17 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         {
             throw new ApiException(ErrorCodes.Validation);
         }
+    }
+
+    private bool HasQuizBank(string name)
+    {
+        foreach (var id in quizStore.Ids())
+        {
+            if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
+            using var bank = quizStore.ReadDocument(id)!;
+            if (string.Equals(bank.RootElement.GetProperty("skillName").GetString(), name, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
     }
 
     public async Task DeleteTaskAsync(Guid roleId, Guid taskId)
@@ -105,6 +144,10 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         if (plan.Tasks is null || plan.Tasks.Count < missing.Count || plan.Tasks.Count > Math.Min(32, weeks * 2) ||
             plan.Tasks.Any(task => !ids.Contains(task.SkillId) || task.Week < 1 || task.Week > weeks ||
                 (task.Title?.Trim().Length ?? 0) is < 10 or > 100 || (task.Description?.Trim().Length ?? 0) is < 30 or > 400 ||
+                task.Steps is null || task.Steps.Count > 5 || task.Steps.Any(step => string.IsNullOrWhiteSpace(step) || step.Length > 200) ||
+                task.Why?.Length > 400 || task.ExpectedOutput?.Length > 400 || task.Resources is null || task.Resources.Count > 5 ||
+                task.Resources.Any(resource => resource.Title.Length > 100 || resource.Url.Length > 500 || resource.Type.Length > 30) ||
+                task.QuizSkillId is not null && task.QuizSkillId != task.SkillId ||
                 task.EstimatedHours < 1 || task.EstimatedHours > weeklyHours ||
                 task.Type is not ("arastirma" or "pratik" or "proje") || task.Priority is not ("yuksek" or "orta" or "dusuk")) ||
             plan.Tasks.GroupBy(task => task.Week).Any(group => group.Count() > 2 || group.Sum(task => task.EstimatedHours) > weeklyHours) ||
@@ -117,6 +160,7 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         {
             task.Title = task.Title.Trim();
             task.Description = task.Description.Trim();
+            task.Resources = task.Resources.Where(resource => Uri.TryCreate(resource.Url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps).ToList();
         }
     }
 

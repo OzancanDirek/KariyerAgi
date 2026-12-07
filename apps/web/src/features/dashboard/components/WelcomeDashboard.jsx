@@ -6,7 +6,7 @@ export function WelcomeDashboard({ user, onOpenProfile, onOpenGoals }) {
     <div className="text-[#202938]">
       <main className="mx-auto max-w-6xl px-6 py-12 md:py-20">
         <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-[#EBF5F4] px-4 py-2 text-sm font-medium text-[#27796F]"><CheckCircle2 size={17} />{i18n.t("Oturumun açık")}</div>
-        <h1 className="max-w-2xl text-3xl font-bold tracking-tight text-[#243B64] md:text-5xl">{i18n.t("CareerPath’e hoş geldin.")}</h1>
+        <h1 className="max-w-2xl text-3xl font-bold tracking-tight text-[#243B64] md:text-5xl">{i18n.t("Pathora’ya hoş geldin.")}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#667085]">{i18n.t("Profilini ve kariyer hedeflerini buradan yönetebilirsin.")}</p>
         <section className="mt-12 grid gap-6 md:grid-cols-[1.25fr_1fr]">
           <div className="rounded-2xl border border-[#E3E7ED] bg-white p-7 shadow-sm">

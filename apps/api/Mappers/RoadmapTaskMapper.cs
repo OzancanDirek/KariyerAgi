@@ -20,7 +20,8 @@ public static class RoadmapTaskMapper
             Type = row.Type,
             Priority = row.Priority,
             EstimatedHours = row.EstimatedHours,
-            Completed = row.Completed
+            Completed = row.Completed,
+            Detail = row.Detail
         }).ToList();
     }
 }

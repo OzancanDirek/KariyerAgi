@@ -16,6 +16,11 @@ public class ErrorDefinition
 
 public static class ErrorCodes
 {
+    public static readonly ErrorDefinition InterviewInvalid = new("INT-001", "Mülakat isteği geçersiz.", 400);
+    public static readonly ErrorDefinition InterviewFailed = new("INT-002", "Mülakat provası oluşturulamadı. Lütfen tekrar deneyin.", 502);
+    public static readonly ErrorDefinition InterviewProviderLimit = new("INT-003", "Yapay zekâ hizmetinin kotası doldu. Lütfen daha sonra tekrar deneyin.", 429);
+    public static readonly ErrorDefinition InterviewDailyLimit = new("INT-004", "Günlük mülakat prova hakkın doldu. Yarın tekrar dene.", 429);
+    public static readonly ErrorDefinition InterviewBusy = new("INT-005", "Devam eden bir mülakat isteğin var. Bitmesini bekle.", 409);
     public static readonly ErrorDefinition AccountClosed = new("ACC-001", "Bu hesap kapatılmıştır.", 403);
     public static readonly ErrorDefinition AccountClosureConfirmationRequired = new("ACC-002", "Hesabı kapatmak için onay metnini yazın.", 400);
     public static readonly ErrorDefinition AccountOwnsCompany = new("ACC-003", "Şirket sahibi hesabı kapatmadan önce sahipliği devretmelidir.", 409);
@@ -120,6 +125,11 @@ public static class ErrorCodes
     public static readonly ErrorDefinition ProjectOperationFailed = new("PRJ-007", "Proje işlemi tamamlanamadı.", 502);
     public static readonly ErrorDefinition SkillNotFound = new("SKL-001", "Beceri bulunamadı.", 404);
     public static readonly ErrorDefinition SkillNameInvalid = new("SKL-002", "Beceri adı 1 ile 80 karakter arasında olmalıdır.", 400);
+    public static readonly ErrorDefinition SkillQuizRequired = new("SKL-003", "Bu beceriyi eklemek için önce beceri testini geçmelisin.", 409);
+    public static readonly ErrorDefinition RoadmapPreviousWeekIncomplete = new("RDM-004", "Önce önceki haftanın görevlerini tamamlamalısın.", 409);
+    public static readonly ErrorDefinition RoadmapWeeklyQuizRequired = new("RDM-005", "Sonraki haftaya geçmek için önceki haftanın mini testini geçmelisin.", 409);
+    public static readonly ErrorDefinition WritingDailyLimit = new("WRT-001", "Günlük yazı asistanı hakkın doldu. Yarın tekrar dene.", 429);
+    public static readonly ErrorDefinition WritingFailed = new("WRT-002", "Yazı asistanı yanıt veremedi. Daha sonra tekrar dene.", 502);
     public static readonly ErrorDefinition RoadmapPlannerNotConfigured = new("RDM-001", "Yol haritası yapay zekâ servisi yapılandırılmadı.", 503);
     public static readonly ErrorDefinition RoadmapPlannerFailed = new("RDM-002", "Kişisel çalışma planı oluşturulamadı. Lütfen tekrar deneyin.", 502);
     public static readonly ErrorDefinition RoadmapPlanInvalid = new("RDM-003", "Yapay zekâ geçerli bir çalışma planı oluşturamadı. Lütfen tekrar deneyin.", 502);

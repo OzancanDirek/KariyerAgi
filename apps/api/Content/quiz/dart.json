@@ -1,0 +1,1132 @@
+{
+  "id": "dart",
+  "version": 2,
+  "skillName": "Dart",
+  "title": {
+    "tr": "Dart temelleri",
+    "en": "Dart basics"
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "title": {
+        "tr": "Temeller: değişkenler ve türler",
+        "en": "Basics: variables and types"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Dart'ta değişken var ile tanımlanır; tür ilk değerden çıkarılır. Tür bir kez belirlenince değişmez. Metinlerin içine $ ile değer yerleştirilir: ${...} içine ifade de yazılabilir.",
+            "en": "In Dart you declare a variable with var; the type is inferred from the first value and then stays fixed. Use $ inside strings to insert values; ${...} can hold an expression."
+          },
+          "code": "var name = 'Dart';\nvar year = 2026;\nprint('$name $year');\nprint('${year + 1} is next');"
+        },
+        {
+          "text": {
+            "tr": "final değişkene bir kez atanır ve çalışma anında hesaplanabilir. const ise derleme anında bilinen bir sabittir. İkisi de sonradan yeniden atanamaz.",
+            "en": "A final variable is assigned once and can be computed at run time. A const is a compile-time constant. Neither can be reassigned later."
+          },
+          "code": "final now = DateTime.now(); // OK\nconst pi = 3.14; // compile-time"
+        },
+        {
+          "text": {
+            "tr": "/ bölme her zaman double verir; ~/ tam bölmedir (tamsayı sonuç). dynamic ise türü çalışma anında değişebilen değişkendir; çoğu zaman gerekmez.",
+            "en": "The / operator always gives a double; ~/ is integer division. dynamic is a variable whose type can change at run time; you rarely need it."
+          },
+          "code": "print(7 / 2);  // 3.5\nprint(7 ~/ 2); // 3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "basics-01",
+          "prompt": {
+            "tr": "Hangisi, değeri bir kez atanınca değişmeyen ama çalışma anında hesaplanabilen değişken tanımlar?",
+            "en": "Which declares a variable that cannot change once assigned but can be computed at run time?"
+          },
+          "options": [
+            "const",
+            "final",
+            "var",
+            "dynamic"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "final bir kez atanır ve değeri çalışma anında bulunabilir; const ise derleme anında bilinmek zorundadır.",
+            "en": "final is assigned once and its value can be found at run time; const must be known at compile time."
+          }
+        },
+        {
+          "id": "basics-02",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var name = 'Dart';\nprint('Hello, $name!');",
+          "options": [
+            "Hello, $name!",
+            "Hello, name!",
+            "Derleme hatası verir",
+            "Hello, Dart!"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Metin içinde $name değişkenin değeriyle yer değiştirir.",
+            "en": "Inside a string, $name is replaced by the variable's value."
+          }
+        },
+        {
+          "id": "basics-03",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print(7 / 2);",
+          "options": [
+            "3.5",
+            "3",
+            "4",
+            "3.0"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Dart'ta / bölmesi tamsayılarda bile double verir: 7 / 2 = 3.5.",
+            "en": "In Dart the / operator returns a double even for integers: 7 / 2 = 3.5."
+          }
+        },
+        {
+          "id": "basics-04",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print(7 ~/ 2);",
+          "options": [
+            "3.5",
+            "4",
+            "3",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "~/ tam bölmedir: bölümün tamsayı kısmını verir.",
+            "en": "~/ is integer division: it returns the whole-number part of the quotient."
+          }
+        },
+        {
+          "id": "basics-05",
+          "prompt": {
+            "tr": "Bu kod neden derlenmez?",
+            "en": "Why does this code not compile?"
+          },
+          "code": "var count = 10;\ncount = 'ten';",
+          "options": [
+            {
+              "tr": "var ile tanımlanan değişken yeniden atanamaz",
+              "en": "A variable declared with var cannot be reassigned"
+            },
+            {
+              "tr": "count, ilk değerden int olarak çıkarıldı; metin atanamaz",
+              "en": "count was inferred as int from its first value; a string cannot be assigned"
+            },
+            {
+              "tr": "10 sayısı Dart'ta geçerli bir değer değildir",
+              "en": "10 is not a valid value in Dart"
+            },
+            {
+              "tr": "print yalnızca metin alır",
+              "en": "print only accepts strings"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "var tür çıkarımı yapar: count int olur. Sonradan 'ten' atamak tür uyuşmazlığıdır. var ile yeniden atama serbesttir.",
+            "en": "var infers the type: count becomes int. Assigning 'ten' later is a type mismatch. Reassigning a var is allowed."
+          }
+        },
+        {
+          "id": "basics-06",
+          "prompt": {
+            "tr": "Bu kod çalıştırılınca ne olur?",
+            "en": "What happens when this code runs?"
+          },
+          "code": "const list = [1, 2];\nlist.add(3);",
+          "options": [
+            {
+              "tr": "3 eklenir ve liste [1, 2, 3] olur",
+              "en": "3 is added and the list becomes [1, 2, 3]"
+            },
+            {
+              "tr": "Derleme hatası verir",
+              "en": "It fails to compile"
+            },
+            {
+              "tr": "Hiçbir şey olmaz, 3 yok sayılır",
+              "en": "Nothing happens; 3 is ignored"
+            },
+            {
+              "tr": "Çalışma anında hata fırlatır: const liste değiştirilemez",
+              "en": "It throws at run time: a const list cannot be modified"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "const liste sabittir; add çağrısı UnsupportedError fırlatır.",
+            "en": "A const list is immutable; calling add throws an UnsupportedError."
+          }
+        },
+        {
+          "id": "basics-07",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print('${2 + 3} items');",
+          "options": [
+            "5 items",
+            "2 + 3 items",
+            "${5} items",
+            "Derleme hatası verir"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "${...} içindeki ifade hesaplanır: 2 + 3 = 5.",
+            "en": "The expression inside ${...} is evaluated: 2 + 3 = 5."
+          }
+        },
+        {
+          "id": "basics-08",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print('flutter'.substring(0, 4));",
+          "options": [
+            "flutt",
+            "lutt",
+            "flut",
+            "tter"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "substring(0, 4) ilk dört karakteri verir: başlangıç dahil, bitiş hariç.",
+            "en": "substring(0, 4) returns the first four characters: start inclusive, end exclusive."
+          }
+        },
+        {
+          "id": "basics-09",
+          "prompt": {
+            "tr": "Hangisi sonradan farklı türde bir değer atanabilen değişken tanımlar?",
+            "en": "Which declares a variable that can later hold a value of a different type?"
+          },
+          "options": [
+            "var a = 1;",
+            "dynamic a = 1;",
+            "int a = 1;",
+            "final a = 1;"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "dynamic türü çalışma anında değişebilir. var ve int sabit türdür; final yeniden atanamaz.",
+            "en": "dynamic can change type at run time. var and int fix the type; final cannot be reassigned."
+          }
+        }
+      ]
+    },
+    {
+      "id": "null-safety",
+      "title": {
+        "tr": "Null güvenliği",
+        "en": "Null safety"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Dart'ta bir değişken varsayılan olarak null olamaz. null olabilmesi için türün sonuna ? konur: String? name.",
+            "en": "In Dart a variable cannot be null by default. Add ? after the type to allow null: String? name."
+          },
+          "code": "String a = 'x';  // never null\nString? b;       // may be null"
+        },
+        {
+          "text": {
+            "tr": "?? sol taraf null ise sağdaki değeri verir. ?. null ise zinciri durdurup null döner. ! \"bu null değil\" der; yanılırsan çalışma anında hata alırsın.",
+            "en": "?? gives the right side when the left is null. ?. stops the chain and returns null. ! says \"this is not null\"; if you are wrong you get a run-time error."
+          },
+          "code": "String? s;\nprint(s ?? 'none');\nprint(s?.length);"
+        },
+        {
+          "text": {
+            "tr": "Bir kontrolden sonra Dart, değişkenin null olmadığını bilir (tür yükseltme). late ise başlangıç değerini sonraya erteler; atamadan okunursa hata verir.",
+            "en": "After a check, Dart knows the variable is not null (type promotion). late postpones initialisation; reading it before assignment throws."
+          },
+          "code": "void show(String? name) {\n  if (name != null) {\n    print(name.length);\n  }\n}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "null-safety-01",
+          "prompt": {
+            "tr": "String? name; tanımındaki ? ne anlama gelir?",
+            "en": "What does the ? in String? name; mean?"
+          },
+          "options": [
+            {
+              "tr": "name isteğe bağlı bir parametredir",
+              "en": "name is an optional parameter"
+            },
+            {
+              "tr": "name sonradan atanamaz",
+              "en": "name cannot be assigned later"
+            },
+            {
+              "tr": "name bir soru işaretiyle biten metindir",
+              "en": "name is a string ending with a question mark"
+            },
+            {
+              "tr": "name değişkeni null olabilir",
+              "en": "name may hold null"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Türün sonundaki ?, değerin null olabileceğini belirtir.",
+            "en": "The ? after the type says the value may be null."
+          }
+        },
+        {
+          "id": "null-safety-02",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "String? s;\nprint(s ?? 'none');",
+          "options": [
+            "none",
+            "null",
+            "s",
+            "Hata verir"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "s null olduğu için ?? sağdaki 'none' değerini verir.",
+            "en": "s is null, so ?? returns the right-hand value 'none'."
+          }
+        },
+        {
+          "id": "null-safety-03",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "String? s;\nprint(s?.length);",
+          "options": [
+            "0",
+            "Hata verir",
+            "null",
+            "Boş metin"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "s null olduğundan ?. zinciri durdurur ve ifadenin sonucu null olur; hata fırlatmaz.",
+            "en": "Because s is null, ?. stops the chain and the result is null; it does not throw."
+          }
+        },
+        {
+          "id": "null-safety-04",
+          "prompt": {
+            "tr": "Bu kod çalıştırılınca ne olur?",
+            "en": "What happens when this code runs?"
+          },
+          "code": "String? s;\nprint(s!.length);",
+          "options": [
+            {
+              "tr": "0 yazdırır",
+              "en": "It prints 0"
+            },
+            {
+              "tr": "Çalışma anında hata fırlatır: null değere ! uygulandı",
+              "en": "It throws at run time: ! was applied to null"
+            },
+            {
+              "tr": "null yazdırır",
+              "en": "It prints null"
+            },
+            {
+              "tr": "Derleme hatası verir",
+              "en": "It fails to compile"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "! operatörü \"bu null değil\" der. Değer null ise çalışma anında hata fırlatır.",
+            "en": "The ! operator asserts the value is not null. If it is null, it throws at run time."
+          }
+        },
+        {
+          "id": "null-safety-05",
+          "prompt": {
+            "tr": "Bu kod neden derlenmez?",
+            "en": "Why does this code not compile?"
+          },
+          "code": "int count = null;",
+          "options": [
+            {
+              "tr": "count için ilk değer yazılmamalı",
+              "en": "count must not have an initial value"
+            },
+            {
+              "tr": "null yalnızca metinlere atanabilir",
+              "en": "null can only be assigned to strings"
+            },
+            {
+              "tr": "int yerine var yazılmalı, başka çare yok",
+              "en": "It must use var; there is no other way"
+            },
+            {
+              "tr": "int null olamaz; null olabilmesi için int? yazılmalı",
+              "en": "int cannot be null; it must be int? to allow null"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Null güvenliğinde int null olamaz. int? yazarsan atama geçerli olur (var ile de olur ama tek çare değil).",
+            "en": "With null safety, int cannot be null. Writing int? makes the assignment valid (var would too, but it is not the only way)."
+          }
+        },
+        {
+          "id": "null-safety-06",
+          "prompt": {
+            "tr": "Bu kod çalıştırılınca ne olur?",
+            "en": "What happens when this code runs?"
+          },
+          "code": "late int x;\n\nvoid main() {\n  print(x);\n}",
+          "options": [
+            {
+              "tr": "Atama yapılmadan okunduğu için çalışma anında hata fırlatır",
+              "en": "It throws at run time because x is read before being assigned"
+            },
+            {
+              "tr": "0 yazdırır",
+              "en": "It prints 0"
+            },
+            {
+              "tr": "null yazdırır",
+              "en": "It prints null"
+            },
+            {
+              "tr": "Derleme hatası verir",
+              "en": "It fails to compile"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "late değişken ilk kullanıma kadar atanmalıdır; atanmadan okunursa LateInitializationError fırlatılır.",
+            "en": "A late variable must be assigned before first use; reading it first throws a LateInitializationError."
+          }
+        },
+        {
+          "id": "null-safety-07",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "int? a;\na ??= 4;\na ??= 9;\nprint(a);",
+          "options": [
+            "9",
+            "null",
+            "4",
+            "13"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "??= yalnızca değişken null ise atar. İlk satır 4'ü atar; ikincisi artık null olmadığı için atamaz.",
+            "en": "??= assigns only when the variable is null. The first one assigns 4; the second does not because a is no longer null."
+          }
+        },
+        {
+          "id": "null-safety-08",
+          "prompt": {
+            "tr": "Bu kod ! kullanmadan neden derlenir?",
+            "en": "Why does this code compile without using !?"
+          },
+          "code": "void show(String? name) {\n  if (name != null) {\n    print(name.length);\n  }\n}",
+          "options": [
+            {
+              "tr": "String? türü null olamaz",
+              "en": "String? can never be null"
+            },
+            {
+              "tr": "if içinde name, null olmayan türe yükseltilir",
+              "en": "Inside the if, name is promoted to a non-nullable type"
+            },
+            {
+              "tr": "length null değerlerde de çalışır",
+              "en": "length also works on null values"
+            },
+            {
+              "tr": "print hataları yutar",
+              "en": "print swallows errors"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Dart, name != null kontrolünden sonra bloğun içinde name'in null olmadığını bilir (tür yükseltme).",
+            "en": "After the name != null check, Dart knows name is not null inside the block (type promotion)."
+          }
+        },
+        {
+          "id": "null-safety-09",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "void hi({String? name}) {\n  print(name ?? 'guest');\n}\n\nhi();",
+          "options": [
+            "null",
+            "name",
+            "Hata verir",
+            "guest"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "name verilmediği için null olur; ?? 'guest' devreye girer.",
+            "en": "name is not given, so it is null; ?? 'guest' kicks in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": {
+        "tr": "Koleksiyonlar: List, Set, Map",
+        "en": "Collections: List, Set, Map"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "List sıralı bir listedir, Set aynı öğeyi iki kez tutmaz, Map anahtar-değer çiftleri tutar.",
+            "en": "A List is ordered, a Set never holds the same item twice, and a Map stores key-value pairs."
+          },
+          "code": "var list = [1, 2, 3];\nvar set = {1, 2, 3};\nvar map = {'a': 1, 'b': 2};"
+        },
+        {
+          "text": {
+            "tr": "map, where gibi yöntemler yeni bir Iterable üretir; sonucu listeye çevirmek için toList() gerekir.",
+            "en": "Methods like map and where produce a new Iterable; call toList() to turn the result into a list."
+          },
+          "code": "print([1, 2, 3].map((e) => e * 2).toList());"
+        },
+        {
+          "text": {
+            "tr": "... (yayma) bir listenin öğelerini başka listeye ekler. Koleksiyon içinde if ve for da yazılabilir.",
+            "en": "... (spread) inserts one list's items into another. You can also write if and for inside a collection."
+          },
+          "code": "var a = [1, 2];\nvar b = [0, ...a, 3];\nvar c = [1, if (b.length > 3) 2];"
+        }
+      ],
+      "questions": [
+        {
+          "id": "collections-01",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var l = [1, 2, 3];\nl.add(4);\nprint(l.length);",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "Hata verir"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "add listenin sonuna öğe ekler: [1, 2, 3, 4], uzunluk 4.",
+            "en": "add appends an item: [1, 2, 3, 4], so the length is 4."
+          }
+        },
+        {
+          "id": "collections-02",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print({1, 2, 2, 3}.length);",
+          "options": [
+            "4",
+            "2",
+            "3",
+            "Hata verir"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Set aynı öğeyi iki kez tutmaz: {1, 2, 3}. Uzunluk 3.",
+            "en": "A Set does not keep duplicates: {1, 2, 3}. The length is 3."
+          }
+        },
+        {
+          "id": "collections-03",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var m = {'a': 1};\nprint(m['b']);",
+          "options": [
+            "0",
+            "null",
+            "Hata verir",
+            "b"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Map'te olmayan anahtar için [] operatörü null döner; hata fırlatmaz.",
+            "en": "For a key that is not in the map, the [] operator returns null; it does not throw."
+          }
+        },
+        {
+          "id": "collections-04",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print([1, 2, 3].map((e) => e * 2).toList());",
+          "options": [
+            "[1, 2, 3]",
+            "(2, 4, 6)",
+            "[1, 4, 9]",
+            "[2, 4, 6]"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "map her öğeyi 2 ile çarpar; toList() sonucu listeye çevirir.",
+            "en": "map multiplies each item by 2; toList() turns the result into a list."
+          }
+        },
+        {
+          "id": "collections-05",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print([1, 2, 3, 4].where((e) => e.isEven).toList());",
+          "options": [
+            "[2, 4]",
+            "[1, 3]",
+            "[1, 2, 3, 4]",
+            "[4]"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "where yalnızca koşulu sağlayan öğeleri bırakır; isEven çift sayıları seçer.",
+            "en": "where keeps only items matching the condition; isEven picks the even numbers."
+          }
+        },
+        {
+          "id": "collections-06",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var a = [1, 2];\nvar b = [0, ...a, 3];\nprint(b);",
+          "options": [
+            "[0, [1, 2], 3]",
+            "[1, 2]",
+            "[0, 1, 2, 3]",
+            "[0, 3]"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "... a listesinin öğelerini tek tek ekler.",
+            "en": "... inserts the items of a one by one."
+          }
+        },
+        {
+          "id": "collections-07",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var show = true;\nprint([1, if (show) 2, 3]);",
+          "options": [
+            "[1, 3]",
+            "[1, 2, 3]",
+            "[1, true, 3]",
+            "Derleme hatası verir"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "show true olduğu için koleksiyon içindeki if, 2'yi ekler.",
+            "en": "show is true, so the if inside the collection adds 2."
+          }
+        },
+        {
+          "id": "collections-08",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var l = [3, 1, 2];\nl.sort();\nprint(l);",
+          "options": [
+            "[3, 1, 2]",
+            "null",
+            "[3, 2, 1]",
+            "[1, 2, 3]"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "sort listeyi yerinde sıralar ve değer döndürmez; sonra l yazdırılır.",
+            "en": "sort orders the list in place and returns nothing; then l is printed."
+          }
+        },
+        {
+          "id": "collections-09",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "print([1, 2, 3].reduce((a, b) => a + b));",
+          "options": [
+            "6",
+            "[1, 2, 3]",
+            "3",
+            "123"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "reduce öğeleri ikişer ikişer birleştirir: 1 + 2 + 3 = 6.",
+            "en": "reduce combines items pairwise: 1 + 2 + 3 = 6."
+          }
+        }
+      ]
+    },
+    {
+      "id": "functions-classes",
+      "title": {
+        "tr": "Fonksiyonlar ve sınıflar",
+        "en": "Functions and classes"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Tek ifadelik fonksiyon => ile kısa yazılır. İsimli parametreler { } içinde tanımlanır; zorunlu olanlara required yazılır. [ ] içindeki parametreler isteğe bağlı konumsal parametrelerdir.",
+            "en": "A one-expression function can use =>. Named parameters go in { }; mark mandatory ones with required. Parameters in [ ] are optional positional parameters."
+          },
+          "code": "int sq(int x) => x * x;\nvoid f({required String name, int age = 18}) {}\nString g(String a, [String b = 'x']) => '$a$b';"
+        },
+        {
+          "text": {
+            "tr": "Sınıfta yapıcı parametreleri this.x ile alanlara atanır. extends ile miras alınır, @override ile üst sınıfın yöntemi değiştirilir. Adı _ ile başlayan üye kütüphane içinde gizlidir.",
+            "en": "Constructor parameters can assign fields with this.x. extends inherits from a class and @override replaces a parent method. A member whose name starts with _ is private to its library."
+          },
+          "code": "class Point {\n  final int x, y;\n  const Point(this.x, this.y);\n}"
+        },
+        {
+          "text": {
+            "tr": "get ile okunan hesaplanmış özellik tanımlanır. static üye sınıfa aittir, nesneye değil.",
+            "en": "get defines a computed property. A static member belongs to the class, not to an instance."
+          },
+          "code": "class Box {\n  final int w;\n  Box(this.w);\n  int get doubled => w * 2;\n}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "functions-classes-01",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "int sq(int x) => x * x;\nprint(sq(4));",
+          "options": [
+            "8",
+            "4",
+            "16",
+            "Hata verir"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "sq(4) = 4 * 4 = 16. => tek ifadeyi döndürür.",
+            "en": "sq(4) = 4 * 4 = 16. => returns the single expression."
+          }
+        },
+        {
+          "id": "functions-classes-02",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "void f({required String name, int age = 18}) {\n  print('$name $age');\n}\n\nf(name: 'Ada');",
+          "options": [
+            "Ada",
+            "Ada 18",
+            "Ada null",
+            "Derleme hatası verir"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "age verilmediği için varsayılan 18 kullanılır.",
+            "en": "age is not given, so the default 18 is used."
+          }
+        },
+        {
+          "id": "functions-classes-03",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "String greet(String a, [String b = 'there']) => '$a $b';\nprint(greet('Hi'));",
+          "options": [
+            "Hi",
+            "Hi null",
+            "Derleme hatası verir",
+            "Hi there"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "[ ] içindeki parametre isteğe bağlıdır; verilmezse varsayılan 'there' kullanılır.",
+            "en": "A parameter in [ ] is optional; when omitted its default 'there' is used."
+          }
+        },
+        {
+          "id": "functions-classes-04",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "class Point {\n  final int x, y;\n  const Point(this.x, this.y);\n}\n\nprint(Point(1, 2).y);",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "Hata verir"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "this.x, this.y yapıcı parametrelerini alanlara atar; Point(1, 2).y = 2.",
+            "en": "this.x, this.y assign the constructor parameters to the fields; Point(1, 2).y is 2."
+          }
+        },
+        {
+          "id": "functions-classes-05",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "class Animal {\n  String sound() => '...';\n}\n\nclass Dog extends Animal {\n  @override\n  String sound() => 'Woof';\n}\n\nprint(Dog().sound());",
+          "options": [
+            "...",
+            "Animal",
+            "Woof",
+            "Derleme hatası verir"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Dog, sound yöntemini @override ile değiştirdi; Dog().sound() 'Woof' döndürür.",
+            "en": "Dog replaces sound with @override; Dog().sound() returns 'Woof'."
+          }
+        },
+        {
+          "id": "functions-classes-06",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "class Box {\n  final int w;\n  Box(this.w);\n  int get doubled => w * 2;\n}\n\nprint(Box(4).doubled);",
+          "options": [
+            "4",
+            "8",
+            "Box",
+            "Derleme hatası verir"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "doubled bir getter'dır: w * 2 = 8. Çağrılırken parantez yazılmaz.",
+            "en": "doubled is a getter: w * 2 = 8. You call it without parentheses."
+          }
+        },
+        {
+          "id": "functions-classes-07",
+          "prompt": {
+            "tr": "Dart'ta bir üyeyi kendi kütüphanesinin dışından gizlemek için ne yapılır?",
+            "en": "How do you hide a member from outside its own library in Dart?"
+          },
+          "options": [
+            {
+              "tr": "private anahtar sözcüğü yazılır",
+              "en": "Write the private keyword"
+            },
+            {
+              "tr": "Adı büyük harfle yazılır",
+              "en": "Write the name in capital letters"
+            },
+            {
+              "tr": "final anahtar sözcüğü yazılır",
+              "en": "Write the final keyword"
+            },
+            {
+              "tr": "Adının başına _ konur",
+              "en": "Start its name with _"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Dart'ta private anahtar sözcüğü yoktur; _ ile başlayan adlar kütüphaneye özeldir.",
+            "en": "Dart has no private keyword; names starting with _ are private to the library."
+          }
+        },
+        {
+          "id": "functions-classes-08",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var add = (int a, int b) => a + b;\nprint(add(2, 3));",
+          "options": [
+            "5",
+            "2",
+            "3",
+            "Hata verir"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Fonksiyonlar değer gibi bir değişkene atanabilir; add(2, 3) = 5.",
+            "en": "Functions can be assigned to a variable like a value; add(2, 3) = 5."
+          }
+        },
+        {
+          "id": "functions-classes-09",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "class Counter {\n  static int total = 0;\n  Counter() {\n    total++;\n  }\n}\n\nCounter();\nCounter();\nprint(Counter.total);",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "Hata verir"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "static alan sınıfa aittir; iki nesne oluşturmak aynı total'i iki kez artırır.",
+            "en": "A static field belongs to the class; creating two objects increases the same total twice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "async",
+      "title": {
+        "tr": "Asenkron Dart: Future ve Stream",
+        "en": "Asynchronous Dart: Future and Stream"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Future, ileride gelecek bir değeri temsil eder. async ile işaretlenen fonksiyon her zaman Future döndürür; await ile sonucu beklersin (await yalnızca async fonksiyonda yazılır).",
+            "en": "A Future represents a value that arrives later. A function marked async always returns a Future; await waits for its result (await is only allowed in async functions)."
+          },
+          "code": "Future<int> load() async => 1;\n\nFuture<void> main() async {\n  print(await load());\n}"
+        },
+        {
+          "text": {
+            "tr": "Hatalar try/catch ile yakalanır. Future.wait birden çok Future'ı birlikte bekler. Dart, işleri bir olay kuyruğunda sırayla çalıştırır: Future(() {...}) içindeki kod, mevcut senkron kod bitince çalışır.",
+            "en": "Errors are caught with try/catch. Future.wait waits for several Futures together. Dart runs work from an event queue: code inside Future(() {...}) runs after the current synchronous code finishes."
+          },
+          "code": "try {\n  await Future.error('oops');\n} catch (e) {\n  print('caught $e');\n}"
+        },
+        {
+          "text": {
+            "tr": "Stream birden çok değeri zamana yayılmış biçimde verir. async* ve yield ile Stream üretilir; await for ile değerler tek tek okunur. Ağır CPU işi için Isolate.run ayrı bir isolate'ta çalıştırır.",
+            "en": "A Stream delivers many values over time. async* and yield produce a Stream; await for reads the values one by one. For heavy CPU work, Isolate.run runs it in a separate isolate."
+          },
+          "code": "Stream<int> count() async* {\n  yield 1;\n  yield 2;\n}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "async-01",
+          "prompt": {
+            "tr": "async ile işaretlenmiş bir fonksiyon ne döndürür?",
+            "en": "What does a function marked async return?"
+          },
+          "options": [
+            "Stream",
+            "Future",
+            "Isolate",
+            "void"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "async fonksiyon, dönüş değerini her zaman bir Future içine sarar.",
+            "en": "An async function always wraps its result in a Future."
+          }
+        },
+        {
+          "id": "async-02",
+          "prompt": {
+            "tr": "Bu kod hangi sırayla yazdırır?",
+            "en": "In what order does this code print?"
+          },
+          "code": "void main() {\n  print('1');\n  Future(() => print('2'));\n  print('3');\n}",
+          "options": [
+            "1, 2, 3",
+            "3, 1, 2",
+            "2, 1, 3",
+            "1, 3, 2"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Future(() {...}) içindeki kod olay kuyruğuna girer ve mevcut senkron kod bitince çalışır: önce 1 ve 3, sonra 2.",
+            "en": "Code in Future(() {...}) goes onto the event queue and runs after the current synchronous code: 1 and 3 first, then 2."
+          }
+        },
+        {
+          "id": "async-03",
+          "prompt": {
+            "tr": "await hangi fonksiyonda kullanılabilir?",
+            "en": "In which kind of function can you use await?"
+          },
+          "options": [
+            {
+              "tr": "async ile işaretlenmiş fonksiyonda",
+              "en": "In a function marked async"
+            },
+            {
+              "tr": "Herhangi bir fonksiyonda",
+              "en": "In any function"
+            },
+            {
+              "tr": "Yalnızca main içinde",
+              "en": "Only inside main"
+            },
+            {
+              "tr": "Yalnızca sınıf yapıcılarında",
+              "en": "Only inside class constructors"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "await yalnızca async (ya da async*) ile işaretli gövdede yazılabilir.",
+            "en": "await can only be written in a body marked async (or async*)."
+          }
+        },
+        {
+          "id": "async-04",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "try {\n  await Future.error('oops');\n} catch (e) {\n  print('caught $e');\n}",
+          "options": [
+            "oops",
+            "Hata ile kapanır",
+            "caught oops",
+            "Hiçbir şey yazdırmaz"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "await, Future'ın hatasını fırlatır ve catch onu yakalar.",
+            "en": "await rethrows the Future's error and catch handles it."
+          }
+        },
+        {
+          "id": "async-05",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "final r = await Future.wait([\n  Future.value(1),\n  Future.value(2),\n]);\nprint(r);",
+          "options": [
+            "1",
+            "[1, 2]",
+            "Instance of 'Future<List<int>>'",
+            "[2, 1]"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Future.wait tüm Future'ları bekler ve sonuçları sıra korunarak bir liste olarak verir.",
+            "en": "Future.wait waits for all Futures and returns the results as a list in the same order."
+          }
+        },
+        {
+          "id": "async-06",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "var sum = 0;\nawait for (final v in Stream.fromIterable([1, 2, 3])) {\n  sum += v;\n}\nprint(sum);",
+          "options": [
+            "3",
+            "123",
+            "Hata verir",
+            "6"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "await for Stream'in değerlerini sırayla okur: 1 + 2 + 3 = 6.",
+            "en": "await for reads the stream values in order: 1 + 2 + 3 = 6."
+          }
+        },
+        {
+          "id": "async-07",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "Stream<int> count() async* {\n  yield 1;\n  yield 2;\n}\n\nprint(await count().toList());",
+          "options": [
+            "[1, 2]",
+            "1",
+            "2",
+            "Instance of 'Stream<int>'"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "async* fonksiyonu yield ile Stream üretir; toList() tüm değerleri listeye toplar.",
+            "en": "An async* function produces a Stream with yield; toList() gathers all the values into a list."
+          }
+        },
+        {
+          "id": "async-08",
+          "prompt": {
+            "tr": "Ana isolate'ı dondurmadan ağır bir CPU hesabını çalıştırmak için ne kullanılır?",
+            "en": "What do you use to run a heavy CPU computation without freezing the main isolate?"
+          },
+          "options": [
+            "await tek başına",
+            "Future.delayed",
+            "Isolate.run",
+            "async anahtar sözcüğü"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "await ve async iş parçacığı açmaz; yalnızca beklemeyi yönetir. Ağır hesap Isolate.run ile ayrı bir isolate'ta çalışır.",
+            "en": "await and async do not create threads; they only manage waiting. Heavy work runs in a separate isolate with Isolate.run."
+          }
+        },
+        {
+          "id": "async-09",
+          "prompt": {
+            "tr": "Bu kod ne yazdırır?",
+            "en": "What does this code print?"
+          },
+          "code": "Future<int> f() async => 5;\n\nvoid main() {\n  print(f());\n}",
+          "options": [
+            "5",
+            "Instance of 'Future<int>'",
+            "Future",
+            "Hata verir"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "f() await edilmeden yazdırılırsa Future nesnesinin kendisi görünür, 5 değil.",
+            "en": "If f() is printed without await, you see the Future object itself, not 5."
+          }
+        }
+      ]
+    }
+  ]
+}

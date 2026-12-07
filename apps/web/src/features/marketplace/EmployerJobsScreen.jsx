@@ -19,9 +19,9 @@ const labels = {
 
 function dateLabel(value) {
   if (!value) {
-    return 'Belirtilmedi';
+    return i18n.t('Belirtilmedi');
   }
-  return new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium' }).format(new Date(value));
+  return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'medium' }).format(new Date(value));
 }
 
 function toForm(job) {
@@ -69,7 +69,7 @@ function JobForm({ companies, initialJob, onSave, onCancel, saving }) {
       <button type="button" onClick={onCancel} className="inline-flex items-center gap-2 text-sm font-semibold text-[#52627A]"><ArrowLeft size={17} /> {i18n.t("İlanlara dön")}</button>
     </div>
     <div className="grid gap-4 sm:grid-cols-2">
-      <label className="block text-sm font-semibold text-[#334155]">Şirket *
+      <label className="block text-sm font-semibold text-[#334155]">{i18n.t('Şirket *')}
         <select required disabled={Boolean(initialJob)} value={form.companyId} onChange={(event) => setField('companyId', event.target.value)} className="mt-2 w-full rounded-xl border border-[#D8E0EA] bg-white px-4 py-3 disabled:bg-[#F4F6F8]">
           {companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}
         </select>
@@ -105,7 +105,7 @@ function JobForm({ companies, initialJob, onSave, onCancel, saving }) {
       </label>
     </div>
     <div className="flex flex-wrap gap-3 border-t border-[#E8EDF3] pt-5">
-      <button type="submit" disabled={saving || !form.companyId} className="rounded-xl bg-[#243B64] px-6 py-3 font-semibold text-white disabled:opacity-50">{saving ? 'Kaydediliyor...' : initialJob ? i18n.t("Değişiklikleri kaydet") : i18n.t("İlanı kaydet")}</button>
+      <button type="submit" disabled={saving || !form.companyId} className="rounded-xl bg-[#243B64] px-6 py-3 font-semibold text-white disabled:opacity-50">{saving ? i18n.t('Kaydediliyor...') : initialJob ? i18n.t("Değişiklikleri kaydet") : i18n.t("İlanı kaydet")}</button>
       <button type="button" onClick={onCancel} className="rounded-xl border border-[#D8E0EA] px-6 py-3 font-semibold text-[#52627A]">{i18n.t("Vazgeç")}</button>
     </div>
   </form>;
@@ -193,7 +193,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
       }
       await load();
       setView('list');
-      setMessage(activeJob ? 'İlan güncellendi.' : 'İlan kaydedildi.');
+    setMessage(i18n.t(activeJob ? 'İlan güncellendi.' : 'İlan kaydedildi.'));
     } catch (cause) {
       setError(cause.message);
     } finally {
@@ -210,7 +210,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
       await runAuthenticated((token) => jobApi.archive(token, archiveTarget.id));
       setJobs((items) => items.filter((item) => item.id !== archiveTarget.id));
       setArchiveTarget(null);
-      setMessage('İlan arşivlendi.');
+      setMessage(i18n.t('İlan arşivlendi.'));
     } catch (cause) {
       setError(cause.message);
     }
@@ -249,7 +249,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
     setError('');
     try {
       setCriteria(await runAuthenticated((token) => jobApi.saveMatchCriteria(token, activeJob.id, items)));
-      setMessage('İlan ölçütleri kaydedildi. Önceki eşleşmeler yeni sürüm için yeniden değerlendirilir.');
+      setMessage(i18n.t('İlan ölçütleri kaydedildi. Önceki eşleşmeler yeni sürüm için yeniden değerlendirilir.'));
     } catch (cause) {
       setError(cause.message);
     } finally {
@@ -268,10 +268,10 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
         <p className="mt-2 text-sm text-[#718096]">{i18n.t("Bu ilanın başvurularını değerlendirmeden önce ölçütleri burada belirleyebilirsin.")}</p>
         <MatchCriteriaPanel key={activeJob.id} criteria={criteria} busy={criteriaBusy} onDraft={draftCriteria} onSave={saveCriteria} />
       </section>
-        : <section className="mt-7 rounded-3xl border border-[#DFE6EE] bg-white p-6 shadow-sm sm:p-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="text-2xl font-bold text-[#243B64]">{i18n.t("Yayımladığın ve taslak ilanların")}</h2><p className="mt-1 text-sm text-[#718096]">{loading ? i18n.t("Yükleniyor...") : `${jobs.length} ilan`}</p></div><button type="button" disabled={companies.length === 0} onClick={() => openForm()} className="inline-flex items-center gap-2 rounded-xl bg-[#243B64] px-5 py-3 font-semibold text-white disabled:opacity-50"><Plus size={18} /> {i18n.t("Yeni ilan")}</button></div>
+        : <section className="mt-7 rounded-3xl border border-[#DFE6EE] bg-white p-6 shadow-sm sm:p-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="text-2xl font-bold text-[#243B64]">{i18n.t("Yayımladığın ve taslak ilanların")}</h2><p className="mt-1 text-sm text-[#718096]">{loading ? i18n.t("Yükleniyor...") : `${jobs.length} ${i18n.t('ilan')}`}</p></div><button type="button" disabled={companies.length === 0} onClick={() => openForm()} className="inline-flex items-center gap-2 rounded-xl bg-[#243B64] px-5 py-3 font-semibold text-white disabled:opacity-50"><Plus size={18} /> {i18n.t("Yeni ilan")}</button></div>
           {!loading && companies.length === 0 && <p className="mt-6 rounded-xl bg-amber-50 p-4 text-amber-800">{i18n.t("İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.")}</p>}
           {!loading && jobs.length === 0 && <div className="mt-7 rounded-2xl border border-dashed border-[#D8E0EA] p-10 text-center text-[#718096]">{i18n.t("Henüz ilan oluşturmadın. İlk ilanını taslak olarak hazırlayabilir veya onaylı şirketin için yayımlayabilirsin.")}</div>}
-          <div className="mt-6 grid gap-4">{jobs.map((job) => <article key={job.id} className="rounded-2xl border border-[#DFE6EE] bg-[#F8FAFC] p-5"><div className="flex flex-wrap items-start justify-between gap-4"><div><div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-bold text-[#243B64]">{job.title}</h3><span className={`rounded-full px-3 py-1 text-xs font-semibold ${job.status === 'yayinda' ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E9EEF5] text-[#52627A]'}`}>{labels[job.status] ?? job.status}</span></div><p className="mt-2 text-sm text-[#52627A]">{job.companyName || companies.find((company) => company.id === job.companyId)?.name} · {labels[job.workModel]} · {labels[job.employmentType]}{job.location ? ` · ${job.location}` : ''}</p><p className="mt-1 text-xs text-[#8794A8]">{i18n.t("Oluşturulma:")} {dateLabel(job.createdAt)} {i18n.t("· Son başvuru:")} {dateLabel(job.applicationDeadline)}</p></div><div className="flex flex-wrap gap-2"><button type="button" onClick={() => onOpenCandidates?.(job.id)} className="inline-flex items-center gap-1 rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]"><Users size={16} /> {i18n.t("Başvurular")}</button><button type="button" onClick={() => openCriteria(job)} className="rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]">{i18n.t("Ölçütler")}</button><button type="button" onClick={() => openForm(job)} className="rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]">{i18n.t("Düzenle")}</button><button type="button" onClick={() => setArchiveTarget(job)} className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700">{i18n.t("Arşivle")}</button></div></div><p className="mt-4 line-clamp-2 whitespace-pre-wrap text-sm text-[#52627A]">{job.description}</p></article>)}</div>
+          <div className="mt-6 grid gap-4">{jobs.map((job) => <article key={job.id} className="rounded-2xl border border-[#DFE6EE] bg-[#F8FAFC] p-5"><div className="flex flex-wrap items-start justify-between gap-4"><div><div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-bold text-[#243B64]">{job.title}</h3><span className={`rounded-full px-3 py-1 text-xs font-semibold ${job.status === 'yayinda' ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E9EEF5] text-[#52627A]'}`}>{i18n.t(labels[job.status] ?? job.status)}</span></div><p className="mt-2 text-sm text-[#52627A]">{job.companyName || companies.find((company) => company.id === job.companyId)?.name} · {i18n.t(labels[job.workModel] ?? job.workModel)} · {i18n.t(labels[job.employmentType] ?? job.employmentType)}{job.location ? ` · ${job.location}` : ''}</p><p className="mt-1 text-xs text-[#8794A8]">{i18n.t("Oluşturulma:")} {dateLabel(job.createdAt)} {i18n.t("· Son başvuru:")} {dateLabel(job.applicationDeadline)}</p></div><div className="flex flex-wrap gap-2"><button type="button" onClick={() => onOpenCandidates?.(job.id)} className="inline-flex items-center gap-1 rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]"><Users size={16} /> {i18n.t("Başvurular")}</button><button type="button" onClick={() => openCriteria(job)} className="rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]">{i18n.t("Ölçütler")}</button><button type="button" onClick={() => openForm(job)} className="rounded-lg border border-[#CAD7E7] px-3 py-2 text-sm font-semibold text-[#243B64]">{i18n.t("Düzenle")}</button><button type="button" onClick={() => setArchiveTarget(job)} className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700">{i18n.t("Arşivle")}</button></div></div><p className="mt-4 line-clamp-2 whitespace-pre-wrap text-sm text-[#52627A]">{job.description}</p></article>)}</div>
         </section>}
     {archiveTarget && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172640]/60 px-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { setArchiveTarget(null); } }}><div role="dialog" aria-modal="true" aria-labelledby="archive-title" className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"><h2 id="archive-title" className="text-xl font-bold text-[#243B64]">{i18n.t("İlanı arşivle")}</h2><p className="mt-3 text-sm text-[#52627A]">“{archiveTarget.title}{i18n.t("” ilanı listelerden kaldırılacak. Kaydı veritabanında korunacak.")}</p><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setArchiveTarget(null)} className="rounded-xl border border-[#D8E0EA] px-4 py-2 font-semibold text-[#52627A]">{i18n.t("Vazgeç")}</button><button type="button" onClick={archive} className="rounded-xl bg-red-700 px-4 py-2 font-semibold text-white">{i18n.t("Arşivle")}</button></div></div></div>}
   </main>;

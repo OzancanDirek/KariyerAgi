@@ -44,7 +44,7 @@ public class RoadmapServiceImpl : IRoadmapService
         var response = new RoadmapResponse
         {
             TargetTitle = profile?.TargetTitle,
-            Roles = roles.Select(role => new RoadmapRoleResponse { Id = role.Id, Name = role.Name, Description = role.Description }).ToList()
+            Roles = roles.Select(role => new RoadmapRoleResponse { Id = role.Id, Name = role.Name, NameEn = role.NameEn, SectorCode = role.SectorCode, Description = role.Description }).ToList()
         };
 
         var listedNames = roles.Select(role => CustomCareerValidator.ComparisonKey(role.Name)).ToHashSet(StringComparer.Ordinal);

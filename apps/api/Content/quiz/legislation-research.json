@@ -1,0 +1,348 @@
+{
+  "id": "legislation-research",
+  "version": 1,
+  "skillName": "Mevzuat araştırması",
+  "title": {
+    "tr": "Mevzuat araştırması",
+    "en": "Legislation research"
+  },
+  "published": true,
+  "sections": [
+    {
+      "id": "sources",
+      "title": {
+        "tr": "Kaynak bulma",
+        "en": "Finding sources"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Araştırma sorusunu konu, tarih aralığı ve yargı alanıyla sınırla. Önce resmî yayımları ve yetkili kurum kaynaklarını kontrol et; üçüncü taraf özetleri yön bulmak için kullan, nihai metin yerine koyma. Düzenlemenin adını, numarasını, yayım tarihini ve erişim bağlantısını kaydet. Bir metnin güncel olup olmadığını, değişiklik ve yürürlük bilgileriyle ayrıca doğrula.",
+            "en": "Define the research question by subject, period and jurisdiction. Check official publications and competent authority sources first; third-party summaries can guide a search but do not replace the source text. Record the instrument's title, number, publication date and link. Verify whether a text is current by checking amendments and effective-date information."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "sources-01",
+          "prompt": {
+            "tr": "Mevzuat araştırmasına başlarken ne netleştirilir?",
+            "en": "What should be clarified before researching legislation?"
+          },
+          "options": [
+            {
+              "tr": "Konu, dönem ve yargı alanı",
+              "en": "Subject, period and jurisdiction"
+            },
+            {
+              "tr": "Yalnızca arama motoru",
+              "en": "Only the search engine"
+            },
+            {
+              "tr": "Dosya rengi",
+              "en": "Folder color"
+            },
+            {
+              "tr": "Rastgele anahtar kelime",
+              "en": "A random keyword"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Kapsam belirlemek yanlış metne dayanma riskini azaltır.",
+            "en": "Defining scope reduces the risk of relying on the wrong text."
+          }
+        },
+        {
+          "id": "sources-02",
+          "prompt": {
+            "tr": "Nihai metin için hangi kaynak tercih edilir?",
+            "en": "Which source is preferred for the authoritative text?"
+          },
+          "options": [
+            {
+              "tr": "Kaynağı belirsiz blog",
+              "en": "An unattributed blog"
+            },
+            {
+              "tr": "Resmî yayım veya yetkili kurum kaynağı",
+              "en": "Official publication or competent authority source"
+            },
+            {
+              "tr": "Sosyal medya özeti",
+              "en": "Social-media summary"
+            },
+            {
+              "tr": "Başlıksız ekran görüntüsü",
+              "en": "An untitled screenshot"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Resmî kaynak metnin kökenini ve sürümünü doğrulamaya yardımcı olur.",
+            "en": "Official sources help verify the text's origin and version."
+          }
+        },
+        {
+          "id": "sources-03",
+          "prompt": {
+            "tr": "Üçüncü taraf özeti nasıl kullanılmalıdır?",
+            "en": "How should a third-party summary be used?"
+          },
+          "options": [
+            {
+              "tr": "Nihai hüküm gibi",
+              "en": "As the final rule"
+            },
+            {
+              "tr": "Kaynağa ulaşmak için ipucu olarak",
+              "en": "As a lead to the source"
+            },
+            {
+              "tr": "Tarih kontrolü olmadan",
+              "en": "Without checking dates"
+            },
+            {
+              "tr": "Resmî metnin yerine",
+              "en": "Instead of the official text"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Özet yönlendirebilir; dayanak metin ayrıca kontrol edilmelidir.",
+            "en": "A summary may guide you; the underlying text needs separate verification."
+          }
+        },
+        {
+          "id": "sources-04",
+          "prompt": {
+            "tr": "Araştırma notunda hangi künye olmalıdır?",
+            "en": "Which citation details belong in a research note?"
+          },
+          "options": [
+            {
+              "tr": "Ad, numara, yayım tarihi ve bağlantı",
+              "en": "Title, number, publication date and link"
+            },
+            {
+              "tr": "Yalnızca kısa ad",
+              "en": "Short title only"
+            },
+            {
+              "tr": "Sadece arama terimi",
+              "en": "Search term only"
+            },
+            {
+              "tr": "Kişisel yorum",
+              "en": "Personal opinion"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Künye, kaynağın yeniden bulunmasını ve doğrulanmasını sağlar.",
+            "en": "Citation details allow the source to be found and checked again."
+          }
+        },
+        {
+          "id": "sources-05",
+          "prompt": {
+            "tr": "Metnin güncelliği nasıl kontrol edilir?",
+            "en": "How can the text's currency be checked?"
+          },
+          "options": [
+            {
+              "tr": "İlk arama sonucuna bakarak",
+              "en": "By trusting the first search result"
+            },
+            {
+              "tr": "Değişiklik ve yürürlük bilgilerini inceleyerek",
+              "en": "By checking amendments and effective dates"
+            },
+            {
+              "tr": "Dosya adından çıkararak",
+              "en": "By inferring it from the file name"
+            },
+            {
+              "tr": "Sadece özet okuyarak",
+              "en": "By reading only a summary"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Yayımdan sonra metin değişmiş veya farklı tarihte yürürlüğe girmiş olabilir.",
+            "en": "The text may have changed after publication or taken effect on another date."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": {
+        "tr": "Bulguları aktarma",
+        "en": "Reporting findings"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Bulduğun kaynakları tarihli kısa bir araştırma notunda birleştir. Her bulgu için dayanak metni ve ilgili maddeyi göster; yorumunu alıntıdan ayır. Çelişen veya belirsiz kaynakları saklama, ayrıca işaretle. Uygulanacak hukuki sonucun değerlendirmesi sorumlu avukata aittir. Araştırmayı teslim etmeden önce bağlantıların çalıştığını ve kaydedilen metnin doğru sürüm olduğunu kontrol et.",
+            "en": "Combine sources into a short, dated research note. Cite the underlying text and relevant provision for each finding; distinguish your interpretation from a quotation. Flag conflicting or unclear sources rather than hiding them. The responsible lawyer evaluates the legal conclusion. Before handing over the research, check that links work and the saved text is the correct version."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "reporting-01",
+          "prompt": {
+            "tr": "Bir bulgu araştırma notunda nasıl desteklenir?",
+            "en": "How should a finding be supported in a research note?"
+          },
+          "options": [
+            {
+              "tr": "Kaynak ve ilgili maddeyle",
+              "en": "With the source and relevant provision"
+            },
+            {
+              "tr": "Yalnızca kişisel görüşle",
+              "en": "With personal opinion only"
+            },
+            {
+              "tr": "Tarihsiz ekran görüntüsüyle",
+              "en": "With an undated screenshot"
+            },
+            {
+              "tr": "Belirsiz alıntıyla",
+              "en": "With a vague quotation"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Dayanak gösterilmesi bulgunun denetlenmesini sağlar.",
+            "en": "A cited source makes the finding reviewable."
+          }
+        },
+        {
+          "id": "reporting-02",
+          "prompt": {
+            "tr": "İki kaynak çelişirse ne yapılır?",
+            "en": "What should be done when two sources conflict?"
+          },
+          "options": [
+            {
+              "tr": "Birini sessizce silmek",
+              "en": "Silently delete one"
+            },
+            {
+              "tr": "Çelişkiyi işaretleyip yetkili incelemesine sunmak",
+              "en": "Flag the conflict for authorized review"
+            },
+            {
+              "tr": "İkisini de doğru ilan etmek",
+              "en": "Declare both correct"
+            },
+            {
+              "tr": "Tarihleri kaldırmak",
+              "en": "Remove the dates"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Belirsizlik görünür tutulmalı, değerlendirme yetkili kişiye bırakılmalıdır.",
+            "en": "Keep uncertainty visible and leave evaluation to the authorized person."
+          }
+        },
+        {
+          "id": "reporting-03",
+          "prompt": {
+            "tr": "Alıntı ile yorum nasıl ayrılır?",
+            "en": "How should a quotation be distinguished from interpretation?"
+          },
+          "options": [
+            {
+              "tr": "Aynı cümlede kaynaksız birleştirilir",
+              "en": "Merge them without a source"
+            },
+            {
+              "tr": "Alıntı işaretlenir, yorum ayrı yazılır",
+              "en": "Mark the quotation and write the interpretation separately"
+            },
+            {
+              "tr": "Alıntı değiştirilir",
+              "en": "Alter the quotation"
+            },
+            {
+              "tr": "Yorum kaynak diye sunulur",
+              "en": "Present opinion as a source"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Okuyucu metnin ne dediğiyle not yazarının değerlendirmesini ayırabilmelidir.",
+            "en": "Readers should be able to separate the text from the writer's assessment."
+          }
+        },
+        {
+          "id": "reporting-04",
+          "prompt": {
+            "tr": "Hukuki sonuca kim karar verir?",
+            "en": "Who determines the legal conclusion?"
+          },
+          "options": [
+            {
+              "tr": "Araştırma notunu hazırlayan asistan tek başına",
+              "en": "The assistant who wrote the note alone"
+            },
+            {
+              "tr": "Sorumlu avukat",
+              "en": "The responsible lawyer"
+            },
+            {
+              "tr": "Arama motoru",
+              "en": "A search engine"
+            },
+            {
+              "tr": "Dosya adı",
+              "en": "The file name"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Asistan kaynakları derler; hukuki değerlendirme yetkili avukata aittir.",
+            "en": "The assistant compiles sources; legal judgment belongs to the authorized lawyer."
+          }
+        },
+        {
+          "id": "reporting-05",
+          "prompt": {
+            "tr": "Teslim öncesi son kontrol hangisidir?",
+            "en": "Which final check should be made before handover?"
+          },
+          "options": [
+            {
+              "tr": "Bağlantılar ve metin sürümü",
+              "en": "Links and text version"
+            },
+            {
+              "tr": "Yalnızca sayfa rengi",
+              "en": "Page color only"
+            },
+            {
+              "tr": "Sadece not uzunluğu",
+              "en": "Length of the note only"
+            },
+            {
+              "tr": "Kontrol yapmamak",
+              "en": "No check"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Çalışan bağlantı ve doğru sürüm, araştırmanın tekrar doğrulanmasını sağlar.",
+            "en": "A working link and correct version allow the research to be checked again."
+          }
+        }
+      ]
+    }
+  ]
+}

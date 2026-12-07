@@ -19,7 +19,7 @@ public class SkillRepository
         var skillTask = ReadAsync<SkillRow>("beceriler?select=id,kategori_id,ad,ad_en&aktif_mi=eq.true&order=ad.asc", token, cancellationToken);
         var relationTask = ReadAsync<RelationRow>("beceri_iliskileri?select=kaynak_beceri_id,hedef_beceri_id,iliski_tipi", token, cancellationToken);
         var aliasTask = ReadAsync<SkillAliasRow>("beceri_esanlamlilari?select=beceri_id,esanlamli", token, cancellationToken);
-        var selectedTask = ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted", token, cancellationToken);
+        var selectedTask = ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted,gizlendi_mi", token, cancellationToken);
         var analysisTask = ReadAsync<CvSkillsRow>($"cv_analizleri?aday_id=eq.{candidateId:D}&is_deleted=eq.false&select=beceriler&order=olusturma_tarihi.desc&limit=1", token, cancellationToken);
         await Task.WhenAll(categoryTask, skillTask, relationTask, aliasTask, selectedTask, analysisTask);
         var categories = await categoryTask;
@@ -38,7 +38,7 @@ public class SkillRepository
 
     public async Task<List<SelectedSkillRow>> GetSelectionsAsync(Guid candidateId, string token, CancellationToken cancellationToken)
     {
-        return await ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted", token, cancellationToken);
+        return await ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted,gizlendi_mi", token, cancellationToken);
     }
 
     public async Task<bool> SkillExistsAsync(Guid skillId, string token, CancellationToken cancellationToken)
@@ -73,13 +73,13 @@ public class SkillRepository
 
     public async Task<bool> RemoveSkillAsync(Guid candidateId, Guid selectionId, string token, CancellationToken cancellationToken)
     {
-        using var result = await client.SendAsync(HttpMethod.Patch, $"aday_becerileri?id=eq.{selectionId:D}&aday_id=eq.{candidateId:D}&is_deleted=eq.false&select=id", new { is_deleted = true }, token, cancellationToken);
+        using var result = await client.SendAsync(HttpMethod.Patch, $"aday_becerileri?id=eq.{selectionId:D}&aday_id=eq.{candidateId:D}&is_deleted=eq.false&select=id", new { is_deleted = true, gizlendi_mi = false }, token, cancellationToken);
         return result.RootElement.GetArrayLength() > 0;
     }
 
     public async Task DismissSkillAsync(Guid candidateId, Guid? skillId, string? name, string token, CancellationToken cancellationToken)
     {
-        using var result = await client.SendAsync(HttpMethod.Post, "aday_becerileri?select=id", new { aday_id = candidateId, beceri_id = skillId, ozel_ad = name, is_deleted = true }, token, cancellationToken);
+        using var result = await client.SendAsync(HttpMethod.Post, "aday_becerileri?select=id", new { aday_id = candidateId, beceri_id = skillId, ozel_ad = name, is_deleted = true, gizlendi_mi = true }, token, cancellationToken);
     }
 
     public class CategoryRow
@@ -104,6 +104,7 @@ public class SkillRepository
         [JsonPropertyName("ozel_ad")] public string? CustomName { get; set; }
         [JsonPropertyName("kategori_id")] public Guid? CategoryId { get; set; }
         [JsonPropertyName("is_deleted")] public bool IsDeleted { get; set; }
+        [JsonPropertyName("gizlendi_mi")] public bool IsDismissed { get; set; }
     }
 
     public class RelationRow

@@ -5,6 +5,7 @@ using System.Text.Json;
 using CareerPath.Api.Exceptions;
 using CareerPath.Api.Dtos.CvAnalysis;
 using CareerPath.Api.Services.CvAnalysis.Scoring;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Infrastructure.Gemini;
 
@@ -29,7 +30,7 @@ public class GeminiCvAnalyzer
         }
     }
 
-    public async Task<CvAnalysisResult> AnalyzeAsync(byte[] bytes, string contentType, CancellationToken cancellationToken)
+    public async Task<CvAnalysisResult> AnalyzeAsync(byte[] bytes, string contentType, string language, CancellationToken cancellationToken)
     {
         var key = configuration["Gemini:ApiKey"];
         if (string.IsNullOrWhiteSpace(key))
@@ -59,7 +60,7 @@ public class GeminiCvAnalyzer
 
         var body = new
         {
-            contents = new[] { new { parts = new object[] { new { text = CvAnalysisPrompt.Text }, documentPart } } },
+            contents = new[] { new { parts = new object[] { new { text = CvAnalysisPrompt.Text + AiLanguage.Instruction(language) }, documentPart } } },
             generationConfig = new { responseMimeType = "application/json" }
         };
         using var request = new HttpRequestMessage(HttpMethod.Post, $"https://generativelanguage.googleapis.com/v1beta/models/{Model}:generateContent");

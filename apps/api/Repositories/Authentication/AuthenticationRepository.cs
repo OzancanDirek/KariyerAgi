@@ -7,10 +7,19 @@ namespace CareerPath.Api.Repositories.Authentication;
 public class AuthenticationRepository
 {
     private readonly SupabaseAuthClient client;
+    private readonly SupabaseRestClient restClient;
 
-    public AuthenticationRepository(SupabaseAuthClient client)
+    public AuthenticationRepository(SupabaseAuthClient client, SupabaseRestClient restClient)
     {
         this.client = client;
+        this.restClient = restClient;
+    }
+
+    public async Task<bool> PhoneExistsAsync(string normalizedPhone, CancellationToken cancellationToken)
+    {
+        using var result = await restClient.SendServerRequestAsync(HttpMethod.Get,
+            $"sistem_kullanicilari?telefon=eq.{normalizedPhone}&select=id&limit=1", null, cancellationToken);
+        return result.RootElement.GetArrayLength() > 0;
     }
 
     public async Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)

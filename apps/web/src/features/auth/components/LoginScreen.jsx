@@ -52,7 +52,7 @@ export function LoginScreen({ onNavigate, onLogin, notice }) {
       supportingText={i18n.t("Hesabına giriş yap. Aday veya işveren alanın hesap türüne göre açılır.")}
       brandHeading={t("Kariyer yolculuğuna kaldığın yerden devam et.")}
       brandText={t("Becerilerini keşfet, gelişimini takip et ve hedeflerine uygun fırsatlara ulaş.")}
-      footer={<>{t("Hesabın yok mu?")}{' '}<button type="button" onClick={() => onNavigate('register')} className="font-semibold text-[#243B64] underline-offset-4 hover:underline">{t("Hesap oluştur")}</button></>}
+      footer={<>{t("Hesabın yok mu?")}{' '}<button type="button" onClick={() => onNavigate('register')} className="font-semibold text-[#243B64] underline-offset-4 hover:underline">{t("Hesap oluştur")}</button><div className="mt-3 flex justify-center gap-4"><a href="/privacy" className="underline">{i18n.language === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}</a><a href="/account-deletion" className="underline">{i18n.language === 'en' ? 'Account deletion' : 'Hesap silme'}</a></div></>}
     >
 
             {notice && <p role="status" className="mb-4 rounded-lg border border-[#2F8F83]/30 bg-[#EBF5F4] p-3 text-sm text-[#27796F]">{notice}</p>}

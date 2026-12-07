@@ -1,0 +1,623 @@
+{
+  "id": "communication",
+  "version": 1,
+  "skillName": "Aktif dinleme",
+  "title": {
+    "tr": "İletişim (senaryolar)",
+    "en": "Communication (scenarios)"
+  },
+  "sections": [
+    {
+      "id": "listening",
+      "title": {
+        "tr": "Aktif dinleme",
+        "en": "Active listening"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Aktif dinleme, karşındakini anlamak için dinlemektir; cevap hazırlamak için değil. Göz teması, sözünü kesmemek, kendi cümlenle özetlemek ve açıklayıcı soru sormak temel araçlardır.",
+            "en": "Active listening means listening to understand, not to prepare a reply. Eye contact, not interrupting, summarising in your own words and asking clarifying questions are the basic tools."
+          }
+        },
+        {
+          "text": {
+            "tr": "Özetlemek (\"Yani şunu mu demek istiyorsun: …\") yanlış anlamayı hemen yakalar ve karşındakine dinlendiğini hissettirir.",
+            "en": "Summarising (\"So you mean …\") catches misunderstandings at once and makes the other person feel heard."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "cm-l1",
+          "prompt": {
+            "tr": "Bir iş arkadaşın sana projedeki sıkıntısını anlatırken telefonundaki bildirime bakıyorsun. Aktif dinleme açısından en iyi düzeltme nedir?",
+            "en": "A colleague is telling you about a project problem while you check a notification on your phone. What is the best correction?"
+          },
+          "options": [
+            {
+              "tr": "Bakmaya devam edip arada \"hı hı\" demek",
+              "en": "Keep looking and say \"uh-huh\" now and then"
+            },
+            {
+              "tr": "Telefonu bırakıp dikkatini ona verip dinlemeye devam etmek",
+              "en": "Put the phone down, give your full attention and keep listening"
+            },
+            {
+              "tr": "Hemen kendi sorununu anlatmaya başlamak",
+              "en": "Start talking about your own problem right away"
+            },
+            {
+              "tr": "Konuşmayı yarıda kesip çıkmak",
+              "en": "Cut the conversation and leave"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Tam dikkat, saygı ve anlama için gereklidir. Yarım dinlemek hem bilgiyi kaçırtır hem güveni zedeler.",
+            "en": "Full attention is needed for respect and understanding. Half listening misses information and hurts trust."
+          }
+        },
+        {
+          "id": "cm-l2",
+          "prompt": {
+            "tr": "Müşteri \"Sistem sürekli bozuluyor!\" diyor. Anlamak için en iyi ilk cevabın hangisi?",
+            "en": "A customer says \"The system keeps breaking!\" What is the best first reply to understand them?"
+          },
+          "options": [
+            {
+              "tr": "\"Bizim sistem hiç bozulmaz, yanlış kullanıyorsunuz.\"",
+              "en": "\"Our system never breaks, you are using it wrong.\""
+            },
+            {
+              "tr": "\"Sakin olun.\"",
+              "en": "\"Calm down.\""
+            },
+            {
+              "tr": "\"Bunu başkasına söyleyin.\"",
+              "en": "\"Tell someone else.\""
+            },
+            {
+              "tr": "\"Bu can sıkıcı olmalı. Tam olarak hangi adımda ve ne zaman bozulduğunu anlatır mısınız?\"",
+              "en": "\"That must be frustrating. Could you tell me exactly at which step and when it breaks?\""
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Duyguyu kabul edip açıklayıcı soru sormak hem müşteriyi yatıştırır hem çözüm için bilgi toplar. Suçlamak ve geçiştirmek tırmandırır.",
+            "en": "Acknowledging the feeling and asking a clarifying question calms the customer and gathers information. Blaming and brushing off escalate."
+          }
+        },
+        {
+          "id": "cm-l3",
+          "prompt": {
+            "tr": "Birinin anlattığı uzun bir talimatı yanlış anlamamak için ne yapmalısın?",
+            "en": "What should you do to avoid misunderstanding a long set of instructions someone gives you?"
+          },
+          "options": [
+            {
+              "tr": "Kendi cümlelerinle özetleyip \"doğru mu anladım?\" diye teyit etmek",
+              "en": "Summarise it in your own words and confirm \"did I get that right?\""
+            },
+            {
+              "tr": "Her şeyi anladığını varsayıp başlamak",
+              "en": "Assume you understood everything and start"
+            },
+            {
+              "tr": "Sessiz kalıp sonra tahmin etmek",
+              "en": "Stay silent and guess later"
+            },
+            {
+              "tr": "Aynı talimatı bir de başkasından sormak",
+              "en": "Ask someone else for the same instructions"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Özetleyip teyit etmek yanlış anlamayı daha başında yakalar.",
+            "en": "Summarising and confirming catches misunderstandings right at the start."
+          }
+        },
+        {
+          "id": "cm-l4",
+          "prompt": {
+            "tr": "Karşındaki konuşurken cevabın aklına geldi. En iyisi ne yapmaktır?",
+            "en": "While the other person is talking, your reply comes to mind. What is best?"
+          },
+          "options": [
+            {
+              "tr": "Sözünü kesip hemen söylemek",
+              "en": "Interrupt and say it immediately"
+            },
+            {
+              "tr": "Dinlemeyi bırakıp cevabı mükemmelleştirmek",
+              "en": "Stop listening and perfect the reply"
+            },
+            {
+              "tr": "Cevabı bir kenara bırakıp dinlemeye devam etmek, konuşma bitince söylemek",
+              "en": "Set the reply aside, keep listening and say it when they finish"
+            },
+            {
+              "tr": "Hiç konuşmamak",
+              "en": "Never speak"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Cevap hazırlarken dinlemeyi bırakırsan eksik anlarsın. Önce anla, sonra yanıtla.",
+            "en": "If you stop listening while preparing a reply you understand less. Understand first, then respond."
+          }
+        },
+        {
+          "id": "cm-l5",
+          "prompt": {
+            "tr": "Sözsüz iletişim açısından hangisi dinlediğini gösterir?",
+            "en": "In terms of non-verbal communication, which shows you are listening?"
+          },
+          "options": [
+            {
+              "tr": "Kolları kavuşturup başka yere bakmak",
+              "en": "Crossing arms and looking elsewhere"
+            },
+            {
+              "tr": "Uygun göz teması, açık duruş ve ara sıra başla onaylamak",
+              "en": "Appropriate eye contact, an open posture and an occasional nod"
+            },
+            {
+              "tr": "Sürekli saate bakmak",
+              "en": "Constantly checking the time"
+            },
+            {
+              "tr": "Ekrana bakıp yazmaya devam etmek",
+              "en": "Keeping your eyes on a screen and typing"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Beden dili sözlerden önce mesaj verir; ilgi göstermek konuşanı rahatlatır.",
+            "en": "Body language sends a message before words; showing interest puts the speaker at ease."
+          }
+        },
+        {
+          "id": "cm-l6",
+          "prompt": {
+            "tr": "Birisi derdini anlatıyor ve sen hemen çözüm sunmak istiyorsun. Ne yapmak daha doğru?",
+            "en": "Someone is telling you about a worry and you want to offer a solution at once. What is better?"
+          },
+          "options": [
+            {
+              "tr": "Ne istediğini sormadan hemen üç öneri sıralamak",
+              "en": "List three suggestions right away without asking what they want"
+            },
+            {
+              "tr": "\"Abartıyorsun, o kadar da önemli değil\" demek",
+              "en": "Say \"you are exaggerating, it is not that important\""
+            },
+            {
+              "tr": "Rahatsız olduğun için konuyu değiştirmeye çalışmak",
+              "en": "Try to change the subject because you feel uncomfortable"
+            },
+            {
+              "tr": "Önce anlayıp ne istediğini sormak: \"Çözüm mü arıyorsun, yoksa dinlenmek mi istiyorsun?\"",
+              "en": "First understand and ask what they want: \"Are you looking for solutions or just to be heard?\""
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Kişinin ihtiyacı çözüm değil dinlenmek olabilir; sormak ikisini de doğru karşılar.",
+            "en": "The person may need to be heard, not fixed; asking meets either need."
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": {
+        "tr": "Geri bildirim",
+        "en": "Giving feedback"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Yapıcı geri bildirim somut bir davranışı anlatır, etkisini söyler ve ileriye dönük bir öneri sunar. Kişiyi değil davranışı hedef alır ve özel ortamda verilir.",
+            "en": "Constructive feedback describes a concrete behaviour, states its effect and offers a forward-looking suggestion. It targets the behaviour, not the person, and is given in private."
+          }
+        },
+        {
+          "text": {
+            "tr": "Zamanında verilen geri bildirim işe yarar: olaydan hemen sonra, hatırlanırken verilir; aylar sonra birikmiş şikâyet olarak değil.",
+            "en": "Timely feedback works: right after the event while it is fresh, not as a pile of complaints months later."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "cm-f1",
+          "prompt": {
+            "tr": "Bir ekip arkadaşın toplantıya üç kez geç kaldı. Hangi geri bildirim en yapıcıdır?",
+            "en": "A teammate was late to meetings three times. Which feedback is the most constructive?"
+          },
+          "options": [
+            {
+              "tr": "\"Son üç toplantıya 10 dakika geç geldin; bu yüzden başlangıcı tekrar anlatmak zorunda kaldık. Nasıl çözebiliriz?\"",
+              "en": "\"You were 10 minutes late to the last three meetings, so we had to repeat the start. How can we solve this?\""
+            },
+            {
+              "tr": "\"Sen hep sorumsuzsun.\"",
+              "en": "\"You are always irresponsible.\""
+            },
+            {
+              "tr": "\"Herkes senden şikâyetçi.\"",
+              "en": "\"Everyone complains about you.\""
+            },
+            {
+              "tr": "Hiçbir şey söylemeyip bir sonraki toplantıda herkesin önünde eleştirmek",
+              "en": "Say nothing and criticise them in front of everyone at the next meeting"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Somut davranış + etki + çözüm sorusu; kişiyi yargılamaz. Genelleme ve alenen eleştiri savunmaya iter.",
+            "en": "Concrete behaviour + effect + a solution question; no judgment of the person. Generalisations and public criticism provoke defensiveness."
+          }
+        },
+        {
+          "id": "cm-f2",
+          "prompt": {
+            "tr": "Geri bildirimi nerede vermek genellikle en uygundur?",
+            "en": "Where is it usually best to give critical feedback?"
+          },
+          "options": [
+            {
+              "tr": "Herkesin olduğu toplantıda",
+              "en": "In a meeting with everyone present"
+            },
+            {
+              "tr": "Grup sohbetinde",
+              "en": "In a group chat"
+            },
+            {
+              "tr": "Özel bir ortamda, sakin bir zamanda",
+              "en": "In private, at a calm time"
+            },
+            {
+              "tr": "Kişi çok yoğunken koridorda",
+              "en": "In the corridor when they are very busy"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Özel ortam, kişinin yüzünü kaybetmeden dinlemesini sağlar.",
+            "en": "A private setting lets the person listen without losing face."
+          }
+        },
+        {
+          "id": "cm-f3",
+          "prompt": {
+            "tr": "Birisi sana eleştirel bir geri bildirim verdi ve kendini savunmak istiyorsun. En faydalı ilk tepki nedir?",
+            "en": "Someone gave you critical feedback and you feel like defending yourself. What is the most useful first reaction?"
+          },
+          "options": [
+            {
+              "tr": "Hemen karşı suçlamalarda bulunmak",
+              "en": "Immediately counter-accuse"
+            },
+            {
+              "tr": "Sözünü kesmeden dinleyip anladığını özetlemek, gerekirse örnek istemek",
+              "en": "Listen without interrupting, summarise what you understood and ask for examples if needed"
+            },
+            {
+              "tr": "Konuşmayı reddedip odayı terk etmek",
+              "en": "Refuse to talk and leave the room"
+            },
+            {
+              "tr": "Gülüp geçmek",
+              "en": "Laugh it off"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Dinleyip anlamak, geri bildirimin değerini görmeni sağlar; sonra katılıp katılmadığına karar verebilirsin.",
+            "en": "Listening and understanding lets you see the value in the feedback; then you can decide whether you agree."
+          }
+        },
+        {
+          "id": "cm-f4",
+          "prompt": {
+            "tr": "Takım arkadaşın çok iyi bir sunum yaptı. Olumlu geri bildirim en etkili nasıl verilir?",
+            "en": "A teammate gave a very good presentation. How is positive feedback most effective?"
+          },
+          "options": [
+            {
+              "tr": "\"İyiydi, eline sağlık.\" (genel ve nedensiz)",
+              "en": "\"It was fine, well done.\" (general, no reason)"
+            },
+            {
+              "tr": "Hiçbir şey söylememek; zaten iyi olduğunu biliyordur",
+              "en": "Say nothing; they surely know it was good"
+            },
+            {
+              "tr": "Kişiye söylemeden yalnızca başkalarına anlatmak",
+              "en": "Tell only others without telling the person"
+            },
+            {
+              "tr": "\"Ağırlıklı olarak örnekleri kullanman müşterinin sorusunu çözdü; harikaydı.\" (somut ve nedenli)",
+              "en": "\"Using examples answered the client's question; that was great.\" (specific, with a reason)"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Somut ve nedenli övgü, kişinin neyi tekrar etmesi gerektiğini öğretir.",
+            "en": "Specific, reasoned praise tells the person what to repeat."
+          }
+        },
+        {
+          "id": "cm-f5",
+          "prompt": {
+            "tr": "Geri bildirimi ne zaman vermek en uygundur?",
+            "en": "When is it best to give feedback?"
+          },
+          "options": [
+            {
+              "tr": "Olaydan kısa süre sonra, olay hâlâ hatırlanırken",
+              "en": "Soon after the event, while it is still remembered"
+            },
+            {
+              "tr": "Altı ay sonra yıllık değerlendirmede",
+              "en": "Six months later at the annual review"
+            },
+            {
+              "tr": "Hiç vermemek",
+              "en": "Never"
+            },
+            {
+              "tr": "Kişi tatilde iken",
+              "en": "While the person is on holiday"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Gecikmiş geri bildirim ayrıntıyı ve işe yararlığı kaybeder.",
+            "en": "Late feedback loses detail and usefulness."
+          }
+        },
+        {
+          "id": "cm-f6",
+          "prompt": {
+            "tr": "\"Sen\" yerine \"ben\" dilini kullanmanın amacı nedir? (\"Sen hep geç kalıyorsun\" yerine \"Toplantı başlamadığında kaygılanıyorum\")",
+            "en": "What is the point of using \"I\" statements instead of \"you\" statements? (\"I get anxious when the meeting does not start\" instead of \"You are always late\")"
+          },
+          "options": [
+            {
+              "tr": "Konuşmayı daha kısa ve hızlı bitirmek",
+              "en": "Making the conversation shorter and quicker to finish"
+            },
+            {
+              "tr": "Karşıdaki kişiyi konuşmaktan vazgeçirip susturmak",
+              "en": "Getting the other person to stop talking and be silent"
+            },
+            {
+              "tr": "Suçlamadan kendi gözlem ve etkini anlatmak; karşı tarafı savunmaya itmez",
+              "en": "Describing your own observation and effect without blaming; it does not push the other into defence"
+            },
+            {
+              "tr": "Gerçekleri saklayıp kendini daha iyi göstermek",
+              "en": "Hiding facts to make yourself look better"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "\"Ben\" dili yargı değil deneyim aktarır; çözüm odaklı konuşmayı kolaylaştırır.",
+            "en": "\"I\" language conveys experience, not judgment, which makes a solution-focused conversation easier."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hard",
+      "title": {
+        "tr": "Zor konuşmalar ve yazılı iletişim",
+        "en": "Hard conversations and writing"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Zor konuşmada hedef kazanmak değil çözmektir. Duyguyu kabul et, olguları söyle, ortak hedefi hatırlat. Öfkeliysen bir ara verip sakinleşmek de bir seçenektir.",
+            "en": "In a hard conversation the goal is to solve, not to win. Acknowledge feelings, state facts, recall the shared goal. If you are angry, taking a break to calm down is an option."
+          }
+        },
+        {
+          "text": {
+            "tr": "Yazılı iletişimde (e-posta, mesaj) ton kolay yanlış anlaşılır. Kısa, net bir konu satırı, tek ana mesaj ve istenen eylem + tarih yazmak yanlış anlamayı azaltır.",
+            "en": "In writing (email, chat) tone is easily misread. A short clear subject line, one main message and the requested action + date reduce misunderstanding."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "cm-h1",
+          "prompt": {
+            "tr": "Bir müşteri bağırarak şikâyet ediyor. En uygun yaklaşım hangisi?",
+            "en": "A customer is complaining loudly. What is the most appropriate approach?"
+          },
+          "options": [
+            {
+              "tr": "Sesini yükseltip haklı olduğunu kanıtlamak",
+              "en": "Raise your voice and prove you are right"
+            },
+            {
+              "tr": "Sakin kalıp duyguyu kabul etmek, sonra olguyu netleştirip çözüm sunmak",
+              "en": "Stay calm, acknowledge the feeling, then clarify facts and offer a solution"
+            },
+            {
+              "tr": "Telefonu kapatmak",
+              "en": "Hang up the phone"
+            },
+            {
+              "tr": "\"Bu benim işim değil\" deyip geçmek",
+              "en": "Say \"it is not my job\" and move on"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Öfkeli kişi önce duyulmak ister. Sakin kalmak tırmanmayı önler ve çözüme alan açar.",
+            "en": "An angry person first wants to be heard. Staying calm prevents escalation and makes room for a solution."
+          }
+        },
+        {
+          "id": "cm-h2",
+          "prompt": {
+            "tr": "İki ekip üyesi arasında anlaşmazlık var ve ikisi de seninle ayrı ayrı konuşuyor. Ne yapmalısın?",
+            "en": "Two team members disagree and each talks to you separately. What should you do?"
+          },
+          "options": [
+            {
+              "tr": "Birini haklı bulup diğerine arkasından söylemek",
+              "en": "Side with one and tell the other behind their back"
+            },
+            {
+              "tr": "İkisine de aynı şeyi söyleyip ortadan kaybolmak",
+              "en": "Tell both the same thing and disappear"
+            },
+            {
+              "tr": "Konuyu yok sayıp beklemek",
+              "en": "Ignore it and wait"
+            },
+            {
+              "tr": "Tarafsız kalıp ikisini bir araya getirmek ve ortak hedef etrafında konuşturmak",
+              "en": "Stay neutral, bring them together and have them talk around the shared goal"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Tarafsız, aracılık eden bir konuşma güveni korur. Arkadan konuşmak ve yok saymak sorunu büyütür.",
+            "en": "A neutral, mediating conversation protects trust. Talking behind backs or ignoring it makes the problem grow."
+          }
+        },
+        {
+          "id": "cm-h3",
+          "prompt": {
+            "tr": "Öfkeliyken bir iş arkadaşına sert bir e-posta yazdın ama göndermedin. Sonraki adım ne olmalı?",
+            "en": "While angry you wrote a harsh email to a colleague but have not sent it. What should the next step be?"
+          },
+          "options": [
+            {
+              "tr": "Göndermeden önce sakinleşmek; gerekirse yüz yüze ya da daha sakin bir dille yeniden yazmak",
+              "en": "Calm down before sending; if needed talk in person or rewrite in a calmer tone"
+            },
+            {
+              "tr": "Hemen göndermek, çünkü dürüstlük her şeyden önemlidir",
+              "en": "Send it at once, because honesty matters more than anything"
+            },
+            {
+              "tr": "Herkesi bilgiye ekleyip e-postayı tüm ekibe iletmek",
+              "en": "Copy everyone in and forward the email to the whole team"
+            },
+            {
+              "tr": "Daha da sert bir ikinci e-posta yazıp ikisini birden göndermek",
+              "en": "Write an even harsher second email and send both"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Sakinleşmek için ara vermek ilişkiyi korur; yazılı sert ton geri alınamaz.",
+            "en": "A break to calm down protects the relationship; a harsh written tone cannot be taken back."
+          }
+        },
+        {
+          "id": "cm-h4",
+          "prompt": {
+            "tr": "Aşağıdaki e-posta konu satırlarından hangisi en nettir?",
+            "en": "Which of these email subject lines is the clearest?"
+          },
+          "options": [
+            {
+              "tr": "Merhaba, bir konu hakkında yazıyorum",
+              "en": "Hello, I am writing about something"
+            },
+            {
+              "tr": "ACİL!!! Lütfen hemen bakın!!!",
+              "en": "URGENT!!! Please look right now!!!"
+            },
+            {
+              "tr": "Bütçe onayı gerekli: Pazarlama planı, cuma 17.00'ye kadar",
+              "en": "Budget approval needed: Marketing plan, by Friday 5 pm"
+            },
+            {
+              "tr": "Bir şey sormak istiyorum",
+              "en": "I want to ask something"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "Konu satırı ne istendiğini ve ne zamana kadar istendiğini söylemeli; böylece okuyan hemen öncelik verebilir.",
+            "en": "A subject line should say what is needed and by when so the reader can prioritise at once."
+          }
+        },
+        {
+          "id": "cm-h5",
+          "prompt": {
+            "tr": "Bir sorunu e-postayla anlatıyorsun ve birkaç gidiş gelişten sonra konu daha da karışıyor. Ne yapmak en iyi?",
+            "en": "You are explaining an issue by email and after several rounds it only gets more confusing. What is best?"
+          },
+          "options": [
+            {
+              "tr": "Her seferinde daha uzun ve ayrıntılı e-postalar yazmak",
+              "en": "Write longer and more detailed emails every time"
+            },
+            {
+              "tr": "Kısa bir görüşme ya da toplantı ayarlayıp sonra yazılı özetle teyit etmek",
+              "en": "Set up a short call or meeting and confirm with a written summary afterwards"
+            },
+            {
+              "tr": "Konuyu çözmek için herkesi e-postada kopyaya eklemek",
+              "en": "Add everyone in copy to resolve the topic"
+            },
+            {
+              "tr": "Karışıklık büyüyünce cevap vermeyi tamamen bırakmak",
+              "en": "Stop replying completely when the confusion grows"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Karmaşık ya da duygusal konularda konuşmak daha hızlıdır; yazılı özet sonradan kayıt sağlar.",
+            "en": "For complex or emotional topics talking is faster; the written summary then provides a record."
+          }
+        },
+        {
+          "id": "cm-h6",
+          "prompt": {
+            "tr": "Kötü bir haberi (teslim gecikecek) müşteriye bildirmen gerekiyor. En iyi yol hangisi?",
+            "en": "You must tell a client bad news (delivery will be late). What is the best way?"
+          },
+          "options": [
+            {
+              "tr": "Teslim tarihine kadar hiçbir şey söylememek",
+              "en": "Say nothing until the delivery date"
+            },
+            {
+              "tr": "Nedenini uydurmak",
+              "en": "Make up a reason"
+            },
+            {
+              "tr": "Sorumluluğu başka birine yüklemek",
+              "en": "Blame someone else"
+            },
+            {
+              "tr": "Erken, net ve dürüstçe nedenini, yeni tarihi ve telafi adımını söylemek",
+              "en": "Early, clearly and honestly, give the reason, the new date and the corrective step"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "Erken ve dürüst haber güveni korur ve müşteriye plan yapma zamanı verir.",
+            "en": "Early, honest news preserves trust and gives the client time to plan."
+          }
+        }
+      ]
+    }
+  ]
+}

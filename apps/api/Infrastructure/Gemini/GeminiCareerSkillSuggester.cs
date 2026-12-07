@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using CareerPath.Api.Dtos.CustomCareer;
 using CareerPath.Api.Exceptions;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Infrastructure.Gemini;
 
@@ -17,7 +18,7 @@ public class GeminiCareerSkillSuggester
         this.configuration = configuration;
     }
 
-    public async Task<List<CustomCareerSkill>> SuggestAsync(string title, IReadOnlyList<string> existingSkills, IReadOnlyList<string> catalogSkills, CancellationToken cancellationToken)
+    public async Task<List<CustomCareerSkill>> SuggestAsync(string title, IReadOnlyList<string> existingSkills, IReadOnlyList<string> catalogSkills, string language, CancellationToken cancellationToken)
     {
         var key = configuration["Gemini:ApiKey"];
         if (string.IsNullOrWhiteSpace(key))
@@ -26,7 +27,7 @@ public class GeminiCareerSkillSuggester
         }
 
         var input = JsonSerializer.Serialize(new { targetOccupation = title, existingSkills, catalogSkills });
-        var prompt = CareerSkillsPrompt.Text + input;
+        var prompt = CareerSkillsPrompt.Text + AiLanguage.Instruction(language) + input;
         var body = new
         {
             contents = new[] { new { parts = new[] { new { text = prompt } } } },

@@ -1,0 +1,583 @@
+{
+  "id": "data-analyst",
+  "version": 1,
+  "title": {
+    "tr": "Veri Analisti",
+    "en": "Data Analyst"
+  },
+  "intro": {
+    "tr": "Ham veriden karar önerisine: her aşama bir mini projeyle biter, sonda gerçek bir veri kümesiyle uçtan uca bir analiz raporu hazırlarsın.",
+    "en": "From raw data to a recommendation: each stage ends with a mini project, and at the end you build an end-to-end analysis report on a real dataset."
+  },
+  "roles": [
+    "Veri Analisti",
+    "Data Analyst"
+  ],
+  "stages": [
+    {
+      "id": "spreadsheets",
+      "title": {
+        "tr": "Veriyi tanı: tablolar",
+        "en": "Know your data: tables and spreadsheets"
+      },
+      "goal": {
+        "tr": "Veriyi okuyup temizleyebilmek ve ilk özeti çıkarmak.",
+        "en": "Read and clean data and produce a first summary."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "spreadsheets-t1",
+          "text": {
+            "tr": "Veri türleri: sayı, metin, tarih ve kategori",
+            "en": "Data types: number, text, date and category"
+          }
+        },
+        {
+          "id": "spreadsheets-t2",
+          "text": {
+            "tr": "Eksik, yinelenen ve hatalı verinin tespiti",
+            "en": "Spotting missing, duplicate and wrong data"
+          }
+        },
+        {
+          "id": "spreadsheets-t3",
+          "text": {
+            "tr": "Elektronik tabloda formül, filtre ve pivot tablo",
+            "en": "Formulas, filters and pivot tables in a spreadsheet"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: satış tablosu özeti",
+          "en": "Mini project: a sales table summary"
+        },
+        "steps": [
+          {
+            "id": "spreadsheets-p1",
+            "text": {
+              "tr": "Açık bir satış verisini indir ve yinelenen satırları temizle",
+              "en": "Download an open sales dataset and remove duplicate rows"
+            }
+          },
+          {
+            "id": "spreadsheets-p2",
+            "text": {
+              "tr": "Ürün ve aya göre toplam satışı pivot tabloyla çıkar",
+              "en": "Total sales by product and month with a pivot table"
+            }
+          },
+          {
+            "id": "spreadsheets-p3",
+            "text": {
+              "tr": "Bulduğun 3 veri kalitesi sorununu not et",
+              "en": "Note 3 data quality problems you found"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Kaggle: veri temizleme",
+          "url": "https://www.kaggle.com/learn/data-cleaning"
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "title": {
+        "tr": "SQL ile veri sorgulama",
+        "en": "Querying data with SQL"
+      },
+      "goal": {
+        "tr": "Bir veritabanından ihtiyacın olan veriyi kendin çekebilmek.",
+        "en": "Pull the data you need from a database yourself."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "sql-t1",
+          "text": {
+            "tr": "SELECT, WHERE ve ORDER BY",
+            "en": "SELECT, WHERE and ORDER BY"
+          }
+        },
+        {
+          "id": "sql-t2",
+          "text": {
+            "tr": "JOIN ile tabloları birleştirme",
+            "en": "Combining tables with JOIN"
+          }
+        },
+        {
+          "id": "sql-t3",
+          "text": {
+            "tr": "GROUP BY, toplam ve ortalama gibi özet işlevler",
+            "en": "GROUP BY and summary functions such as sum and average"
+          }
+        },
+        {
+          "id": "sql-t4",
+          "text": {
+            "tr": "Alt sorgu ve CTE ile adım adım sorgu yazma",
+            "en": "Writing queries step by step with subqueries and CTEs"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: e-ticaret soruları",
+          "en": "Mini project: e-commerce questions"
+        },
+        "steps": [
+          {
+            "id": "sql-p1",
+            "text": {
+              "tr": "Örnek bir e-ticaret veritabanında en çok satan 10 ürünü bul",
+              "en": "Find the top 10 selling products in a sample e-commerce database"
+            }
+          },
+          {
+            "id": "sql-p2",
+            "text": {
+              "tr": "Müşteri başına ortalama sepet tutarını hesapla",
+              "en": "Calculate the average basket value per customer"
+            }
+          },
+          {
+            "id": "sql-p3",
+            "text": {
+              "tr": "Sorgularını yorum satırlarıyla açıklayıp bir dosyada sakla",
+              "en": "Explain your queries with comments and save them in a file"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "SQLBolt: etkileşimli SQL dersleri",
+          "url": "https://sqlbolt.com/"
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "title": {
+        "tr": "İstatistik temelleri",
+        "en": "Statistics basics"
+      },
+      "goal": {
+        "tr": "Bir sayının ne anlama geldiğini ve ne zaman güvenilmeyeceğini bilmek.",
+        "en": "Know what a number means and when not to trust it."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "statistics-t1",
+          "text": {
+            "tr": "Ortalama, ortanca, standart sapma ve dağılım",
+            "en": "Mean, median, standard deviation and distribution"
+          }
+        },
+        {
+          "id": "statistics-t2",
+          "text": {
+            "tr": "Örneklem ve güven aralığı",
+            "en": "Sampling and confidence intervals"
+          }
+        },
+        {
+          "id": "statistics-t3",
+          "text": {
+            "tr": "Korelasyon ile nedensellik arasındaki fark",
+            "en": "The difference between correlation and causation"
+          }
+        },
+        {
+          "id": "statistics-t4",
+          "text": {
+            "tr": "Hipotez testi ve A/B testine giriş",
+            "en": "Hypothesis testing and an intro to A/B testing"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: A/B testi yorumu",
+          "en": "Mini project: interpreting an A/B test"
+        },
+        "steps": [
+          {
+            "id": "statistics-p1",
+            "text": {
+              "tr": "İki sürümün dönüşüm oranlarını karşılaştır",
+              "en": "Compare the conversion rates of two versions"
+            }
+          },
+          {
+            "id": "statistics-p2",
+            "text": {
+              "tr": "Farkın tesadüf olup olmadığını bir testle değerlendir",
+              "en": "Judge with a test whether the difference could be chance"
+            }
+          },
+          {
+            "id": "statistics-p3",
+            "text": {
+              "tr": "Sonucu teknik olmayan biri için üç cümleyle anlat",
+              "en": "Explain the result in three sentences for a non-technical reader"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Khan Academy: İstatistik ve olasılık",
+          "url": "https://www.khanacademy.org/math/statistics-probability"
+        }
+      ]
+    },
+    {
+      "id": "python-pandas",
+      "title": {
+        "tr": "Python ve pandas ile analiz",
+        "en": "Analysis with Python and pandas"
+      },
+      "goal": {
+        "tr": "Büyük ve dağınık veriyi kodla temizleyip analiz etmek.",
+        "en": "Clean and analyse large, messy data with code."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "python-pandas-t1",
+          "text": {
+            "tr": "Python temelleri: değişken, döngü ve fonksiyon",
+            "en": "Python basics: variables, loops and functions"
+          }
+        },
+        {
+          "id": "python-pandas-t2",
+          "text": {
+            "tr": "pandas ile CSV okuma ve DataFrame işlemleri",
+            "en": "Reading CSVs and working with DataFrames in pandas"
+          }
+        },
+        {
+          "id": "python-pandas-t3",
+          "text": {
+            "tr": "Temizleme: eksik değer, tür dönüşümü ve yinelenenler",
+            "en": "Cleaning: missing values, type conversion and duplicates"
+          }
+        },
+        {
+          "id": "python-pandas-t4",
+          "text": {
+            "tr": "groupby, merge ve zaman serisi özetleri",
+            "en": "groupby, merge and time-series summaries"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: halka açık veri analizi",
+          "en": "Mini project: an open-data analysis"
+        },
+        "steps": [
+          {
+            "id": "python-pandas-p1",
+            "text": {
+              "tr": "Halka açık bir veri kümesini pandas ile oku ve temizle",
+              "en": "Read and clean an open dataset with pandas"
+            }
+          },
+          {
+            "id": "python-pandas-p2",
+            "text": {
+              "tr": "En az üç soruya groupby ile cevap ver",
+              "en": "Answer at least three questions with groupby"
+            }
+          },
+          {
+            "id": "python-pandas-p3",
+            "text": {
+              "tr": "Adımları bir Jupyter defterinde sırayla açıkla",
+              "en": "Explain the steps in order in a Jupyter notebook"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Kaggle: pandas mikro kursu",
+          "url": "https://www.kaggle.com/learn/pandas"
+        }
+      ]
+    },
+    {
+      "id": "visualization",
+      "title": {
+        "tr": "Görselleştirme ve panolar",
+        "en": "Visualisation and dashboards"
+      },
+      "goal": {
+        "tr": "Veriyi bir bakışta anlaşılır göstermek.",
+        "en": "Show data so it is clear at a glance."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "visualization-t1",
+          "text": {
+            "tr": "Doğru grafik türünü seçmek",
+            "en": "Choosing the right chart type"
+          }
+        },
+        {
+          "id": "visualization-t2",
+          "text": {
+            "tr": "Renk, ölçek ve erişilebilirlik kuralları",
+            "en": "Colour, scale and accessibility rules"
+          }
+        },
+        {
+          "id": "visualization-t3",
+          "text": {
+            "tr": "Bir BI aracıyla pano (dashboard) kurmak",
+            "en": "Building a dashboard with a BI tool"
+          }
+        },
+        {
+          "id": "visualization-t4",
+          "text": {
+            "tr": "Veri hikâyesi anlatmak: başlık, vurgu ve sade tasarım",
+            "en": "Telling a data story: titles, emphasis and clean design"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: satış panosu",
+          "en": "Mini project: a sales dashboard"
+        },
+        "steps": [
+          {
+            "id": "visualization-p1",
+            "text": {
+              "tr": "Aylık satış, en iyi ürünler ve bölge dağılımı için üç grafik hazırla",
+              "en": "Build three charts for monthly sales, top products and regional split"
+            }
+          },
+          {
+            "id": "visualization-p2",
+            "text": {
+              "tr": "Bir filtre ekle (ör. tarih aralığı ya da bölge)",
+              "en": "Add a filter (e.g. date range or region)"
+            }
+          },
+          {
+            "id": "visualization-p3",
+            "text": {
+              "tr": "Panoyu bir arkadaşına göster ve anlaşılmayan yeri düzelt",
+              "en": "Show the dashboard to a friend and fix what is unclear"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Power BI öğrenme yolu",
+          "url": "https://learn.microsoft.com/en-us/power-bi/"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": {
+        "tr": "İş problemi, metrik ve sunum",
+        "en": "Business problems, metrics and presenting"
+      },
+      "goal": {
+        "tr": "Analizi bir karara dönüştürmek.",
+        "en": "Turn an analysis into a decision."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "business-t1",
+          "text": {
+            "tr": "İş sorusunu netleştirmek ve doğru metriği seçmek",
+            "en": "Clarifying the business question and choosing the right metric"
+          }
+        },
+        {
+          "id": "business-t2",
+          "text": {
+            "tr": "Bulguları öneriyle birlikte sunmak",
+            "en": "Presenting findings together with a recommendation"
+          }
+        },
+        {
+          "id": "business-t3",
+          "text": {
+            "tr": "Veri etiği ve kişisel verilerin korunması (KVKK)",
+            "en": "Data ethics and protecting personal data"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: tek sayfalık özet",
+          "en": "Mini project: a one-page summary"
+        },
+        "steps": [
+          {
+            "id": "business-p1",
+            "text": {
+              "tr": "Bir iş sorusu yaz ve onu cevaplayacak metriği tanımla",
+              "en": "Write a business question and define the metric that answers it"
+            }
+          },
+          {
+            "id": "business-p2",
+            "text": {
+              "tr": "Bulgularını tek sayfada, öneriyle birlikte özetle",
+              "en": "Summarise your findings on one page with a recommendation"
+            }
+          },
+          {
+            "id": "business-p3",
+            "text": {
+              "tr": "Veride kişisel bilgi varsa nasıl anonimleştireceğini yaz",
+              "en": "If the data holds personal information, write how you would anonymise it"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Kaggle: açık veri kümeleri",
+          "url": "https://www.kaggle.com/datasets"
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "title": {
+        "tr": "Otomasyon ve portföy",
+        "en": "Automation and portfolio"
+      },
+      "goal": {
+        "tr": "Çalışmanı tekrarlanabilir kılıp göstermek.",
+        "en": "Make your work repeatable and show it."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "portfolio-t1",
+          "text": {
+            "tr": "Tekrarlanabilir analiz: defter, bağımlılık listesi ve veri kaynağı notu",
+            "en": "Reproducible analysis: notebook, dependency list and data source note"
+          }
+        },
+        {
+          "id": "portfolio-t2",
+          "text": {
+            "tr": "Git ile analizini sürümlemek",
+            "en": "Versioning your analysis with Git"
+          }
+        },
+        {
+          "id": "portfolio-t3",
+          "text": {
+            "tr": "Portföy sayfası ve proje açıklaması yazmak",
+            "en": "Writing a portfolio page and project descriptions"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: portföy deposu",
+          "en": "Mini project: a portfolio repository"
+        },
+        "steps": [
+          {
+            "id": "portfolio-p1",
+            "text": {
+              "tr": "Üç mini projeni tek bir GitHub deposunda topla",
+              "en": "Gather your three mini projects in one GitHub repository"
+            }
+          },
+          {
+            "id": "portfolio-p2",
+            "text": {
+              "tr": "Her proje için problem, yöntem ve sonucu anlatan kısa bir README yaz",
+              "en": "Write a short README per project covering problem, method and result"
+            }
+          },
+          {
+            "id": "portfolio-p3",
+            "text": {
+              "tr": "Depoyu temiz bir bilgisayarda baştan çalıştırıp doğrula",
+              "en": "Re-run the repository on a clean machine to verify it"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Jupyter belgeleri",
+          "url": "https://docs.jupyter.org/"
+        }
+      ]
+    }
+  ],
+  "finalProject": {
+    "title": {
+      "tr": "Final projesi: perakende satış analizi raporu",
+      "en": "Final project: a retail sales analysis report"
+    },
+    "description": {
+      "tr": "Halka açık bir perakende veri kümesini SQL ve pandas ile analiz edip pano ve önerilerle sunduğun uçtan uca bir rapor.",
+      "en": "An end-to-end report analysing an open retail dataset with SQL and pandas, presented with a dashboard and recommendations."
+    },
+    "steps": [
+      {
+        "id": "final-1",
+        "text": {
+          "tr": "Bir iş sorusu seç ve veri kümesinin kaynağını ve sınırlarını yaz",
+          "en": "Pick a business question and note the dataset's source and limits"
+        }
+      },
+      {
+        "id": "final-2",
+        "text": {
+          "tr": "Veriyi temizle; yaptığın her temizleme kararını belgele",
+          "en": "Clean the data and document every cleaning decision"
+        }
+      },
+      {
+        "id": "final-3",
+        "text": {
+          "tr": "SQL ve pandas ile en az beş soruyu cevapla",
+          "en": "Answer at least five questions with SQL and pandas"
+        }
+      },
+      {
+        "id": "final-4",
+        "text": {
+          "tr": "Bir pano hazırla ve en önemli bulguyu öne çıkar",
+          "en": "Build a dashboard that highlights the most important finding"
+        }
+      },
+      {
+        "id": "final-5",
+        "text": {
+          "tr": "Üç somut öneriyi tek sayfalık özetle sun ve portföy deponda yayınla",
+          "en": "Present three concrete recommendations in a one-page summary and publish it in your portfolio repository"
+        }
+      }
+    ]
+  }
+}

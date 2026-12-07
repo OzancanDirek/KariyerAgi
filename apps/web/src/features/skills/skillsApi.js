@@ -1,6 +1,10 @@
 import { request } from '../../shared/api/request.js';
 
 export const skillsApi = {
+  quizBanks(token) { return request('quiz', 'banks', { token }); },
+  quizBank(token, id) { return request('quiz', `banks/${id}`, { token }); },
+  quizAttempts(token) { return request('quiz', 'attempts/me', { token }); },
+  submitQuiz(token, body) { return request('quiz', 'attempts', { method: 'POST', token, body }); },
   getMap(token) {
     return request('skills', '', { token });
   },

@@ -59,7 +59,7 @@ public class CustomCareerServiceImpl : ICustomCareerService
             var catalog = await skills.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
             var existing = map.Skills.Where(skill => skill.Selected).Select(skill => skill.Name).Distinct(StringComparer.OrdinalIgnoreCase).Take(30).ToList();
             var names = catalog.Select(skill => skill.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name!).Take(300).ToList();
-            var suggestions = await suggester.SuggestAsync(title, existing, names, currentUser.CancellationToken);
+            var suggestions = await suggester.SuggestAsync(title, existing, names, AiLanguage.Normalize(request.Language), currentUser.CancellationToken);
             CustomCareerValidator.ValidateSuggestions(suggestions);
             foreach (var suggestion in suggestions)
             {

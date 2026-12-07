@@ -1,0 +1,584 @@
+{
+  "id": "flutter",
+  "version": 1,
+  "title": {
+    "tr": "Mobil Geliştirici (Flutter)",
+    "en": "Mobile Developer (Flutter)"
+  },
+  "intro": {
+    "tr": "Sıfırdan yayınlanabilir bir uygulamaya: her aşama bir mini projeyle biter, sonda hepsini birleştiren final projesi var. Süreler haftada yaklaşık 8 saat içindir.",
+    "en": "From zero to a publishable app: each stage ends with a mini project, and a final project brings it all together. Durations assume about 8 hours a week."
+  },
+  "roles": [
+    "Flutter Developer",
+    "Mobil Geliştirici",
+    "Mobil Uygulama Geliştirici"
+  ],
+  "stages": [
+    {
+      "id": "tools",
+      "title": {
+        "tr": "Araçlar ve Git",
+        "en": "Tools and Git"
+      },
+      "goal": {
+        "tr": "Kodunu güvenle saklayıp paylaşabilmek.",
+        "en": "Store and share your code safely."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "tools-t1",
+          "text": {
+            "tr": "Terminalde dosya ve klasör işlemleri",
+            "en": "Files and folders in the terminal"
+          }
+        },
+        {
+          "id": "tools-t2",
+          "text": {
+            "tr": "Git: commit, dal, birleştirme, çakışma çözme",
+            "en": "Git: commits, branches, merging, resolving conflicts"
+          }
+        },
+        {
+          "id": "tools-t3",
+          "text": {
+            "tr": "GitHub: depo, pull request, README",
+            "en": "GitHub: repositories, pull requests, README"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: tanıtım deposu",
+          "en": "Mini project: your profile repository"
+        },
+        "steps": [
+          {
+            "id": "tools-p1",
+            "text": {
+              "tr": "README'li bir depo aç ve en az 5 anlamlı commit yap",
+              "en": "Create a repository with a README and make at least 5 meaningful commits"
+            }
+          },
+          {
+            "id": "tools-p2",
+            "text": {
+              "tr": "Bir dalda değişiklik yapıp pull request ile birleştir",
+              "en": "Make a change on a branch and merge it with a pull request"
+            }
+          },
+          {
+            "id": "tools-p3",
+            "text": {
+              "tr": "Bilerek bir çakışma oluştur ve çöz",
+              "en": "Create a conflict on purpose and resolve it"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Pro Git",
+          "url": "https://git-scm.com/book"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "title": {
+        "tr": "Dart dili",
+        "en": "The Dart language"
+      },
+      "goal": {
+        "tr": "Flutter'dan önce dili rahat okumak ve yazmak.",
+        "en": "Read and write the language comfortably before Flutter."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "dart-t1",
+          "text": {
+            "tr": "Tipler, null güvenliği, koleksiyonlar",
+            "en": "Types, null safety, collections"
+          }
+        },
+        {
+          "id": "dart-t2",
+          "text": {
+            "tr": "Fonksiyonlar, sınıflar, kalıtım ve mixin",
+            "en": "Functions, classes, inheritance and mixins"
+          }
+        },
+        {
+          "id": "dart-t3",
+          "text": {
+            "tr": "Future, async/await ve Stream",
+            "en": "Future, async/await and Stream"
+          }
+        },
+        {
+          "id": "dart-t4",
+          "text": {
+            "tr": "Hata yakalama ve birim testi",
+            "en": "Error handling and unit tests"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: komut satırı harcama takibi",
+          "en": "Mini project: command-line expense tracker"
+        },
+        "steps": [
+          {
+            "id": "dart-p1",
+            "text": {
+              "tr": "Harcama ekle, listele, kategoriye göre topla",
+              "en": "Add, list and total expenses by category"
+            }
+          },
+          {
+            "id": "dart-p2",
+            "text": {
+              "tr": "Verileri JSON dosyasına yaz ve oku",
+              "en": "Write and read the data as a JSON file"
+            }
+          },
+          {
+            "id": "dart-p3",
+            "text": {
+              "tr": "Toplama mantığı için birim testleri yaz",
+              "en": "Write unit tests for the totalling logic"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Dart",
+          "url": "https://dart.dev"
+        }
+      ]
+    },
+    {
+      "id": "flutter",
+      "title": {
+        "tr": "Flutter temelleri",
+        "en": "Flutter basics"
+      },
+      "goal": {
+        "tr": "Ekranları widget'larla kurmak.",
+        "en": "Build screens with widgets."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "flutter-t1",
+          "text": {
+            "tr": "Widget ağacı, StatelessWidget ve StatefulWidget",
+            "en": "The widget tree, StatelessWidget and StatefulWidget"
+          }
+        },
+        {
+          "id": "flutter-t2",
+          "text": {
+            "tr": "Yerleşim: Row, Column, Stack, ListView",
+            "en": "Layout: Row, Column, Stack, ListView"
+          }
+        },
+        {
+          "id": "flutter-t3",
+          "text": {
+            "tr": "Formlar, gezinme ve tema",
+            "en": "Forms, navigation and theming"
+          }
+        },
+        {
+          "id": "flutter-t4",
+          "text": {
+            "tr": "Farklı ekran boyutları ve büyük yazı",
+            "en": "Different screen sizes and large text"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: yapılacaklar uygulaması",
+          "en": "Mini project: to-do app"
+        },
+        "steps": [
+          {
+            "id": "flutter-p1",
+            "text": {
+              "tr": "Liste, ekleme formu ve ayrıntı ekranı yap",
+              "en": "Build a list, an add form and a detail screen"
+            }
+          },
+          {
+            "id": "flutter-p2",
+            "text": {
+              "tr": "Boş liste ve doğrulama hatası durumlarını tasarla",
+              "en": "Design the empty list and validation error states"
+            }
+          },
+          {
+            "id": "flutter-p3",
+            "text": {
+              "tr": "Yazı boyutu büyükken taşma olmadığını kontrol et",
+              "en": "Check nothing overflows with large text"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Flutter docs",
+          "url": "https://docs.flutter.dev"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "title": {
+        "tr": "Durum yönetimi ve mimari",
+        "en": "State management and architecture"
+      },
+      "goal": {
+        "tr": "Büyüyen uygulamayı düzenli tutmak.",
+        "en": "Keep a growing app organised."
+      },
+      "weeks": 3,
+      "topics": [
+        {
+          "id": "state-t1",
+          "text": {
+            "tr": "Bloc: event, state ve test",
+            "en": "Bloc: events, states and testing"
+          }
+        },
+        {
+          "id": "state-t2",
+          "text": {
+            "tr": "Katmanlar: domain, data, presentation",
+            "en": "Layers: domain, data, presentation"
+          }
+        },
+        {
+          "id": "state-t3",
+          "text": {
+            "tr": "Repository ve bağımlılık ekleme",
+            "en": "Repositories and dependency injection"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: uygulamayı katmanlara ayır",
+          "en": "Mini project: split the app into layers"
+        },
+        "steps": [
+          {
+            "id": "state-p1",
+            "text": {
+              "tr": "Yapılacaklar uygulamasını Bloc'a taşı",
+              "en": "Move the to-do app to Bloc"
+            }
+          },
+          {
+            "id": "state-p2",
+            "text": {
+              "tr": "Veri kaynağını arayüz arkasına al ve sahtesini yaz",
+              "en": "Put the data source behind an interface and write a fake"
+            }
+          },
+          {
+            "id": "state-p3",
+            "text": {
+              "tr": "Bloc için testler yaz",
+              "en": "Write tests for the Bloc"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Bloc",
+          "url": "https://bloclibrary.dev"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": {
+        "tr": "Veri ve sunucu",
+        "en": "Data and backend"
+      },
+      "goal": {
+        "tr": "Gerçek veriyle, hata ve çevrimdışı durumlarını yöneterek çalışmak.",
+        "en": "Work with real data, handling errors and offline use."
+      },
+      "weeks": 4,
+      "topics": [
+        {
+          "id": "data-t1",
+          "text": {
+            "tr": "HTTP, REST ve JSON dönüşümü",
+            "en": "HTTP, REST and JSON mapping"
+          }
+        },
+        {
+          "id": "data-t2",
+          "text": {
+            "tr": "Cihazda saklama: shared_preferences ve SQLite",
+            "en": "On-device storage: shared_preferences and SQLite"
+          }
+        },
+        {
+          "id": "data-t3",
+          "text": {
+            "tr": "Kimlik doğrulama ve satır düzeyi güvenlik (Supabase)",
+            "en": "Authentication and row-level security (Supabase)"
+          }
+        },
+        {
+          "id": "data-t4",
+          "text": {
+            "tr": "Gizli anahtarların uygulamaya konmaması",
+            "en": "Never shipping secret keys in the app"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: not uygulaması (sunuculu)",
+          "en": "Mini project: notes app with a backend"
+        },
+        "steps": [
+          {
+            "id": "data-p1",
+            "text": {
+              "tr": "Giriş yapan kullanıcı yalnız kendi notlarını görsün",
+              "en": "A signed-in user sees only their own notes"
+            }
+          },
+          {
+            "id": "data-p2",
+            "text": {
+              "tr": "Yükleniyor, boş, hata ve çevrimdışı durumlarını göster",
+              "en": "Show loading, empty, error and offline states"
+            }
+          },
+          {
+            "id": "data-p3",
+            "text": {
+              "tr": "Son listeyi çevrimdışında okunabilir tut",
+              "en": "Keep the last list readable offline"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Supabase Flutter",
+          "url": "https://supabase.com/docs"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": {
+        "tr": "Kalite",
+        "en": "Quality"
+      },
+      "goal": {
+        "tr": "Uygulamayı güvenle değiştirebilmek.",
+        "en": "Change the app with confidence."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "quality-t1",
+          "text": {
+            "tr": "Widget ve entegrasyon testleri",
+            "en": "Widget and integration tests"
+          }
+        },
+        {
+          "id": "quality-t2",
+          "text": {
+            "tr": "Erişilebilirlik: etiketler, karşıtlık, dokunma alanı",
+            "en": "Accessibility: labels, contrast, tap targets"
+          }
+        },
+        {
+          "id": "quality-t3",
+          "text": {
+            "tr": "Çoklu dil (ARB) ve DevTools ile performans",
+            "en": "Localisation (ARB) and performance with DevTools"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: kalite turu",
+          "en": "Mini project: quality pass"
+        },
+        "steps": [
+          {
+            "id": "quality-p1",
+            "text": {
+              "tr": "Ana akış için widget testleri ekle",
+              "en": "Add widget tests for the main flow"
+            }
+          },
+          {
+            "id": "quality-p2",
+            "text": {
+              "tr": "Uygulamayı iki dilli yap",
+              "en": "Make the app bilingual"
+            }
+          },
+          {
+            "id": "quality-p3",
+            "text": {
+              "tr": "Ekran okuyucuyla baştan sona dene",
+              "en": "Try it end to end with a screen reader"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Testing Flutter apps",
+          "url": "https://docs.flutter.dev/testing"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "title": {
+        "tr": "Yayın",
+        "en": "Release"
+      },
+      "goal": {
+        "tr": "Uygulamayı başkalarının telefonuna ulaştırmak.",
+        "en": "Get the app onto other people's phones."
+      },
+      "weeks": 2,
+      "topics": [
+        {
+          "id": "release-t1",
+          "text": {
+            "tr": "Simge, açılış ekranı ve sürüm numarası",
+            "en": "Icon, splash screen and version number"
+          }
+        },
+        {
+          "id": "release-t2",
+          "text": {
+            "tr": "İmzalama ve release derlemesi",
+            "en": "Signing and release builds"
+          }
+        },
+        {
+          "id": "release-t3",
+          "text": {
+            "tr": "GitHub Actions ile otomatik test",
+            "en": "Automated tests with GitHub Actions"
+          }
+        },
+        {
+          "id": "release-t4",
+          "text": {
+            "tr": "Gizlilik metni ve mağaza kuralları",
+            "en": "Privacy notice and store rules"
+          }
+        }
+      ],
+      "project": {
+        "title": {
+          "tr": "Mini proje: ilk sürüm",
+          "en": "Mini project: first release"
+        },
+        "steps": [
+          {
+            "id": "release-p1",
+            "text": {
+              "tr": "İmzalı bir release APK üret ve başka bir cihaza kur",
+              "en": "Build a signed release APK and install it on another device"
+            }
+          },
+          {
+            "id": "release-p2",
+            "text": {
+              "tr": "Her pull request'te testleri çalıştıran bir akış kur",
+              "en": "Set up a workflow that runs tests on every pull request"
+            }
+          },
+          {
+            "id": "release-p3",
+            "text": {
+              "tr": "Google Play iç test kanalına yükle",
+              "en": "Upload to the Google Play internal testing track"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Deployment",
+          "url": "https://docs.flutter.dev/deployment/android"
+        }
+      ]
+    }
+  ],
+  "finalProject": {
+    "title": {
+      "tr": "Final projesi: etkinlik takip uygulaması",
+      "en": "Final project: event tracker"
+    },
+    "description": {
+      "tr": "Kullanıcıların etkinlik oluşturup takip ettiği, girişli, çevrimdışı okunabilen ve testli bir uygulama. Portfolyona koyacağın iş budur.",
+      "en": "A signed-in app where users create and follow events, readable offline and covered by tests. This is the piece for your portfolio."
+    },
+    "steps": [
+      {
+        "id": "final-1",
+        "text": {
+          "tr": "Giriş, etkinlik listesi, ayrıntı ve ekleme ekranları",
+          "en": "Sign-in, event list, detail and add screens"
+        }
+      },
+      {
+        "id": "final-2",
+        "text": {
+          "tr": "Sunucuda satır düzeyi güvenlik kuralları",
+          "en": "Row-level security rules on the server"
+        }
+      },
+      {
+        "id": "final-3",
+        "text": {
+          "tr": "Bloc + katmanlı mimari ve testler",
+          "en": "Bloc, layered architecture and tests"
+        }
+      },
+      {
+        "id": "final-4",
+        "text": {
+          "tr": "Çevrimdışı okuma, hata durumları, iki dil",
+          "en": "Offline reading, error states, two languages"
+        }
+      },
+      {
+        "id": "final-5",
+        "text": {
+          "tr": "README, ekran görüntüleri ve imzalı APK",
+          "en": "README, screenshots and a signed APK"
+        }
+      }
+    ]
+  }
+}

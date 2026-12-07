@@ -24,7 +24,7 @@ public class AuthenticationServiceImpl : IAuthenticationService
         this.accountClosure = accountClosure;
     }
 
-    public Task<RegisterResponse> RegisterAsync(RegisterRequest request)
+    public async Task<RegisterResponse> RegisterAsync(RegisterRequest request)
     {
         request.Email = ValidateCredentials(request.Email, request.Password);
         request.Ad = StringUtils.TrimRequired(request.Ad, ErrorCodes.FullNameRequired);
@@ -38,7 +38,23 @@ public class AuthenticationServiceImpl : IAuthenticationService
 
         request.Rol = role.ToDatabaseCode();
 
-        return repository.RegisterAsync(request, requestContext.CancellationToken);
+        if (await repository.PhoneExistsAsync(request.Telefon, requestContext.CancellationToken))
+        {
+            throw new ApiException(ErrorCodes.PhoneAlreadyRegistered);
+        }
+
+        try
+        {
+            return await repository.RegisterAsync(request, requestContext.CancellationToken);
+        }
+        catch (ApiException error) when (error.ErrorCode == ErrorCodes.AuthServiceFailed)
+        {
+            if (await repository.PhoneExistsAsync(request.Telefon, requestContext.CancellationToken))
+            {
+                throw new ApiException(ErrorCodes.PhoneAlreadyRegistered);
+            }
+            throw;
+        }
     }
 
     public async Task<AuthSession> LoginAsync(LoginRequest request)

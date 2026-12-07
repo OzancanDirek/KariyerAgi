@@ -50,10 +50,13 @@ using CareerPath.Api.Services.CompanyMembership;
 using CareerPath.Api.Services.HiringAccess;
 using CareerPath.Api.Repositories.AccountClosure;
 using CareerPath.Api.Services.AccountClosure;
+using CareerPath.Api.Services.Quiz;
+using CareerPath.Api.Enums;
 using CvDraftEntity = CareerPath.Api.Entities.CvDraft;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
+builder.Services.AddSwaggerGen();
 builder.Services.AddHttpContextAccessor();
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
@@ -84,6 +87,7 @@ builder.Services.AddScoped<SkillRepository>();
 builder.Services.AddScoped<ISkillService, SkillServiceImpl>();
 builder.Services.AddScoped<RoadmapRepository>();
 builder.Services.AddScoped<LearningResourceRepository>();
+builder.Services.AddSingleton<QuizBankStore>();
 builder.Services.AddScoped<CustomCareerRepository>();
 builder.Services.AddScoped<RoleRepository>();
 builder.Services.AddScoped<CompanyRepository>();
@@ -99,6 +103,8 @@ builder.Services.AddScoped<HiringAccessService>();
 builder.Services.AddScoped<ICompanyService, CompanyServiceImpl>();
 builder.Services.AddScoped<IJobService, JobServiceImpl>();
 builder.Services.AddHttpClient<GeminiInterviewCoach>(client => client.Timeout = TimeSpan.FromSeconds(60));
+builder.Services.AddHttpClient<GeminiWritingAssistant>(client => client.Timeout = TimeSpan.FromSeconds(60));
+builder.Services.AddScoped<CareerPath.Api.Repositories.Interview.InterviewQuotaRepository>();
 builder.Services.AddScoped<IJobApplicationService, JobApplicationServiceImpl>();
 builder.Services.AddScoped<ICompanyMembershipService, CompanyMembershipServiceImpl>();
 builder.Services.AddScoped<ICustomCareerService, CustomCareerServiceImpl>();
@@ -138,7 +144,29 @@ builder.Services.AddCors(options => options.AddPolicy("web", policy => policy
 
 var app = builder.Build();
 app.UseMiddleware<GlobalExceptionHandler>();
+app.UseSwagger(options => options.RouteTemplate = "api/openapi/{documentName}.json");
+app.UseSwaggerUI(options =>
+{
+    options.RoutePrefix = "api/docs";
+    options.SwaggerEndpoint("/api/openapi/v1.json", "CareerPath API v1");
+});
 app.UseCors("web");
+var candidateOnlyPaths = new[]
+{
+    "/api/career-profile", "/api/educations", "/api/experiences", "/api/certificates",
+    "/api/projects", "/api/cv", "/api/cv-drafts", "/api/skills",
+    "/api/roadmap", "/api/custom-careers", "/api/quiz/attempts",
+    "/api/interview", "/api/cover-letter", "/api/recommendation-feedback"
+};
+app.Use(async (context, next) =>
+{
+    if (candidateOnlyPaths.Any(path => context.Request.Path.StartsWithSegments(path)))
+    {
+        await context.RequestServices.GetRequiredService<HiringAccessService>()
+            .RequireRoleAsync(AccountRole.Aday);
+    }
+    await next(context);
+});
 app.MapControllers();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
 app.Run();

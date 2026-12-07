@@ -20,22 +20,31 @@ import { SkillMapScreen } from './features/skills/SkillMapScreen.jsx';
 import { RoadmapScreen } from './features/roadmap/RoadmapScreen.jsx';
 import { LearningResourcesScreen } from './features/resources/LearningResourcesScreen.jsx';
 import { ResourceManagementScreen } from './features/resources/ResourceManagementScreen.jsx';
+import { QuizManagementScreen } from './features/resources/QuizManagementScreen.jsx';
 import { CompanyWorkspace } from './features/marketplace/CompanyWorkspace.jsx';
 import { CompanyReviewScreen } from './features/marketplace/CompanyReviewScreen.jsx';
 import { EmployerJobsScreen } from './features/marketplace/EmployerJobsScreen.jsx';
 import { EmployerCandidatesScreen } from './features/marketplace/EmployerCandidatesScreen.jsx';
 import { CandidateJobsScreen } from './features/marketplace/CandidateJobsScreen.jsx';
 import { InterviewPracticeScreen } from './features/interview/InterviewPracticeScreen.jsx';
+import { LegalScreen } from './features/legal/LegalScreen.jsx';
 
 const signedInScreens = new Set([
   'dashboard', 'profile-overview', 'profile-edit', 'career-goals',
-  'cv-analysis', 'cv-builder', 'skill-map', 'roadmap', 'learning-resources', 'resource-management', 'records-experiences',
-  'records-educations', 'records-projects', 'records-cv', 'records-certificates', 'company', 'employer-jobs', 'employer-candidates', 'company-review', 'candidate-jobs', 'interview-practice'
+  'cv-analysis', 'cv-builder', 'skill-map', 'roadmap', 'learning-resources', 'resource-management', 'quiz-management', 'records-experiences',
+  'records-educations', 'records-projects', 'records-cv', 'records-certificates', 'company', 'employer-jobs', 'employer-candidates', 'company-review', 'candidate-jobs', 'interview-practice', 'legal/privacy', 'legal/account-deletion'
 ]);
 
 function screenFromUrl() {
-  const screen = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0]);
+  const screen = decodeURIComponent(window.location.pathname.replace(/^\//, ''));
   return signedInScreens.has(screen) ? screen : 'dashboard';
+}
+
+function screenForRole(screen, role) {
+  if (screen === 'legal/privacy' || screen === 'legal/account-deletion') return screen;
+  if (role === 'isveren') return ['company', 'employer-jobs', 'employer-candidates'].includes(screen) ? screen : 'company';
+  if (role === 'yonetici') return ['company-review', 'resource-management', 'quiz-management'].includes(screen) ? screen : 'company-review';
+  return ['company', 'employer-jobs', 'employer-candidates', 'company-review', 'resource-management', 'quiz-management'].includes(screen) ? 'dashboard' : screen;
 }
 
 export default function App() {
@@ -76,16 +85,25 @@ export default function App() {
       setSignedInScreen(screenFromUrl());
     }
 
-    window.addEventListener('hashchange', syncScreen);
-    return () => window.removeEventListener('hashchange', syncScreen);
+    window.addEventListener('popstate', syncScreen);
+    return () => window.removeEventListener('popstate', syncScreen);
   }, []);
+
+  useEffect(() => {
+    if (!session?.user?.role) return;
+    const allowed = screenForRole(signedInScreen, session.user.role);
+    if (allowed !== signedInScreen || window.location.pathname !== `/${allowed}`) {
+      window.history.replaceState(null, '', `/${allowed}`);
+      setSignedInScreen(allowed);
+    }
+  }, [session?.user?.role, signedInScreen]);
 
   function navigateSignedIn(nextScreen) {
     if (!signedInScreens.has(nextScreen)) {
       return;
     }
 
-    window.location.hash = `/${nextScreen}`;
+    window.history.pushState(null, '', `/${nextScreen}`);
     setSignedInScreen(nextScreen);
   }
 
@@ -102,9 +120,16 @@ export default function App() {
   async function handleLogout() {
     await logout();
     selectRole(null);
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.history.replaceState(null, '', '/');
     setSignedInScreen('dashboard');
   }
+
+  useEffect(() => {
+    if (!ready || !session || window.location.pathname !== '/') return;
+    const home = session.user?.role === 'isveren' ? 'company' : session.user?.role === 'yonetici' ? 'company-review' : 'dashboard';
+    window.history.replaceState(null, '', `/${home}`);
+    setSignedInScreen(home);
+  }, [ready, session]);
 
   async function handleRegister(details) {
     const result = await register(details);
@@ -143,17 +168,18 @@ export default function App() {
         return <CandidateStartScreen runAuthenticated={runAuthenticated} onNavigate={navigateSignedIn} onLogout={handleLogout} onComplete={() => setSetupStatus({ userId: session.user.id, completed: true })} />;
       }
     }
-    const activeScreen = role === 'isveren'
-      ? ['employer-jobs', 'employer-candidates'].includes(signedInScreen) ? signedInScreen : 'company'
-      : role === 'yonetici' ? signedInScreen === 'resource-management' ? 'resource-management' : 'company-review' : signedInScreen;
-    if (role === 'isveren') {
+    const legalScreen = signedInScreen === 'legal/privacy' || signedInScreen === 'legal/account-deletion';
+    const activeScreen = screenForRole(signedInScreen, role);
+    if (legalScreen) {
+      page = <LegalScreen kind={signedInScreen === 'legal/privacy' ? 'privacy' : 'deletion'} onNavigate={navigateSignedIn} />;
+    } else if (role === 'isveren') {
       page = activeScreen === 'employer-jobs'
-        ? <EmployerJobsScreen runAuthenticated={runAuthenticated} onOpenCandidates={(jobId) => { window.location.hash = `/employer-candidates?job=${encodeURIComponent(jobId)}`; setSignedInScreen('employer-candidates'); }} />
+        ? <EmployerJobsScreen runAuthenticated={runAuthenticated} onOpenCandidates={(jobId) => { window.history.pushState(null, '', `/employer-candidates?job=${encodeURIComponent(jobId)}`); setSignedInScreen('employer-candidates'); }} />
         : activeScreen === 'employer-candidates'
           ? <EmployerCandidatesScreen runAuthenticated={runAuthenticated} />
           : <CompanyWorkspace runAuthenticated={runAuthenticated} />;
     } else if (role === 'yonetici') {
-      page = activeScreen === 'resource-management' ? <ResourceManagementScreen runAuthenticated={runAuthenticated} /> : <CompanyReviewScreen runAuthenticated={runAuthenticated} />;
+      page = activeScreen === 'resource-management' ? <ResourceManagementScreen runAuthenticated={runAuthenticated} /> : activeScreen === 'quiz-management' ? <QuizManagementScreen runAuthenticated={runAuthenticated} /> : <CompanyReviewScreen runAuthenticated={runAuthenticated} />;
     } else if (signedInScreen === 'profile-edit') {
       page = <PersonalProfileScreen runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'career-goals') {
@@ -167,7 +193,7 @@ export default function App() {
     } else if (signedInScreen === 'skill-map') {
       page = <SkillMapScreen runAuthenticated={runAuthenticated} roleId={selectedRoleId} onSelectRole={selectRole} />;
     } else if (signedInScreen === 'roadmap') {
-      page = <RoadmapScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenSkills={() => navigateSignedIn('skill-map')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenResources={() => navigateSignedIn('learning-resources')} onOpenCustomCareer={() => { window.location.hash = '/learning-resources?custom=1'; setSignedInScreen('learning-resources'); }} />;
+      page = <RoadmapScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenSkills={() => navigateSignedIn('skill-map')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenResources={() => navigateSignedIn('learning-resources')} onOpenCustomCareer={() => { window.history.pushState(null, '', '/learning-resources?custom=1'); setSignedInScreen('learning-resources'); }} />;
     } else if (signedInScreen === 'learning-resources') {
       page = <LearningResourcesScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenRoadmap={() => navigateSignedIn('roadmap')} />;
     } else if (signedInScreen === 'candidate-jobs') {
@@ -175,7 +201,7 @@ export default function App() {
     } else if (signedInScreen === 'interview-practice') {
       page = <InterviewPracticeScreen runAuthenticated={runAuthenticated} />;
     } else if (signedInScreen === 'profile-overview') {
-      page = <ProfileOverviewScreen runAuthenticated={runAuthenticated} onEdit={() => navigateSignedIn('profile-edit')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenRecords={(kind) => navigateSignedIn(`records-${kind}`)} />;
+      page = <ProfileOverviewScreen runAuthenticated={runAuthenticated} onEdit={() => navigateSignedIn('profile-edit')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenRecords={(kind) => navigateSignedIn(`records-${kind}`)} onOpenInterview={() => navigateSignedIn('interview-practice')} />;
     } else {
       page = <WelcomeDashboard user={session.user} onOpenProfile={() => navigateSignedIn('profile-overview')} onOpenGoals={() => navigateSignedIn('career-goals')} />;
     }

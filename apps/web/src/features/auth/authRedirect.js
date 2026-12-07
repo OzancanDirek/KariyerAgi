@@ -23,7 +23,7 @@ export function takePasswordRecoveryToken() {
   const hash = window.location.hash;
   if (!hash.startsWith('#access_token=')) { return null; }
   const parameters = new URLSearchParams(hash.slice(1));
-  if (parameters.get('type') !== 'recovery') { return null; }
+  if (!['recovery', 'invite'].includes(parameters.get('type'))) { return null; }
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
   return parameters.get('access_token');
 }

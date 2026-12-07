@@ -9,6 +9,7 @@ import { educationApi } from '../../profile/api/educationApi.js';
 import { projectApi } from '../../profile/api/projectApi.js';
 import { certificateApi } from '../../profile/api/certificateApi.js';
 import { cvDraftApi } from '../api/cvDraftApi.js';
+import { request } from '../../../shared/api/request.js';
 import { CvDocument } from './CvDocument.jsx';
 import { prepareCvPhoto } from './prepareCvPhoto.js';
 import { createCvDraft, normalizeSavedDraft, sectionDefinitions, templateDefinitions } from './cvBuilderData.js';
@@ -49,6 +50,35 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   const [saveMessage, setSaveMessage] = useState('');
   const [dirty, setDirty] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
+  const [sentenceBusy, setSentenceBusy] = useState(false);
+
+  async function improveSummary() {
+    const text = draft?.summary?.trim();
+    if (!text || text.length < 10 || text.length > 400) {
+      setSaveMessage(i18n.language === 'en' ? 'Enter 10–400 characters in the summary first.' : 'Önce özete 10–400 karakter yaz.');
+      return;
+    }
+    setSentenceBusy(true); setSaveMessage('');
+    try {
+      const result = await runAuthenticated((token) => request('cv', 'sentence/improve', { method: 'POST', token, body: { text, language: i18n.language === 'en' ? 'en' : 'tr' } }));
+      updateField('summary', result.text);
+      setSaveMessage(i18n.language === 'en' ? 'Review the draft before saving it.' : 'Taslağı kaydetmeden önce kontrol et.');
+    } catch (failure) { setSaveMessage(failure.message); }
+    finally { setSentenceBusy(false); }
+  }
+
+  function printSinglePage() {
+    const page = document.getElementById('cv-print-document');
+    if (!page) return;
+    const usableHeight = 297 * 96 / 25.4;
+    if (page.scrollHeight > usableHeight + 4) {
+      setSaveMessage(i18n.language === 'en'
+        ? 'This CV exceeds one A4 page. Shorten text or hide sections before saving the PDF.'
+        : 'Bu CV tek A4 sayfasını aşıyor. PDF kaydetmeden önce metni kısalt veya bölüm gizle.');
+      return;
+    }
+    window.print();
+  }
 
   useEffect(() => {
     let active = true;
@@ -223,7 +253,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
     <button type="button" onClick={onBack} className="cv-builder-back inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-[#5276A7] hover:bg-white"><ArrowLeft size={17} />{i18n.t("Profilime dön")}</button>
     <div className="cv-builder-toolbar mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E3E7ED] bg-white p-6 shadow-sm">
       <div><span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2F8F83]">{i18n.t('CV Merkezi')}</span><h1 className="mt-1 text-2xl font-bold text-[#243B64]">{i18n.t("CV Oluşturucu")}</h1><p className="mt-2 text-sm text-[#667085]">{i18n.t("Bilgilerin profilinden alındı. Buradaki düzenlemeler profil kayıtlarını değiştirmez.")}</p></div>
-      <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { if (window.confirm(i18n.t("Bu CV’deki düzenlemeler profil verileriyle değiştirilsin mi?"))) { setDraft(createCvDraft(original)); setDirty(true); setSaveMessage(''); } }} className="inline-flex items-center gap-2 rounded-xl border border-[#D6DEE9] px-4 py-2.5 text-sm font-semibold text-[#52627A] hover:bg-[#F7F8FA]"><RotateCcw size={16} />{i18n.t("Profilden sıfırla")}</button><button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-[#243B64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1B2D4E]"><FileDown size={17} />{i18n.t("PDF olarak kaydet")}</button></div>
+      <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { if (window.confirm(i18n.t("Bu CV’deki düzenlemeler profil verileriyle değiştirilsin mi?"))) { setDraft(createCvDraft(original)); setDirty(true); setSaveMessage(''); } }} className="inline-flex items-center gap-2 rounded-xl border border-[#D6DEE9] px-4 py-2.5 text-sm font-semibold text-[#52627A] hover:bg-[#F7F8FA]"><RotateCcw size={16} />{i18n.t("Profilden sıfırla")}</button><button type="button" onClick={printSinglePage} className="inline-flex items-center gap-2 rounded-xl bg-[#243B64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1B2D4E]"><FileDown size={17} />{i18n.t("PDF olarak kaydet")}</button></div>
     </div>
     <div className="cv-builder-grid mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,370px)_minmax(0,1fr)]">
       <div className="cv-editor-pane space-y-5">
@@ -238,7 +268,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
         <section className="rounded-2xl border border-[#E3E7ED] bg-white p-5 shadow-sm"><h2 className="font-semibold text-[#243B64]">{i18n.t("Bölümler")}</h2><p className="mt-1 text-xs text-[#667085]">{i18n.t("Sırayı değiştir veya yalnızca bu CV’de gizle.")}</p><div className="mt-4 space-y-2">{draft.sections.map((section, index) => <div key={section.id} className="flex items-center gap-2 rounded-lg border border-[#E3E7ED] px-3 py-2 text-sm"><button type="button" onClick={() => setActiveSection(section.id)} className="min-w-0 flex-1 truncate text-left font-medium text-[#243B64]">{sectionLabels[section.id]}</button><button type="button" onClick={() => toggleSection(section.id)} className="p-1 text-[#5276A7]" aria-label={`${sectionLabels[section.id]} bölümünü ${section.visible ? 'gizle' : i18n.t("göster")}`}>{section.visible ? <Eye size={17} /> : <EyeOff size={17} />}</button><button type="button" disabled={index === 0} onClick={() => moveSection(index, -1)} className="p-1 text-[#5276A7] disabled:opacity-30" aria-label={`${sectionLabels[section.id]} bölümünü yukarı taşı`}><ArrowUp size={16} /></button><button type="button" disabled={index === draft.sections.length - 1} onClick={() => moveSection(index, 1)} className="p-1 text-[#5276A7] disabled:opacity-30" aria-label={`${sectionLabels[section.id]} bölümünü aşağı taşı`}><ArrowDown size={16} /></button></div>)}</div></section>
         <section className="rounded-2xl border border-[#E3E7ED] bg-white p-5 shadow-sm"><div className="mb-4 flex flex-wrap gap-2"><button type="button" onClick={() => setActiveSection('personal')} className={`rounded-lg px-3 py-2 text-sm font-semibold ${activeSection === 'personal' ? 'bg-[#243B64] text-white' : 'bg-[#F4F7FA] text-[#52627A]'}`}>{i18n.t("İletişim")}</button>{draft.sections.map((section) => <button key={section.id} type="button" onClick={() => setActiveSection(section.id)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${activeSection === section.id ? 'bg-[#243B64] text-white' : 'bg-[#F4F7FA] text-[#52627A]'}`}>{sectionLabels[section.id]}</button>)}</div>
           {activeSection === 'personal' && <div className="space-y-3"><div className="rounded-xl border border-[#E3E7ED] p-3"><label className="block text-sm font-medium text-[#344054]">{t("CV fotoğrafı (isteğe bağlı)")}<input type="file" accept="image/jpeg,image/png" disabled={photoBusy} onChange={(event) => { selectPhoto(event.target.files?.[0]); event.target.value = ''; }} className="mt-2 block w-full text-sm" /></label>{draft.photoDataUrl && <div className="mt-3 flex items-center gap-3"><img src={draft.photoDataUrl} alt={i18n.t("CV fotoğrafı önizlemesi")} className="h-16 w-16 rounded-lg object-cover" /><button type="button" onClick={() => updateField('photoDataUrl', '')} className="text-sm font-semibold text-red-700">{t("Fotoğrafı kaldır")}</button></div>}{photoBusy && <p role="status" className="mt-2 text-xs">{t("Fotoğraf hazırlanıyor...")}</p>}</div><Field label="Ad Soyad" value={draft.fullName} onChange={(value) => updateField('fullName', value)} /><Field label="Mesleki unvan" value={draft.title} onChange={(value) => updateField('title', value)} /><Field label="E-posta" value={draft.email} onChange={(value) => updateField('email', value)} /><Field label="Telefon" value={draft.phone} onChange={(value) => updateField('phone', value)} /><Field label="Konum" value={draft.location} onChange={(value) => updateField('location', value)} /><Field label="LinkedIn" value={draft.linkedIn} onChange={(value) => updateField('linkedIn', value)} /><Field label="GitHub" value={draft.gitHub} onChange={(value) => updateField('gitHub', value)} /><Field label="Portfolyo" value={draft.portfolio} onChange={(value) => updateField('portfolio', value)} /></div>}
-          {activeSection === 'summary' && <Field label={i18n.t("Kısa özet")} multiline value={draft.summary} onChange={(value) => updateField('summary', value)} />}
+          {activeSection === 'summary' && <div><Field label={i18n.t("Kısa özet")} multiline value={draft.summary} onChange={(value) => updateField('summary', value)} /><button type="button" disabled={sentenceBusy} onClick={improveSummary} className="mt-3 rounded-xl border border-[#B7D8D1] bg-[#EAF7F3] px-4 py-2 text-sm font-semibold text-[#236C61] disabled:opacity-50">{sentenceBusy ? (i18n.language === 'en' ? 'Improving…' : 'Güçlendiriliyor…') : (i18n.language === 'en' ? 'Improve this sentence with AI' : 'Bu metni yapay zekâ ile güçlendir')}</button><p className="mt-2 text-xs text-[#667085]">{i18n.language === 'en' ? 'The current summary is sent for editing and is not saved automatically.' : 'Mevcut özet düzenleme için gönderilir; otomatik kaydedilmez.'}</p></div>}
           {activeSection !== 'personal' && activeSection !== 'summary' && <EntryEditor sectionId={activeSection} entries={draft[activeSection]} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} />}
         </section>
       </div>

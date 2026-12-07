@@ -7,7 +7,7 @@ export const initialCareerForm = {
   targetSeniority: '', careerNotes: '', visibility: 'basvurulanlar',
 };
 const levelOptions = [
-  ['stajyer', 'Stajyer'], ['baslangic', 'Başlangıç'], ['orta', 'Orta'],
+  ['stajyer', 'Stajyer'], ['baslangic', 'Başlangıç'], ['orta', 'Orta (Mid-level)'],
   ['kidemli', 'Kıdemli'], ['lider', 'Lider'],
 ];
 

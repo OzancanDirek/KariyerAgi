@@ -1,0 +1,485 @@
+{
+  "id": "docker",
+  "version": 1,
+  "skillName": "Docker",
+  "title": {
+    "tr": "Docker temelleri",
+    "en": "Docker basics"
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "title": {
+        "tr": "İmaj ve konteyner",
+        "en": "Images and containers"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "İmaj (image), uygulamanı ve çalışması için gereken her şeyi paketleyen salt okunur şablondur. Konteyner (container) bu imajdan çalıştırılan canlı örnektir; bir imajdan birçok konteyner başlatabilirsin.",
+            "en": "An image is a read-only template that packages your app and everything it needs. A container is a running instance of an image; you can start many containers from one image."
+          },
+          "code": "docker pull nginx\ndocker run -d nginx\ndocker ps"
+        },
+        {
+          "text": {
+            "tr": "Sık komutlar: docker pull imajı indirir, docker run konteyner başlatır (-d arka planda), docker ps çalışan konteynerleri, docker images imajları listeler, docker stop konteyneri durdurur.",
+            "en": "Common commands: docker pull downloads an image, docker run starts a container (-d for background), docker ps lists running containers, docker images lists images, docker stop stops a container."
+          },
+          "code": "docker ps\ndocker images\ndocker stop my-web"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dk-b1",
+          "prompt": {
+            "tr": "Bir imaj ile konteyner arasındaki fark nedir?",
+            "en": "What is the difference between an image and a container?"
+          },
+          "options": [
+            {
+              "tr": "İmaj çalışan süreçtir; konteyner ise yalnızca dosyadır",
+              "en": "An image is the running process; a container is just a file"
+            },
+            {
+              "tr": "İmaj salt okunur şablondur; konteyner o imajdan çalışan canlı örnektir",
+              "en": "An image is a read-only template; a container is a running instance of it"
+            },
+            {
+              "tr": "İkisi aynı şeydir, yalnızca adları farklıdır",
+              "en": "They are the same thing with different names"
+            },
+            {
+              "tr": "Konteyner yalnızca Windows'ta, imaj yalnızca Linux'ta bulunur",
+              "en": "Containers exist only on Windows, images only on Linux"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Bir imajdan istediğin kadar konteyner başlatabilirsin; imaj değişmez, her konteyner kendi yazılabilir katmanını alır.",
+            "en": "You can start as many containers as you like from one image; the image does not change and each container gets its own writable layer."
+          }
+        },
+        {
+          "id": "dk-b2",
+          "prompt": {
+            "tr": "Çalışan konteynerleri listeleyen komut hangisidir?",
+            "en": "Which command lists running containers?"
+          },
+          "options": [
+            "docker images",
+            "docker list",
+            "docker show",
+            "docker ps"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "docker ps çalışan konteynerleri listeler (-a ile durmuş olanlar da). docker images imajları gösterir.",
+            "en": "docker ps lists running containers (-a includes stopped ones). docker images shows images."
+          }
+        },
+        {
+          "id": "dk-b3",
+          "prompt": {
+            "tr": "Bilgisayardaki imajları listeleyen komut hangisidir?",
+            "en": "Which command lists the images on your machine?"
+          },
+          "options": [
+            "docker images",
+            "docker ps",
+            "docker pull",
+            "docker stop"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "docker images yerel imajları listeler. ps konteynerleri, pull indirmeyi, stop durdurmayı yapar.",
+            "en": "docker images lists local images. ps lists containers, pull downloads, stop stops a container."
+          }
+        },
+        {
+          "id": "dk-b4",
+          "prompt": {
+            "tr": "Bir imajı kayıt defterinden (registry) bilgisayarına indiren komut hangisidir?",
+            "en": "Which command downloads an image from a registry?"
+          },
+          "options": [
+            "docker fetch nginx",
+            "docker get nginx",
+            "docker pull nginx",
+            "docker load nginx"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "docker pull imajı kayıt defterinden indirir. docker load ise bir tar dosyasından imaj yükler.",
+            "en": "docker pull downloads an image from a registry. docker load imports an image from a tar file."
+          }
+        },
+        {
+          "id": "dk-b5",
+          "prompt": {
+            "tr": "Çalışan bir konteyneri düzgünce durduran komut hangisidir?",
+            "en": "Which command stops a running container gracefully?"
+          },
+          "options": [
+            "docker rmi my-web",
+            "docker stop my-web",
+            "docker kill-all my-web",
+            "docker pause-image my-web"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "docker stop önce SIGTERM gönderir, süre dolarsa SIGKILL. rmi imaj siler; diğerleri yoktur.",
+            "en": "docker stop sends SIGTERM first, then SIGKILL after a timeout. rmi removes an image; the others do not exist."
+          }
+        },
+        {
+          "id": "dk-b6",
+          "prompt": {
+            "tr": "docker run -d seçeneği ne yapar?",
+            "en": "What does the -d option of docker run do?"
+          },
+          "options": [
+            {
+              "tr": "Konteyneri çalıştırdıktan sonra siler",
+              "en": "Deletes the container after it runs"
+            },
+            {
+              "tr": "Hata ayıklama (debug) modunu açar",
+              "en": "Turns on debug mode"
+            },
+            {
+              "tr": "İmajı yeniden indirir",
+              "en": "Downloads the image again"
+            },
+            {
+              "tr": "Konteyneri arka planda (detached) çalıştırır",
+              "en": "Runs the container in the background (detached)"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "-d (detach) konteyneri arka plana alır ve terminali serbest bırakır. Çıkışta silmek için --rm kullanılır.",
+            "en": "-d (detach) runs the container in the background and frees the terminal. Use --rm to delete it on exit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "title": {
+        "tr": "Konteyneri yapılandırma",
+        "en": "Configuring a container"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "docker run seçenekleri: -p ana_makine:konteyner portu yayımlar, -e ortam değişkeni verir, -v klasörü konteynere bağlar (veri kalıcı olur), --name ad verir, --rm konteyner bitince siler.",
+            "en": "docker run options: -p host:container publishes a port, -e sets an environment variable, -v mounts a folder or volume (data persists), --name names it, --rm removes it when it exits."
+          },
+          "code": "docker run -d --name web -p 8080:80 -e MODE=prod -v data:/var/lib/app nginx"
+        },
+        {
+          "text": {
+            "tr": "docker logs konteynerin çıktısını gösterir; docker exec çalışan konteynerin içinde komut çalıştırır (-it ile etkileşimli kabuk).",
+            "en": "docker logs shows a container's output; docker exec runs a command inside a running container (-it gives an interactive shell)."
+          },
+          "code": "docker logs web\ndocker exec -it web sh"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dk-r1",
+          "prompt": {
+            "tr": "-p 8080:80 ne anlama gelir?",
+            "en": "What does -p 8080:80 mean?"
+          },
+          "options": [
+            {
+              "tr": "Ana makinenin 8080 portu, konteynerin 80 portuna yönlendirilir",
+              "en": "Host port 8080 is forwarded to container port 80"
+            },
+            {
+              "tr": "Konteynerin 8080 portu, ana makinenin 80 portuna yönlendirilir",
+              "en": "Container port 8080 is forwarded to host port 80"
+            },
+            {
+              "tr": "İki konteyner arasında 8080 ve 80 portları açılır",
+              "en": "Ports 8080 and 80 are opened between two containers"
+            },
+            {
+              "tr": "Konteyner 8080 saniye sonra 80 sürecine kapatılır",
+              "en": "The container shuts down 80 processes after 8080 seconds"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "Biçim ana_makine:konteyner'dir. Tarayıcıda localhost:8080 açınca istek konteynerin 80 portuna gider.",
+            "en": "The format is host:container. Opening localhost:8080 in the browser sends the request to the container's port 80."
+          }
+        },
+        {
+          "id": "dk-r2",
+          "prompt": {
+            "tr": "Konteynere ortam değişkeni vermek için hangi seçenek kullanılır?",
+            "en": "Which option passes an environment variable to a container?"
+          },
+          "options": [
+            "-p",
+            "-v",
+            "-e",
+            "-d"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "-e (--env) KEY=value biçiminde ortam değişkeni verir. -p port, -v birim, -d arka plan içindir.",
+            "en": "-e (--env) passes KEY=value. -p is for ports, -v for volumes, -d for background."
+          }
+        },
+        {
+          "id": "dk-r3",
+          "prompt": {
+            "tr": "Konteyner silinse bile verinin kalması için ne kullanılır?",
+            "en": "What keeps data even after the container is deleted?"
+          },
+          "options": [
+            {
+              "tr": "Konteynerin kendi yazılabilir katmanı",
+              "en": "The container's own writable layer"
+            },
+            {
+              "tr": "Bir volume ya da bind mount (-v)",
+              "en": "A volume or bind mount (-v)"
+            },
+            {
+              "tr": "Konteynerin adı",
+              "en": "The container's name"
+            },
+            {
+              "tr": "-e ile verilen ortam değişkeni",
+              "en": "An environment variable given with -e"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Konteynerin kendi katmanı konteynerle birlikte silinir; -v ile bağlanan volume/klasör konteynerden bağımsız yaşar.",
+            "en": "The container's own layer is deleted with it; a volume or folder mounted with -v lives independently of the container."
+          }
+        },
+        {
+          "id": "dk-r4",
+          "prompt": {
+            "tr": "Konteyner bitince otomatik silinmesini hangi seçenek sağlar?",
+            "en": "Which option removes the container automatically when it exits?"
+          },
+          "options": [
+            "-d",
+            "--clean",
+            "--once",
+            "--rm"
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "--rm, konteyner durunca onu (ve anonim volume'larını) siler; geçici işler için kullanışlıdır.",
+            "en": "--rm removes the container (and its anonymous volumes) when it stops; handy for one-off jobs."
+          }
+        },
+        {
+          "id": "dk-r5",
+          "prompt": {
+            "tr": "Bir konteynerin ürettiği çıktıyı (log) görmek için hangisi kullanılır?",
+            "en": "Which shows the output (logs) of a container?"
+          },
+          "options": [
+            "docker logs web",
+            "docker output web",
+            "docker cat web",
+            "docker history web"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "docker logs konteynerin stdout/stderr çıktısını gösterir. history imajın katmanlarını listeler.",
+            "en": "docker logs shows a container's stdout/stderr. history lists an image's layers."
+          }
+        },
+        {
+          "id": "dk-r6",
+          "prompt": {
+            "tr": "Çalışan bir konteynerin içinde komut çalıştırmak için hangisi kullanılır?",
+            "en": "Which runs a command inside a running container?"
+          },
+          "options": [
+            "docker run web sh",
+            "docker attach-new web sh",
+            "docker exec -it web sh",
+            "docker enter web sh"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "exec mevcut konteynerde komut çalıştırır. run ise yeni bir konteyner başlatır.",
+            "en": "exec runs a command in an existing container. run starts a new container."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dockerfile",
+      "title": {
+        "tr": "Dockerfile ve imaj oluşturma",
+        "en": "Dockerfile and building images"
+      },
+      "questionsPerAttempt": 5,
+      "lesson": [
+        {
+          "text": {
+            "tr": "Dockerfile, imajın nasıl kurulacağını anlatan talimat dosyasıdır. FROM temel imajı seçer, COPY dosya ekler, RUN imaj oluşturulurken komut çalıştırır, CMD konteyner başlayınca çalışacak varsayılan komutu belirler.",
+            "en": "A Dockerfile lists the steps to build an image. FROM picks the base image, COPY adds files, RUN executes a command while building the image, CMD sets the default command when the container starts."
+          },
+          "code": "FROM node:22-alpine\nWORKDIR /app\nCOPY . .\nRUN npm install\nCMD [\"node\", \"server.js\"]"
+        },
+        {
+          "text": {
+            "tr": "docker build -t ad . komutu bulunduğun klasördeki Dockerfile'dan imaj oluşturur. EXPOSE yalnızca hangi portun kullanıldığını belgeler; portu ana makineye açmaz, bunun için docker run -p gerekir.",
+            "en": "docker build -t name . builds an image from the Dockerfile in the current folder. EXPOSE only documents which port is used; it does not open it on the host, that needs docker run -p."
+          },
+          "code": "docker build -t my-app .\ndocker run -p 3000:3000 my-app"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dk-d1",
+          "prompt": {
+            "tr": "Dockerfile'da temel imajı seçen talimat hangisidir?",
+            "en": "Which Dockerfile instruction chooses the base image?"
+          },
+          "options": [
+            "BASE",
+            "FROM",
+            "IMAGE",
+            "USE"
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "Her Dockerfile bir FROM ile başlar (ör. FROM node:22-alpine).",
+            "en": "Every Dockerfile starts with FROM (for example FROM node:22-alpine)."
+          }
+        },
+        {
+          "id": "dk-d2",
+          "prompt": {
+            "tr": "RUN talimatı ne zaman çalışır?",
+            "en": "When does the RUN instruction execute?"
+          },
+          "options": [
+            {
+              "tr": "Her konteyner başladığında",
+              "en": "Every time a container starts"
+            },
+            {
+              "tr": "Yalnızca imaj indirilirken",
+              "en": "Only while the image is downloaded"
+            },
+            {
+              "tr": "Konteyner durduğunda",
+              "en": "When the container stops"
+            },
+            {
+              "tr": "İmaj oluşturulurken (build sırasında)",
+              "en": "While the image is being built"
+            }
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "RUN imaj katmanını oluştururken bir kez çalışır (ör. paket kurmak). Konteyner başlarken çalışacak komut CMD/ENTRYPOINT'tir.",
+            "en": "RUN runs once while building an image layer (for example installing packages). The command at container start is CMD/ENTRYPOINT."
+          }
+        },
+        {
+          "id": "dk-d3",
+          "prompt": {
+            "tr": "Konteyner başlayınca çalışacak varsayılan komutu hangi talimat belirler?",
+            "en": "Which instruction sets the default command when a container starts?"
+          },
+          "options": [
+            "CMD",
+            "RUN",
+            "COPY",
+            "FROM"
+          ],
+          "answer": 0,
+          "explanation": {
+            "tr": "CMD varsayılan komutu tanımlar; docker run'a komut verilirse onun yerine geçer.",
+            "en": "CMD defines the default command; a command given to docker run replaces it."
+          }
+        },
+        {
+          "id": "dk-d4",
+          "prompt": {
+            "tr": "Dosya ya da klasörü imajın içine kopyalayan talimat hangisidir?",
+            "en": "Which instruction copies files into the image?"
+          },
+          "options": [
+            "MOVE",
+            "PUT",
+            "COPY",
+            "ADDFILE"
+          ],
+          "answer": 2,
+          "explanation": {
+            "tr": "COPY kaynak yolunu imajın içine kopyalar (ör. COPY . /app).",
+            "en": "COPY copies a source path into the image (for example COPY . /app)."
+          }
+        },
+        {
+          "id": "dk-d5",
+          "prompt": {
+            "tr": "EXPOSE 8080 talimatı ne yapar?",
+            "en": "What does EXPOSE 8080 do?"
+          },
+          "options": [
+            {
+              "tr": "8080 portunu ana makineye otomatik açar",
+              "en": "Automatically opens port 8080 on the host"
+            },
+            {
+              "tr": "İmajın 8080 portunu kullandığını belgeler; portu ana makineye açmaz",
+              "en": "Documents that the image uses port 8080; it does not open it on the host"
+            },
+            {
+              "tr": "8080 portunu güvenlik duvarında engeller",
+              "en": "Blocks port 8080 in the firewall"
+            },
+            {
+              "tr": "Uygulamayı 8080 saniye bekletir",
+              "en": "Makes the app wait 8080 seconds"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "tr": "EXPOSE yalnızca metadata ekler. Portu ana makineye açmak için docker run -p 8080:8080 gerekir.",
+            "en": "EXPOSE only adds metadata. To open the port on the host you need docker run -p 8080:8080."
+          }
+        },
+        {
+          "id": "dk-d6",
+          "prompt": {
+            "tr": "Bulunduğun klasördeki Dockerfile'dan my-app adında imaj oluşturan komut hangisidir?",
+            "en": "Which command builds an image named my-app from the Dockerfile in the current folder?"
+          },
+          "options": [
+            "docker create my-app .",
+            "docker make -n my-app",
+            "docker run --build my-app",
+            "docker build -t my-app ."
+          ],
+          "answer": 3,
+          "explanation": {
+            "tr": "-t imaja ad (tag) verir; sondaki nokta build bağlamı olarak geçerli klasörü gösterir.",
+            "en": "-t tags the image; the trailing dot makes the current folder the build context."
+          }
+        }
+      ]
+    }
+  ]
+}

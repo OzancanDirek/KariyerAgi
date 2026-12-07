@@ -15,4 +15,5 @@ public class RoadmapTaskResponse
     [JsonPropertyName("priority")] public string Priority { get; set; } = string.Empty;
     [JsonPropertyName("estimatedHours")] public int EstimatedHours { get; set; }
     [JsonPropertyName("completed")] public bool Completed { get; set; }
+    [JsonPropertyName("detail")] public System.Text.Json.JsonElement? Detail { get; set; }
 }

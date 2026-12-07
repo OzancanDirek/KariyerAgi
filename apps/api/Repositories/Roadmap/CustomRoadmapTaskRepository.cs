@@ -5,7 +5,7 @@ namespace CareerPath.Api.Repositories.Roadmap;
 
 public class CustomRoadmapTaskRepository
 {
-    private const string Columns = "id,beceri_id,hafta,son_tarih,baslik,aciklama,tur,oncelik,tahmini_saat,tamamlandi_mi";
+    private const string Columns = "id,beceri_id,hafta,son_tarih,baslik,aciklama,tur,oncelik,tahmini_saat,tamamlandi_mi,detay";
     private readonly SupabaseRestClient client;
 
     public CustomRoadmapTaskRepository(SupabaseRestClient client)
@@ -31,7 +31,8 @@ public class CustomRoadmapTaskRepository
             aciklama = task.Description,
             tur = task.Type,
             oncelik = task.Priority,
-            tahmini_saat = task.EstimatedHours
+            tahmini_saat = task.EstimatedHours,
+            detay = new { steps = task.Steps, why = task.Why, expectedOutput = task.ExpectedOutput, resources = task.Resources, quizSkillId = task.QuizSkillId }
         }).ToList();
         using var result = await client.SendAsync(HttpMethod.Post, "rpc/aday_ozel_meslek_plani_kaydet", new { p_taslak_id = careerId, p_gorevler = values }, token, cancellationToken);
     }

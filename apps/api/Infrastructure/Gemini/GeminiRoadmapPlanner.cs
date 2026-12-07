@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using CareerPath.Api.Dtos.Roadmap;
 using CareerPath.Api.Exceptions;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Infrastructure.Gemini;
 
@@ -17,7 +18,7 @@ public class GeminiRoadmapPlanner
         this.configuration = configuration;
     }
 
-    public async Task<GeneratedRoadmapPlan> GenerateAsync(string roleName, string? roleDescription, string? experienceLevel, IReadOnlyList<RoadmapSkillResponse> skills, int weeks, int weeklyHours, CancellationToken cancellationToken)
+    public async Task<GeneratedRoadmapPlan> GenerateAsync(string roleName, string? roleDescription, string? experienceLevel, IReadOnlyList<RoadmapSkillResponse> skills, int weeks, int weeklyHours, string language, CancellationToken cancellationToken)
     {
         var key = configuration["Gemini:ApiKey"];
         if (string.IsNullOrWhiteSpace(key))
@@ -28,7 +29,7 @@ public class GeminiRoadmapPlanner
         var selected = skills.Where(skill => skill.Selected).Select(skill => skill.Name).ToList();
         var missing = skills.Where(skill => !skill.Selected).Select(skill => new { skillId = skill.Id, name = skill.Name, required = skill.Required, cvHint = skill.SuggestedFromCv }).ToList();
         var input = JsonSerializer.Serialize(new { targetRole = roleName, roleDescription, experienceLevel, selectedSkills = selected, missingSkills = missing, weeks, weeklyHours });
-        var prompt = RoadmapPrompt.Text + input;
+        var prompt = RoadmapPrompt.Text + AiLanguage.Instruction(language) + input;
         var body = new
         {
             contents = new[] { new { parts = new[] { new { text = prompt } } } },
@@ -54,7 +55,12 @@ public class GeminiRoadmapPlanner
                                     description = new { type = "STRING" },
                                     type = new { type = "STRING" },
                                     priority = new { type = "STRING" },
-                                    estimatedHours = new { type = "INTEGER" }
+                                    estimatedHours = new { type = "INTEGER" },
+                                    steps = new { type = "ARRAY", items = new { type = "STRING" } },
+                                    why = new { type = "STRING" },
+                                    expectedOutput = new { type = "STRING" },
+                                    resources = new { type = "ARRAY", items = new { type = "OBJECT", properties = new { title = new { type = "STRING" }, url = new { type = "STRING" }, type = new { type = "STRING" } }, required = new[] { "title", "url", "type" } } },
+                                    quizSkillId = new { type = "STRING" }
                                 },
                                 required = new[] { "skillId", "week", "title", "description", "type", "priority", "estimatedHours" }
                             }

@@ -4,6 +4,8 @@ public class RoadmapRoleResponse
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
+    public string? NameEn { get; set; }
+    public string? SectorCode { get; set; }
     public string? Description { get; set; }
 }
 
