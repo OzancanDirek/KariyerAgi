@@ -28,6 +28,7 @@ import { EmployerCandidatesScreen } from './features/marketplace/EmployerCandida
 import { CandidateJobsScreen } from './features/marketplace/CandidateJobsScreen.jsx';
 import { InterviewPracticeScreen } from './features/interview/InterviewPracticeScreen.jsx';
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
+import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
 
 const signedInScreens = new Set([
   'dashboard', 'profile-overview', 'profile-edit', 'career-goals',
@@ -84,11 +85,14 @@ export default function App() {
   useEffect(() => {
     function syncScreen() {
       setSignedInScreen(screenFromUrl());
+      if (!session) {
+        setScreen(window.location.pathname === '/privacy' ? 'legal/privacy' : window.location.pathname === '/account-deletion' ? 'legal/account-deletion' : 'login');
+      }
     }
 
     window.addEventListener('popstate', syncScreen);
     return () => window.removeEventListener('popstate', syncScreen);
-  }, []);
+  }, [session]);
 
   useEffect(() => {
     if (!session?.user?.role) return;
@@ -144,6 +148,11 @@ export default function App() {
 
   function handleNavigate(nextScreen) {
     setNotice('');
+    if (nextScreen === 'legal/privacy' || nextScreen === 'legal/account-deletion') {
+      window.history.pushState(null, '', nextScreen === 'legal/privacy' ? '/privacy' : '/account-deletion');
+    } else if (window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion') {
+      window.history.pushState(null, '', '/');
+    }
     setScreen(nextScreen);
   }
 
@@ -159,14 +168,12 @@ export default function App() {
   // without requiring a session. The static HTML pages remain available too.
   const publicLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion';
   if (!session && publicLegalPage) {
-    const navigatePublicLegal = (nextScreen) => {
-      window.location.assign(nextScreen === 'legal/privacy' ? '/privacy' : '/account-deletion');
-    };
     return <div className="min-h-screen bg-[#F7F8FA]">
-      <header className="border-b border-[#DCE4EC] bg-white px-5 py-4">
-        <a href="/" className="font-bold text-[#243B64]">Pathora</a>
+      <header className="flex items-center justify-between border-b border-[#DCE4EC] bg-white px-5 py-4">
+        <button type="button" onClick={() => handleNavigate('login')} className="font-bold text-[#243B64]">Pathora</button>
+        <LanguageSwitch />
       </header>
-      <LegalScreen kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={navigatePublicLegal} />
+      <LegalScreen kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={handleNavigate} />
     </div>;
   }
 
