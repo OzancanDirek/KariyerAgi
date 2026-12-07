@@ -9,9 +9,4 @@ if (legacyNestedScreen) {
 if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1));
 }
-const legalPath = ['/privacy', '/account-deletion'].find((path) => window.location.pathname === path);
-if (legalPath && !window.location.hash.startsWith('#access_token=')) {
-  window.location.replace(`${legalPath}.html`);
-} else {
-  createRoot(document.getElementById("root")).render(<App />);
-}
+createRoot(document.getElementById("root")).render(<App />);

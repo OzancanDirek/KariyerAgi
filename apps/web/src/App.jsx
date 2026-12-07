@@ -37,6 +37,7 @@ const signedInScreens = new Set([
 
 function screenFromUrl() {
   const screen = decodeURIComponent(window.location.pathname.replace(/^\//, ''));
+  if (screen === 'privacy' || screen === 'account-deletion') return `legal/${screen}`;
   return signedInScreens.has(screen) ? screen : 'dashboard';
 }
 
@@ -152,6 +153,21 @@ export default function App() {
 
   if (recoveryToken) {
     return <PasswordResetScreen recoveryToken={recoveryToken} onBack={() => { setRecoveryToken(null); setScreen('login'); }} onDone={async () => { await logout(); setRecoveryToken(null); setNotice(i18n.t("Şifren güncellendi. Yeni şifrenle giriş yapabilirsin.")); setScreen('login'); }} />;
+  }
+
+  // When a host falls back to the SPA for a public legal URL, show the page
+  // without requiring a session. The static HTML pages remain available too.
+  const publicLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion';
+  if (!session && publicLegalPage) {
+    const navigatePublicLegal = (nextScreen) => {
+      window.location.assign(nextScreen === 'legal/privacy' ? '/privacy' : '/account-deletion');
+    };
+    return <div className="min-h-screen bg-[#F7F8FA]">
+      <header className="border-b border-[#DCE4EC] bg-white px-5 py-4">
+        <a href="/" className="font-bold text-[#243B64]">Pathora</a>
+      </header>
+      <LegalScreen kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={navigatePublicLegal} />
+    </div>;
   }
 
   if (session) {
