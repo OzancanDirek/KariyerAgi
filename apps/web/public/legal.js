@@ -1,6 +1,9 @@
 if (location.hash.startsWith('#/')) {
   location.replace(location.hash.slice(1));
 }
+if (new URLSearchParams(location.search).has('v')) {
+  history.replaceState(null, '', location.pathname + location.hash);
+}
 const saved = localStorage.getItem('careerpath:language');
 const initial = new URLSearchParams(location.search).get('lang') || saved || navigator.language;
 function setLanguage(language) {
