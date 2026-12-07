@@ -49,6 +49,10 @@ function screenForRole(screen, role) {
   return ['company', 'employer-jobs', 'employer-candidates', 'company-review', 'resource-management', 'quiz-management'].includes(screen) ? 'dashboard' : screen;
 }
 
+function pathForScreen(screen) {
+  return screen === 'legal/privacy' ? '/privacy' : screen === 'legal/account-deletion' ? '/account-deletion' : `/${screen}`;
+}
+
 export default function App() {
   useTranslation();
   const [recoveryToken, setRecoveryToken] = useState(takePasswordRecoveryToken);
@@ -97,8 +101,8 @@ export default function App() {
   useEffect(() => {
     if (!session?.user?.role) return;
     const allowed = screenForRole(signedInScreen, session.user.role);
-    if (allowed !== signedInScreen || window.location.pathname !== `/${allowed}`) {
-      window.history.replaceState(null, '', `/${allowed}`);
+    if (allowed !== signedInScreen || window.location.pathname !== pathForScreen(allowed)) {
+      window.history.replaceState(null, '', pathForScreen(allowed));
       setSignedInScreen(allowed);
     }
   }, [session?.user?.role, signedInScreen]);
@@ -108,7 +112,7 @@ export default function App() {
       return;
     }
 
-    window.history.pushState(null, '', `/${nextScreen}`);
+    window.history.pushState(null, '', pathForScreen(nextScreen));
     setSignedInScreen(nextScreen);
   }
 
@@ -164,8 +168,7 @@ export default function App() {
     return <PasswordResetScreen recoveryToken={recoveryToken} onBack={() => { setRecoveryToken(null); setScreen('login'); }} onDone={async () => { await logout(); setRecoveryToken(null); setNotice(i18n.t("Şifren güncellendi. Yeni şifrenle giriş yapabilirsin.")); setScreen('login'); }} />;
   }
 
-  // When a host falls back to the SPA for a public legal URL, show the page
-  // without requiring a session. The static HTML pages remain available too.
+  // The same legal screen serves signed-in and public visitors.
   const publicLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion';
   if (!session && publicLegalPage) {
     return <div className="min-h-screen bg-[#F7F8FA]">

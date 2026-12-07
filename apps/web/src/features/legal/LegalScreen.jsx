@@ -1,37 +1,108 @@
-import i18n from '../../i18n.js';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, Clock3, Mail, ShieldCheck, UserRoundX } from 'lucide-react';
 
-const mail = <a className="font-semibold text-[#3F6DA6] underline" href="mailto:kariyerbeceri@gmail.com">kariyerbeceri@gmail.com</a>;
+const EMAIL = 'kariyerbeceri@gmail.com';
+
+const content = {
+  tr: {
+    common: { contents: 'Bu sayfada', contact: 'İletişim', updated: 'Son güncelleme: 3 Aralık 2026' },
+    privacy: {
+      label: 'YASAL BİLGİLENDİRME',
+      title: 'Gizlilik Politikası',
+      intro: 'Hangi bilgileri işlediğimizi, nasıl kullandığımızı ve haklarınızı açıkça anlatıyoruz.',
+      related: 'Hesap silme adımları',
+      sections: [
+        { id: 'scope', title: 'Kapsam ve iletişim', text: ['Pathora (CareerPath), adaylara kariyer gelişimi ve iş başvurusu, işverenlere ilan ve başvuru yönetimi sunar. Bu politika web sitesi ve mobil uygulama için geçerlidir. Veri sorumluları Ozancan Direk ve Mehmet Akif Tutal’dır.', 'Kişisel verilerinizle ilgili taleplerinizi kariyerbeceri@gmail.com adresine iletebilirsiniz. Talebi işlemeden önce hesabın size ait olduğunu doğrulayabiliriz.'] },
+        { id: 'data', title: 'İşlediğimiz bilgiler', text: ['Ad, e-posta, telefon, şehir, profil fotoğrafı, CV ve sertifika dosyaları, eğitim, deneyim, projeler, beceriler, kariyer hedefleri, test cevapları ve sonuçları, yol haritası ilerlemesi, başvurular, ön yazılar, güvenlik ve işlem kayıtları işlenir.', 'CV veya serbest metin alanlarına eklediğiniz başka kişisel bilgiler de işlenebilir.'] },
+        { id: 'sharing', title: 'Kullanım ve paylaşım', text: ['Bilgileri hesabınızı işletmek, kariyer özelliklerini sunmak, ilerlemeyi göstermek, başvuruları yönetmek, güvenliği sağlamak ve yasal talepleri karşılamak için kullanırız.', 'Bir ilana başvurduğunuzda adınız, iletişim ve profil bilgileriniz, ön yazınız ve seçtiğiniz CV ilgili şirketin yetkili işe alım üyelerine gösterilir.'] },
+        { id: 'ai', title: 'Yapay zekâ ve yurt dışı işleme', text: ['CV analizi istediğinizde CV içeriği Google Gemini hizmetine gönderilir. İşverenin ilan uyumu değerlendirmesinde seçilen CV ve ilan ölçütleri de Gemini’ye gönderilebilir. Analiz sonuçları Pathora veritabanında, CV dosyaları ve uygulama verileri Supabase altyapısında tutulur.', 'Supabase ve Gemini nedeniyle veriler Türkiye dışında işlenebilir. Düzenli aktarımlar için KVKK kapsamındaki uygun güvencelerin tamamlandığı henüz doğrulanmamıştır. Gemini’nin girdileri saklama koşulları bağlı projenin şartlarına göre değişir; kesin süre doğrulanmadığı için içeriğin hiç saklanmadığını taahhüt etmiyoruz. CV’nize gereksiz hassas bilgi eklemeyin.'] },
+        { id: 'retention', title: 'Saklama ve silme', text: ['Hesap açıkken veriler hizmet için tutulur. Tekil CV kaydını arayüzden kaldırmak dosyanın hemen fiziksel silindiği anlamına gelmez.', 'Hesap kapatma talebinde erişim hemen kesilir. Kalıcı silme iki takvim ayı sonrasına planlanır. Günlük imha görevi özel dosyaları, hesabı ve bağlı kayıtları kaldırır; başarısız adımları yeniden dener. Yasal saklama yükümlülüğü bulunan kayıtlar, sağlayıcı yedekleri ve güvenlik günlükleri daha uzun süre kalabilir.'] },
+        { id: 'rights', title: 'Haklarınız', text: ['Bilgilerinize erişim, düzeltme veya silme talepleriniz için kariyerbeceri@gmail.com adresine yazabilirsiniz. KVKK kapsamındaki diğer haklarınız saklıdır.'] },
+      ],
+    },
+    deletion: {
+      label: 'HESAP VE VERİ KONTROLÜ',
+      title: 'Hesabınızı ve verilerinizi silme',
+      intro: 'Hesap kapatma talebini uygulama içinden veya e-posta yoluyla başlatabilirsiniz.',
+      related: 'Gizlilik Politikası',
+      sections: [
+        { id: 'in-app', title: 'Uygulama içinden', steps: ['Hesabınıza giriş yapın.', 'Menüdeki veya üst çubuktaki “Hesabımı kapat” seçeneğini açın.', 'Ekrandaki onayı tamamlayın. Mobil uygulamada da aynı seçeneği kullanabilirsiniz.'] },
+        { id: 'outside', title: 'Uygulama dışında', text: ['Hesabınızla ilişkili e-posta adresinden kariyerbeceri@gmail.com adresine hesap silme talebi gönderin. Şifrenizi veya CV dosyanızı göndermeyin. Hesap sahipliğini doğrulamak için sizinle iletişime geçeriz ve talebinizi işleriz.'] },
+        { id: 'schedule', title: 'Ne zaman, hangi veriler?', text: ['Kapatma talebi uygulamada tamamlandığında hesaba erişim hemen kesilir; başvurular işveren ekranlarından kaldırılır. Kalıcı imha talep tarihinden iki takvim ayı sonrasına planlanır.', 'Günlük görev Supabase’deki özel dosyaları, profil, CV, sertifika, eğitim, deneyim, beceri, test, yol haritası, başvuru ve bağlı uygulama kayıtlarını, ardından kimlik hesabını siler. Başarısız adımlar yeniden denenir.', 'Yasal saklama yükümlülüğü bulunan kayıtlar, sağlayıcı yedekleri ve güvenlik kayıtları daha uzun kalabilir. Google Gemini’ye daha önce gönderilen verilerin sağlayıcı tarafındaki silme süresi henüz doğrulanmamıştır.'] },
+        { id: 'owners', title: 'Şirket sahipleri', text: ['Şirket sahibiyseniz hesabınızı kapatmadan önce sahipliği daveti kabul etmiş aktif bir işe alım üyesine devretmeniz gerekir. Yardım için bize yazın.'] },
+      ],
+    },
+  },
+  en: {
+    common: { contents: 'On this page', contact: 'Contact', updated: 'Last updated: 3 December 2026' },
+    privacy: {
+      label: 'LEGAL INFORMATION',
+      title: 'Privacy Policy',
+      intro: 'Learn what information we process, how we use it and what rights you have.',
+      related: 'Account deletion steps',
+      sections: [
+        { id: 'scope', title: 'Scope and contact', text: ['Pathora (CareerPath) provides career development and job applications for candidates, and recruiting tools for employers. This policy covers the website and mobile app. The data controllers are Ozancan Direk and Mehmet Akif Tutal.', 'For personal data requests, email kariyerbeceri@gmail.com. We may verify account ownership before processing a request.'] },
+        { id: 'data', title: 'Data we process', text: ['We process your name, email, phone, city, profile photo, CV and certificate files, education, experience, projects, skills, career goals, quiz answers and results, roadmap progress, applications, cover letters, and security and activity records.', 'CVs and free text fields may contain further personal information you provide.'] },
+        { id: 'sharing', title: 'Use and sharing', text: ['We use information to operate your account, provide career features, show progress, manage applications, protect the service and respond to legal requests.', 'When you apply, authorized recruiting members of the relevant company can see your name, contact and profile details, cover letter and selected CV.'] },
+        { id: 'ai', title: 'AI and international processing', text: ['Requested CV analysis sends CV content to Google Gemini. An employer’s job fit assessment may also send the selected CV and job criteria to Gemini. Pathora stores generated results; Supabase hosts CV files and application data.', 'Supabase and Gemini may process data outside Türkiye. Completion of appropriate safeguards for these recurring transfers has not yet been verified. Gemini’s input retention depends on the connected project’s terms. Its exact period has not been verified, so we cannot promise that submitted content is never retained. Avoid unnecessary sensitive information in CVs.'] },
+        { id: 'retention', title: 'Retention and deletion', text: ['Data is kept while your account is active. Removing an individual CV entry from the interface does not immediately delete the underlying file.', 'A closure request immediately blocks access and schedules permanent deletion two calendar months later. A daily purge removes private files, the account and related records, retrying failed steps. Records subject to legal retention, provider backups and security logs may remain longer.'] },
+        { id: 'rights', title: 'Your rights', text: ['For access, correction or deletion requests, email kariyerbeceri@gmail.com. Your other rights under Turkish data protection law remain available.'] },
+      ],
+    },
+    deletion: {
+      label: 'ACCOUNT & DATA CONTROL',
+      title: 'Delete your account and data',
+      intro: 'You can start an account closure request in the app or by email.',
+      related: 'Privacy Policy',
+      sections: [
+        { id: 'in-app', title: 'In the app', steps: ['Sign in to your account.', 'Open “Close my account” in the menu or top bar.', 'Complete the confirmation. The mobile app offers the same option.'] },
+        { id: 'outside', title: 'Outside the app', text: ['Email kariyerbeceri@gmail.com from the address linked to your account to request deletion. Do not send your password or CV. We will contact you to verify ownership and process the request.'] },
+        { id: 'schedule', title: 'What is deleted and when?', text: ['When closure is completed in the app, access stops immediately and applications disappear from employer views. Permanent deletion is scheduled two calendar months after the request.', 'A daily task removes private files from Supabase, profile, CV, certificates, education, experience, skills, quiz, roadmap, application and related records, then the authentication account. Failed steps are retried.', 'Records subject to legal retention, provider backups and security logs may remain longer. The provider’s retention and deletion period for content previously sent to Google Gemini has not yet been verified.'] },
+        { id: 'owners', title: 'Company owners', text: ['Before closing their account, company owners must transfer ownership to an active recruiting member who accepted the invitation. Email us for help.'] },
+      ],
+    },
+  },
+};
 
 export function LegalScreen({ kind, onNavigate }) {
-  const english = i18n.language === 'en';
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'tr';
+  const locale = content[language];
   const deletion = kind === 'deletion';
-  return <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
-    <article className="rounded-2xl border border-[#DCE4EC] bg-white p-6 leading-7 text-[#334155] shadow-sm sm:p-10">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#2F8F83]">Pathora / CareerPath</p>
-      <h1 className="mt-3 text-3xl font-bold text-[#243B64]">{deletion ? (english ? 'Delete your account and data' : 'Hesabınızı ve verilerinizi silme') : (english ? 'Privacy Policy' : 'Gizlilik Politikası')}</h1>
-      <p className="mt-2 text-sm text-[#667085]">{english ? 'Last updated: 3 December 2026' : 'Son güncelleme: 3 Aralık 2026'}</p>
-      {deletion ? <>
-        <p className="mt-6">{english ? 'You can request deletion of your account in the app or by email.' : 'Hesabınızı uygulama içinden veya e-postayla kapatma talebinde bulunabilirsiniz.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'In the app' : 'Uygulama içinden'}</h2>
-        <p className="mt-2">{english ? 'Choose “Close my account” in the menu and complete the confirmation. Access stops immediately; applications disappear from employer views.' : 'Menüden “Hesabımı kapat” seçeneğini açıp ekrandaki onayı tamamlayın. Erişiminiz hemen kesilir; başvurularınız işveren ekranlarından kaldırılır.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'Outside the app' : 'Uygulama dışında'}</h2>
-        <p className="mt-2">{english ? 'Email ' : 'Hesap silme talebinizi '}{mail}{english ? ' from your account email. Do not send your password or CV. We may verify ownership.' : ' adresine hesap e-postanızla gönderin. Şifrenizi veya CV dosyanızı göndermeyin. Hesap sahipliğini doğrulayabiliriz.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'Deletion schedule' : 'Silme takvimi'}</h2>
-        <p className="mt-2">{english ? 'Permanent deletion is scheduled two calendar months after closure. The daily task removes private files, profile, CV, certificates, education, experience, skills, quiz, roadmap, application and related records, then the authentication account. Failed steps are retried. Legal records, provider backups and security logs may remain longer. Google Gemini’s retention period has not yet been verified.' : 'Kalıcı silme, kapatma talebinden iki takvim ayı sonrasına planlanır. Günlük görev özel dosyaları, profil, CV, sertifika, eğitim, deneyim, beceri, test, yol haritası, başvuru ve bağlı kayıtları, ardından kimlik hesabını siler; başarısız adımları yeniden dener. Yasal kayıtlar, sağlayıcı yedekleri ve güvenlik günlükleri daha uzun kalabilir. Gemini’nin saklama süresi henüz doğrulanmamıştır.'}</p>
-        <p className="mt-5">{english ? 'Company owners must first transfer ownership to an active recruiting member.' : 'Şirket sahipleri önce sahipliği aktif bir işe alım üyesine devretmelidir.'}</p>
-        <button type="button" onClick={() => onNavigate('legal/privacy')} className="mt-8 font-semibold text-[#3F6DA6] underline">{english ? 'Privacy Policy' : 'Gizlilik Politikası'}</button>
-      </> : <>
-        <p className="mt-6">{english ? 'Pathora (CareerPath) provides career development, job applications and employer recruiting tools. This policy applies to the web and mobile apps. Data controllers: Ozancan Direk and Mehmet Akif Tutal. Contact: ' : 'Pathora (CareerPath) kariyer gelişimi, iş başvurusu ve işveren işe alım araçları sunar. Bu metin web ve mobil uygulama için geçerlidir. Veri sorumluları Ozancan Direk ve Mehmet Akif Tutal’dır. İletişim: '}{mail}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'Data and purposes' : 'Veriler ve amaçlar'}</h2>
-        <p className="mt-2">{english ? 'We process name, email, phone, city, profile photo, uploaded CV and certificate files, education, experience, projects, skills, career goals, quiz answers and results, roadmap progress, applications, cover letters and security records to operate the service and provide its features.' : 'Ad, e-posta, telefon, şehir, profil fotoğrafı, CV ve sertifika dosyaları, eğitim, deneyim, projeler, beceriler, kariyer hedefleri, test cevapları ve sonuçları, yol haritası ilerlemesi, başvurular, ön yazılar ve güvenlik kayıtları hizmeti sunmak için işlenir.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'Sharing and AI' : 'Paylaşım ve yapay zekâ'}</h2>
-        <p className="mt-2">{english ? 'When you apply, authorized recruiting members of the company can see your contact and profile details, cover letter and selected CV. Requested CV analysis sends CV content to Google Gemini; employer job fit evaluation may send the selected CV and job criteria. Pathora stores the results and Supabase hosts the files and application data.' : 'Başvuruda ilgili şirketin yetkili işe alım üyeleri iletişim ve profil bilgilerinizi, ön yazınızı ve seçtiğiniz CV’yi görebilir. Talep ettiğiniz CV analizi CV içeriğini Google Gemini’ye gönderir; işverenin ilan uyumu değerlendirmesinde seçilen CV ve ilan ölçütleri gönderilebilir. Sonuçlar Pathora’da, dosyalar ve uygulama verileri Supabase’de saklanır.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'International processing and retention' : 'Yurt dışı işleme ve saklama'}</h2>
-        <p className="mt-2">{english ? 'Supabase and Gemini may process data outside Türkiye. The appropriate safeguard for recurring transfers has not been verified as completed. Gemini’s input retention depends on the connected project’s terms; its exact period has not been verified. Account closure immediately blocks access and schedules permanent deletion two calendar months later; provider backups and security records may remain longer.' : 'Supabase ve Gemini verileri Türkiye dışında işleyebilir. Düzenli aktarım için uygun güvence tamamlanmış olarak doğrulanmamıştır. Gemini’nin girdi saklama koşulları bağlı projenin şartlarına göre değişir; kesin süre doğrulanmamıştır. Hesap kapatıldığında erişim hemen kesilir, kalıcı silme iki takvim ayı sonrasına planlanır; sağlayıcı yedekleri ve güvenlik kayıtları daha uzun kalabilir.'}</p>
-        <h2 className="mt-7 text-xl font-semibold text-[#243B64]">{english ? 'Your rights' : 'Haklarınız'}</h2>
-        <p className="mt-2">{english ? 'For access, correction or deletion requests, email ' : 'Erişim, düzeltme veya silme talepleriniz için '}{mail}{english ? '. We may verify account ownership.' : ' adresine yazın. Hesap sahipliğini doğrulayabiliriz.'}</p>
-        <button type="button" onClick={() => onNavigate('legal/account-deletion')} className="mt-8 font-semibold text-[#3F6DA6] underline">{english ? 'Account deletion information' : 'Hesap silme bilgileri'}</button>
-      </>}
-    </article>
+  const page = deletion ? locale.deletion : locale.privacy;
+  const Icon = deletion ? UserRoundX : ShieldCheck;
+
+  useEffect(() => { document.title = `${page.title} | Pathora`; }, [page.title]);
+
+  return <main className="min-h-[70vh] bg-[#F6F8FB] px-4 py-8 text-[#20324D] sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-[#DEE7F0] bg-white shadow-[0_16px_60px_rgba(28,52,87,0.06)]">
+      <div className="border-b border-[#E5ECF3] bg-gradient-to-br from-[#EDF7F6] via-white to-[#F6F8FC] px-6 py-9 sm:px-10 sm:py-12">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DDF2EE] text-[#237E75]"><Icon size={25} strokeWidth={1.8} /></div>
+        <p className="mt-6 text-xs font-bold tracking-[0.18em] text-[#237E75]">{page.label}</p>
+        <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-[#20385E] sm:text-4xl">{page.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-[#52637A] sm:text-lg">{page.intro}</p>
+        <p className="mt-5 flex items-center gap-2 text-sm text-[#718198]"><Clock3 size={16} />{locale.common.updated}</p>
+      </div>
+      <div className="grid gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
+        <aside className="lg:sticky lg:top-6 lg:self-start">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8795A8]">{locale.common.contents}</p>
+          <nav className="mt-4 flex flex-wrap gap-2 lg:flex-col" aria-label={locale.common.contents}>
+            {page.sections.map(section => <a key={section.id} href={`#${section.id}`} className="rounded-lg px-3 py-2 text-sm font-medium text-[#536883] hover:bg-[#EEF5F7] hover:text-[#237E75]">{section.title}</a>)}
+          </nav>
+        </aside>
+        <div>
+          {page.sections.map(section => <section key={section.id} id={section.id} className="scroll-mt-6 border-b border-[#E8EEF4] py-6 first:pt-0 last:border-0 last:pb-0">
+            <h2 className="flex items-start gap-3 text-xl font-semibold text-[#20385E]"><span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-[#2C9A8B]" />{section.title}</h2>
+            {section.text?.map(paragraph => <p key={paragraph} className="mt-3 text-[15px] leading-7 text-[#475569] sm:text-base">{paragraph}</p>)}
+            {section.steps && <ol className="mt-5 space-y-3">{section.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-[15px] leading-7 text-[#475569] sm:text-base"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E7F5F2] text-xs font-bold text-[#237E75]">{index + 1}</span><span>{step}</span></li>)}</ol>}
+          </section>)}
+        </div>
+      </div>
+      <div className="flex flex-col gap-4 border-t border-[#E5ECF3] bg-[#FAFCFD] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#237E75] hover:underline"><Mail size={17} />{locale.common.contact}: {EMAIL}</a>
+        <button type="button" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')} className="inline-flex items-center gap-2 text-sm font-semibold text-[#243B64] hover:underline">{page.related}<ArrowRight size={16} /></button>
+      </div>
+    </div>
   </main>;
 }
