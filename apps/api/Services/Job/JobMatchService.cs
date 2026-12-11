@@ -110,7 +110,7 @@ public class JobMatchService
             Title = criterion.Title,
             Weight = criterion.Weight,
             Required = criterion.Required,
-            Verdict = verdicts[index].Verdict,
+            Verdict = HasEvidence(verdicts[index]) ? verdicts[index].Verdict!.Value : MatchVerdictStatus.NotFound,
             Evidence = LimitEvidence(verdicts[index].Evidence)
         }).ToList();
         if (evidence.All(item => item.Verdict == MatchVerdictStatus.CannotDetermine))
@@ -142,6 +142,11 @@ public class JobMatchService
         {
             throw new ApiException(ErrorCodes.JobMatchCriteriaInvalid);
         }
+    }
+
+    private static bool HasEvidence(MatchVerdict verdict)
+    {
+        return verdict.Verdict is not (MatchVerdictStatus.Matched or MatchVerdictStatus.Partial) || !string.IsNullOrWhiteSpace(verdict.Evidence);
     }
 
     private static string? LimitEvidence(string? value)

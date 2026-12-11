@@ -23,10 +23,7 @@ public static class ProjectValidator
         {
             throw new ApiException(ErrorCodes.ProjectTechnologiesInvalid);
         }
-        if (request.StartDate is not null && request.EndDate < request.StartDate)
-        {
-            throw new ApiException(ErrorCodes.ProjectInvalidDates);
-        }
+        DateRangeValidator.Ensure(request.StartDate, request.EndDate, ErrorCodes.ProjectInvalidDates);
         return request;
     }
 }

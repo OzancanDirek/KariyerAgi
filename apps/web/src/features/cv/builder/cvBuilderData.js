@@ -42,40 +42,110 @@ export function createCvDraft({ person, career, experiences, educations, project
   };
 }
 
+const textFields = ['fullName', 'title', 'email', 'phone', 'location', 'linkedIn', 'gitHub', 'portfolio', 'summary'];
+const photoPattern = /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/;
+
+function cleanEntries(value, fallback) {
+  if (!Array.isArray(value)) {
+    return fallback;
+  }
+  return value
+    .filter((entry) => entry && typeof entry === 'object' && !Array.isArray(entry))
+    .map((entry) => item(typeof entry.id === 'string' && entry.id ? entry.id : crypto.randomUUID(), entry.title, entry.subtitle, entry.startDate, entry.endDate, entry.description, entry.link));
+}
+
 export function normalizeSavedDraft(saved, fallback) {
   const content = saved?.content;
-  if (!content || typeof content !== 'object' || !Array.isArray(content.sections)) {
+  if (!content || typeof content !== 'object' || Array.isArray(content) || !Array.isArray(content.sections)) {
     return fallback;
   }
   const sectionIds = sectionDefinitions.map((section) => section.id);
-  const savedSections = content.sections.filter((section) => sectionIds.includes(section.id));
+  const savedSections = content.sections
+    .filter((section) => section && sectionIds.includes(section.id))
+    .filter((section, index, all) => all.findIndex((other) => other.id === section.id) === index)
+    .map((section) => ({ id: section.id, visible: section.visible !== false }));
   const missingSections = sectionIds.filter((id) => !savedSections.some((section) => section.id === id));
+  const texts = Object.fromEntries(textFields.map((name) => [name, content[name] == null ? fallback[name] : text(content[name])]));
   return {
     ...fallback,
-    ...content,
+    ...texts,
+    photoDataUrl: typeof content.photoDataUrl === 'string' && photoPattern.test(content.photoDataUrl) ? content.photoDataUrl : '',
     template: templateDefinitions.some((template) => template.id === saved.template) ? saved.template : 'sade',
     sections: [...savedSections, ...missingSections.map((id) => ({ id, visible: true }))],
-    experience: Array.isArray(content.experience) ? content.experience : fallback.experience,
-    education: Array.isArray(content.education) ? content.education : fallback.education,
-    projects: Array.isArray(content.projects) ? content.projects : fallback.projects,
-    certificates: Array.isArray(content.certificates) ? content.certificates : fallback.certificates,
+    experience: cleanEntries(content.experience, fallback.experience),
+    education: cleanEntries(content.education, fallback.education),
+    projects: cleanEntries(content.projects, fallback.projects),
+    certificates: cleanEntries(content.certificates, fallback.certificates),
   };
+}
+
+export const cvLimits = { name: 100, short: 150, summary: 2000, entryTitle: 200, entryText: 2000, link: 300 };
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isHttpsUrl(value) {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function validateCvDraft(draft) {
+  if (!text(draft.fullName)) {
+    return i18n.t('Ad soyad boş bırakılamaz.');
+  }
+  if (draft.email && !emailPattern.test(draft.email.trim())) {
+    return i18n.t('E-posta adresi geçerli değil.');
+  }
+  for (const [label, value] of [['LinkedIn', draft.linkedIn], ['GitHub', draft.gitHub], ['Portfolyo', draft.portfolio]]) {
+    if (text(value) && !isHttpsUrl(text(value))) {
+      return `${label}: ${i18n.t('bağlantı https:// ile başlayan geçerli bir adres olmalı.')}`;
+    }
+  }
+  for (const section of sectionDefinitions.filter(({ id }) => id !== 'summary')) {
+    const entries = draft[section.id] || [];
+    for (let index = 0; index < entries.length; index += 1) {
+      const entry = entries[index];
+      const where = `${i18n.t(section.label)} · ${index + 1}`;
+      if (!text(entry.title)) {
+        return `${where}: ${i18n.t('başlık boş bırakılamaz.')}`;
+      }
+      if (entry.startDate && entry.endDate && entry.endDate < entry.startDate) {
+        return `${where}: ${i18n.t('bitiş tarihi başlangıç tarihinden önce olamaz.')}`;
+      }
+      if (text(entry.link) && !isHttpsUrl(text(entry.link))) {
+        return `${where}: ${i18n.t('bağlantı https:// ile başlayan geçerli bir adres olmalı.')}`;
+      }
+    }
+  }
+  return '';
 }
 
 export function formatCvDate(value) {
   if (!value) {
     return '';
   }
-  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  const raw = String(value);
+  const date = new Date(`${raw.slice(0, 10)}T12:00:00`);
   if (Number.isNaN(date.getTime())) {
-    return value;
+    return raw;
   }
   return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { month: 'long', year: 'numeric' }).format(date);
 }
 
-export function formatCvPeriod(entry) {
+export function formatCvPeriod(entry, sectionId = '') {
   const start = formatCvDate(entry.startDate);
   const end = formatCvDate(entry.endDate);
+  if (sectionId === 'certificates') {
+    if (start && end) {
+      return `${start} – ${end}`;
+    }
+    if (start) {
+      return `${i18n.t('Veriliş:')} ${start}`;
+    }
+    return end ? `${i18n.t('Geçerlilik:')} ${end}` : '';
+  }
   if (!start) {
     return end;
   }

@@ -109,7 +109,7 @@ public class GeminiCvAnalyzer
                 InputMethod = inputMethod
             };
         }
-        catch (HttpRequestException)
+        catch (Exception exception) when (exception is HttpRequestException || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
             throw new ApiException(ErrorCodes.CvAnalysisFailed);
         }

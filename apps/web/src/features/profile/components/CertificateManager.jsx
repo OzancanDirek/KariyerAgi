@@ -8,7 +8,8 @@ import { CertificateDropzone } from './CertificateDropzone.jsx';
 import { CertificateThumbnail } from './CertificateThumbnail.jsx';
 import { certificateApi } from '../api/certificateApi.js';
 import { useCandidateRecords } from '../hooks/useCandidateRecords.js';
-import { visibleProfileRecords } from './profileRecordPreview.js';
+import { sortRecentFirst, visibleProfileRecords } from './profileRecordPreview.js';
+import { useConfirm } from '../../../shared/ui/ConfirmDialog.jsx';
 
 const empty = { name: '', issuer: '', issueDate: '', expiryDate: '', credentialId: '', verificationUrl: '', file: null };
 
@@ -34,6 +35,7 @@ function showDate(value) {
 }
 
 export function CertificateManager({ runAuthenticated, previewLimit, onShowAll }) {
+  const [confirm, confirmDialog] = useConfirm();
   const afterSave = async (record, form) => {
     if (!form.file) {
       return record;
@@ -71,11 +73,11 @@ export function CertificateManager({ runAuthenticated, previewLimit, onShowAll }
     {error && !editing && <p role="alert" className="mb-3 text-sm text-[#B42318]">{error}</p>}
     {documentError && <p role="alert" className="mb-3 text-sm text-[#B42318]">{documentError}</p>}
     {!loading && !error && items.length === 0 && <p className="rounded-xl border border-dashed border-[#D8DEE8] bg-[#FAFBFC] px-4 py-8 text-center text-sm text-[#8894A6]">{i18n.t("Henüz sertifika eklenmedi.")}</p>}
-    <div className="space-y-3">{visibleProfileRecords(items, previewLimit).map((item) => <article key={item.id} className="rounded-2xl border border-[#E1E7EF] bg-white px-4 py-4 shadow-[0_2px_8px_rgba(32,41,56,0.04)]">
+    <div className="space-y-3">{visibleProfileRecords(sortRecentFirst(items, 'issueDate'), previewLimit).map((item) => <article key={item.id} className="rounded-2xl border border-[#E1E7EF] bg-white px-4 py-4 shadow-[0_2px_8px_rgba(32,41,56,0.04)]">
       <div className="flex items-start gap-3">
         <CertificateThumbnail certificate={item} runAuthenticated={runAuthenticated} />
         <div className="min-w-0 flex-1"><h3 className="text-sm font-bold leading-5 text-[#243B64]">{item.name}</h3><p className="mt-0.5 text-sm text-[#5276A7]">{item.issuer}</p></div>
-        <div className="flex shrink-0 gap-1"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Sertifikayı düzenle")} title={i18n.t("Düzenle")} className="rounded-lg p-2 text-[#5276A7] hover:bg-[#F1F5FA]"><Pencil size={16} /></button><button type="button" disabled={deleting === item.id} onClick={() => { if (window.confirm(i18n.t("Bu sertifikayı ve yüklenen belgesini silmek istiyor musun?"))) { remove(item.id); } }} aria-label={i18n.t("Sertifikayı sil")} title={i18n.t("Sertifikayı sil")} className="rounded-lg p-2 text-[#B42318] hover:bg-[#FFF1EF]"><Trash2 size={16} /></button></div>
+        <div className="flex shrink-0 gap-1"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Sertifikayı düzenle")} title={i18n.t("Düzenle")} className="rounded-lg p-2 text-[#5276A7] hover:bg-[#F1F5FA]"><Pencil size={16} /></button><button type="button" disabled={deleting === item.id} onClick={async () => { if (await confirm(i18n.t("Bu sertifikayı ve yüklenen belgesini silmek istiyor musun?"))) { remove(item.id); } }} aria-label={i18n.t("Sertifikayı sil")} title={i18n.t("Sertifikayı sil")} className="rounded-lg p-2 text-[#B42318] hover:bg-[#FFF1EF]"><Trash2 size={16} /></button></div>
       </div>
       {(item.issueDate || item.expiryDate || item.credentialId) && <p className="mt-3 pl-[76px] text-xs leading-5 text-[#77849A]">{[item.issueDate && `Veriliş: ${showDate(item.issueDate)}`, item.expiryDate && `Geçerlilik: ${showDate(item.expiryDate)}`, item.credentialId && `No: ${item.credentialId}`].filter(Boolean).join(' · ')}</p>}
       {(item.verificationUrl || item.hasDocument) && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EDF0F4] pt-3 pl-[76px] text-xs font-semibold">
@@ -94,5 +96,6 @@ export function CertificateManager({ runAuthenticated, previewLimit, onShowAll }
         <div className="flex justify-end border-t border-[#EDF0F4] pt-4"><Button type="submit" isLoading={saving}>{i18n.t("Kaydet")}</Button></div>
       </form>
     </Modal>
+  {confirmDialog}
   </>;
 }

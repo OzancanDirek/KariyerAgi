@@ -93,7 +93,7 @@ public static class ErrorCodes
     public static readonly ErrorDefinition CareerProfileLocationInvalid = new("CAR-006", "En fazla 10 konum girilebilir; her biri 150 karakteri geçemez.", 400);
     public static readonly ErrorDefinition CareerProfileVisibilityInvalid = new("CAR-007", "Geçersiz profil görünürlüğü seçimi.", 400);
     public static readonly ErrorDefinition ExperienceRequiredFields = new("EXP-001", "Pozisyon ve şirket adı 1-150 karakter olmalıdır.", 400);
-    public static readonly ErrorDefinition ExperienceInvalidDates = new("EXP-002", "Başlangıç tarihi gereklidir ve bitiş tarihi başlangıçtan önce olamaz.", 400);
+    public static readonly ErrorDefinition ExperienceInvalidDates = new("EXP-002", "Başlangıç tarihi gereklidir. Tarihler 1950 ile bugün arasında olmalı ve bitiş başlangıçtan önce olamaz.", 400);
     public static readonly ErrorDefinition ExperienceInvalidType = new("EXP-003", "Geçersiz çalışma tipi veya modeli.", 400);
     public static readonly ErrorDefinition ExperienceTextTooLong = new("EXP-004", "Konum veya açıklama izin verilen uzunluğu aşıyor.", 400);
     public static readonly ErrorDefinition ExperienceNotFound = new("EXP-005", "Deneyim kaydı bulunamadı.", 404);
@@ -101,7 +101,7 @@ public static class ErrorCodes
     public static readonly ErrorDefinition EducationInstitutionRequired = new("EDU-001", "Kurum adı gereklidir.", 400);
     public static readonly ErrorDefinition EducationTextTooLong = new("EDU-002", "Eğitim bilgisi izin verilen uzunluğu aşıyor.", 400);
     public static readonly ErrorDefinition EducationInvalidDegree = new("EDU-003", "Geçersiz eğitim derecesi.", 400);
-    public static readonly ErrorDefinition EducationInvalidDates = new("EDU-004", "Bitiş tarihi başlangıç tarihinden önce olamaz.", 400);
+    public static readonly ErrorDefinition EducationInvalidDates = new("EDU-004", "Tarihler 1950 ile bugünden en fazla 10 yıl sonrası arasında olmalı ve bitiş başlangıçtan önce olamaz.", 400);
     public static readonly ErrorDefinition EducationInvalidGrade = new("EDU-005", "Not ortalaması veya not ölçeği geçersiz.", 400);
     public static readonly ErrorDefinition EducationNotFound = new("EDU-006", "Eğitim kaydı bulunamadı.", 404);
     public static readonly ErrorDefinition EducationOperationFailed = new("EDU-007", "Eğitim kaydı tamamlanamadı.", 502);
@@ -109,7 +109,8 @@ public static class ErrorCodes
     public static readonly ErrorDefinition CertificateIssuerRequired = new("CER-002", "Veren kurum gereklidir.", 400);
     public static readonly ErrorDefinition CertificateTextTooLong = new("CER-003", "Sertifika bilgisi izin verilen uzunluğu aşıyor.", 400);
     public static readonly ErrorDefinition CertificateUrlInvalid = new("CER-004", "Geçerli bir HTTPS doğrulama bağlantısı girin.", 400);
-    public static readonly ErrorDefinition CertificateInvalidDates = new("CER-005", "Geçerlilik bitiş tarihi veriliş tarihinden önce olamaz.", 400);
+    public static readonly ErrorDefinition CertificateInvalidDates = new("CER-005", "Veriliş tarihi 1950 ile bugün arasında olmalı; geçerlilik bitişi veriliş tarihinden önce olamaz.", 400);
+    public static readonly ErrorDefinition CertificateIssueDateRequired = new("CER-011", "Geçerlilik bitiş tarihi girildiyse veriliş tarihi de gereklidir.", 400);
     public static readonly ErrorDefinition CertificateNotFound = new("CER-006", "Sertifika bulunamadı.", 404);
     public static readonly ErrorDefinition CertificateOperationFailed = new("CER-007", "Sertifika işlemi tamamlanamadı.", 502);
     public static readonly ErrorDefinition CertificateFileInvalid = new("CER-008", "PDF, JPG veya PNG biçiminde en fazla 10 MB dosya yükleyin.", 400);
@@ -120,7 +121,7 @@ public static class ErrorCodes
     public static readonly ErrorDefinition ProjectTextTooLong = new("PRJ-002", "Proje bilgisi izin verilen uzunluğu aşıyor.", 400);
     public static readonly ErrorDefinition ProjectUrlInvalid = new("PRJ-003", "Geçerli bir HTTPS bağlantısı girin.", 400);
     public static readonly ErrorDefinition ProjectTechnologiesInvalid = new("PRJ-004", "En fazla 20 teknoloji eklenebilir; her biri 80 karakteri geçemez.", 400);
-    public static readonly ErrorDefinition ProjectInvalidDates = new("PRJ-005", "Bitiş tarihi başlangıç tarihinden önce olamaz.", 400);
+    public static readonly ErrorDefinition ProjectInvalidDates = new("PRJ-005", "Tarihler 1950 ile bugün arasında olmalı ve bitiş başlangıçtan önce olamaz.", 400);
     public static readonly ErrorDefinition ProjectNotFound = new("PRJ-006", "Proje bulunamadı.", 404);
     public static readonly ErrorDefinition ProjectOperationFailed = new("PRJ-007", "Proje işlemi tamamlanamadı.", 502);
     public static readonly ErrorDefinition SkillNotFound = new("SKL-001", "Beceri bulunamadı.", 404);

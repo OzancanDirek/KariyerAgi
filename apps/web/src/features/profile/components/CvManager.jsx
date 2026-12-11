@@ -2,6 +2,7 @@ import i18n from '../../../i18n.js';
 import { useEffect, useRef, useState } from 'react';
 import { Download, FileText, Plus, Star, Trash2, UploadCloud } from 'lucide-react';
 import { cvApi } from '../api/cvApi.js';
+import { useConfirm } from '../../../shared/ui/ConfirmDialog.jsx';
 
 const maxBytes = 10 * 1024 * 1024;
 
@@ -10,6 +11,7 @@ function formatSize(bytes) {
 }
 
 export function CvManager({ runAuthenticated, previewLimit, onShowAll }) {
+  const [confirm, confirmDialog] = useConfirm();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -94,7 +96,7 @@ export function CvManager({ runAuthenticated, previewLimit, onShowAll }) {
   }
 
   async function remove(item) {
-    if (!window.confirm(i18n.t("Bu CV dosyasını silmek istiyor musun?"))) {
+    if (!(await confirm(i18n.t("Bu CV dosyasını silmek istiyor musun?")))) {
       return;
     }
     setBusy(true);
@@ -130,5 +132,6 @@ export function CvManager({ runAuthenticated, previewLimit, onShowAll }) {
       <button type="button" disabled={busy} onClick={() => remove(item)} title={i18n.t("CV'yi sil")} aria-label={i18n.t("CV'yi sil")} className="p-1.5 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button>
     </div>)}</div>
     {onShowAll && !loading && <div className="mt-4 border-t border-[#EDF0F4] pt-3 text-center"><button type="button" onClick={onShowAll} className="text-sm font-semibold text-[#31527F] hover:underline">{i18n.t("Tümünü gör (")}{items.length}) →</button></div>}
+    {confirmDialog}
   </>;
 }

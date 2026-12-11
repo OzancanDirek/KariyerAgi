@@ -33,14 +33,36 @@ public class GeminiJobMatcher
             ? new { text = selected.Text }
             : new { inlineData = new { mimeType = "application/pdf", data = Convert.ToBase64String(pdf) } };
         using var result = await GenerateAsync([new { text = JobMatchPrompts.Evaluate(criteria) }, document], cancellationToken);
+        List<MatchVerdict> results;
         try
         {
-            return JsonSerializer.Deserialize<VerdictDraft>(ReadText(result), JsonOptions)?.Results ?? [];
+            results = JsonSerializer.Deserialize<VerdictDraft>(ReadText(result), JsonOptions)?.Results ?? [];
         }
         catch (JsonException)
         {
             throw new ApiException(ErrorCodes.JobMatchFailed);
         }
+        return OrderByCriterion(results, criteria.Count);
+    }
+
+    // Sonuçlar ölçüt id'siyle eşleşir; eksik, tekrarlı veya geçersiz id ya da boş karar tüm değerlendirmeyi geçersiz kılar.
+    private static List<MatchVerdict> OrderByCriterion(List<MatchVerdict> results, int criteriaCount)
+    {
+        var byId = new Dictionary<int, MatchVerdict>();
+        foreach (var result in results)
+        {
+            if (result.Id is not int id || id < 1 || id > criteriaCount || result.Verdict is null || !byId.TryAdd(id, result))
+            {
+                throw new ApiException(ErrorCodes.JobMatchFailed);
+            }
+        }
+
+        if (byId.Count != criteriaCount)
+        {
+            throw new ApiException(ErrorCodes.JobMatchFailed);
+        }
+
+        return Enumerable.Range(1, criteriaCount).Select(id => byId[id]).ToList();
     }
 
     private async Task<JsonDocument> GenerateAsync(object[] parts, CancellationToken cancellationToken)
@@ -64,7 +86,7 @@ public class GeminiJobMatcher
             }
             return await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
         }
-        catch (HttpRequestException)
+        catch (Exception exception) when (exception is HttpRequestException || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
             throw new ApiException(ErrorCodes.JobMatchFailed);
         }
@@ -99,6 +121,7 @@ public class GeminiJobMatcher
 
 public class MatchVerdict
 {
-    public MatchVerdictStatus Verdict { get; set; }
+    public int? Id { get; set; }
+    public MatchVerdictStatus? Verdict { get; set; }
     public string? Evidence { get; set; }
 }
