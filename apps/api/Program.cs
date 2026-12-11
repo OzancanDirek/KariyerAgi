@@ -51,6 +51,7 @@ using CareerPath.Api.Services.HiringAccess;
 using CareerPath.Api.Repositories.AccountClosure;
 using CareerPath.Api.Services.AccountClosure;
 using CareerPath.Api.Services.Quiz;
+using CareerPath.Api.Services.InternationalJob;
 using CareerPath.Api.Enums;
 using CvDraftEntity = CareerPath.Api.Entities.CvDraft;
 
@@ -102,6 +103,8 @@ builder.Services.AddScoped<CompanyMembershipRepository>();
 builder.Services.AddScoped<HiringAccessService>();
 builder.Services.AddScoped<ICompanyService, CompanyServiceImpl>();
 builder.Services.AddScoped<IJobService, JobServiceImpl>();
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<InternationalJobFeed>(client => client.DefaultRequestHeaders.UserAgent.ParseAdd("CareerPath/1.0"));
 builder.Services.AddHttpClient<GeminiInterviewCoach>(client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddHttpClient<GeminiWritingAssistant>(client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<CareerPath.Api.Repositories.Interview.InterviewQuotaRepository>();
