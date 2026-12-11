@@ -41,7 +41,7 @@ function showDate(value) {
   return new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
 }
 
-export function EducationManager({ runAuthenticated, previewLimit, onShowAll }) {
+export function EducationManager({ runAuthenticated, previewLimit, onShowAll, heading }) {
   const [confirm, confirmDialog] = useConfirm();
   const { items, loading, error, editing, form, setForm, saving, deleting, open, close, save, remove } =
     useCandidateRecords(educationApi, runAuthenticated, empty, toPayload);
@@ -69,19 +69,22 @@ export function EducationManager({ runAuthenticated, previewLimit, onShowAll }) 
   }
 
   return <>
-    <div className="mb-2 flex justify-end"><button type="button" onClick={() => open()} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#243B64] hover:underline"><Plus size={16} />{i18n.t("Eğitim Ekle")}</button></div>
-    {loading && <p role="status" className="text-sm text-[#667085]">{i18n.t("Eğitimler yükleniyor...")}</p>}
-    {error && !editing && <p role="alert" className="mb-3 text-sm text-[#B42318]">{error}</p>}
-    {!loading && !error && items.length === 0 && <p className="rounded-xl border border-dashed border-[#D8DEE8] bg-[#FAFBFC] px-4 py-8 text-center text-sm text-[#8894A6]">{i18n.t("Henüz eğitim eklenmedi.")}</p>}
-    <div className="space-y-3">{visibleProfileRecords(sortRecentFirst(items, 'startDate'), previewLimit).map((item) => <article key={item.id} className="rounded-xl border border-[#E3E7ED] bg-[#F8F9FB] p-4">
-      <div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-semibold text-[#243B64]">{item.institution}</h3><p className="mt-1 text-sm text-[#5276A7]">{[degrees.find(([value]) => value === item.degree)?.[1], item.fieldOfStudy].filter(Boolean).join(' · ')}</p>{(item.startDate || item.endDate) && <p className="mt-1 text-xs text-[#77849A]">{item.startDate ? showDate(item.startDate) : i18n.t("Başlangıç belirtilmedi")} – {showDate(item.endDate)}</p>}{item.gradeAverage != null && <p className="mt-1 text-xs text-[#77849A]">{i18n.t("Not ortalaması:")} {item.gradeAverage} / {item.gradeScale}</p>}</div><div className="flex gap-1"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Eğitimi düzenle")} className="rounded-lg p-2 text-[#5276A7] hover:bg-white"><Pencil size={15} /></button><button type="button" disabled={deleting === item.id} onClick={async () => { if (await confirm(i18n.t("Bu eğitim kaydını silmek istiyor musun?"))) { remove(item.id); } }} aria-label={i18n.t("Eğitimi sil")} className="rounded-lg p-2 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button></div></div>
-      {item.description && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#667085]">{item.description}</p>}
+    <div className={heading ? 'flex items-center justify-between gap-4 border-t-2 border-ink pt-4' : 'flex justify-end'}>{heading && <h2 className="font-display text-xl font-semibold text-ink">{heading}</h2>}<button type="button" onClick={() => open()} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-line-strong px-3 text-sm font-semibold text-ink hover:bg-wash"><Plus size={16} />{i18n.t("Eğitim Ekle")}</button></div>
+    {loading && <p role="status" className="text-sm text-muted">{i18n.t("Eğitimler yükleniyor...")}</p>}
+    {error && !editing && <p role="alert" className="mb-3 text-sm text-danger">{error}</p>}
+    {!loading && !error && items.length === 0 && <p className="border-b border-line py-8 text-base text-muted">{i18n.t("Henüz eğitim eklenmedi.")}</p>}
+    <div className="mt-2">{visibleProfileRecords(sortRecentFirst(items, 'startDate'), previewLimit).map((item) => <article key={item.id} className="grid gap-x-8 gap-y-2 border-b border-line py-6 sm:grid-cols-[170px_minmax(0,1fr)_auto]">
+      <p className="text-sm leading-6 text-muted">{(item.startDate || item.endDate) && <>{item.startDate ? showDate(item.startDate) : i18n.t("Başlangıç belirtilmedi")}<br />– {showDate(item.endDate)}</>}</p>
+      <div className="min-w-0"><h3 className="font-display text-xl font-semibold text-ink">{item.institution}</h3><p className="mt-1 text-base text-link">{[degrees.find(([value]) => value === item.degree)?.[1], item.fieldOfStudy].filter(Boolean).join(' · ')}</p>
+        {item.gradeAverage != null && <p className="mt-1 text-sm text-muted">{i18n.t("Not ortalaması:")} {item.gradeAverage} / {item.gradeScale}</p>}
+        {item.description && <p className="mt-3 max-w-[62ch] whitespace-pre-wrap text-base leading-7 text-ink">{item.description}</p>}</div>
+      <div className="flex gap-1 sm:justify-end"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Eğitimi düzenle")} className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-wash hover:text-ink"><Pencil size={15} /></button><button type="button" disabled={deleting === item.id} onClick={async () => { if (await confirm(i18n.t("Bu eğitim kaydını silmek istiyor musun?"))) { remove(item.id); } }} aria-label={i18n.t("Eğitimi sil")} className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-danger-bg hover:text-danger"><Trash2 size={15} /></button></div>
     </article>)}</div>
-    {onShowAll && items.length > 0 && <div className="mt-4 border-t border-[#EDF0F4] pt-3 text-center"><button type="button" onClick={onShowAll} className="text-sm font-semibold text-[#31527F] hover:underline">{i18n.t("Tümünü gör (")}{items.length}) →</button></div>}
+    {onShowAll && items.length > 0 && <div className="mt-5"><button type="button" onClick={onShowAll} className="border-b-2 border-ink text-sm font-semibold text-ink hover:border-accent">{i18n.t("Tümünü gör (")}{items.length})</button></div>}
     <Modal isOpen={Boolean(editing)} onClose={close} title={editing === 'new' ? i18n.t("Eğitim ekle") : i18n.t("Eğitimi düzenle")} maxWidth="xl">
       <form onSubmit={save} className="space-y-4">
-        {error && <p role="alert" className="text-sm text-[#B42318]">{error}</p>}
-        {catalogError && <p role="alert" className="text-sm text-[#B42318]">{catalogError}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+        {catalogError && <p role="alert" className="text-sm text-danger">{catalogError}</p>}
         <SearchableSelect label="Kurum" required value={form.institution} options={[...universities, otherSchool]} onChange={selectSchool} disabled={!universityPrograms} placeholder={universityPrograms ? i18n.t("Üniversite seçiniz") : i18n.t("Üniversiteler yükleniyor...")} />
         {(form.institution === otherSchool || (form.institution && !schoolKnown)) && <label className="block text-sm font-medium">{i18n.t("Kurum adı")}<input className={fieldClass} required maxLength={200} value={form.institution === otherSchool ? form.institutionOther : form.institution} onChange={(e) => setForm({ ...form, [form.institution === otherSchool ? 'institutionOther' : 'institution']: e.target.value })} placeholder="Lise veya listede olmayan kurum" /></label>}
         <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">{i18n.t("Derece")}<select className={fieldClass} value={form.degree || ''} onChange={(e) => setForm({ ...form, degree: e.target.value })}><option value="">{i18n.t("Seçiniz")}</option>{degrees.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><div><SearchableSelect label={i18n.t("Bölüm")} value={form.fieldOfStudy} options={departments.length ? [...departments, otherDepartment] : [otherDepartment]} onChange={(value) => setForm({ ...form, fieldOfStudy: value, fieldOfStudyOther: '' })} disabled={!form.institution} placeholder={form.institution ? i18n.t("Bölüm seçiniz") : i18n.t("Önce kurum seçiniz")} /></div></div>

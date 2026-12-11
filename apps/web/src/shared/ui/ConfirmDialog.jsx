@@ -21,10 +21,10 @@ export function useConfirm() {
   }), []);
 
   const dialog = <Modal isOpen={Boolean(state)} onClose={() => settle(false)} title={state?.title ?? i18n.t('Onay gerekli')} maxWidth="sm">
-    <p className="text-sm leading-6 text-[#52627A]">{state?.message}</p>
+    <p className="text-sm leading-6 text-muted">{state?.message}</p>
     <div className="mt-6 flex justify-end gap-2">
-      <button type="button" autoFocus onClick={() => settle(false)} className="rounded-lg border border-[#D6DEE9] px-4 py-2 text-sm font-semibold text-[#52627A] hover:bg-[#F7F8FA]">{i18n.t('Vazgeç')}</button>
-      <button type="button" onClick={() => settle(true)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${state?.danger === false ? 'bg-[#243B64] hover:bg-[#1B2D4E]' : 'bg-[#B42318] hover:bg-[#912018]'}`}>{state?.confirmLabel ?? i18n.t('Evet, sil')}</button>
+      <button type="button" autoFocus onClick={() => settle(false)} className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-muted hover:bg-wash">{i18n.t('Vazgeç')}</button>
+      <button type="button" onClick={() => settle(true)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${state?.danger === false ? 'bg-ink hover:bg-ink-hover' : 'bg-danger hover:bg-danger'}`}>{state?.confirmLabel ?? i18n.t('Evet, sil')}</button>
     </div>
   </Modal>;
 

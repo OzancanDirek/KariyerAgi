@@ -1,12 +1,12 @@
 export const TREE_WIDTH = 1120;
 
 const COLORS = [
-  { line: '#418BC1', soft: '#E9F5FC', strong: '#246A9E' },
-  { line: '#8F77C8', soft: '#F2EDFB', strong: '#7055AD' },
-  { line: '#D49159', soft: '#FFF3E8', strong: '#AA6B37' },
-  { line: '#42A895', soft: '#EAF8F3', strong: '#287D70' },
-  { line: '#C6799D', soft: '#FCEEF5', strong: '#A7557D' },
-  { line: '#738DCA', soft: '#EDF2FC', strong: '#5874B0' },
+  { line: '#2F4F7A', soft: '#E4EAF2', strong: '#2F4F7A' },
+  { line: '#24694B', soft: '#E2EFE8', strong: '#24694B' },
+  { line: '#B8860B', soft: '#F7ECD3', strong: '#7A4E00' },
+  { line: '#5B6B7F', soft: '#E8EBEE', strong: '#3F4B5C' },
+  { line: '#A4553B', soft: '#F3E4DE', strong: '#7C3A25' },
+  { line: '#3C7A7A', soft: '#E0EEEE', strong: '#235252' },
 ];
 
 export function layoutSkillGraph(skills, categories = []) {

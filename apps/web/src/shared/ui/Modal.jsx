@@ -31,10 +31,10 @@ const Modal = ({
     md: "max-w-md",
     lg: "max-w-lg",
     xl: "max-w-2xl",
-    "2xl": "max-w-4xl"
+"2xl": "max-w-4xl"
   };
   return <div
-    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#202938]/40 backdrop-blur-xs animate-in fade-in duration-200"
+    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-title"
@@ -46,18 +46,18 @@ const Modal = ({
   />
 
       <div
-    className={`relative w-full ${maxWidthClasses[maxWidth]} bg-white rounded-xl border border-[#E3E7ED] shadow-xl overflow-hidden z-10 transition-all`}
+    className={`relative w-full ${maxWidthClasses[maxWidth]} bg-surface rounded-md border border-line-strong overflow-hidden z-10 transition-all`}
   >
-        <div className="flex items-start justify-between p-6 border-b border-[#E3E7ED]">
+        <div className="flex items-start justify-between p-6 border-b border-line">
           <div>
-            <h3 id="modal-title" className="text-base font-semibold text-[#202938]">
+            <h3 id="modal-title" className="font-display text-xl font-semibold text-ink">
               {title}
             </h3>
-            {subtitle && <p className="text-xs text-[#667085] mt-1">{subtitle}</p>}
+            {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
           </div>
           <button
     onClick={onClose}
-    className="text-[#667085] hover:text-[#202938] p-1 rounded-md hover:bg-[#F7F8FA] transition-colors"
+    className="text-muted hover:text-ink p-1 rounded-md hover:bg-wash transition-colors"
     aria-label="Kapat"
   >
             <X className="w-5 h-5" />

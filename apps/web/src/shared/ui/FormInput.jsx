@@ -18,10 +18,10 @@ const FormInput = ({
       <div className="flex justify-between items-baseline mb-1.5">
         <label
     htmlFor={id}
-    className="block text-xs font-medium text-[#202938]"
+    className="block text-sm font-semibold text-ink"
   >
           {i18n.t(label)}
-          {required && <span className="text-[#C74747] ml-0.5" aria-hidden="true">*</span>}
+          {required && <span className="text-danger ml-0.5" aria-hidden="true">*</span>}
         </label>
       </div>
 
@@ -31,8 +31,8 @@ const FormInput = ({
     type={effectiveType}
     aria-invalid={!!error}
     aria-describedby={error ? `${id}-error` : helperText ? `${id}-helper` : void 0}
-    className={`auth-input w-full min-h-12 px-3.5 py-3 text-sm bg-white text-[#202938] placeholder-[#667085]/55 rounded-xl border transition-all duration-150 outline-none
-            ${error ? "border-[#C74747] focus:border-[#C74747] focus:ring-2 focus:ring-[#C74747]/15" : "border-[#E3E7ED] hover:border-[#CBD3E1] focus:border-[#243B64] focus:ring-2 focus:ring-[#243B64]/15"}
+    className={`auth-input w-full min-h-12 px-3.5 py-2.5 text-base bg-surface text-ink placeholder-soft/70 rounded-md border transition-colors duration-150 outline-none
+            ${error ? "border-danger focus:border-danger focus:ring-1 focus:ring-danger" : "border-line-strong hover:border-ink/60 focus:border-ink focus:ring-1 focus:ring-ink"}
             ${isPassword ? "pr-11" : ""}
             ${className}`}
     {...props}
@@ -41,7 +41,7 @@ const FormInput = ({
         {isPassword && <button
     type="button"
     onClick={() => setShowPassword(!showPassword)}
-    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#667085] hover:text-[#202938] transition-colors focus:outline-none"
+    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted hover:text-ink transition-colors focus:outline-none"
     aria-label={showPassword ? i18n.t("Şifreyi gizle") : i18n.t("Şifreyi göster")}
     tabIndex={-1}
   >
@@ -49,10 +49,10 @@ const FormInput = ({
           </button>}
       </div>
 
-      {error ? <p id={`${id}-error`} className="mt-1.5 text-xs text-[#C74747] flex items-center gap-1">
-          <span className="w-1 h-1 rounded-full bg-[#C74747]" />
+      {error ? <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-danger">
+          
           {i18n.t(error)}
-        </p> : helperText ? <p id={`${id}-helper`} className="mt-1.5 text-xs text-[#667085]">
+        </p> : helperText ? <p id={`${id}-helper`} className="mt-1.5 text-sm text-muted">
           {i18n.t(helperText)}
         </p> : null}
     </div>;
