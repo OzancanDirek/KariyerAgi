@@ -34,3 +34,32 @@ export function explainJob(job, profile, selectedSkills, language = 'tr', transl
   }
   return reasons;
 }
+
+// Uluslararası ilanlar: hedef rol başlıkta ya da kayıtlı beceriler ilanda geçiyorsa "uygun" sayılır.
+// onlyRelevant=false iken uygun olmayanlar da listelenir, uygun olanlar öne alınır.
+export function rankInternationalJobs(jobs, profile, selectedSkills, { onlyRelevant = true, limit = Infinity, sortByScore = true } = {}) {
+  if (!profile && onlyRelevant) { return []; }
+  return jobs
+    .map((job) => {
+      const skills = selectedSkills.filter((skill) => mentions(`${job.title} ${job.description}`, skill));
+      const role = profile ? mentions(job.title, profile.targetTitle) : false;
+      return { job, score: skills.length + (role ? 3 : 0), relevant: role || skills.length > 0 };
+    })
+    .filter((item) => item.relevant || !onlyRelevant)
+    .sort((a, b) => (sortByScore ? b.score - a.score : 0))
+    .slice(0, limit)
+    .map((item) => item.job);
+}
+
+export function skillsInJob(job, skills) {
+  const content = `${job.title} ${job.description}`;
+  return skills.filter((skill) => mentions(content, skill));
+}
+
+// Her beceri kaç ilanda geçiyor; hiç geçmeyenler çıkarılır, en sık geçenler başta.
+export function marketDemand(jobs, skills) {
+  return skills
+    .map((name) => ({ name, count: jobs.filter((job) => mentions(`${job.title} ${job.description}`, name)).length }))
+    .filter((item) => item.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
