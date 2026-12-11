@@ -16,10 +16,11 @@ public static class ExperienceValidator
         request.WorkModel = StringUtils.TrimToNull(request.WorkModel);
         request.Location = TextFieldValidator.Text(request.Location, 150, ErrorCodes.ExperienceTextTooLong);
         request.Description = TextFieldValidator.Text(request.Description, 5000, ErrorCodes.ExperienceTextTooLong);
-        if (request.StartDate is null || request.EndDate < request.StartDate)
+        if (request.StartDate is null)
         {
             throw new ApiException(ErrorCodes.ExperienceInvalidDates);
         }
+        DateRangeValidator.Ensure(request.StartDate, request.EndDate, ErrorCodes.ExperienceInvalidDates);
         if ((request.EmploymentType is not null && !EmploymentTypes.Contains(request.EmploymentType)) || (request.WorkModel is not null && !WorkModelValues.Allowed.Contains(request.WorkModel)))
         {
             throw new ApiException(ErrorCodes.ExperienceInvalidType);

@@ -6,6 +6,8 @@ namespace CareerPath.Api.Validation;
 
 public static class EducationValidator
 {
+    private const int ExpectedGraduationYearsAhead = 10;
+
     private static readonly HashSet<string> Degrees = new(StringComparer.Ordinal)
     {
         "lise", "onlisans", "lisans", "yuksek_lisans", "doktora", "diger"
@@ -22,10 +24,7 @@ public static class EducationValidator
         {
             throw new ApiException(ErrorCodes.EducationInvalidDegree);
         }
-        if (request.StartDate is not null && request.EndDate is not null && request.EndDate < request.StartDate)
-        {
-            throw new ApiException(ErrorCodes.EducationInvalidDates);
-        }
+        DateRangeValidator.Ensure(request.StartDate, request.EndDate, ErrorCodes.EducationInvalidDates, ExpectedGraduationYearsAhead);
         if (request.GradeScale is not null && request.GradeScale is not (4 or 5 or 100))
         {
             throw new ApiException(ErrorCodes.EducationInvalidGrade);

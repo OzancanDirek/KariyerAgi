@@ -5,7 +5,8 @@ import { Button } from '../../../shared/ui/Button.jsx';
 import { fieldClass } from './profileFormStyles.js';
 import { experienceApi } from '../api/experienceApi.js';
 import { useCandidateRecords } from '../hooks/useCandidateRecords.js';
-import { visibleProfileRecords } from './profileRecordPreview.js';
+import { sortRecentFirst, visibleProfileRecords } from './profileRecordPreview.js';
+import { useConfirm } from '../../../shared/ui/ConfirmDialog.jsx';
 
 const empty = { position: '', company: '', employmentType: '', workModel: '', location: '', startDate: '', endDate: '', description: '' };
 const employmentTypes = [['tam_zamanli', 'Tam zamanlı'], ['yari_zamanli', 'Yarı zamanlı'], ['staj', 'Staj'], ['serbest', 'Serbest'], ['gonullu', 'Gönüllü'], ['proje_bazli', 'Proje bazlı']];
@@ -19,6 +20,7 @@ function showDate(value) {
 }
 
 export function ExperienceManager({ runAuthenticated, previewLimit, onShowAll }) {
+  const [confirm, confirmDialog] = useConfirm();
   const { items, loading, error, editing, form, setForm, saving, deleting, open, close, save, remove } =
     useCandidateRecords(experienceApi, runAuthenticated, empty, (value) => ({
       ...value,
@@ -32,8 +34,8 @@ export function ExperienceManager({ runAuthenticated, previewLimit, onShowAll })
     {loading && <p role="status" className="text-sm text-[#667085]">{i18n.t("Deneyimler yükleniyor...")}</p>}
     {error && !editing && <p role="alert" className="mb-3 text-sm text-[#B42318]">{error}</p>}
     {!loading && !error && items.length === 0 && <p className="rounded-xl border border-dashed border-[#D8DEE8] bg-[#FAFBFC] px-4 py-8 text-center text-sm text-[#8894A6]">{i18n.t("Henüz deneyim eklenmedi.")}</p>}
-    <div className="space-y-3">{visibleProfileRecords(items, previewLimit).map((item) => <article key={item.id} className="rounded-xl border border-[#E3E7ED] bg-[#F8F9FB] p-4">
-      <div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-semibold text-[#243B64]">{item.position}</h3><p className="mt-1 text-sm text-[#5276A7]">{item.company}{item.location ? ` · ${item.location}` : ''}</p><p className="mt-1 text-xs text-[#77849A]">{showDate(item.startDate)} – {showDate(item.endDate)}</p></div><div className="flex gap-1"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Deneyimi düzenle")} className="rounded-lg p-2 text-[#5276A7] hover:bg-white"><Pencil size={15} /></button><button type="button" disabled={deleting === item.id} onClick={() => { if (window.confirm('Bu deneyimi silmek istiyor musun?')) { remove(item.id); } }} aria-label="Deneyimi sil" className="rounded-lg p-2 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button></div></div>
+    <div className="space-y-3">{visibleProfileRecords(sortRecentFirst(items, 'startDate'), previewLimit).map((item) => <article key={item.id} className="rounded-xl border border-[#E3E7ED] bg-[#F8F9FB] p-4">
+      <div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-semibold text-[#243B64]">{item.position}</h3><p className="mt-1 text-sm text-[#5276A7]">{item.company}{item.location ? ` · ${item.location}` : ''}</p><p className="mt-1 text-xs text-[#77849A]">{showDate(item.startDate)} – {showDate(item.endDate)}</p></div><div className="flex gap-1"><button type="button" onClick={() => open(item)} aria-label={i18n.t("Deneyimi düzenle")} className="rounded-lg p-2 text-[#5276A7] hover:bg-white"><Pencil size={15} /></button><button type="button" disabled={deleting === item.id} onClick={async () => { if (await confirm(i18n.t('Bu deneyimi silmek istiyor musun?'))) { remove(item.id); } }} aria-label="Deneyimi sil" className="rounded-lg p-2 text-[#B42318] hover:bg-white"><Trash2 size={15} /></button></div></div>
       {(item.employmentType || item.workModel) && <p className="mt-2 text-xs text-[#667085]">{[employmentTypes.find(([value]) => value === item.employmentType)?.[1], workModels.find(([value]) => value === item.workModel)?.[1]].filter(Boolean).join(' · ')}</p>}
       {item.description && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#667085]">{item.description}</p>}
     </article>)}</div>
@@ -49,5 +51,6 @@ export function ExperienceManager({ runAuthenticated, previewLimit, onShowAll })
         <div className="flex justify-end"><Button type="submit" isLoading={saving}>{i18n.t("Kaydet")}</Button></div>
       </form>
     </Modal>
+  {confirmDialog}
   </>;
 }

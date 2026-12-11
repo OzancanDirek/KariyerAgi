@@ -5,9 +5,15 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState(emptyForm);
+  const [form, setFormState] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(null);
+
+  // Alan düzenlenince eski hata mesajı kalkar.
+  function setForm(value) {
+    setFormState(value);
+    setError('');
+  }
 
   useEffect(() => {
     let active = true;

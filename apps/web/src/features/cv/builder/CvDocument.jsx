@@ -1,12 +1,12 @@
 import i18n from '../../../i18n.js';
 import { formatCvPeriod, sectionDefinitions } from './cvBuilderData.js';
 
-function CvEntries({ entries }) {
+function CvEntries({ entries, sectionId }) {
   if (!entries.length) {
     return <p className="cv-empty">{i18n.t("Bu bölüme henüz bilgi eklenmedi.")}</p>;
   }
   return <div className="cv-entry-list">{entries.map((entry) => <article className="cv-entry" key={entry.id}>
-    <div className="cv-entry-heading"><strong>{entry.title || i18n.t("Başlık girilmedi")}</strong><span>{formatCvPeriod(entry)}</span></div>
+    <div className="cv-entry-heading"><strong>{entry.title || i18n.t("Başlık girilmedi")}</strong><span>{formatCvPeriod(entry, sectionId)}</span></div>
     {entry.subtitle && <p className="cv-entry-subtitle">{entry.subtitle}</p>}
     {entry.description && <p className="cv-entry-description">{entry.description}</p>}
     {entry.link && <p className="cv-entry-link">{entry.link}</p>}
@@ -33,7 +33,7 @@ export function CvDocument({ draft }) {
       }
       return <section className="cv-document-section" key={id}>
         <h2>{i18n.t(sections[id].label)}</h2>
-        {id === 'summary' ? <p className="cv-entry-description">{draft.summary}</p> : <CvEntries entries={entries} />}
+        {id === 'summary' ? <p className="cv-entry-description">{draft.summary}</p> : <CvEntries entries={entries} sectionId={id} />}
       </section>;
     })}
   </article>;

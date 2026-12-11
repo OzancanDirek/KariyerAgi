@@ -156,5 +156,20 @@
   "Değerlendiriliyor...": "Reviewing...",
   "Yanıtlarımı değerlendir": "Review my answers",
   "Sonraki soru": "Next question",
-  "İlan metni ve yanıtlarımın prova için Gemini’ye gönderileceğini anladım. Bunlar Pathora veritabanına kaydedilmeyecek; bu sayfadan ayrılınca uygulama belleğinden silinecek.": "I understand that the job description and my answers will be sent to Gemini for this practice. They will not be saved to the Pathora database and will be cleared from app memory when I leave this page."
+  "İlan metni ve yanıtlarımın prova için Gemini’ye gönderileceğini anladım. Bunlar Pathora veritabanına kaydedilmeyecek; bu sayfadan ayrılınca uygulama belleğinden silinecek.": "I understand that the job description and my answers will be sent to Gemini for this practice. They will not be saved to the Pathora database and will be cleared from app memory when I leave this page.",
+  "Onay gerekli": "Confirmation required",
+  "Evet, sil": "Yes, delete",
+  "Evet, devam et": "Yes, continue",
+  "Evet, yeniden oluştur": "Yes, regenerate",
+  "Evet, sıfırla": "Yes, reset",
+  "Bu deneyimi silmek istiyor musun?": "Do you want to delete this experience?",
+  "Bu projeyi silmek istiyor musun?": "Do you want to delete this project?",
+  "“{{title}}” görevini planından kaldırmak istiyor musun?": "Do you want to remove “{{title}}” from your plan?",
+  "Ad soyad boş bırakılamaz.": "Full name cannot be empty.",
+  "E-posta adresi geçerli değil.": "The email address is not valid.",
+  "bağlantı https:// ile başlayan geçerli bir adres olmalı.": "the link must be a valid address starting with https://.",
+  "başlık boş bırakılamaz.": "the title cannot be empty.",
+  "bitiş tarihi başlangıç tarihinden önce olamaz.": "the end date cannot be earlier than the start date.",
+  "Veriliş:": "Issued:",
+  "Geçerlilik:": "Valid until:"
 }

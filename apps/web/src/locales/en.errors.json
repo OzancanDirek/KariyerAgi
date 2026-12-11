@@ -71,7 +71,7 @@
   "CAR-006": "Up to 10 locations can be entered; each cannot exceed 150 characters.",
   "CAR-007": "Invalid profile visibility selection.",
   "EXP-001": "Position and company name must be between 1 and 150 characters.",
-  "EXP-002": "Start date is required, and the end date cannot be earlier than the start date.",
+  "EXP-002": "Start date is required. Dates must be between 1950 and today, and the end date cannot be earlier than the start date.",
   "EXP-003": "Invalid employment type or work model.",
   "EXP-004": "Location or description exceeds the allowed length.",
   "EXP-005": "Experience record not found.",
@@ -79,7 +79,7 @@
   "EDU-001": "Institution name is required.",
   "EDU-002": "Education details exceed the allowed length.",
   "EDU-003": "Invalid education degree.",
-  "EDU-004": "End date cannot be earlier than start date.",
+  "EDU-004": "Dates must be between 1950 and at most 10 years from today, and the end date cannot be earlier than the start date.",
   "EDU-005": "GPA or grading scale is invalid.",
   "EDU-006": "Education record not found.",
   "EDU-007": "Education record could not be completed.",
@@ -87,7 +87,7 @@
   "CER-002": "Issuing organization is required.",
   "CER-003": "Certificate details exceed the allowed length.",
   "CER-004": "Please enter a valid HTTPS verification link.",
-  "CER-005": "Expiration date cannot be earlier than issue date.",
+  "CER-005": "The issue date must be between 1950 and today; the expiration date cannot be earlier than the issue date.",
   "CER-006": "Certificate not found.",
   "CER-007": "Certificate action could not be completed.",
   "CER-008": "Upload a file in PDF, JPG, or PNG format up to 10 MB.",
@@ -98,7 +98,7 @@
   "PRJ-002": "Project details exceed the allowed length.",
   "PRJ-003": "Please enter a valid HTTPS link.",
   "PRJ-004": "A maximum of 20 technologies can be added, each not exceeding 80 characters.",
-  "PRJ-005": "End date cannot be earlier than start date.",
+  "PRJ-005": "Dates must be between 1950 and today, and the end date cannot be earlier than the start date.",
   "PRJ-006": "Project not found.",
   "PRJ-007": "Project action could not be completed.",
   "SKL-001": "Skill not found.",
@@ -129,5 +129,6 @@
   "INT-002": "Interview practice could not be completed. Please try again.",
   "INT-003": "The AI provider's quota has been reached. Please try again later.",
   "INT-004": "Your daily interview practice limit has been reached. Try again tomorrow.",
-  "INT-005": "Another interview request is still running. Please wait for it to finish."
+  "INT-005": "Another interview request is still running. Please wait for it to finish.",
+  "CER-011": "An issue date is required when an expiration date is entered."
 }
