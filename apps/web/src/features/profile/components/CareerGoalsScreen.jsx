@@ -1,6 +1,6 @@
 import i18n from '../../../i18n.js';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Building2, CheckCircle2, Home, Laptop, Save, Sparkles, Target } from 'lucide-react';
+import { ArrowLeft, Building2, CheckCircle2, Home, Laptop, Save } from 'lucide-react';
 import { careerProfileApi } from '../api/careerProfileApi.js';
 import { careerToForm, careerToPayload, initialCareerForm } from './CareerProfileFields.jsx';
 import { fieldClass } from './profileFormStyles.js';
@@ -22,7 +22,14 @@ const levels = [
 const sectors = ['Teknoloji & Yazılım', 'Finans', 'Sağlık', 'Eğitim', 'E-Ticaret', 'Oyun', 'Sigorta', 'Üretim'];
 
 function SummaryItem({ label, children }) {
-  return <div className="border-b border-[#E3E7ED] py-4 last:border-0"><dt className="text-xs text-[#77849A]">{label}</dt><dd className="mt-1 whitespace-pre-wrap font-semibold text-[#243B64]">{children || i18n.t("Henüz belirtilmedi")}</dd></div>;
+  return <div className="border-b border-line py-4 last:border-0"><dt className="text-sm text-muted">{label}</dt><dd className="mt-1 whitespace-pre-wrap text-base font-semibold text-ink">{children || <span className="font-normal text-soft">{i18n.t("Henüz belirtilmedi")}</span>}</dd></div>;
+}
+
+function Row({ id, title, hint, children }) {
+  return <div role="group" aria-labelledby={id} className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
+    <div><p id={id} className="text-base font-semibold text-ink">{title}</p>{hint && <p className="mt-1 text-sm leading-6 text-muted">{hint}</p>}</div>
+    <div className="min-w-0">{children}</div>
+  </div>;
 }
 
 export function CareerGoalsScreen({ runAuthenticated, onHome, onProfile }) {
@@ -88,28 +95,52 @@ export function CareerGoalsScreen({ runAuthenticated, onHome, onProfile }) {
   const selectedModels = form.workModels.map((value) => models.find((model) => model.value === value)?.label || value).join(', ');
   const selectedLevel = levels.find((level) => level.value === form.targetSeniority)?.label;
 
+  const segment = (selected, center = false) => `px-4 py-3 text-left transition-colors ${center ? 'text-center text-sm font-semibold' : ''} ${selected ? 'bg-ink text-white' : 'bg-surface text-ink hover:bg-wash'}`;
+
   return (
-    <div className="text-[#202938]">
+    <div className="page-in text-ink">
       <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
-        <nav className="mb-7 flex flex-wrap items-center gap-2 text-sm" aria-label="Sayfa yolu"><button type="button" onClick={onHome} className="text-[#667085] hover:text-[#243B64]">{i18n.t('Ana sayfa')}</button><span className="text-[#98A2B3]">/</span><button type="button" onClick={onProfile} className="text-[#667085] hover:text-[#243B64]">{i18n.t('Kariyer Profilim')}</button><span className="text-[#98A2B3]">/</span><span aria-current="page" className="font-semibold text-[#243B64]">{i18n.t('Kariyer Hedeflerim')}</span></nav>
-        <div className="mb-8"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F83]">{i18n.t('Kariyer ve Profil')}</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#243B64] sm:text-4xl">{i18n.t('Kariyer Hedeflerim')}</h1><p className="mt-3 text-sm leading-6 text-[#667085]">{i18n.t("Hedeflediğin pozisyonu ve çalışma tercihlerini belirle.")}</p></div>
-        {loading && <p role="status" className="rounded-2xl bg-white p-7 text-sm text-[#667085]">{i18n.t("Kariyer hedeflerin yükleniyor...")}</p>}
-        {error && <p role="alert" className="mb-5 rounded-xl border border-[#EFCACA] bg-[#FFF5F5] p-5 text-sm text-[#B42318]">{error}</p>}
-        {saved && <p role="status" className="mb-5 flex items-center gap-2 rounded-xl border border-[#BCE0D9] bg-[#EBF5F4] p-4 text-sm text-[#27796F]"><CheckCircle2 size={17} />{i18n.t("Kariyer hedeflerin kaydedildi.")}</p>}
-        {loaded && <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)]">
-          <form onSubmit={saveGoals} className="rounded-2xl border border-[#E3E7ED] bg-white p-6 shadow-sm sm:p-8">
-            <div className="border-b border-[#E3E7ED] pb-6"><h2 className="flex items-center gap-3 text-xl font-bold text-[#243B64]"><Target size={23} />{i18n.t("Kariyer Hedefi Belirleme")}</h2><p className="mt-2 text-sm leading-6 text-[#667085]">{i18n.t("Hedeflediğin rolü ve tercihlerini burada güncelleyebilirsin.")}</p></div>
-            <label className="mt-7 block text-sm font-semibold">{i18n.t("Hedeflenen meslek veya pozisyon")}<input className={fieldClass} value={form.targetTitle} maxLength={150} placeholder={i18n.t("Örn. Frontend Geliştirici")} onChange={(event) => updateField('targetTitle', event.target.value)} /></label>
-            <div className="mt-3 flex flex-wrap items-center gap-2"><span className="mr-1 text-xs text-[#77849A]">{i18n.t("Öneriler:")}</span>{positions.map((position) => <button key={position} type="button" onClick={() => updateField('targetTitle', position)} className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${form.targetTitle === position ? 'border-[#243B64] bg-[#243B64] text-white' : 'border-[#D8DEE8] bg-[#F7F8FA] text-[#52627A] hover:border-[#5276A7]'}`}>{position}</button>)}</div>
-            <fieldset className="mt-8"><legend className="text-sm font-semibold">{i18n.t("Tercih edilen çalışma modeli")}</legend><p className="mt-1 text-xs text-[#77849A]">{i18n.t("Birden fazla model seçebilirsin.")}</p><div className="mt-4 grid gap-3 sm:grid-cols-3">{models.map(({ value, label, description, icon: Icon }) => { const selected = form.workModels.includes(value); return <button key={value} type="button" aria-pressed={selected} onClick={() => toggleModel(value)} className={`min-h-36 rounded-xl border p-4 text-left transition-colors ${selected ? 'border-[#243B64] bg-[#EEF2F6] ring-1 ring-[#243B64]' : 'border-[#D8DEE8] hover:border-[#5276A7]'}`}><span className="flex items-start justify-between text-[#243B64]"><Icon size={21} />{selected && <CheckCircle2 size={19} />}</span><strong className="mt-5 block text-sm">{label}</strong><span className="mt-1 block text-xs leading-5 text-[#77849A]">{description}</span></button>; })}</div></fieldset>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2"><label className="block text-sm font-semibold">{i18n.t("İlgi duyulan sektör")}<input className={fieldClass} list="career-goal-sectors" value={form.targetIndustry} maxLength={150} placeholder={i18n.t("Sektör seç veya yaz")} onChange={(event) => updateField('targetIndustry', event.target.value)} /><datalist id="career-goal-sectors">{sectors.map((sector) => <option key={sector} value={sector} />)}</datalist></label><label className="block text-sm font-semibold">{i18n.t("Çalışılmak istenen konum")}<input className={fieldClass} value={form.preferredLocationsText} placeholder={i18n.t("İstanbul, Ankara")} onChange={(event) => updateField('preferredLocationsText', event.target.value)} /><span className="mt-2 block text-xs font-normal text-[#77849A]">{i18n.t("Birden fazla konumu virgülle ayırabilirsin.")}</span></label></div>
-            <fieldset className="mt-8"><legend className="text-sm font-semibold">{i18n.t("Hedef kıdem / deneyim seviyesi")}</legend><div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{levels.map(({ value, label, description }) => <button key={value} type="button" aria-pressed={form.targetSeniority === value} onClick={() => updateField('targetSeniority', form.targetSeniority === value ? '' : value)} className={`rounded-xl border p-3 text-left transition-colors ${form.targetSeniority === value ? 'border-[#243B64] bg-[#EEF2F6] ring-1 ring-[#243B64]' : 'border-[#D8DEE8] bg-[#F7F8FA] hover:border-[#5276A7]'}`}><strong className="block text-sm text-[#243B64]">{label}</strong><span className="mt-1 block text-xs leading-5 text-[#77849A]">{description}</span></button>)}</div></fieldset>
-            <label className="mt-8 block text-sm font-semibold">{i18n.t("Kariyer vizyonu ve beklentiler")}<textarea className={`${fieldClass} min-h-32 resize-y`} value={form.careerNotes} maxLength={2000} placeholder={i18n.t("Kariyerinde neyi başarmak istiyorsun?")} onChange={(event) => updateField('careerNotes', event.target.value)} /><span className="mt-1 block text-right text-xs font-normal text-[#98A2B3]">{form.careerNotes.length}/2000</span></label>
-            <div className="mt-8 flex justify-end border-t border-[#E3E7ED] pt-6"><Button type="submit" isLoading={saving} size="lg" className="gap-2"><Save size={18} />{i18n.t("Hedeflerimi kaydet")}</Button></div>
+        <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm" aria-label="Sayfa yolu"><button type="button" onClick={onHome} className="text-muted hover:text-ink">{i18n.t('Ana sayfa')}</button><span className="text-soft">/</span><button type="button" onClick={onProfile} className="text-muted hover:text-ink">{i18n.t('Kariyer Profilim')}</button><span className="text-soft">/</span><span aria-current="page" className="font-semibold text-ink">{i18n.t('Kariyer Hedeflerim')}</span></nav>
+        <div className="mb-10"><h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t('Kariyer Hedeflerim')}</h1><p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Hedeflediğin pozisyonu ve çalışma tercihlerini belirle.")}</p></div>
+        {loading && <p role="status" className="py-4 text-sm text-muted">{i18n.t("Kariyer hedeflerin yükleniyor...")}</p>}
+        {error && <p role="alert" className="mb-5 rounded-md border border-danger/40 bg-danger-bg p-5 text-sm text-danger">{error}</p>}
+        {saved && <p role="status" className="mb-5 flex items-center gap-2 rounded-md border border-ok/40 bg-ok-bg p-4 text-sm text-ok"><CheckCircle2 size={17} />{i18n.t("Kariyer hedeflerin kaydedildi.")}</p>}
+        {loaded && <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <form onSubmit={saveGoals}>
+            <div className="border-t-2 border-ink pt-4"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Kariyer Hedefi Belirleme")}</h2><p className="mt-2 text-base leading-7 text-muted">{i18n.t("Hedeflediğin rolü ve tercihlerini burada güncelleyebilirsin.")}</p></div>
+            <div className="mt-6">
+              <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
+                <label htmlFor="goal-title" className="text-base font-semibold text-ink">{i18n.t("Hedeflenen meslek veya pozisyon")}</label>
+                <div className="min-w-0">
+                  <input id="goal-title" className={fieldClass.replace('mt-2 ', '')} list="career-goal-positions" value={form.targetTitle} maxLength={150} placeholder={i18n.t("Örn. Frontend Geliştirici")} onChange={(event) => updateField('targetTitle', event.target.value)} />
+                  <datalist id="career-goal-positions">{positions.map((position) => <option key={position} value={position} />)}</datalist>
+                </div>
+              </div>
+              <Row id="goal-models" title={i18n.t("Tercih edilen çalışma modeli")} hint={i18n.t("Birden fazla model seçebilirsin.")}>
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong sm:grid-cols-3">{models.map(({ value, label, description, icon: Icon }) => { const selected = form.workModels.includes(value); return <button key={value} type="button" aria-pressed={selected} onClick={() => toggleModel(value)} className={segment(selected)}><span className="flex items-center gap-2 text-base font-semibold"><Icon size={18} aria-hidden="true" />{label}{selected && <CheckCircle2 size={16} className="ml-auto" aria-hidden="true" />}</span><span className={`mt-1 block text-sm leading-5 ${selected ? 'text-white/80' : 'text-muted'}`}>{description}</span></button>; })}</div>
+              </Row>
+              <div className="grid gap-x-10 gap-y-5 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
+                <label htmlFor="goal-industry" className="text-base font-semibold text-ink">{i18n.t("İlgi duyulan sektör")}</label>
+                <div className="min-w-0"><input id="goal-industry" className={fieldClass.replace('mt-2 ', '')} list="career-goal-sectors" value={form.targetIndustry} maxLength={150} placeholder={i18n.t("Sektör seç veya yaz")} onChange={(event) => updateField('targetIndustry', event.target.value)} /><datalist id="career-goal-sectors">{sectors.map((sector) => <option key={sector} value={sector} />)}</datalist></div>
+              </div>
+              <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
+                <label htmlFor="goal-locations" className="text-base font-semibold text-ink">{i18n.t("Çalışılmak istenen konum")}</label>
+                <div className="min-w-0"><input id="goal-locations" className={fieldClass.replace('mt-2 ', '')} value={form.preferredLocationsText} placeholder={i18n.t("İstanbul, Ankara")} onChange={(event) => updateField('preferredLocationsText', event.target.value)} /><p className="mt-2 text-sm text-muted">{i18n.t("Birden fazla konumu virgülle ayırabilirsin.")}</p></div>
+              </div>
+              <Row id="goal-level" title={i18n.t("Hedef kıdem / deneyim seviyesi")}>
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong sm:grid-cols-5">{levels.map(({ value, label }) => { const selected = form.targetSeniority === value; return <button key={value} type="button" aria-pressed={selected} onClick={() => updateField('targetSeniority', selected ? '' : value)} className={segment(selected, true)}>{label}</button>; })}</div>
+                {form.targetSeniority && <p className="mt-3 text-sm text-muted">{levels.find((level) => level.value === form.targetSeniority)?.description}</p>}
+              </Row>
+              <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
+                <label htmlFor="goal-notes" className="text-base font-semibold text-ink">{i18n.t("Kariyer vizyonu ve beklentiler")}</label>
+                <div className="min-w-0"><textarea id="goal-notes" className={`${fieldClass.replace('mt-2 ', '')} min-h-32 resize-y`} value={form.careerNotes} maxLength={2000} placeholder={i18n.t("Kariyerinde neyi başarmak istiyorsun?")} onChange={(event) => updateField('careerNotes', event.target.value)} /><span className="mt-1 block text-right text-sm text-soft">{form.careerNotes.length}/2000</span></div>
+              </div>
+            </div>
+            <div className="border-t-2 border-ink pt-6"><Button type="submit" isLoading={saving} size="lg" className="gap-2"><Save size={18} />{i18n.t("Hedeflerimi kaydet")}</Button></div>
           </form>
-          <aside className="rounded-2xl border border-[#E3E7ED] bg-white p-6 shadow-sm lg:sticky lg:top-6"><h2 className="flex items-center gap-2 border-b border-[#E3E7ED] pb-5 text-lg font-bold text-[#243B64]"><Sparkles size={20} className="text-[#2F8F83]" />{i18n.t("Canlı Hedef Özeti")}</h2><dl><SummaryItem label="Hedef pozisyon">{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label="Tercih edilen konum">{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label="Kariyer vizyonu">{form.careerNotes}</SummaryItem></dl><p className="mt-5 rounded-xl border border-[#C9E4DE] bg-[#EBF5F4] p-4 text-xs leading-6 text-[#27796F]">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
+          <aside className="border-t-2 border-ink pt-4 lg:sticky lg:top-6"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Canlı Hedef Özeti")}</h2><dl className="mt-2"><SummaryItem label="Hedef pozisyon">{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label="Tercih edilen konum">{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label="Kariyer vizyonu">{form.careerNotes}</SummaryItem></dl><p className="mt-5 text-sm leading-6 text-muted">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
         </div>}
-        <button type="button" onClick={onProfile} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#5276A7] hover:text-[#243B64]"><ArrowLeft size={17} />{i18n.t("Kariyer profiline dön")}</button>
+        <button type="button" onClick={onProfile} className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} />{i18n.t("Kariyer profiline dön")}</button>
       </main>
     </div>
   );

@@ -37,7 +37,7 @@ export function CertificateThumbnail({ certificate, runAuthenticated }) {
     };
   }, [certificate]);
 
-  return <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5EBF2] bg-[#EFF4FA] text-[#31527F]">
-    {imageUrl ? <img src={imageUrl} alt={`${certificate.name} sertifika görseli`} className="h-full w-full object-contain bg-white" /> : <Award size={26} />}
+  return <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-wash text-link">
+    {imageUrl ? <img src={imageUrl} alt={`${certificate.name} sertifika görseli`} className="h-full w-full object-contain bg-surface" /> : <Award size={26} />}
   </div>;
 }

@@ -52,21 +52,23 @@ export function LoginScreen({ onNavigate, onLogin, notice }) {
       supportingText={i18n.t("Hesabına giriş yap. Aday veya işveren alanın hesap türüne göre açılır.")}
       brandHeading={t("Kariyer yolculuğuna kaldığın yerden devam et.")}
       brandText={t("Becerilerini keşfet, gelişimini takip et ve hedeflerine uygun fırsatlara ulaş.")}
-      footer={<>{t("Hesabın yok mu?")}{' '}<button type="button" onClick={() => onNavigate('register')} className="font-semibold text-[#243B64] underline-offset-4 hover:underline">{t("Hesap oluştur")}</button><div className="mt-3 flex justify-center gap-4"><button type="button" onClick={() => onNavigate('legal/privacy')} className="underline">{i18n.language === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}</button><button type="button" onClick={() => onNavigate('legal/account-deletion')} className="underline">{i18n.language === 'en' ? 'Account deletion' : 'Hesap silme'}</button></div></>}
+      footer={<>{t("Hesabın yok mu?")}{' '}<button type="button" onClick={() => onNavigate('register')} className="font-semibold text-ink underline underline-offset-4 decoration-2 hover:decoration-accent">{t("Hesap oluştur")}</button><div className="mt-4 flex gap-6 text-sm"><button type="button" onClick={() => onNavigate('legal/privacy')} className="min-h-11 underline">{i18n.language === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}</button><button type="button" onClick={() => onNavigate('legal/account-deletion')} className="min-h-11 underline">{i18n.language === 'en' ? 'Account deletion' : 'Hesap silme'}</button></div></>}
     >
 
-            {notice && <p role="status" className="mb-4 rounded-lg border border-[#2F8F83]/30 bg-[#EBF5F4] p-3 text-sm text-[#27796F]">{notice}</p>}
-            {errors.general && <p role="alert" className="mb-4 flex items-center gap-2 rounded-lg border border-[#C74747]/30 bg-[#FDF2F2] p-3 text-sm text-[#C74747]"><AlertCircle size={16} />{errors.general}</p>}
+            {notice && <p role="status" className="mb-4 rounded-md border border-ok/40 bg-ok-bg p-3 text-base text-ok">{notice}</p>}
+            {errors.general && <p role="alert" className="mb-4 flex items-center gap-2 rounded-md border border-danger/40 bg-danger-bg p-3 text-base font-medium text-danger"><AlertCircle size={16} />{errors.general}</p>}
 
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <FormInput label={t('E-posta adresi')} id="login-email" type="email" autoComplete="email" required value={email} onChange={(event) => { setEmail(event.target.value); setErrors((current) => ({ ...current, email: undefined, general: undefined })); }} error={errors.email} placeholder="example@university.edu" />
               <FormInput label={t("Şifre")} id="login-password" isPassword autoComplete="current-password" required value={password} onChange={(event) => { setPassword(event.target.value); setErrors((current) => ({ ...current, password: undefined, general: undefined })); }} error={errors.password} placeholder="••••••••" />
-              <label className="flex items-center gap-2 text-xs text-[#202938]">
-                <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} className="h-4 w-4 accent-[#243B64]" />
-                {t("Beni hatırla")}
-              </label>
-              <button type="button" onClick={() => onNavigate('forgot-password')} className="text-sm font-semibold text-[#5276A7] underline-offset-4 hover:underline">{t("Şifremi unuttum")}</button>
-              <Button type="submit" variant="primary" isLoading={isLoading} className="auth-submit mt-2 w-full">{t("Giriş Yap")}</Button>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="flex min-h-11 items-center gap-2 text-base text-ink">
+                  <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} className="size-5 accent-ink" />
+                  {t("Beni hatırla")}
+                </label>
+                <button type="button" onClick={() => onNavigate('forgot-password')} className="min-h-11 text-base font-semibold text-link underline underline-offset-4 decoration-1 hover:text-ink hover:decoration-2">{t("Şifremi unuttum")}</button>
+              </div>
+              <Button type="submit" variant="primary" size="lg" isLoading={isLoading} className="auth-submit mt-2 w-full">{t("Giriş Yap")}</Button>
             </form>
     </AuthFrame>
   );

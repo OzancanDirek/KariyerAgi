@@ -1,6 +1,6 @@
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BriefcaseBusiness, CalendarDays, CheckCircle2, MapPin, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Briefcase, CalendarDays, Check, CheckCircle2, Laptop, MapPin, Search, Sparkles, X } from 'lucide-react';
 import { cvApi } from '../profile/api/cvApi.js';
 import { jobApi } from './jobApi.js';
 import { careerProfileApi } from '../profile/api/careerProfileApi.js';
@@ -17,6 +17,66 @@ function formatDate(value) {
   }
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? i18n.t('Belirtilmedi') : new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'medium' }).format(date);
+}
+
+const markTones = ['bg-wash text-ink', 'bg-ok-bg text-ok', 'bg-accent/20 text-accent-ink', 'bg-[#DCE6F2] text-link'];
+function CompanyMark({ name, large = false }) {
+  const label = (name || '?').trim();
+  const letter = label.charAt(0).toLocaleUpperCase('tr-TR');
+  const tone = markTones[[...label].reduce((sum, char) => sum + char.charCodeAt(0), 0) % markTones.length];
+  return <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-lg font-display font-semibold ${tone} ${large ? 'size-16 text-3xl' : 'size-12 text-xl'}`}>{letter}</span>;
+}
+
+function daysLeft(value) {
+  if (!value) return null;
+  const end = new Date(value);
+  if (Number.isNaN(end.getTime())) return null;
+  return Math.max(0, Math.ceil((end.getTime() - Date.now()) / 86400000));
+}
+
+function DeadlineLabel({ value }) {
+  const en = i18n.language === 'en';
+  const days = daysLeft(value);
+  if (days === null) return <span className="inline-flex items-center gap-1.5 text-sm text-muted"><CalendarDays size={15} aria-hidden="true" />{i18n.t('Belirtilmedi')}</span>;
+  const urgent = days <= 3;
+  const text = days === 0 ? (en ? 'Last day' : 'Son gün') : days === 1 ? (en ? '1 day left' : '1 gün kaldı') : (en ? `${days} days left` : `${days} gün kaldı`);
+  return <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-danger' : 'text-muted'}`}><CalendarDays size={15} aria-hidden="true" />{text}</span>;
+}
+
+function JobFacts({ job, quiet = false }) {
+  const item = quiet ? 'inline-flex items-center gap-1.5 text-sm text-muted' : 'inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-2.5 py-1 text-sm text-ink';
+  return <ul className={`flex flex-wrap ${quiet ? 'gap-x-4 gap-y-1.5' : 'gap-2'}`}>
+    <li className={item}><MapPin size={15} className="shrink-0" aria-hidden="true" />{job.location || i18n.t('Konum belirtilmedi')}</li>
+    <li className={item}><Laptop size={15} className="shrink-0" aria-hidden="true" />{i18n.t(workModels[job.workModel] ?? job.workModel)}</li>
+    <li className={item}><Briefcase size={15} className="shrink-0" aria-hidden="true" />{i18n.t(employmentTypes[job.employmentType] ?? job.employmentType)}</li>
+  </ul>;
+}
+
+function SkillTags({ match }) {
+  const matched = match?.matchedSkills?.slice(0, 3) ?? [];
+  const missing = match?.missingSkills?.slice(0, Math.max(0, 4 - matched.length)) ?? [];
+  if (matched.length === 0 && missing.length === 0) return null;
+  return <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={i18n.language === 'en' ? 'Skills' : 'Beceriler'}>
+    {matched.map((name) => <li key={`m-${name}`} className="inline-flex items-center gap-1 rounded-md bg-ok-bg px-2 py-1 text-[13px] font-semibold text-ok"><Check size={13} aria-hidden="true" />{i18n.t(name)}</li>)}
+    {missing.map((name) => <li key={`x-${name}`} className="rounded-md bg-wash px-2 py-1 text-[13px] font-semibold text-muted">{i18n.t(name)}</li>)}
+  </ul>;
+}
+
+const pipeline = ['gonderildi', 'inceleniyor', 'mulakat', 'teklif'];
+
+function ApplicationProgress({ status, labels }) {
+  const index = pipeline.indexOf(status);
+  const ended = index === -1;
+  return <ol className="grid grid-cols-4 gap-1.5" aria-label={ended ? labels[status] : labels[pipeline[index]]}>
+    {pipeline.map((step, position) => {
+      const reached = !ended && position <= index;
+      const current = !ended && position === index;
+      return <li key={step} className="min-w-0">
+        <span className={`block h-1.5 rounded-sm ${reached ? (status === 'teklif' ? 'bg-ok' : 'bg-ink') : 'bg-line'}`} aria-hidden="true" />
+        <span className={`mt-1.5 hidden truncate text-xs sm:block ${current ? 'font-semibold text-ink' : 'text-soft'}`}>{labels[step]}</span>
+      </li>;
+    })}
+  </ol>;
 }
 
 export function CandidateJobsScreen({ runAuthenticated, onOpenCvs }) {
@@ -36,7 +96,8 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs }) {
   const [selectedSkills, setSelectedSkills] = useState([]);
   const [matches, setMatches] = useState([]);
   const [sortBySkills, setSortBySkills] = useState(false);
-  const [feedback, setFeedback] = useState({});
+  const [modelFilter, setModelFilter] = useState('');
+  const [typeFilter, setTypeFilter] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -95,8 +156,8 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs }) {
   const matchByJob = useMemo(() => new Map(matches.map((item) => [item.jobId, item])), [matches]);
   const visibleJobs = useMemo(() => jobs.filter((job) => {
     const text = `${job.title} ${job.companyName} ${job.location ?? ''}`.toLocaleLowerCase('tr-TR');
-    return text.includes(search.trim().toLocaleLowerCase('tr-TR'));
-  }).sort((a, b) => sortBySkills ? (matchByJob.get(b.id)?.matchedCount ?? 0) - (matchByJob.get(a.id)?.matchedCount ?? 0) : 0), [jobs, search, sortBySkills, matchByJob]);
+    return text.includes(search.trim().toLocaleLowerCase('tr-TR')) && (!modelFilter || job.workModel === modelFilter) && (!typeFilter || job.employmentType === typeFilter);
+  }).sort((a, b) => sortBySkills ? (matchByJob.get(b.id)?.matchedCount ?? 0) - (matchByJob.get(a.id)?.matchedCount ?? 0) : 0), [jobs, search, sortBySkills, matchByJob, modelFilter, typeFilter]);
   const matchedJobs = jobs.filter((job) => (matchByJob.get(job.id)?.matchedSkills?.length ?? 0) > 0).slice(0, 4);
   const growthJobs = jobs.filter((job) => (matchByJob.get(job.id)?.missingSkills?.length ?? 0) > 0).slice(0, 4);
   const activeApplication = selectedJob && applications.find((item) => item.jobId === selectedJob.id && item.status !== 'geri_cekildi');
@@ -131,13 +192,6 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs }) {
       setCoverLetter(result.text);
     } catch (cause) { setError(cause.message); }
     finally { setBusy(false); }
-  }
-
-  async function sendFeedback(jobId, useful) {
-    try {
-      await runAuthenticated((token) => jobApi.feedback(token, jobId, useful));
-      setFeedback((current) => ({ ...current, [jobId]: useful }));
-    } catch (cause) { setError(cause.message); }
   }
 
   async function withdraw(applicationId) {
@@ -175,12 +229,65 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs }) {
     }
   }
 
-  return <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-    <div className="rounded-[28px] bg-[#243B64] p-7 text-white sm:p-9"><div className="flex items-center gap-3 text-[#9AD8CE]"><BriefcaseBusiness size={25} /><span className="text-sm font-bold uppercase tracking-widest">{i18n.t("İş ilanları")}</span></div><h1 className="mt-5 text-3xl font-bold">{i18n.t("İş fırsatları")}</h1><p className="mt-3 max-w-2xl text-[#D3DEEF]">{i18n.t("Yayımdaki ilanları incele ve uygun pozisyonlara başvur.")}</p></div>
-    <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label={i18n.t("İş ilanları görünümü")}><button type="button" role="tab" aria-selected={view !== 'applications'} onClick={() => { setView('jobs'); setSelectedJob(null); setError(''); }} className={`rounded-xl px-5 py-3 font-semibold ${view !== 'applications' ? 'bg-[#243B64] text-white' : 'border border-[#D8E0EA] bg-white text-[#243B64]'}`}>{i18n.t("İlanlar")}</button><button type="button" role="tab" aria-selected={view === 'applications'} onClick={() => { setView('applications'); setError(''); }} className={`rounded-xl px-5 py-3 font-semibold ${view === 'applications' ? 'bg-[#243B64] text-white' : 'border border-[#D8E0EA] bg-white text-[#243B64]'}`}>{i18n.t("Başvurularım (")}{applications.filter((item) => item.status !== 'geri_cekildi').length})</button></div>
-    {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">{error}</p>}{notice && <p role="status" className="mt-5 rounded-xl bg-emerald-50 p-4 text-emerald-800">{notice}</p>}
-    {loading ? <p className="mt-8 text-[#718096]">{i18n.t("İlanlar yükleniyor...")}</p> : view === 'applications' ? <section className="mt-6 space-y-4">{applications.length === 0 ? <p className="rounded-2xl border border-dashed border-[#D8E0EA] bg-white p-8 text-center text-[#718096]">{i18n.t("Henüz başvurun yok.")}</p> : applications.map((item) => { const job = jobs.find((entry) => entry.id === item.jobId); return <article key={item.id} className="rounded-2xl border border-[#D8E0EA] bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold text-[#243B64]">{job?.title || i18n.t("Arşivlenmiş veya kapanmış ilan")}</h2><p className="mt-1 text-sm text-[#64748B]">{job?.companyName || `${i18n.t('İlan kimliği:')} ${item.jobId}`} · {formatDate(item.createdAt)}</p><span className="mt-3 inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-sm text-[#243B64]">{{ gonderildi: i18n.t("Gönderildi"), inceleniyor: i18n.t("İnceleniyor"), mulakat: i18n.t("Mülakat"), teklif: i18n.t('Teklif'), reddedildi: i18n.t('Reddedildi'), geri_cekildi: i18n.t("Geri çekildi") }[item.status] ?? item.status}</span></div>{['gonderildi', 'inceleniyor', 'mulakat', 'teklif'].includes(item.status) && <button type="button" disabled={busy} onClick={() => withdraw(item.id)} className="rounded-xl border border-red-200 px-4 py-2 font-semibold text-red-700 disabled:opacity-50">{i18n.t("Başvuruyu geri çek")}</button>}</div></article>; })}</section>
-      : view === 'detail' && selectedJob ? <section className="mt-6 rounded-3xl border border-[#D8E0EA] bg-white p-6 shadow-sm sm:p-8"><button type="button" onClick={() => setView('jobs')} className="inline-flex items-center gap-2 text-sm font-semibold text-[#5276A7]"><ArrowLeft size={17} /> {i18n.t("İlanlara dön")}</button><h2 className="mt-6 text-3xl font-bold text-[#243B64]">{selectedJob.title}</h2><p className="mt-2 font-semibold text-[#5276A7]">{selectedJob.companyName}</p><div className="mt-5 flex flex-wrap gap-3 text-sm text-[#52627A]"><span className="flex items-center gap-1"><MapPin size={16} />{selectedJob.location || i18n.t('Konum belirtilmedi')}</span><span>{i18n.t(workModels[selectedJob.workModel] ?? selectedJob.workModel)}</span><span>{i18n.t(employmentTypes[selectedJob.employmentType] ?? selectedJob.employmentType)}</span><span className="flex items-center gap-1"><CalendarDays size={16} />{i18n.t("Son başvuru:")} {formatDate(selectedJob.applicationDeadline)}</span></div><div className="mt-6 whitespace-pre-wrap border-t border-[#E8EDF3] pt-6 leading-7 text-[#334155]">{selectedJob.description}</div><div className="mt-6 rounded-2xl border border-[#CFE6E0] bg-[#F2FAF8] p-5"><h3 className="font-bold text-[#236C61]">{i18n.t("Bu ilan neden ilgini çekebilir?")}</h3>{reasonsFor(selectedJob).length ? <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#3E6862]">{reasonsFor(selectedJob).map((reason) => <li key={reason}>{reason}</li>)}</ul> : <p className="mt-2 text-sm text-[#54736E]">{i18n.t("Profilindeki hedef, çalışma tercihleri veya kaydettiğin becerilerle ilanın metni arasında açık bir eşleşme bulamadık. İlanı yine de inceleyip başvurabilirsin.")}</p>}<p className="mt-3 text-xs text-[#6D8983]">{i18n.t("Bu açıklama kayıtlı bilgilerin ve ilan metninin karşılaştırmasıdır; uygunluk puanı ya da işe alınma tahmini değildir.")}</p></div><div className="mt-8 border-t border-[#E8EDF3] pt-6">{activeApplication ? <p className="flex items-center gap-2 font-semibold text-emerald-800"><CheckCircle2 size={19} /> {i18n.t("Bu ilana başvurdun.")}</p> : <form onSubmit={apply} className="space-y-4"><h3 className="text-xl font-bold text-[#243B64]">{i18n.t("Başvur")}</h3>{cvs.length === 0 ? <p className="text-sm text-[#64748B]">{i18n.t("CV eklemeden de başvurabilirsin. CV yüklemek istersen")} <button type="button" onClick={onOpenCvs} className="font-semibold text-[#5276A7] underline">{i18n.t("CV Dosyalarım")}</button> {i18n.t("ekranına git.")}</p> : <label className="block max-w-xl text-sm font-semibold text-[#334155]">{i18n.t("CV dosyası")}<select value={cvId} onChange={(event) => setCvId(event.target.value)} className="mt-2 w-full rounded-xl border border-[#D8E0EA] bg-white px-4 py-3"><option value="">{i18n.t("CV ekleme")}</option>{cvs.map((file) => <option key={file.id} value={file.id}>{file.fileName || file.originalFileName || i18n.t("CV dosyası")}{file.isPrimary ? ` · ${i18n.t('Birincil')}` : ''}</option>)}</select></label>}<button type="button" disabled={busy} onClick={draftCoverLetter} className="rounded-xl border border-[#B7D8D1] bg-[#EAF7F3] px-4 py-2 text-sm font-semibold text-[#236C61] disabled:opacity-50">{i18n.language === 'en' ? 'Draft with AI' : 'Yapay zekâ ile ön yazı taslağı'}</button><label className="block text-sm font-semibold text-[#334155]">{i18n.t("Ön yazı (isteğe bağlı)")}<textarea maxLength={3000} rows={5} value={coverLetter} onChange={(event) => setCoverLetter(event.target.value)} className="mt-2 w-full rounded-xl border border-[#D8E0EA] px-4 py-3" placeholder={i18n.t("Bu pozisyona neden başvurduğunu anlat.")} /></label><button type="submit" disabled={busy} className="rounded-xl bg-[#243B64] px-6 py-3 font-semibold text-white disabled:opacity-50">{busy ? i18n.t("Gönderiliyor...") : i18n.t("Başvuruyu gönder")}</button></form>}</div></section>
-      : <section className="mt-6"><label className="flex max-w-xl items-center gap-3 rounded-xl border border-[#D8E0EA] bg-white px-4 py-3 text-[#718096]"><Search size={19} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={i18n.t("Pozisyon, şirket veya konum ara")} aria-label={i18n.t("İlanlarda ara")} className="w-full outline-none" /></label><div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={() => setSortBySkills((value) => !value)} aria-pressed={sortBySkills} className={`rounded-xl border px-4 py-2 text-sm font-semibold ${sortBySkills ? 'border-[#2C9B8C] bg-[#EAF7F3] text-[#21796D]' : 'border-[#D8E0EA] bg-white text-[#243B64]'}`}>{i18n.language === 'en' ? 'Sort by my skills' : 'Becerilerime göre sırala'}</button></div>{[...[[i18n.language === 'en' ? 'Jobs matching your skills' : 'Becerilerine uyan ilanlar', matchedJobs, 'matchedSkills'], [i18n.language === 'en' ? 'Jobs to grow into' : 'Geliştireceğin becerileri isteyen ilanlar', growthJobs, 'missingSkills']]].map(([title, items, field]) => items.length > 0 && <section key={title} className="mt-6"><h2 className="text-lg font-bold text-[#243B64]">{title}</h2><div className="mt-3 flex gap-3 overflow-x-auto pb-2">{items.map((job) => <button key={job.id} type="button" onClick={() => openJob(job)} className="min-w-60 max-w-72 rounded-2xl border border-[#D8E0EA] bg-white p-4 text-left shadow-sm"><strong className="block text-[#243B64]">{job.title}</strong><span className="mt-1 block text-xs text-[#64748B]">{job.companyName}</span><span className="mt-3 block text-xs font-semibold text-[#287F72]">{displaySkills(matchByJob.get(job.id)?.[field]?.slice(0, 3) ?? [])}</span></button>)}</div></section>)}<h2 className="mt-7 text-lg font-bold text-[#243B64]">{i18n.language === 'en' ? 'Pathora jobs' : 'Pathora ilanları'}</h2>{visibleJobs.length === 0 ? <p className="mt-3 rounded-2xl border border-dashed border-[#D8E0EA] bg-white p-8 text-center text-[#718096]">{jobs.length === 0 ? i18n.t("Şu anda yayında iş ilanı bulunmuyor.") : i18n.t("Aramana uygun ilan bulunamadı.")}</p> : <div className="mt-3 grid gap-4">{visibleJobs.map((job) => <article key={job.id} className="rounded-2xl border border-[#D8E0EA] bg-white p-5 shadow-sm"><div className="flex flex-wrap items-start justify-between gap-4"><div><h2 className="text-xl font-bold text-[#243B64]">{job.title}</h2><p className="mt-1 font-semibold text-[#5276A7]">{job.companyName}</p><p className="mt-3 text-sm text-[#64748B]">{job.location || i18n.t('Konum belirtilmedi')} · {i18n.t(workModels[job.workModel] ?? job.workModel)} · {i18n.t(employmentTypes[job.employmentType] ?? job.employmentType)}</p><p className="mt-2 text-xs text-[#8794A8]">{i18n.t("Son başvuru:")} {formatDate(job.applicationDeadline)}</p></div><button type="button" onClick={() => openJob(job)} className="rounded-xl bg-[#243B64] px-5 py-3 font-semibold text-white">{i18n.t("İlanı incele")}</button></div><p className="mt-4 line-clamp-3 whitespace-pre-wrap text-sm text-[#52627A]">{job.description}</p>{matchByJob.get(job.id)?.matchedSkills?.length > 0 && <p className="mt-3 text-xs font-semibold text-[#287F72]">{i18n.language === 'en' ? 'Matching skills' : 'Eşleşen beceriler'}: {displaySkills(matchByJob.get(job.id).matchedSkills.slice(0, 4))}</p>}{matchByJob.get(job.id)?.missingSkills?.length > 0 && <p className="mt-1 text-xs font-semibold text-[#B36A33]">{i18n.language === 'en' ? 'Skills to learn' : 'Öğrenilecek beceriler'}: {displaySkills(matchByJob.get(job.id).missingSkills.slice(0, 4))}</p>}{reasonsFor(job).length > 0 && <p className="mt-3 rounded-lg bg-[#EAF7F3] px-3 py-2 text-sm font-semibold text-[#267C6F]">{reasonsFor(job)[0]}</p>}<div className="mt-3 flex items-center gap-2 text-xs text-[#64748B]"><span>{i18n.language === 'en' ? 'Was this useful?' : 'Bu öneri faydalı mıydı?'}</span><button type="button" onClick={() => sendFeedback(job.id, feedback[job.id] === true ? null : true)} aria-pressed={feedback[job.id] === true} className="rounded-lg border px-2 py-1">👍</button><button type="button" onClick={() => sendFeedback(job.id, feedback[job.id] === false ? null : false)} aria-pressed={feedback[job.id] === false} className="rounded-lg border px-2 py-1">👎</button></div></article>)}</div>}</section>}
+  const en = i18n.language === 'en';
+  const fieldCls = 'mt-2 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink';
+  const tabCls = (on) => `-mb-px min-h-12 border-b-2 px-1 text-base font-semibold transition-colors ${on ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`;
+  const panel = 'rounded-md border border-line-strong bg-surface';
+  const chipCls = (on) => `inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm font-semibold transition-colors ${on ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`;
+  const statusLabels = { gonderildi: i18n.t("Gönderildi"), inceleniyor: i18n.t("İnceleniyor"), mulakat: i18n.t("Mülakat"), teklif: i18n.t('Teklif'), reddedildi: i18n.t('Reddedildi'), geri_cekildi: i18n.t("Geri çekildi") };
+  const statusTone = (status) => status === 'teklif' || status === 'mulakat' ? 'bg-ok-bg text-ok' : status === 'reddedildi' ? 'bg-danger-bg text-danger' : status === 'geri_cekildi' ? 'bg-wash text-muted' : 'bg-accent/20 text-accent-ink';
+  const shortcutGroups = [[en ? 'Matches your skills' : 'Becerilerine uyanlar', matchedJobs, 'matchedSkills'], [en ? 'Worth growing into' : 'Gelişmek için uygun', growthJobs, 'missingSkills']].filter(([, items]) => items.length > 0);
+  const activeCount = applications.filter((item) => item.status !== 'geri_cekildi').length;
+  const filtersActive = Boolean(search.trim() || modelFilter || typeFilter);
+  return <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-14">
+    <div className="page-in">
+      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t("İş fırsatları")}</h1>
+      <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Yayımdaki ilanları incele ve uygun pozisyonlara başvur.")}</p>
+      <div className="mt-8 flex gap-8 border-b border-line-strong" role="tablist" aria-label={i18n.t("İş ilanları görünümü")}>
+        <button type="button" role="tab" aria-selected={view !== 'applications'} onClick={() => { setView('jobs'); setSelectedJob(null); setError(''); }} className={tabCls(view !== 'applications')}>{i18n.t("İlanlar")}{!loading && <span className="ml-2 text-sm font-medium text-soft">{jobs.length}</span>}</button>
+        <button type="button" role="tab" aria-selected={view === 'applications'} onClick={() => { setView('applications'); setError(''); }} className={tabCls(view === 'applications')}>{en ? 'My applications' : 'Başvurularım'}<span className="ml-2 text-sm font-medium text-soft">{activeCount}</span></button>
+      </div>
+    </div>
+    {error && <p role="alert" className="mt-5 rounded-md border border-danger/40 bg-danger-bg p-4 text-base text-danger">{error}</p>}{notice && <p role="status" className="mt-5 rounded-md border border-ok/40 bg-ok-bg p-4 text-base text-ok">{notice}</p>}
+    {loading ? <p className="mt-8 text-base text-muted">{i18n.t("İlanlar yükleniyor...")}</p> : view === 'applications' ? <section className="mt-8">
+      {applications.length === 0 ? <div className={`${panel} flex flex-col items-center px-6 py-14 text-center`}><Briefcase size={28} className="text-soft" aria-hidden="true" /><p className="mt-4 font-display text-xl font-semibold text-ink">{i18n.t("Henüz başvurun yok.")}</p><p className="mt-2 max-w-[44ch] text-base leading-7 text-muted">{en ? 'Applications you send will appear here with their progress.' : 'Gönderdiğin başvurular ilerleme durumuyla burada görünür.'}</p><button type="button" onClick={() => setView('jobs')} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{en ? 'Browse jobs' : 'İlanlara göz at'}<ArrowRight size={17} aria-hidden="true" /></button></div>
+      : <ul className="grid gap-4">{applications.map((item) => { const job = jobs.find((entry) => entry.id === item.jobId); const open = pipeline.includes(item.status); return <li key={item.id} className={`${panel} p-5 sm:p-6`}>
+        <div className="flex flex-wrap items-start gap-4"><CompanyMark name={job?.companyName} />
+          <div className="min-w-0 flex-1"><h2 className="text-lg font-semibold text-ink [overflow-wrap:anywhere]">{job?.title || i18n.t("Arşivlenmiş veya kapanmış ilan")}</h2><p className="mt-0.5 text-base text-muted">{job?.companyName || `${i18n.t('İlan kimliği:')} ${item.jobId}`}<span aria-hidden="true"> · </span>{en ? 'Applied' : 'Başvuru'} {formatDate(item.createdAt)}</p></div>
+          <span className={`inline-flex items-center rounded-md px-3 py-1.5 text-sm font-semibold ${statusTone(item.status)}`}>{statusLabels[item.status] ?? item.status}</span></div>
+        <div className="mt-5"><ApplicationProgress status={item.status} labels={statusLabels} /></div>
+        {open && <div className="mt-4 flex justify-end border-t border-line pt-4"><button type="button" disabled={busy} onClick={() => withdraw(item.id)} className="min-h-10 rounded-md px-3 text-sm font-semibold text-danger hover:bg-danger-bg disabled:opacity-50">{i18n.t("Başvuruyu geri çek")}</button></div>}
+      </li>; })}</ul>}</section>
+      : view === 'detail' && selectedJob ? <section className="mt-6"><button type="button" onClick={() => setView('jobs')} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} aria-hidden="true" /> {i18n.t("İlanlara dön")}</button>
+        <div className={`${panel} mt-2 flex flex-wrap items-start gap-5 p-6`}><CompanyMark name={selectedJob.companyName} large /><div className="min-w-0 flex-1"><h2 className="font-display text-3xl font-semibold text-ink">{selectedJob.title}</h2><p className="mt-1 text-lg font-semibold text-link">{selectedJob.companyName}</p><div className="mt-4"><JobFacts job={selectedJob} /></div></div><p className="flex items-center gap-2 rounded-md bg-wash px-3 py-2 text-sm text-ink"><CalendarDays size={16} aria-hidden="true" />{i18n.t("Son başvuru:")} <strong>{formatDate(selectedJob.applicationDeadline)}</strong></p></div>
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className={`${panel} p-6 sm:p-8`}><div className="whitespace-pre-wrap text-base leading-8 text-ink [overflow-wrap:anywhere]">{selectedJob.description}</div></div>
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <div className={`${panel} p-5`}>{activeApplication ? <p className="flex items-center gap-2 text-lg font-semibold text-ok"><CheckCircle2 size={20} aria-hidden="true" /> {i18n.t("Bu ilana başvurdun.")}</p> : <form onSubmit={apply} className="space-y-4"><h3 className="font-display text-xl font-semibold text-ink">{i18n.t("Başvur")}</h3>{cvs.length === 0 ? <p className="text-base text-muted">{i18n.t("CV eklemeden de başvurabilirsin. CV yüklemek istersen")} <button type="button" onClick={onOpenCvs} className="font-semibold text-link underline">{i18n.t("CV Dosyalarım")}</button> {i18n.t("ekranına git.")}</p> : <label className="block text-sm font-semibold text-ink">{i18n.t("CV dosyası")}<select value={cvId} onChange={(event) => setCvId(event.target.value)} className={`${fieldCls} font-normal`}><option value="">{i18n.t("CV ekleme")}</option>{cvs.map((file) => <option key={file.id} value={file.id}>{file.fileName || file.originalFileName || i18n.t("CV dosyası")}{file.isPrimary ? ` · ${i18n.t('Birincil')}` : ''}</option>)}</select></label>}<button type="button" disabled={busy} onClick={draftCoverLetter} className="min-h-11 w-full rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-wash disabled:opacity-50">{i18n.language === 'en' ? 'Draft with AI' : 'Yapay zekâ ile ön yazı taslağı'}</button><label className="block text-sm font-semibold text-ink">{i18n.t("Ön yazı (isteğe bağlı)")}<textarea maxLength={3000} rows={6} value={coverLetter} onChange={(event) => setCoverLetter(event.target.value)} className={`${fieldCls} font-normal`} placeholder={i18n.t("Bu pozisyona neden başvurduğunu anlat.")} /></label><button type="submit" disabled={busy} className="min-h-12 w-full rounded-md bg-ink px-6 text-base font-semibold text-white hover:bg-ink-hover disabled:opacity-50">{busy ? i18n.t("Gönderiliyor...") : i18n.t("Başvuruyu gönder")}</button></form>}</div>
+            <div className={`${panel} border-accent/60 bg-surface p-5`}><h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Sparkles size={18} className="text-accent-ink" aria-hidden="true" />{i18n.t("Bu ilan neden ilgini çekebilir?")}</h3>{reasonsFor(selectedJob).length ? <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-7 text-ink">{reasonsFor(selectedJob).map((reason) => <li key={reason}>{reason}</li>)}</ul> : <p className="mt-2 text-base leading-7 text-muted">{i18n.t("Profilindeki hedef, çalışma tercihleri veya kaydettiğin becerilerle ilanın metni arasında açık bir eşleşme bulamadık. İlanı yine de inceleyip başvurabilirsin.")}</p>}<p className="mt-3 text-sm leading-6 text-muted">{i18n.t("Bu açıklama kayıtlı bilgilerin ve ilan metninin karşılaştırmasıdır; uygunluk puanı ya da işe alınma tahmini değildir.")}</p></div>
+          </div>
+        </div></section>
+      : <section className="mt-8">
+        <div className={`${panel} p-3`}><label className="flex min-h-12 items-center gap-3 rounded-md bg-paper px-3 text-muted focus-within:ring-2 focus-within:ring-ink"><Search size={19} aria-hidden="true" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={i18n.t("Pozisyon, şirket veya konum ara")} aria-label={i18n.t("İlanlarda ara")} className="w-full bg-transparent text-base text-ink outline-none" />{search && <button type="button" onClick={() => setSearch('')} aria-label={en ? 'Clear search' : 'Aramayı temizle'} className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-wash"><X size={16} aria-hidden="true" /></button>}</label></div>
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={en ? 'Filters' : 'Filtreler'}>
+          {Object.entries(workModels).map(([key, label]) => <button key={key} type="button" aria-pressed={modelFilter === key} onClick={() => setModelFilter((value) => value === key ? '' : key)} className={chipCls(modelFilter === key)}>{i18n.t(label)}</button>)}
+          <span className="mx-1 hidden h-6 w-px bg-line-strong sm:block" aria-hidden="true" />
+          {Object.entries(employmentTypes).map(([key, label]) => <button key={key} type="button" aria-pressed={typeFilter === key} onClick={() => setTypeFilter((value) => value === key ? '' : key)} className={chipCls(typeFilter === key)}>{i18n.t(label)}</button>)}
+          <button type="button" onClick={() => setSortBySkills((value) => !value)} aria-pressed={sortBySkills} className={`${chipCls(sortBySkills)} sm:ml-auto`}><Sparkles size={15} aria-hidden="true" />{en ? 'Best skill match first' : 'Becerilerime göre sırala'}</button>
+        </div>
+        {shortcutGroups.length > 0 && !filtersActive && <div className="mt-10 grid gap-8 md:grid-cols-2">{shortcutGroups.map(([title, items, field]) => <section key={title}><h2 className="font-display text-xl font-semibold text-ink">{title}</h2><ul className="mt-3 grid gap-2">{items.slice(0, 3).map((job) => <li key={job.id}><button type="button" onClick={() => openJob(job)} className="group flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-surface p-3 text-left transition-colors hover:border-ink"><CompanyMark name={job.companyName} /><span className="min-w-0 flex-1"><strong className="block truncate text-base text-ink">{job.title}</strong><span className="block truncate text-sm text-muted">{job.companyName}</span><span className="block truncate text-sm font-semibold text-ok">{displaySkills(matchByJob.get(job.id)?.[field]?.slice(0, 3) ?? [])}</span></span><ArrowRight size={17} className="shrink-0 text-soft transition-transform group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true" /></button></li>)}</ul></section>)}</div>}
+        <div className="mt-10 flex items-baseline justify-between gap-4"><h2 className="font-display text-2xl font-semibold text-ink">{en ? 'All jobs' : 'Tüm ilanlar'}</h2><p className="text-sm text-muted" aria-live="polite">{visibleJobs.length} {en ? 'jobs' : 'ilan'}</p></div>
+        {visibleJobs.length === 0 ? <div className={`${panel} mt-4 flex flex-col items-center px-6 py-12 text-center`}><Search size={26} className="text-soft" aria-hidden="true" /><p className="mt-4 text-base text-muted">{jobs.length === 0 ? i18n.t("Şu anda yayında iş ilanı bulunmuyor.") : i18n.t("Aramana uygun ilan bulunamadı.")}</p>{filtersActive && <button type="button" onClick={() => { setSearch(''); setModelFilter(''); setTypeFilter(''); }} className="mt-4 min-h-10 rounded-md border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-wash">{en ? 'Clear filters' : 'Filtreleri temizle'}</button>}</div>
+        : <ul className="mt-4 grid gap-4 lg:grid-cols-2">{visibleJobs.map((job) => { const match = matchByJob.get(job.id); const matchedCount = match?.matchedSkills?.length ?? 0; return <li key={job.id} className="group relative flex flex-col rounded-md border border-line-strong bg-surface p-5 transition-colors hover:border-ink focus-within:border-ink">
+          <div className="flex items-start gap-4"><CompanyMark name={job.companyName} />
+            <div className="min-w-0 flex-1"><h3 className="text-lg font-semibold leading-snug text-ink [overflow-wrap:anywhere]"><button type="button" onClick={() => openJob(job)} className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{job.title}</button></h3><p className="mt-0.5 text-base text-muted">{job.companyName}</p></div>
+            {matchedCount > 0 && <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-ok-bg px-2 py-1 text-[13px] font-semibold text-ok"><Check size={13} aria-hidden="true" />{en ? `${matchedCount} matching` : `${matchedCount} eşleşme`}</span>}</div>
+          <div className="mt-4"><JobFacts job={job} quiet /></div>
+          <p className="mt-4 line-clamp-2 whitespace-pre-wrap text-[15px] leading-6 text-muted">{job.description}</p>
+          <SkillTags match={match} />
+          {reasonsFor(job).length > 0 && <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-ink"><Sparkles size={15} className="mt-1 shrink-0 text-accent-ink" aria-hidden="true" /><span>{reasonsFor(job)[0]}</span></p>}
+          <div className="mt-auto pt-5"><div className="flex items-center justify-between gap-3 border-t border-line pt-4"><DeadlineLabel value={job.applicationDeadline} /><span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">{i18n.t("İlanı incele")}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span></div></div>
+        </li>; })}</ul>}
+      </section>}
   </main>;
 }

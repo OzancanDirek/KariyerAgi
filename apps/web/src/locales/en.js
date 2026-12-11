@@ -80,6 +80,7 @@ export const en = {
   'İşveren alanı': 'Employer area',
   'Yönetim alanı': 'Admin area',
   'Ana Dashboard': 'Dashboard',
+  'Ana Sayfa': 'Home',
   'Kariyer Profilim': 'My Career Profile',
   'Kariyer Hedeflerim': 'My Career Goals',
   'CV Merkezi': 'CV Center',

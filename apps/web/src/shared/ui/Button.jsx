@@ -10,20 +10,21 @@ const Button = ({
   ...props
 }) => {
   const sizeStyles = {
-    sm: "px-3 py-1.5 text-xs font-medium",
-    md: "px-4 py-2.5 text-sm font-medium",
-    lg: "px-5 py-3 text-base font-medium"
+    sm: "px-3 py-1.5 text-xs font-semibold",
+    md: "px-4 py-2.5 text-sm font-semibold",
+    lg: "px-5 py-3 text-base font-semibold"
   };
   const variantStyles = {
-    primary: "bg-[#243B64] hover:bg-[#1B2D4E] text-white border border-[#243B64] shadow-xs focus-visible:ring-2 focus-visible:ring-[#243B64]/30",
-    secondary: "bg-white hover:bg-[#F7F8FA] text-[#202938] border border-[#E3E7ED] hover:border-[#CBD3E1] shadow-xs focus-visible:ring-2 focus-visible:ring-[#5276A7]/20",
-    outline: "bg-transparent hover:bg-[#EEF2F6] text-[#243B64] border border-[#243B64]/30 hover:border-[#243B64] focus-visible:ring-2 focus-visible:ring-[#243B64]/20",
-    ghost: "bg-transparent hover:bg-[#EEF2F6] text-[#667085] hover:text-[#202938] border border-transparent focus-visible:ring-2 focus-visible:ring-[#5276A7]/20",
-    teal: "bg-[#2F8F83] hover:bg-[#27796F] text-white border border-[#2F8F83] shadow-xs focus-visible:ring-2 focus-visible:ring-[#2F8F83]/30"
+    primary: "bg-ink hover:bg-ink-hover text-white border border-ink",
+    secondary: "bg-white hover:bg-wash text-ink border border-line hover:border-line-strong",
+    outline: "bg-transparent hover:bg-wash text-ink border border-ink",
+    ghost: "bg-transparent hover:bg-wash text-muted hover:text-ink border border-transparent",
+    teal: "bg-ok hover:bg-ok/90 text-white border border-ok"
   };
+
   return <button
     disabled={disabled || isLoading}
-    className={`inline-flex items-center justify-center rounded-lg transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed outline-none select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+    className={`inline-flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
     {...props}
   >
       {isLoading ? <span className="flex items-center gap-2">
@@ -37,7 +38,7 @@ const GoogleButton = ({ onClick, isLoading, label }) => {
     type="button"
     onClick={onClick}
     disabled={isLoading}
-    className="w-full inline-flex items-center justify-center gap-3 px-4 py-2.5 text-sm font-medium text-[#202938] bg-white hover:bg-[#F9FAFB] border border-[#E3E7ED] hover:border-[#CBD3E1] rounded-lg shadow-xs transition-colors duration-150 cursor-pointer disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[#5276A7]/20"
+    className="w-full inline-flex items-center justify-center gap-3 px-4 py-2.5 text-sm font-semibold text-ink bg-white hover:bg-wash border border-line hover:border-line-strong rounded-md transition-colors duration-150 cursor-pointer disabled:opacity-60"
   >
       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
         <path

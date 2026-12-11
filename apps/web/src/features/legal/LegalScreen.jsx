@@ -75,33 +75,33 @@ export function LegalScreen({ kind, onNavigate }) {
 
   useEffect(() => { document.title = `${page.title} | Pathora`; }, [page.title]);
 
-  return <main className="min-h-[70vh] bg-[#F6F8FB] px-4 py-8 text-[#20324D] sm:px-6 sm:py-12">
-    <div className="mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-[#DEE7F0] bg-white shadow-[0_16px_60px_rgba(28,52,87,0.06)]">
-      <div className="border-b border-[#E5ECF3] bg-gradient-to-br from-[#EDF7F6] via-white to-[#F6F8FC] px-6 py-9 sm:px-10 sm:py-12">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DDF2EE] text-[#237E75]"><Icon size={25} strokeWidth={1.8} /></div>
-        <p className="mt-6 text-xs font-bold tracking-[0.18em] text-[#237E75]">{page.label}</p>
-        <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-[#20385E] sm:text-4xl">{page.title}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-[#52637A] sm:text-lg">{page.intro}</p>
-        <p className="mt-5 flex items-center gap-2 text-sm text-[#718198]"><Clock3 size={16} />{locale.common.updated}</p>
+  return <main className="min-h-[70vh] bg-wash px-4 py-8 text-ink sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-surface ">
+      <div className="border-b border-line bg-wash px-6 py-9 sm:px-10 sm:py-12">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ok-bg text-ok"><Icon size={25} strokeWidth={1.8} /></div>
+        
+        <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">{page.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg">{page.intro}</p>
+        <p className="mt-5 flex items-center gap-2 text-sm text-soft"><Clock3 size={16} />{locale.common.updated}</p>
       </div>
       <div className="grid gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8795A8]">{locale.common.contents}</p>
+          <p className="text-xs font-bold text-soft">{locale.common.contents}</p>
           <nav className="mt-4 flex flex-wrap gap-2 lg:flex-col" aria-label={locale.common.contents}>
-            {page.sections.map(section => <a key={section.id} href={`#${section.id}`} className="rounded-lg px-3 py-2 text-sm font-medium text-[#536883] hover:bg-[#EEF5F7] hover:text-[#237E75]">{section.title}</a>)}
+            {page.sections.map(section => <a key={section.id} href={`#${section.id}`} className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-wash hover:text-ok">{section.title}</a>)}
           </nav>
         </aside>
         <div>
-          {page.sections.map(section => <section key={section.id} id={section.id} className="scroll-mt-6 border-b border-[#E8EEF4] py-6 first:pt-0 last:border-0 last:pb-0">
-            <h2 className="flex items-start gap-3 text-xl font-semibold text-[#20385E]"><span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-[#2C9A8B]" />{section.title}</h2>
-            {section.text?.map(paragraph => <p key={paragraph} className="mt-3 text-[15px] leading-7 text-[#475569] sm:text-base">{paragraph}</p>)}
-            {section.steps && <ol className="mt-5 space-y-3">{section.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-[15px] leading-7 text-[#475569] sm:text-base"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E7F5F2] text-xs font-bold text-[#237E75]">{index + 1}</span><span>{step}</span></li>)}</ol>}
+          {page.sections.map(section => <section key={section.id} id={section.id} className="scroll-mt-6 border-b border-line py-6 first:pt-0 last:border-0 last:pb-0">
+            <h2 className="flex items-start gap-3 text-xl font-semibold text-ink"><span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-ok" />{section.title}</h2>
+            {section.text?.map(paragraph => <p key={paragraph} className="mt-3 text-[15px] leading-7 text-muted sm:text-base">{paragraph}</p>)}
+            {section.steps && <ol className="mt-5 space-y-3">{section.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-[15px] leading-7 text-muted sm:text-base"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ok-bg text-xs font-bold text-ok">{index + 1}</span><span>{step}</span></li>)}</ol>}
           </section>)}
         </div>
       </div>
-      <div className="flex flex-col gap-4 border-t border-[#E5ECF3] bg-[#FAFCFD] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-        <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#237E75] hover:underline"><Mail size={17} />{locale.common.contact}: {EMAIL}</a>
-        <button type="button" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')} className="inline-flex items-center gap-2 text-sm font-semibold text-[#243B64] hover:underline">{page.related}<ArrowRight size={16} /></button>
+      <div className="flex flex-col gap-4 border-t border-line bg-surface px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-ok hover:underline"><Mail size={17} />{locale.common.contact}: {EMAIL}</a>
+        <button type="button" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')} className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline">{page.related}<ArrowRight size={16} /></button>
       </div>
     </div>
   </main>;
