@@ -31,7 +31,7 @@ export const cvAnalysisApi = {
     return request('cv', 'analysis/quota', { token });
   },
   async getLatest(token, cvFileId) {
-    return toAnalysis(await request('cv', `${cvFileId}/analysis`, { token }));
+    return toAnalysis(await request('cv', `${cvFileId}/analysis?language=${i18n.language === 'en' ? 'en' : 'tr'}`, { token }));
   },
   async analyze(token, cvFileId) {
     return toAnalysis(await request('cv', `${cvFileId}/analysis`, { method: 'POST', token, body: { acknowledged: true, language: i18n.language === 'en' ? 'en' : 'tr' } }));

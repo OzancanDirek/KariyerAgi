@@ -16,9 +16,9 @@ public class CvAnalysisController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<CvAnalysisResponse>> GetLatest(Guid cvFileId)
+    public async Task<ActionResult<CvAnalysisResponse>> GetLatest(Guid cvFileId, [FromQuery] string? language)
     {
-        var result = await analysis.GetLatestAnalysisAsync(cvFileId);
+        var result = await analysis.GetLatestAnalysisAsync(cvFileId, language);
         if (result is null)
         {
             return NoContent();

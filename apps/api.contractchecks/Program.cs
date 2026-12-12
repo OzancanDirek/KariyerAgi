@@ -44,6 +44,7 @@ PdfSelectorChecks.Run();
 await CvFileValidatorChecks.RunAsync();
 CvScoreChecks.Run();
 RoadmapPlanChecks.Run();
+ReadyPlanChecks.Run();
 RecruitmentChecks.Run();
 JobMatchChecks.Run();
 SupabaseServiceRoleChecks.Run();

@@ -105,6 +105,7 @@
   "SKL-002": "Skill name must be between 1 and 80 characters.",
   "SKL-003": "Pass the skill quiz before adding this skill.",
   "RDM-001": "Roadmap AI service is not configured.",
+  "AI-001": "Content could not be translated. Showing the original text.",
   "RDM-002": "Personal study plan could not be generated. Please try again.",
   "RDM-003": "AI could not generate a valid study plan. Please try again.",
   "RDM-004": "Complete the previous week's tasks first.",

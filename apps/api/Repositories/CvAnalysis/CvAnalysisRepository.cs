@@ -7,7 +7,7 @@ namespace CareerPath.Api.Repositories.CvAnalysis;
 
 public class CvAnalysisRepository
 {
-    private const string Columns = "id,cv_dosyasi_id,model_surumu,ozet,beceriler,egitim_ozeti,deneyim_ozeti,guclu_yonler,oneriler,olusturma_tarihi,girdi_token_sayisi,cikti_token_sayisi,toplam_token_sayisi,gorsel_token_sayisi,girdi_yontemi,ats_skoru,bicim_skoru,icerik_skoru,genel_skor,puan_detaylari";
+    private const string Columns = "id,cv_dosyasi_id,model_surumu,ozet,beceriler,egitim_ozeti,deneyim_ozeti,guclu_yonler,oneriler,olusturma_tarihi,girdi_token_sayisi,cikti_token_sayisi,toplam_token_sayisi,gorsel_token_sayisi,girdi_yontemi,ats_skoru,bicim_skoru,icerik_skoru,genel_skor,puan_detaylari,icerik_dili,cevirileri";
     private readonly SupabaseRestClient client;
 
     public CvAnalysisRepository(SupabaseRestClient client)
@@ -38,7 +38,7 @@ public class CvAnalysisRepository
         return result.RootElement.GetGuid();
     }
 
-    public async Task<CvAnalysisResponse?> CreateAsync(Guid candidateId, Guid cvFileId, Guid quotaRequestId, string model, CvAnalysisResult analysis, DateTimeOffset acknowledgedAt, string token, CancellationToken cancellationToken)
+    public async Task<CvAnalysisResponse?> CreateAsync(Guid candidateId, Guid cvFileId, Guid quotaRequestId, string model, CvAnalysisResult analysis, DateTimeOffset acknowledgedAt, string language, string token, CancellationToken cancellationToken)
     {
         var content = analysis.Content;
         var body = new Dictionary<string, object?>
@@ -63,9 +63,15 @@ public class CvAnalysisRepository
             ["icerik_skoru"] = analysis.Scores.ContentScore,
             ["genel_skor"] = analysis.Scores.OverallScore,
             ["puan_detaylari"] = analysis.Scores,
+            ["icerik_dili"] = language,
             ["ai_islem_onayi_tarihi"] = acknowledgedAt
         };
         using var result = await client.SendAsync(HttpMethod.Post, $"cv_analizleri?select={Columns}", body, token, cancellationToken);
         return SupabaseResponseReader.ReadSingle<CvAnalysisResponse>(result.RootElement);
+    }
+
+    public async Task SaveTranslationAsync(Guid analysisId, string language, object content, string token, CancellationToken cancellationToken)
+    {
+        using var result = await client.SendAsync(HttpMethod.Post, "rpc/cv_analizi_cevirisi_kaydet", new { p_analiz_id = analysisId, p_dil = language, p_icerik = content }, token, cancellationToken, returnRepresentation: false);
     }
 }

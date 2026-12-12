@@ -171,5 +171,14 @@
   "başlık boş bırakılamaz.": "the title cannot be empty.",
   "bitiş tarihi başlangıç tarihinden önce olamaz.": "the end date cannot be earlier than the start date.",
   "Veriliş:": "Issued:",
-  "Geçerlilik:": "Valid until:"
+  "Geçerlilik:": "Valid until:",
+  "Bu rol için hazır plan var": "A ready-made plan is available for this role",
+  "görev": "tasks",
+  "Hazır plan bu role göre önceden hazırlanmış genel bir yol haritasıdır; sana özel değildir. Yalnızca henüz sahip olmadığın becerilerin görevlerini içerir.": "The ready-made plan is a general roadmap prepared in advance for this role; it is not personalized to you. It only includes tasks for skills you do not have yet.",
+  "Hazır planı kullan": "Use the ready-made plan",
+  "Bana özel plan oluştur (yapay zekâ)": "Create a personalized plan (AI)",
+  "Mevcut planın arşivlenip hazır planla değiştirilsin mi?": "Archive your current plan and replace it with the ready-made plan?",
+  "Evet, hazır planı kullan": "Yes, use the ready-made plan",
+  "Hazır plana geç": "Switch to the ready-made plan",
+  "Hazır plan": "Ready-made plan"
 }

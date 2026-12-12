@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "role": "Backend Geliştirici",
+ "tasks": [
+  {
+   "skill": "Git",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 2,
+   "tr": {
+    "title": "Backend projesi için Git deposu ve dal akışı kur",
+    "description": "Yeni bir API projesi için depo oluştur, ana ve geliştirme dallarını ayır, commit mesajı kuralı belirle. Küçük bir değişikliği dal açıp birleştirerek dene.",
+    "steps": [
+     "Depoyu oluştur ve .gitignore ekle",
+     "main ve develop dallarını ayır",
+     "Commit mesajı kuralını README'ye yaz",
+     "Bir özellik dalını birleştir",
+     "Gizli bilgilerin depoya girmediğini kontrol et"
+    ],
+    "why": "Düzenli sürüm kontrolü, ekip içinde güvenle çalışmanın ilk şartıdır.",
+    "expectedOutput": "Dal akışı ve kuralları belgelenmiş bir Git deposu."
+   },
+   "en": {
+    "title": "Set up a Git repository and branching flow for a backend project",
+    "description": "Create a repository for a new API project, separate main and development branches and define a commit message convention. Try it by merging a small change through a branch.",
+    "steps": [
+     "Create the repository and add a .gitignore",
+     "Separate main and develop branches",
+     "Write the commit message convention in the README",
+     "Merge one feature branch",
+     "Check that no secrets are committed"
+    ],
+    "why": "Tidy version control is the first requirement for working safely in a team.",
+    "expectedOutput": "A Git repository with a documented branching flow and rules."
+   }
+  },
+  {
+   "skill": "Nesne Yönelimli Programlama",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Kütüphane yönetimi için sınıf tasarla",
+    "description": "Kitap, üye ve ödünç alma kavramlarını sınıflara dök. Kalıtım, kapsülleme ve arayüz kullanımını örneklerle göster.",
+    "steps": [
+     "Ana kavramları ve ilişkilerini kâğıda çiz",
+     "Sınıfları ve alanlarını yaz",
+     "Kapsülleme ile verilere erişimi kısıtla",
+     "Bir arayüz ve iki uygulama yaz",
+     "Küçük bir konsol örneğiyle çalıştır"
+    ],
+    "why": "Nesne yönelimli tasarım, büyüyen kod tabanlarını anlaşılır ve değiştirilebilir tutar.",
+    "expectedOutput": "Çalışan bir sınıf yapısı ve kısa bir tasarım notu."
+   },
+   "en": {
+    "title": "Design classes for a library system",
+    "description": "Turn books, members and loans into classes. Show inheritance, encapsulation and interface use with examples.",
+    "steps": [
+     "Sketch the main concepts and their relations",
+     "Write the classes and their fields",
+     "Restrict data access with encapsulation",
+     "Write an interface and two implementations",
+     "Run it with a small console example"
+    ],
+    "why": "Object-oriented design keeps growing codebases understandable and easy to change.",
+    "expectedOutput": "A working class structure and a short design note."
+   }
+  },
+  {
+   "skill": "SQL",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Örnek bir veritabanı için SQL sorguları yaz",
+    "description": "Müşteri, sipariş ve ürün tablolarından oluşan küçük bir şemada SELECT, JOIN, GROUP BY ve alt sorgu içeren on sorgu yaz.",
+    "steps": [
+     "Üç tablolu şemayı oluştur ve örnek veri ekle",
+     "Filtreleme ve sıralama sorguları yaz",
+     "İki tabloyu JOIN ile birleştir",
+     "GROUP BY ile toplamlar hesapla",
+     "Her sorgunun amacını yorumla"
+    ],
+    "why": "Neredeyse her backend işi veriyle çalışır; SQL bu işin ortak dilidir.",
+    "expectedOutput": "On sorgunun açıklamalı olarak yer aldığı bir SQL dosyası."
+   },
+   "en": {
+    "title": "Write SQL queries for a sample database",
+    "description": "In a small schema of customers, orders and products, write ten queries using SELECT, JOIN, GROUP BY and a subquery.",
+    "steps": [
+     "Create the three-table schema and add sample data",
+     "Write filtering and sorting queries",
+     "Combine two tables with JOIN",
+     "Compute totals with GROUP BY",
+     "Comment on the purpose of each query"
+    ],
+    "why": "Almost every backend job works with data, and SQL is the common language for it.",
+    "expectedOutput": "A SQL file containing ten commented queries."
+   }
+  },
+  {
+   "skill": "PostgreSQL",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "PostgreSQL'de şema, indeks ve işlem (transaction) deneyi yap",
+    "description": "Bir PostgreSQL veritabanında birincil ve yabancı anahtar tanımla, bir indeksin sorgu süresine etkisini ölç ve bir transaction örneği çalıştır.",
+    "steps": [
+     "Yerelde PostgreSQL kur veya Docker ile çalıştır",
+     "Anahtarlarla tabloları oluştur",
+     "Çok satırlı veriyle EXPLAIN ANALYZE çalıştır",
+     "İndeks ekleyip süreyi karşılaştır",
+     "Bir transaction'ı geri alarak dene"
+    ],
+    "why": "İndeks ve transaction bilgisi, performanslı ve tutarlı veri katmanının temelidir.",
+    "expectedOutput": "İndeks öncesi ve sonrası süreleri gösteren kısa bir not."
+   },
+   "en": {
+    "title": "Experiment with schemas, indexes and transactions in PostgreSQL",
+    "description": "In a PostgreSQL database, define primary and foreign keys, measure the effect of an index on query time and run a transaction example.",
+    "steps": [
+     "Install PostgreSQL locally or run it with Docker",
+     "Create the tables with keys",
+     "Run EXPLAIN ANALYZE on a large table",
+     "Add an index and compare the timings",
+     "Try rolling back a transaction"
+    ],
+    "why": "Knowing indexes and transactions is the basis of a fast, consistent data layer.",
+    "expectedOutput": "A short note showing the timings before and after the index."
+   }
+  },
+  {
+   "skill": "RESTful API",
+   "type": "proje",
+   "priority": "yuksek",
+   "hours": 6,
+   "tr": {
+    "title": "Görev yönetimi için bir REST API geliştir",
+    "description": "Seçtiğin dilde, kullanıcı ve görev kaynakları için CRUD uç noktaları olan bir REST API yaz. Doğru HTTP durum kodlarını ve girdi doğrulamasını kullan.",
+    "steps": [
+     "Kaynakları ve uç nokta yollarını planla",
+     "CRUD uç noktalarını yaz",
+     "Girdi doğrulaması ve hata yanıtları ekle",
+     "Veriyi veritabanına bağla",
+     "Postman veya benzeri bir araçla test et"
+    ],
+    "why": "REST API'ler, istemci uygulamalarının sunucuyla konuştuğu ortak arayüzdür ve portfolyonun en önemli parçası olur.",
+    "expectedOutput": "Çalışan, belgelenmiş ve test edilmiş bir REST API."
+   },
+   "en": {
+    "title": "Build a REST API for task management",
+    "description": "In a language of your choice, write a REST API with CRUD endpoints for users and tasks. Use proper HTTP status codes and input validation.",
+    "steps": [
+     "Plan the resources and endpoint paths",
+     "Write the CRUD endpoints",
+     "Add input validation and error responses",
+     "Connect the data to a database",
+     "Test it with Postman or a similar tool"
+    ],
+    "why": "REST APIs are the common interface clients use to talk to servers, and they are the most important part of a backend portfolio.",
+    "expectedOutput": "A working, documented and tested REST API."
+   }
+  },
+  {
+   "skill": "Birim Testi",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "API'nin iş mantığı için birim testleri yaz",
+    "description": "Görev API'sindeki iş kurallarını (ör. geçersiz tarih, tekrar eden başlık) kapsayan en az sekiz birim testi yaz ve çalıştır.",
+    "steps": [
+     "Test edilecek iş kurallarını listele",
+     "Bir test çatısı seç ve kur",
+     "Başarılı ve başarısız durumlar için testler yaz",
+     "Bağımlılıkları taklit et (mock)",
+     "Testleri her değişiklikte çalıştır"
+    ],
+    "why": "Testler, kodu güvenle değiştirmeyi sağlar ve ekiplerin güvenini kazanmanın en kısa yoludur.",
+    "expectedOutput": "Hepsi geçen sekiz veya daha fazla birim testi."
+   },
+   "en": {
+    "title": "Write unit tests for the API's business logic",
+    "description": "Write and run at least eight unit tests covering business rules in the task API, such as an invalid date or a duplicate title.",
+    "steps": [
+     "List the business rules to test",
+     "Pick and set up a test framework",
+     "Write tests for success and failure cases",
+     "Mock the dependencies",
+     "Run the tests on every change"
+    ],
+    "why": "Tests let you change code with confidence and are the quickest way to earn a team's trust.",
+    "expectedOutput": "Eight or more unit tests that all pass."
+   }
+  },
+  {
+   "skill": "Docker",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 4,
+   "tr": {
+    "title": "API'ni Docker ile paketle",
+    "description": "Görev API'si ve veritabanı için Dockerfile ve docker-compose dosyası yaz. Tek komutla ayağa kalkan bir ortam kur.",
+    "steps": [
+     "API için çok aşamalı bir Dockerfile yaz",
+     "docker-compose ile veritabanını ekle",
+     "Ortam değişkenlerini .env ile ver",
+     "Tek komutla tüm ortamı başlat",
+     "Kurulum adımlarını README'ye ekle"
+    ],
+    "why": "Docker, uygulamanın her ortamda aynı çalışmasını sağlar ve dağıtım süreçlerinde yaygındır.",
+    "expectedOutput": "docker compose up ile çalışan API ve veritabanı."
+   },
+   "en": {
+    "title": "Package your API with Docker",
+    "description": "Write a Dockerfile and a docker-compose file for the task API and its database. Set up an environment that starts with a single command.",
+    "steps": [
+     "Write a multi-stage Dockerfile for the API",
+     "Add the database with docker-compose",
+     "Pass environment variables through .env",
+     "Start the whole environment with one command",
+     "Add the setup steps to the README"
+    ],
+    "why": "Docker makes an app behave the same in every environment and is common in deployment pipelines.",
+    "expectedOutput": "An API and database running with docker compose up."
+   }
+  }
+ ]
+}

@@ -61,7 +61,8 @@ public class GeminiCvAnalyzer
         var body = new
         {
             contents = new[] { new { parts = new object[] { new { text = CvAnalysisPrompt.Text + AiLanguage.Instruction(language) }, documentPart } } },
-            generationConfig = new { responseMimeType = "application/json" }
+            systemInstruction = AiLanguage.SystemPart(language),
+            generationConfig = new { thinkingConfig = AiLanguage.Thinking(configuration), responseMimeType = "application/json" }
         };
         using var request = new HttpRequestMessage(HttpMethod.Post, $"https://generativelanguage.googleapis.com/v1beta/models/{Model}:generateContent");
         request.Headers.Add("x-goog-api-key", key);

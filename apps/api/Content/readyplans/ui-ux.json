@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "role": "UI/UX Tasarımcısı",
+ "tasks": [
+  {
+   "skill": "Kullanıcı araştırması",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Beş kullanıcıyla kısa bir görüşme çalışması yap",
+    "description": "Seçtiğin bir uygulama için beş kişiyle on beşer dakikalık görüşme yap. Sorunlarını ve alışkanlıklarını not al, ortak üç içgörü çıkar.",
+    "steps": [
+     "Araştırma sorusunu yaz",
+     "Beş açık uçlu görüşme sorusu hazırla",
+     "Beş kişiyle görüş ve notlarını kaydet",
+     "Notları benzerliklere göre grupla",
+     "Üç içgörüyü yaz"
+    ],
+    "why": "Araştırma, tasarımın tahmine değil kullanıcı ihtiyacına dayanmasını sağlar.",
+    "expectedOutput": "Görüşme soruları ve üç içgörü içeren bir özet."
+   },
+   "en": {
+    "title": "Run a short interview study with five users",
+    "description": "For an app you choose, hold fifteen-minute interviews with five people. Note their problems and habits and extract three shared insights.",
+    "steps": [
+     "Write the research question",
+     "Prepare five open-ended questions",
+     "Interview five people and record notes",
+     "Group the notes by similarity",
+     "Write the three insights"
+    ],
+    "why": "Research keeps design based on user needs instead of guesses.",
+    "expectedOutput": "A summary with the interview questions and three insights."
+   }
+  },
+  {
+   "skill": "Figma",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Figma'da bir bileşen kütüphanesi kur",
+    "description": "Düğme, form alanı ve kart bileşenlerini Figma'da bileşen ve varyant olarak oluştur. Renk ve yazı stillerini tanımla.",
+    "steps": [
+     "Renk ve yazı stillerini tanımla",
+     "Düğmeyi durum varyantlarıyla oluştur",
+     "Form alanı ve kart bileşenlerini yap",
+     "Auto layout kullan",
+     "Bileşenleri bir sayfada belgele"
+    ],
+    "why": "Bileşen kütüphanesi, tasarımı hızlı ve tutarlı kılar; ekipler bunu ilk sorar.",
+    "expectedOutput": "Üç bileşen ve stil tanımlarını içeren Figma dosyası."
+   },
+   "en": {
+    "title": "Build a component library in Figma",
+    "description": "Create button, form field and card components in Figma as components and variants. Define color and text styles.",
+    "steps": [
+     "Define color and text styles",
+     "Build the button with state variants",
+     "Make the form field and card components",
+     "Use auto layout",
+     "Document the components on one page"
+    ],
+    "why": "A component library makes design fast and consistent, and teams ask about it first.",
+    "expectedOutput": "A Figma file with three components and style definitions."
+   }
+  },
+  {
+   "skill": "UI/UX Tasarımı",
+   "type": "proje",
+   "priority": "yuksek",
+   "hours": 6,
+   "tr": {
+    "title": "Araştırma içgörülerinden üç ekranlık bir akış tasarla",
+    "description": "Önceki içgörülerden birini çözen bir mobil akış tasarla: giriş, ana işlem ve sonuç ekranı. Bileşen kütüphanene dayan.",
+    "steps": [
+     "Çözülecek sorunu seç",
+     "Kâğıt üzerinde akış taslağı çiz",
+     "Üç ekranı Figma'da tasarla",
+     "Boşluk ve hiyerarşiyi gözden geçir",
+     "Tasarım kararlarını kısa notlarla açıkla"
+    ],
+    "why": "Portfolyo, aramalarda en çok bakılan şeydir; sorun-çözüm bağlantısı kuran tasarım öne çıkar.",
+    "expectedOutput": "Sorunu, akışı ve gerekçeleriyle birlikte üç ekranlık bir vaka çalışması."
+   },
+   "en": {
+    "title": "Design a three-screen flow from the research insights",
+    "description": "Design a mobile flow that solves one of your earlier insights: sign-in, main action and result screen. Rely on your component library.",
+    "steps": [
+     "Choose the problem to solve",
+     "Sketch the flow on paper",
+     "Design the three screens in Figma",
+     "Review spacing and hierarchy",
+     "Explain your design decisions in short notes"
+    ],
+    "why": "A portfolio is what people look at most, and designs that link a problem to a solution stand out.",
+    "expectedOutput": "A three-screen case study with the problem, flow and rationale."
+   }
+  },
+  {
+   "skill": "Prototipleme",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "Akışı tıklanabilir prototipe dönüştür ve test et",
+    "description": "Üç ekranlık tasarımı Figma'da etkileşimli prototipe çevir. Üç kişiyle kullanılabilirlik testi yapıp bulduğun sorunları düzelt.",
+    "steps": [
+     "Ekranları geçişlerle bağla",
+     "Üç test görevi yaz",
+     "Üç kişiyle testi yap ve gözlemle",
+     "Bulunan sorunları listele",
+     "Tasarımı iyileştir ve değişiklikleri not et"
+    ],
+    "why": "Gerçek kullanıcıyla test, tasarımdaki gizli sorunları geliştirmeden önce ortaya çıkarır.",
+    "expectedOutput": "Çalışan prototip ve sorun-düzeltme listesi."
+   },
+   "en": {
+    "title": "Turn the flow into a clickable prototype and test it",
+    "description": "Convert the three-screen design into an interactive Figma prototype. Run a usability test with three people and fix the problems you find.",
+    "steps": [
+     "Connect the screens with transitions",
+     "Write three test tasks",
+     "Run the test with three people and observe",
+     "List the problems found",
+     "Improve the design and note the changes"
+    ],
+    "why": "Testing with real users reveals hidden design problems before development.",
+    "expectedOutput": "A working prototype and a problem-and-fix list."
+   }
+  }
+ ]
+}

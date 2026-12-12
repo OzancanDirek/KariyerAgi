@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "role": "Veri Analisti",
+ "tasks": [
+  {
+   "skill": "Veri analizi",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Açık bir veri setiyle keşifsel veri analizi yap",
+    "description": "Kaggle veya benzeri bir yerden küçük bir veri seti seç. Eksik değerleri, aykırı değerleri ve temel istatistikleri inceleyip üç somut bulgu yaz.",
+    "steps": [
+     "Bir iş sorusu belirle",
+     "Veri setini indir ve sütunları tanı",
+     "Eksik ve aykırı değerleri bul",
+     "Özet istatistikleri hesapla",
+     "Üç bulguyu birer cümleyle yaz"
+    ],
+    "why": "Veri analizi, rakamlardan karar çıkarma becerisidir ve diğer tüm araçların amacıdır.",
+    "expectedOutput": "Sorusu, yöntemi ve üç bulgusu olan kısa bir analiz notu."
+   },
+   "en": {
+    "title": "Run an exploratory analysis on an open dataset",
+    "description": "Pick a small dataset from Kaggle or a similar source. Inspect missing values, outliers and basic statistics, then write three concrete findings.",
+    "steps": [
+     "Define a business question",
+     "Download the dataset and learn its columns",
+     "Find missing and outlying values",
+     "Compute summary statistics",
+     "Write the three findings in one sentence each"
+    ],
+    "why": "Data analysis is the skill of drawing decisions from numbers, and every other tool serves it.",
+    "expectedOutput": "A short analysis note with the question, method and three findings."
+   }
+  },
+  {
+   "skill": "SQL",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 5,
+   "tr": {
+    "title": "Bir satış veritabanında iş sorularını SQL ile yanıtla",
+    "description": "Sipariş, müşteri ve ürün tablolarında aylık ciro, en çok satan ürünler ve müşteri başına ortalama sepet gibi sekiz iş sorusunu SQL ile yanıtla.",
+    "steps": [
+     "Şemayı ve tablo ilişkilerini incele",
+     "JOIN ile tabloları birleştir",
+     "GROUP BY ile aylık toplamları çıkar",
+     "Pencere fonksiyonuyla sıralama yap",
+     "Her sorgunun sonucunu bir cümleyle yorumla"
+    ],
+    "why": "Analistlerin günlük işi çoğunlukla SQL ile veriye ulaşmaktır; mülakatlarda da en sık sınanan beceridir.",
+    "expectedOutput": "Sekiz sorgu ve yorumlarını içeren bir SQL dosyası."
+   },
+   "en": {
+    "title": "Answer business questions with SQL on a sales database",
+    "description": "On order, customer and product tables, answer eight business questions in SQL, such as monthly revenue, best sellers and average basket per customer.",
+    "steps": [
+     "Review the schema and table relations",
+     "Combine the tables with JOIN",
+     "Produce monthly totals with GROUP BY",
+     "Rank results with a window function",
+     "Interpret each result in one sentence"
+    ],
+    "why": "Analysts spend much of their day pulling data with SQL, and it is the most tested skill in interviews.",
+    "expectedOutput": "A SQL file with eight queries and their interpretations."
+   }
+  },
+  {
+   "skill": "Python",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 5,
+   "tr": {
+    "title": "Python ve pandas ile veri temizleme çalışması yap",
+    "description": "Dağınık bir CSV dosyasını pandas ile temizle: tekrar eden satırları sil, eksik değerleri doldur, tarih ve sayı biçimlerini düzelt.",
+    "steps": [
+     "Dosyayı pandas ile oku",
+     "Tekrar eden ve eksik satırları belirle",
+     "Tarih ve sayı sütunlarını dönüştür",
+     "Temiz veriyi yeni bir dosyaya yaz",
+     "Yaptığın adımları not defterinde açıkla"
+    ],
+    "why": "Gerçek veri nadiren temizdir; temizleme becerisi analizin kalitesini doğrudan belirler.",
+    "expectedOutput": "Temizlenmiş veri dosyası ve adımları anlatan bir Jupyter not defteri."
+   },
+   "en": {
+    "title": "Clean a messy dataset with Python and pandas",
+    "description": "Clean a messy CSV with pandas: remove duplicate rows, fill missing values and fix date and number formats.",
+    "steps": [
+     "Read the file with pandas",
+     "Identify duplicate and missing rows",
+     "Convert the date and number columns",
+     "Write the clean data to a new file",
+     "Explain your steps in a notebook"
+    ],
+    "why": "Real data is rarely clean, and cleaning skill directly sets the quality of the analysis.",
+    "expectedOutput": "A cleaned data file and a Jupyter notebook explaining the steps."
+   }
+  },
+  {
+   "skill": "Veri görselleştirme",
+   "type": "proje",
+   "priority": "yuksek",
+   "hours": 5,
+   "tr": {
+    "title": "Temiz veriden bir görsel panel (dashboard) hazırla",
+    "description": "Temizlediğin veri için bir BI aracı veya Python ile dört grafikten oluşan bir panel yap. Her grafik tek bir soruyu yanıtlasın.",
+    "steps": [
+     "Her grafik için bir soru yaz",
+     "Uygun grafik türünü seç",
+     "Eksenleri, başlıkları ve renkleri düzenle",
+     "Dört grafiği tek sayfada topla",
+     "Bulguyu bir cümleyle panelin üstüne yaz"
+    ],
+    "why": "İyi bir görsel, bulguyu karar vericiye saniyeler içinde anlatır.",
+    "expectedOutput": "Dört grafikli, her biri bir soruyu yanıtlayan bir panel."
+   },
+   "en": {
+    "title": "Build a visual dashboard from clean data",
+    "description": "Use a BI tool or Python to make a four-chart dashboard from your cleaned data. Each chart should answer a single question.",
+    "steps": [
+     "Write a question for each chart",
+     "Pick the right chart type",
+     "Fix the axes, titles and colors",
+     "Gather the four charts on one page",
+     "Put the key finding in one sentence on top"
+    ],
+    "why": "A good visual tells a decision-maker the finding in seconds.",
+    "expectedOutput": "A four-chart dashboard where each chart answers one question."
+   }
+  },
+  {
+   "skill": "Performans göstergeleri belirleme",
+   "type": "arastirma",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "Bir ürün için KPI seti tanımla",
+    "description": "Seçtiğin bir ürün veya hizmet için beş performans göstergesi belirle. Her biri için formül, veri kaynağı ve hedef aralığı yaz.",
+    "steps": [
+     "Ürünün amacını tek cümleyle yaz",
+     "Beş aday gösterge belirle",
+     "Her biri için hesaplama formülünü yaz",
+     "Verinin nereden geleceğini belirt",
+     "Hedef ve uyarı eşiklerini öner"
+    ],
+    "why": "Doğru göstergeyi seçmek, yanlış sorunu çözmekten kurtarır.",
+    "expectedOutput": "Beş göstergenin formül ve hedefleriyle yer aldığı bir tablo."
+   },
+   "en": {
+    "title": "Define a KPI set for a product",
+    "description": "For a product or service you choose, define five performance indicators. For each, write the formula, data source and target range.",
+    "steps": [
+     "State the product's purpose in one sentence",
+     "Pick five candidate indicators",
+     "Write the calculation formula for each",
+     "Note where the data will come from",
+     "Suggest targets and alert thresholds"
+    ],
+    "why": "Choosing the right indicator saves you from solving the wrong problem.",
+    "expectedOutput": "A table of five indicators with formulas and targets."
+   }
+  }
+ ]
+}

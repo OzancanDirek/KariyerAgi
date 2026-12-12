@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "role": "Ürün Yöneticisi",
+ "tasks": [
+  {
+   "skill": "Pazar araştırması",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Bir ürün fikri için pazar ve rakip analizi yap",
+    "description": "Seçtiğin bir ürün fikri için hedef kitleyi, üç rakibi ve fiyatlandırmayı incele. Fırsat boşluklarını ve riskleri bir sayfada özetle.",
+    "steps": [
+     "Hedef kitleyi ve sorunu tanımla",
+     "Üç rakibi özelliklerine göre karşılaştır",
+     "Fiyatlandırmayı tabloya al",
+     "Fırsat boşluklarını belirle",
+     "Riskleri ve varsayımları yaz"
+    ],
+    "why": "Doğru pazarı ve boşluğu bulmak, ürünün başarısında kodlamadan daha belirleyicidir.",
+    "expectedOutput": "Karşılaştırma tablosu ve fırsat özeti içeren bir sayfa."
+   },
+   "en": {
+    "title": "Run a market and competitor analysis for a product idea",
+    "description": "For a product idea you choose, review the target audience, three competitors and pricing. Summarize opportunity gaps and risks on one page.",
+    "steps": [
+     "Define the target audience and problem",
+     "Compare three competitors by features",
+     "Put pricing into a table",
+     "Identify opportunity gaps",
+     "Write the risks and assumptions"
+    ],
+    "why": "Finding the right market and gap matters more to a product's success than coding.",
+    "expectedOutput": "A one-page comparison table and opportunity summary."
+   }
+  },
+  {
+   "skill": "İş süreçleri analizi",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 3,
+   "tr": {
+    "title": "Mevcut bir süreci haritalayıp darboğazlarını bul",
+    "description": "Günlük hayattan veya işten bir süreci (ör. sipariş onayı) adım adım çiz. Bekleme noktalarını ve gereksiz adımları işaretle, üç iyileştirme öner.",
+    "steps": [
+     "Süreci başlangıçtan sona listele",
+     "Akış şemasını çiz",
+     "Bekleme ve tekrar eden adımları işaretle",
+     "Her darboğazın etkisini tahmin et",
+     "Üç iyileştirme öner"
+    ],
+    "why": "Ürün kararları çoğu zaman bir sürecin neden yavaş ya da hatalı olduğunu anlamakla başlar.",
+    "expectedOutput": "Süreç şeması ve üç iyileştirme önerisi."
+   },
+   "en": {
+    "title": "Map an existing process and find its bottlenecks",
+    "description": "Draw a process from daily life or work (for example order approval) step by step. Mark waiting points and unnecessary steps and suggest three improvements.",
+    "steps": [
+     "List the process from start to finish",
+     "Draw the flow diagram",
+     "Mark waiting and repeated steps",
+     "Estimate the impact of each bottleneck",
+     "Suggest three improvements"
+    ],
+    "why": "Product decisions often start with understanding why a process is slow or error-prone.",
+    "expectedOutput": "A process diagram and three improvement suggestions."
+   }
+  },
+  {
+   "skill": "Scrum",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "Küçük bir proje için Scrum planı hazırla",
+    "description": "Kendi küçük bir projeni iki haftalık bir sprint olarak planla. Ürün listesi, sprint hedefi, görev dağılımı ve günlük kısa toplantı yapısını yaz.",
+    "steps": [
+     "Ürün listesini en az on maddeyle yaz",
+     "Maddeleri önceliklendir",
+     "Bir sprint hedefi belirle",
+     "Sprint listesine sığacak işi seç",
+     "Sprint sonunda bir gözden geçirme yap"
+    ],
+    "why": "Çevik süreçleri uygulamalı bilmek, ürün ekipleriyle çalışmanın ortak dilidir.",
+    "expectedOutput": "Ürün listesi, sprint hedefi ve sprint panosu."
+   },
+   "en": {
+    "title": "Prepare a Scrum plan for a small project",
+    "description": "Plan one of your small projects as a two-week sprint. Write the backlog, sprint goal, task split and the daily stand-up structure.",
+    "steps": [
+     "Write a backlog of at least ten items",
+     "Prioritize the items",
+     "Set a sprint goal",
+     "Select work that fits the sprint",
+     "Hold a review at the end of the sprint"
+    ],
+    "why": "Knowing agile practices hands-on is the shared language of working with product teams.",
+    "expectedOutput": "A backlog, a sprint goal and a sprint board."
+   }
+  },
+  {
+   "skill": "Stratejik planlama",
+   "type": "arastirma",
+   "priority": "orta",
+   "hours": 4,
+   "tr": {
+    "title": "Bir ürün için altı aylık yol haritası taslağı oluştur",
+    "description": "Ürününün hedeflerini, öncelikli özelliklerini ve ölçüt göstergelerini içeren üç aşamalı altı aylık bir yol haritası hazırla.",
+    "steps": [
+     "Altı aylık ana hedefi yaz",
+     "Özellikleri etki ve çabaya göre sırala",
+     "Üç aşamaya dağıt",
+     "Her aşamanın başarı ölçütünü belirle",
+     "Riskleri ve bağımlılıkları not et"
+    ],
+    "why": "Yol haritası, ekibin neyi neden yaptığını göstermenin en açık yoludur.",
+    "expectedOutput": "Üç aşamalı bir yol haritası belgesi."
+   },
+   "en": {
+    "title": "Draft a six-month roadmap for a product",
+    "description": "Prepare a three-phase, six-month roadmap with the product's goals, priority features and success metrics.",
+    "steps": [
+     "Write the main six-month goal",
+     "Rank features by impact and effort",
+     "Distribute them across three phases",
+     "Set a success metric for each phase",
+     "Note the risks and dependencies"
+    ],
+    "why": "A roadmap is the clearest way to show why a team is doing what it does.",
+    "expectedOutput": "A three-phase roadmap document."
+   }
+  },
+  {
+   "skill": "Veri analizi",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 4,
+   "tr": {
+    "title": "Ürün kullanım verisinden üç içgörü çıkar",
+    "description": "Örnek bir kullanım verisinde (kayıt, aktif kullanıcı, terk) dönüşüm hunisini çıkar. En çok kaybın olduğu adımı bul ve üç içgörü yaz.",
+    "steps": [
+     "Hunideki adımları tanımla",
+     "Her adımda kullanıcı sayısını hesapla",
+     "En çok kaybın olduğu adımı bul",
+     "Bunun olası nedenlerini yaz",
+     "Üç içgörü ve bir deney öner"
+    ],
+    "why": "Veriyle konuşan ürün yöneticisi, fikir yerine kanıtla karar verir.",
+    "expectedOutput": "Huni tablosu ve üç içgörü."
+   },
+   "en": {
+    "title": "Extract three insights from product usage data",
+    "description": "From sample usage data (sign-ups, active users, churn), build the conversion funnel. Find the step with the biggest drop and write three insights.",
+    "steps": [
+     "Define the funnel steps",
+     "Calculate users at each step",
+     "Find the step with the biggest drop",
+     "Write its possible causes",
+     "Suggest three insights and one experiment"
+    ],
+    "why": "A product manager who speaks in data decides with evidence rather than opinion.",
+    "expectedOutput": "A funnel table and three insights."
+   }
+  },
+  {
+   "skill": "Paydaş yönetimi",
+   "type": "pratik",
+   "priority": "dusuk",
+   "hours": 2,
+   "tr": {
+    "title": "Paydaş haritası ve iletişim planı hazırla",
+    "description": "Bir proje için paydaşları etki ve ilgi düzeyine göre haritala. Her grup için güncelleme sıklığı ve kanalı belirle.",
+    "steps": [
+     "Paydaşları listele",
+     "Etki-ilgi matrisine yerleştir",
+     "Her grubun beklentisini yaz",
+     "İletişim sıklığını ve kanalını seç",
+     "Bir örnek durum güncellemesi yaz"
+    ],
+    "why": "Doğru kişiye doğru zamanda bilgi vermek, çatışmaları büyümeden önler.",
+    "expectedOutput": "Paydaş matrisi ve iletişim planı."
+   },
+   "en": {
+    "title": "Prepare a stakeholder map and communication plan",
+    "description": "For a project, map stakeholders by influence and interest. For each group, set the update frequency and channel.",
+    "steps": [
+     "List the stakeholders",
+     "Place them on an influence-interest matrix",
+     "Write each group's expectations",
+     "Choose the communication frequency and channel",
+     "Write a sample status update"
+    ],
+    "why": "Giving the right people the right information at the right time prevents conflicts from growing.",
+    "expectedOutput": "A stakeholder matrix and a communication plan."
+   }
+  }
+ ]
+}
