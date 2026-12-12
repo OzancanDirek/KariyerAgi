@@ -19,6 +19,8 @@ public class GeneratedRoadmapTask
     public string? ExpectedOutput { get; set; }
     public List<GeneratedRoadmapResource> Resources { get; set; } = new();
     public Guid? QuizSkillId { get; set; }
+    public string? Source { get; set; }
+    public System.Text.Json.Nodes.JsonObject? Translations { get; set; }
 }
 
 public class GeneratedRoadmapResource

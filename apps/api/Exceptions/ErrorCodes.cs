@@ -148,4 +148,5 @@ public static class ErrorCodes
     public static readonly ErrorDefinition CvDraftNotFound = new("CV-009", "CV taslağı bulunamadı.", 404);
     public static readonly ErrorDefinition CvDraftInvalid = new("CV-010", "CV taslağının adı, şablonu veya içeriği geçersiz.", 400);
     public static readonly ErrorDefinition CvAnalysisConsentRequired = new("CV-011", "CV'yi yapay zekâ ile analiz etmek için işlem bilgilendirmesini onaylayın.", 400);
+    public static readonly ErrorDefinition ContentTranslationFailed = new("AI-001", "İçerik çevirisi tamamlanamadı. Orijinal metin gösteriliyor.", 502);
 }

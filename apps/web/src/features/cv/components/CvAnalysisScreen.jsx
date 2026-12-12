@@ -1,4 +1,5 @@
 import i18n from '../../../i18n.js';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, LoaderCircle, Sparkles, TriangleAlert } from 'lucide-react';
 import { cvApi } from '../../profile/api/cvApi.js';
@@ -36,6 +37,8 @@ function Fact({ title, content }) {
 }
 
 export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
+  const { i18n: liveI18n } = useTranslation();
+  const uiLanguage = liveI18n.language === 'en' ? 'en' : 'tr';
   const [files, setFiles] = useState([]);
   const [selectedId, setSelectedId] = useState('');
   const [analysis, setAnalysis] = useState(null);
@@ -101,7 +104,7 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
       }
     });
     return () => { active = false; };
-  }, [selectedId, runAuthenticated]);
+  }, [selectedId, runAuthenticated, uiLanguage]);
 
   async function analyze() {
     if (!acknowledged) {

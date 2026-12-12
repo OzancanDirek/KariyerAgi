@@ -24,5 +24,7 @@ public class CvAnalysisResponse
     [JsonPropertyName("bicim_skoru")] public int? FormatScore { get; set; }
     [JsonPropertyName("icerik_skoru")] public int? ContentScore { get; set; }
     [JsonPropertyName("genel_skor")] public int? OverallScore { get; set; }
+    [JsonPropertyName("icerik_dili")] public string ContentLanguage { get; set; } = "tr";
+    [JsonPropertyName("cevirileri")] public System.Text.Json.JsonElement? Translations { get; set; }
     [JsonPropertyName("puan_detaylari")] public CvScoreReport? ScoreDetails { get; set; }
 }

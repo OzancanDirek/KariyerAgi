@@ -6,6 +6,8 @@ using CareerPath.Api.Repositories.Cv;
 using CareerPath.Api.Repositories.CvAnalysis;
 using CareerPath.Api.Security;
 using CareerPath.Api.Validation;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace CareerPath.Api.Services.CvAnalysis;
 
@@ -17,22 +19,70 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
     private readonly CurrentUserContextProvider currentUser;
     private readonly SupabasePrivateStorageClient storage;
     private readonly GeminiCvAnalyzer analyzer;
+    private readonly GeminiTranslator translator;
 
-    public CvAnalysisServiceImpl(CvRepository cvRepository, CvAnalysisRepository analysisRepository, CurrentUserContextProvider currentUser, SupabasePrivateStorageClient storage, GeminiCvAnalyzer analyzer)
+    public CvAnalysisServiceImpl(CvRepository cvRepository, CvAnalysisRepository analysisRepository, CurrentUserContextProvider currentUser, SupabasePrivateStorageClient storage, GeminiCvAnalyzer analyzer, GeminiTranslator translator)
     {
         this.cvRepository = cvRepository;
         this.analysisRepository = analysisRepository;
         this.currentUser = currentUser;
         this.storage = storage;
         this.analyzer = analyzer;
+        this.translator = translator;
     }
 
-    public async Task<CvAnalysisResponse?> GetLatestAnalysisAsync(Guid cvFileId)
+    public async Task<CvAnalysisResponse?> GetLatestAnalysisAsync(Guid cvFileId, string? language = null)
     {
         var identity = await currentUser.ResolveAsync();
         await GetOwnedCvAsync(identity.UserId, cvFileId, identity.AccessToken, currentUser.CancellationToken);
-        return await analysisRepository.GetLatestAsync(identity.UserId, cvFileId, identity.AccessToken, currentUser.CancellationToken);
+        var latest = await analysisRepository.GetLatestAsync(identity.UserId, cvFileId, identity.AccessToken, currentUser.CancellationToken);
+        return latest is null ? null : await LocalizeAsync(latest, AiLanguage.Normalize(language), identity.AccessToken);
     }
+
+    private async Task<CvAnalysisResponse> LocalizeAsync(CvAnalysisResponse analysis, string language, string token)
+    {
+        if (analysis.ContentLanguage != language)
+        {
+            JsonNode? text = analysis.Translations is { ValueKind: JsonValueKind.Object } cached && cached.TryGetProperty(language, out var existing)
+                ? JsonNode.Parse(existing.GetRawText()) : null;
+            if (text is null)
+            {
+                try
+                {
+                    var source = new JsonObject
+                    {
+                        ["summary"] = analysis.Summary,
+                        ["educationSummary"] = analysis.EducationSummary,
+                        ["experienceSummary"] = analysis.ExperienceSummary,
+                        ["skills"] = new JsonArray(analysis.Skills.Select(item => (JsonNode?)item).ToArray()),
+                        ["strengths"] = new JsonArray(analysis.Strengths.Select(item => (JsonNode?)item).ToArray()),
+                        ["suggestions"] = new JsonArray(analysis.Suggestions.Select(item => (JsonNode?)item).ToArray())
+                    };
+                    text = await translator.TranslateAsync(source, language, currentUser.CancellationToken);
+                    await analysisRepository.SaveTranslationAsync(analysis.Id, language, text, token, currentUser.CancellationToken);
+                }
+                catch (ApiException)
+                {
+                    text = null; // best effort: keep the original text
+                }
+            }
+            if (text is JsonObject translated)
+            {
+                analysis.Summary = translated["summary"]?.GetValue<string>() ?? analysis.Summary;
+                analysis.EducationSummary = translated["educationSummary"]?.GetValue<string>() ?? analysis.EducationSummary;
+                analysis.ExperienceSummary = translated["experienceSummary"]?.GetValue<string>() ?? analysis.ExperienceSummary;
+                analysis.Skills = Strings(translated["skills"]) ?? analysis.Skills;
+                analysis.Strengths = Strings(translated["strengths"]) ?? analysis.Strengths;
+                analysis.Suggestions = Strings(translated["suggestions"]) ?? analysis.Suggestions;
+                analysis.ContentLanguage = language;
+            }
+        }
+        analysis.Translations = null;
+        return analysis;
+    }
+
+    private static List<string>? Strings(JsonNode? node) =>
+        node is JsonArray array ? array.Select(item => item?.GetValue<string>() ?? string.Empty).ToList() : null;
 
     public async Task<CvAnalysisQuotaResponse> GetAnalysisQuotaAsync()
     {
@@ -46,6 +96,7 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         {
             throw new ApiException(ErrorCodes.CvAnalysisConsentRequired);
         }
+        var normalizedLanguage = AiLanguage.Normalize(language);
         var acknowledgedAt = DateTimeOffset.UtcNow;
         var identity = await currentUser.ResolveAsync();
         var cv = await GetOwnedCvAsync(identity.UserId, cvFileId, identity.AccessToken, currentUser.CancellationToken);
@@ -56,8 +107,8 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         {
             throw new ApiException(ErrorCodes.CvDailyLimitReached);
         }
-        var result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, AiLanguage.Normalize(language), currentUser.CancellationToken);
-        var created = await analysisRepository.CreateAsync(identity.UserId, cvFileId, quotaRequestId.Value, GeminiCvAnalyzer.Model, result, acknowledgedAt, identity.AccessToken, currentUser.CancellationToken);
+        var result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, normalizedLanguage, currentUser.CancellationToken);
+        var created = await analysisRepository.CreateAsync(identity.UserId, cvFileId, quotaRequestId.Value, GeminiCvAnalyzer.Model, result, acknowledgedAt, normalizedLanguage, identity.AccessToken, currentUser.CancellationToken);
         if (created is null)
         {
             throw new ApiException(ErrorCodes.CvAnalysisFailed);

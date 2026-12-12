@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "role": "Dijital Pazarlama Uzmanı",
+ "tasks": [
+  {
+   "skill": "Dijital pazarlama",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 3,
+   "tr": {
+    "title": "Bir marka için dijital pazarlama kanal analizi yap",
+    "description": "Seçtiğin bir marka için arama, sosyal medya, e-posta ve reklam kanallarını incele. Her kanalın rolünü ve rakiplerin yaklaşımını özetle.",
+    "steps": [
+     "Markanın hedef kitlesini tanımla",
+     "Dört kanalı kısaca incele",
+     "İki rakibin kanal kullanımını karşılaştır",
+     "Güçlü ve zayıf alanları işaretle",
+     "Öncelikli iki kanal öner"
+    ],
+    "why": "Hangi kanalın hangi hedefe hizmet ettiğini bilmek, bütçeyi doğru kullanmanın ilk adımıdır.",
+    "expectedOutput": "Kanal karşılaştırması ve öncelik önerisi içeren bir sayfa."
+   },
+   "en": {
+    "title": "Run a digital marketing channel analysis for a brand",
+    "description": "For a brand you choose, review search, social media, email and ads. Summarize each channel's role and your competitors' approach.",
+    "steps": [
+     "Define the brand's target audience",
+     "Review the four channels briefly",
+     "Compare two competitors' channel use",
+     "Mark strengths and weak areas",
+     "Recommend two priority channels"
+    ],
+    "why": "Knowing which channel serves which goal is the first step to spending budget well.",
+    "expectedOutput": "A one-page comparison of channels with a priority recommendation."
+   }
+  },
+  {
+   "skill": "SEO",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 5,
+   "tr": {
+    "title": "Küçük bir site için SEO denetimi ve anahtar kelime planı hazırla",
+    "description": "Bir web sitesini başlık, açıklama, hız ve içerik açısından incele. On anahtar kelimelik bir plan oluştur ve üç sayfa için iyileştirme öner.",
+    "steps": [
+     "Siteyi bir SEO aracıyla tara",
+     "Başlık ve açıklama eksiklerini listele",
+     "On anahtar kelimeyi niyetine göre grupla",
+     "Üç sayfa için somut öneri yaz",
+     "Önceliklendirilmiş yapılacaklar listesi çıkar"
+    ],
+    "why": "Organik trafik, uzun vadede en düşük maliyetli büyüme kaynaklarından biridir.",
+    "expectedOutput": "SEO denetimi ve anahtar kelime tablosu."
+   },
+   "en": {
+    "title": "Prepare an SEO audit and keyword plan for a small site",
+    "description": "Review a website for titles, descriptions, speed and content. Build a ten-keyword plan and suggest improvements for three pages.",
+    "steps": [
+     "Crawl the site with an SEO tool",
+     "List missing titles and descriptions",
+     "Group ten keywords by intent",
+     "Write concrete suggestions for three pages",
+     "Produce a prioritized to-do list"
+    ],
+    "why": "Organic traffic is one of the lowest-cost long-term growth sources.",
+    "expectedOutput": "An SEO audit and a keyword table."
+   }
+  },
+  {
+   "skill": "Sosyal medya yönetimi",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 4,
+   "tr": {
+    "title": "Dört haftalık sosyal medya içerik takvimi oluştur",
+    "description": "Bir marka için hedef kitleye uygun, haftada üç paylaşımlık dört haftalık bir takvim hazırla. Her paylaşım için amaç, biçim ve metin taslağı yaz.",
+    "steps": [
+     "Marka sesini ve hedefini belirle",
+     "İçerik sütunlarını (3-4 tema) seç",
+     "On iki paylaşımı takvime yerleştir",
+     "Her biri için taslak metin yaz",
+     "Başarı ölçütlerini belirle"
+    ],
+    "why": "Planlı içerik tutarlılık sağlar; tutarlılık da erişimin ön koşuludur.",
+    "expectedOutput": "On iki paylaşımlık içerik takvimi."
+   },
+   "en": {
+    "title": "Create a four-week social media content calendar",
+    "description": "Prepare a calendar of three posts a week for four weeks for a brand and its audience. For each post, write the goal, format and draft copy.",
+    "steps": [
+     "Define the brand voice and goal",
+     "Choose the content pillars (3-4 themes)",
+     "Place twelve posts on the calendar",
+     "Write draft copy for each",
+     "Set the success metrics"
+    ],
+    "why": "Planned content brings consistency, and consistency is a precondition for reach.",
+    "expectedOutput": "A twelve-post content calendar."
+   }
+  },
+  {
+   "skill": "E-posta pazarlaması",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 3,
+   "tr": {
+    "title": "Üç e-postalık karşılama serisi yaz",
+    "description": "Yeni abonelere gönderilecek üç e-postalık bir karşılama serisi yaz. Konu satırı, içerik ve çağrı düğmesini planla, iki konu satırı alternatifi öner.",
+    "steps": [
+     "Serinin amacını belirle",
+     "Üç e-postanın gönderim sırasını planla",
+     "Konu satırı alternatiflerini yaz",
+     "Metni kısa ve tek hedefli tut",
+     "Ölçülecek metrikleri yaz"
+    ],
+    "why": "E-posta, sahip olunan kanaldır ve dönüşüm başına en düşük maliyetli kanallardan biridir.",
+    "expectedOutput": "Üç e-posta metni ve ölçüm planı."
+   },
+   "en": {
+    "title": "Write a three-email welcome series",
+    "description": "Write a three-email welcome series for new subscribers. Plan subject lines, content and call-to-action buttons, and suggest two subject-line alternatives.",
+    "steps": [
+     "Define the goal of the series",
+     "Plan the sending order of the three emails",
+     "Write the subject-line alternatives",
+     "Keep the copy short and single-goal",
+     "List the metrics to measure"
+    ],
+    "why": "Email is an owned channel and one of the cheapest per conversion.",
+    "expectedOutput": "Three email drafts and a measurement plan."
+   }
+  },
+  {
+   "skill": "Kampanya analizi",
+   "type": "arastirma",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Örnek kampanya verisini analiz edip rapor çıkar",
+    "description": "Bir reklam kampanyasının gösterim, tıklama ve dönüşüm verisinden CTR, dönüşüm oranı ve maliyeti hesapla. Üç iyileştirme önerisi yaz.",
+    "steps": [
+     "Veriyi bir tabloya aktar",
+     "CTR ve dönüşüm oranını hesapla",
+     "Müşteri başına maliyeti bul",
+     "En iyi ve en zayıf reklamı belirle",
+     "Üç iyileştirme önerisi yaz"
+    ],
+    "why": "Ölçmeden iyileştirilemez; analiz becerisi pazarlamacıyı sıradan bir uygulayıcıdan ayırır.",
+    "expectedOutput": "Hesaplamalar ve üç öneri içeren kısa bir kampanya raporu."
+   },
+   "en": {
+    "title": "Analyze sample campaign data and write a report",
+    "description": "From an ad campaign's impressions, clicks and conversions, calculate CTR, conversion rate and cost. Write three improvement suggestions.",
+    "steps": [
+     "Move the data into a spreadsheet",
+     "Calculate CTR and conversion rate",
+     "Find the cost per customer",
+     "Identify the best and weakest ads",
+     "Write three improvement suggestions"
+    ],
+    "why": "You can't improve what you don't measure, and analysis skill sets a marketer apart from a simple executor.",
+    "expectedOutput": "A short campaign report with the calculations and three suggestions."
+   }
+  },
+  {
+   "skill": "Veri analizi",
+   "type": "pratik",
+   "priority": "dusuk",
+   "hours": 3,
+   "tr": {
+    "title": "Web sitesi trafiğini analiz ederek bir aylık özet hazırla",
+    "description": "Bir analitik aracı veya örnek veriyle bir aylık trafik, kaynak ve dönüşüm verisini incele. Üç eğilim ve iki aksiyon önerisi yaz.",
+    "steps": [
+     "Aylık trafik ve kaynak verisini al",
+     "Kaynaklara göre dönüşümü karşılaştır",
+     "Üç eğilimi belirle",
+     "İki aksiyon öner",
+     "Özeti bir sayfada sun"
+    ],
+    "why": "Veriyi okuyup aksiyona çevirmek, pazarlama kararlarının dayanağıdır.",
+    "expectedOutput": "Eğilim ve aksiyonlar içeren bir sayfalık aylık özet."
+   },
+   "en": {
+    "title": "Prepare a monthly summary by analyzing website traffic",
+    "description": "Using an analytics tool or sample data, review a month of traffic, source and conversion data. Write three trends and two recommended actions.",
+    "steps": [
+     "Pull the monthly traffic and source data",
+     "Compare conversion by source",
+     "Identify three trends",
+     "Recommend two actions",
+     "Present the summary on one page"
+    ],
+    "why": "Reading data and turning it into action underlies marketing decisions.",
+    "expectedOutput": "A one-page monthly summary with trends and actions."
+   }
+  }
+ ]
+}

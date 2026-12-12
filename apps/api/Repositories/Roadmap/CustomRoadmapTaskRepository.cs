@@ -19,7 +19,7 @@ public class CustomRoadmapTaskRepository
         return SupabaseResponseReader.ReadList<RoadmapTaskRow>(result.RootElement);
     }
 
-    public async Task ReplacePlanAsync(Guid careerId, List<GeneratedRoadmapTask> plan, IReadOnlyDictionary<Guid, string> skillNames, DateOnly firstMonday, string token, CancellationToken cancellationToken)
+    public async Task ReplacePlanAsync(Guid careerId, List<GeneratedRoadmapTask> plan, IReadOnlyDictionary<Guid, string> skillNames, DateOnly firstMonday, string language, string token, CancellationToken cancellationToken)
     {
         var values = plan.Select(task => new
         {
@@ -32,9 +32,14 @@ public class CustomRoadmapTaskRepository
             tur = task.Type,
             oncelik = task.Priority,
             tahmini_saat = task.EstimatedHours,
-            detay = new { steps = task.Steps, why = task.Why, expectedOutput = task.ExpectedOutput, resources = task.Resources, quizSkillId = task.QuizSkillId }
+            detay = new { lang = language, source = task.Source, translations = task.Translations, steps = task.Steps, why = task.Why, expectedOutput = task.ExpectedOutput, resources = task.Resources, quizSkillId = task.QuizSkillId }
         }).ToList();
         using var result = await client.SendAsync(HttpMethod.Post, "rpc/aday_ozel_meslek_plani_kaydet", new { p_taslak_id = careerId, p_gorevler = values }, token, cancellationToken);
+    }
+
+    public async Task SetDetailAsync(Guid candidateId, Guid parentId, Guid taskId, object detail, string token, CancellationToken cancellationToken)
+    {
+        using var result = await client.SendAsync(HttpMethod.Patch, $"aday_ozel_meslek_gorevleri?id=eq.{taskId:D}&aday_id=eq.{candidateId:D}&taslak_id=eq.{parentId:D}&is_deleted=eq.false&select=id", new { detay = detail }, token, cancellationToken);
     }
 
     public async Task<bool> SetCompletedAsync(Guid candidateId, Guid careerId, Guid taskId, bool completed, string token, CancellationToken cancellationToken)

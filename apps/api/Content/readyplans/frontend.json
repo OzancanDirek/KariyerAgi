@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "role": "Frontend Geliştirici",
+ "tasks": [
+  {
+   "skill": "HTML",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 3,
+   "tr": {
+    "title": "Anlamsal HTML ile tek sayfalık bir profil sayfası kur",
+    "description": "Başlık, bölüm, liste, form ve bağlantı etiketlerini anlamlı biçimde kullanarak kendini tanıtan tek sayfalık bir profil sayfası hazırla. Sayfa yalnızca HTML ile okunabilir ve erişilebilir olsun.",
+    "steps": [
+     "header, main, section ve footer etiketlerini yerleştir",
+     "Başlık hiyerarşisini h1-h3 ile düzenle",
+     "İletişim için etiketli bir form ekle",
+     "Görsellere alt metin yaz",
+     "Sayfayı klavye ile gezerek kontrol et"
+    ],
+    "why": "Anlamsal yapı, arama motorlarının ve ekran okuyucuların sayfayı doğru anlamasını sağlar; sonraki tüm arayüz işleri bu temele dayanır.",
+    "expectedOutput": "Tarayıcıda açılan, doğrulayıcıdan hata almayan tek sayfalık profil sayfası."
+   },
+   "en": {
+    "title": "Build a one-page profile with semantic HTML",
+    "description": "Create a one-page profile that introduces you, using headings, sections, lists, forms and links correctly. The page should be readable and accessible with plain HTML alone.",
+    "steps": [
+     "Lay out header, main, section and footer elements",
+     "Organize the heading hierarchy with h1-h3",
+     "Add a labeled contact form",
+     "Write alt text for every image",
+     "Check the page by navigating with the keyboard only"
+    ],
+    "why": "Semantic structure helps search engines and screen readers understand the page, and every later UI task builds on this foundation.",
+    "expectedOutput": "A one-page profile that opens in the browser and passes the HTML validator without errors."
+   }
+  },
+  {
+   "skill": "CSS",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 4,
+   "tr": {
+    "title": "Profil sayfasını CSS ile duyarlı hale getir",
+    "description": "Önceki HTML sayfasını Flexbox ve Grid ile düzenle, mobil ve masaüstünde düzgün görünmesini sağla. Renk, boşluk ve yazı boyutlarını CSS değişkenleriyle yönet.",
+    "steps": [
+     "Mobil öncelikli bir yerleşim kur",
+     "Bölümleri Flexbox ve Grid ile hizala",
+     "Renk ve boşlukları CSS değişkenlerine taşı",
+     "İki kırılım noktası için medya sorgusu yaz",
+     "Sayfayı 360px ve 1280px genişlikte test et"
+    ],
+    "why": "Duyarlı ve düzenli stil yazmak, gerçek projelerde arayüzü her ekranda sorunsuz çalıştırmanın temelidir.",
+    "expectedOutput": "Mobil ve masaüstünde bozulmadan görünen, değişkenlerle yönetilen stil dosyası."
+   },
+   "en": {
+    "title": "Make the profile page responsive with CSS",
+    "description": "Lay out the earlier HTML page with Flexbox and Grid so it looks right on mobile and desktop. Manage colors, spacing and font sizes with CSS variables.",
+    "steps": [
+     "Build a mobile-first layout",
+     "Align the sections with Flexbox and Grid",
+     "Move colors and spacing into CSS variables",
+     "Write media queries for two breakpoints",
+     "Test the page at 360px and 1280px widths"
+    ],
+    "why": "Writing responsive, organized styles is the basis of making interfaces work on every screen in real projects.",
+    "expectedOutput": "A stylesheet driven by variables whose page renders cleanly on mobile and desktop."
+   }
+  },
+  {
+   "skill": "JavaScript",
+   "type": "pratik",
+   "priority": "yuksek",
+   "hours": 5,
+   "tr": {
+    "title": "Saf JavaScript ile yapılacaklar listesi uygulaması yaz",
+    "description": "Framework kullanmadan ekleme, tamamlama ve silme işlemleri olan bir yapılacaklar listesi yaz. Verileri tarayıcıda saklayarak sayfa yenilense de kalmasını sağla.",
+    "steps": [
+     "Görev ekleme formunu olay dinleyicisiyle bağla",
+     "Görevleri bir dizide tut ve ekrana yansıt",
+     "Tamamla ve sil düğmelerini ekle",
+     "Veriyi localStorage içinde sakla",
+     "Boş girişi ve hataları kullanıcıya göster"
+    ],
+    "why": "DOM, olaylar ve veri akışı JavaScript'in çekirdeğidir; bunlar anlaşılmadan framework kullanmak zorlaşır.",
+    "expectedOutput": "Yenilemede verisini koruyan, çalışan bir yapılacaklar listesi."
+   },
+   "en": {
+    "title": "Write a to-do app in plain JavaScript",
+    "description": "Build a to-do list with add, complete and delete actions without any framework. Store the data in the browser so it survives a page refresh.",
+    "steps": [
+     "Wire the add-task form with an event listener",
+     "Keep tasks in an array and render them to the page",
+     "Add complete and delete buttons",
+     "Persist the data in localStorage",
+     "Show empty input and error states to the user"
+    ],
+    "why": "The DOM, events and data flow are the core of JavaScript, and frameworks are hard to use well without them.",
+    "expectedOutput": "A working to-do list that keeps its data after a refresh."
+   }
+  },
+  {
+   "skill": "Git",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 2,
+   "tr": {
+    "title": "Projeni Git ile sürüm kontrolüne al ve GitHub'a yükle",
+    "description": "Yaptığın sayfayı Git deposu haline getir, anlamlı mesajlarla commit at ve GitHub'a yükle. Bir dal açıp birleştirme işlemini de dene.",
+    "steps": [
+     "git init ile depoyu başlat",
+     "Anlamlı commit mesajlarıyla en az üç commit at",
+     "Bir özellik dalı aç ve ana dalla birleştir",
+     "GitHub'da depo oluşturup push et",
+     "README dosyasına kurulum notu ekle"
+    ],
+    "why": "Git, ekip çalışmasının ve işe alım değerlendirmelerinin vazgeçilmez parçasıdır; GitHub profilin de portfolyon olur.",
+    "expectedOutput": "Commit geçmişi düzenli, README'si olan herkese açık bir GitHub deposu."
+   },
+   "en": {
+    "title": "Put your project under Git and push it to GitHub",
+    "description": "Turn your page into a Git repository, make commits with meaningful messages and push it to GitHub. Also try opening a branch and merging it.",
+    "steps": [
+     "Start the repository with git init",
+     "Make at least three commits with clear messages",
+     "Open a feature branch and merge it into main",
+     "Create a GitHub repository and push",
+     "Add setup notes to the README"
+    ],
+    "why": "Git is essential for teamwork and hiring reviews, and your GitHub profile doubles as a portfolio.",
+    "expectedOutput": "A public GitHub repository with a tidy commit history and a README."
+   }
+  },
+  {
+   "skill": "React",
+   "type": "proje",
+   "priority": "yuksek",
+   "hours": 6,
+   "tr": {
+    "title": "React ile bileşen tabanlı bir film arama uygulaması yap",
+    "description": "Herkese açık bir film API'sini kullanarak arama kutusu, sonuç listesi ve detay görünümü olan bir React uygulaması geliştir. Durumu useState ve useEffect ile yönet.",
+    "steps": [
+     "Vite ile yeni bir React projesi oluştur",
+     "Arama, liste ve kart bileşenlerine ayır",
+     "API isteğini useEffect içinde yap",
+     "Yükleniyor ve hata durumlarını göster",
+     "Uygulamayı Netlify veya Vercel'e yükle"
+    ],
+    "why": "React, iş ilanlarında en çok istenen arayüz kütüphanesidir; bileşen düşüncesi diğer araçlara da taşınır.",
+    "expectedOutput": "Canlı bir adreste çalışan, API verisi gösteren React uygulaması."
+   },
+   "en": {
+    "title": "Build a component-based movie search app with React",
+    "description": "Use a public movie API to build a React app with a search box, a result list and a detail view. Manage state with useState and useEffect.",
+    "steps": [
+     "Create a new React project with Vite",
+     "Split it into search, list and card components",
+     "Make the API request inside useEffect",
+     "Show loading and error states",
+     "Deploy the app to Netlify or Vercel"
+    ],
+    "why": "React is the UI library most requested in job postings, and component thinking carries over to other tools.",
+    "expectedOutput": "A React app showing API data that runs at a live address."
+   }
+  },
+  {
+   "skill": "TypeScript",
+   "type": "pratik",
+   "priority": "orta",
+   "hours": 4,
+   "tr": {
+    "title": "Film uygulamasını TypeScript'e taşı",
+    "description": "React projendeki dosyaları adım adım TypeScript'e çevir. API yanıtları ve bileşen props'ları için tipler tanımla.",
+    "steps": [
+     "tsconfig dosyasını ekle ve katı modu aç",
+     "API yanıtı için arayüz tipleri yaz",
+     "Bileşen props'larını tiple",
+     "any kullanımını sıfıra indir",
+     "Derleme hatalarını gider"
+    ],
+    "why": "Tipler hataları çalıştırmadan önce yakalar; birçok ekip TypeScript'i artık standart sayıyor.",
+    "expectedOutput": "Derleme hatası vermeyen, tiplenmiş React projesi."
+   },
+   "en": {
+    "title": "Migrate the movie app to TypeScript",
+    "description": "Convert the files in your React project to TypeScript step by step. Define types for API responses and component props.",
+    "steps": [
+     "Add a tsconfig and turn on strict mode",
+     "Write interface types for the API response",
+     "Type the component props",
+     "Bring the use of any down to zero",
+     "Fix the compile errors"
+    ],
+    "why": "Types catch mistakes before you run the code, and many teams now treat TypeScript as the standard.",
+    "expectedOutput": "A typed React project that compiles without errors."
+   }
+  },
+  {
+   "skill": "Tailwind CSS",
+   "type": "pratik",
+   "priority": "dusuk",
+   "hours": 3,
+   "tr": {
+    "title": "Bir bileşen kütüphanesini Tailwind CSS ile yeniden stillendir",
+    "description": "Film uygulamasındaki kart, düğme ve form bileşenlerini Tailwind sınıflarıyla yeniden yaz. Tekrarlayan stilleri bileşene çıkar.",
+    "steps": [
+     "Tailwind'i projeye kur",
+     "Kart ve düğme bileşenlerini yeniden yaz",
+     "Duyarlı sınıfları (sm, md, lg) kullan",
+     "Tema renklerini yapılandırma dosyasına ekle",
+     "Koyu temayı dene"
+    ],
+    "why": "Tailwind hızlı arayüz geliştirmede yaygındır ve birçok ekip tarafından tercih edilir.",
+    "expectedOutput": "Tailwind ile stillenmiş, duyarlı ve tutarlı bileşenler."
+   },
+   "en": {
+    "title": "Restyle a component set with Tailwind CSS",
+    "description": "Rewrite the card, button and form components of the movie app with Tailwind classes. Extract repeated styles into components.",
+    "steps": [
+     "Install Tailwind in the project",
+     "Rewrite the card and button components",
+     "Use responsive classes (sm, md, lg)",
+     "Add theme colors to the config",
+     "Try a dark theme"
+    ],
+    "why": "Tailwind is common for fast UI work and preferred by many teams.",
+    "expectedOutput": "Responsive, consistent components styled with Tailwind."
+   }
+  }
+ ]
+}

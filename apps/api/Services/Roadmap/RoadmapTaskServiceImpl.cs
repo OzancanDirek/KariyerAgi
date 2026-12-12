@@ -22,8 +22,10 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
     private readonly CurrentUserContextProvider currentUser;
     private readonly SupabaseRestClient client;
     private readonly QuizBankStore quizStore;
+    private readonly GeminiTranslator translator;
+    private readonly ReadyRoadmapPlans readyPlans;
 
-    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore)
+    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore, GeminiTranslator translator, ReadyRoadmapPlans readyPlans)
     {
         this.tasks = tasks;
         this.customTasks = customTasks;
@@ -33,16 +35,21 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         this.currentUser = currentUser;
         this.client = client;
         this.quizStore = quizStore;
+        this.translator = translator;
+        this.readyPlans = readyPlans;
     }
 
-    public async Task<List<RoadmapTaskResponse>> GetTasksAsync(Guid roleId)
+    public async Task<List<RoadmapTaskResponse>> GetTasksAsync(Guid roleId, string? language = null)
     {
         var identity = await currentUser.ResolveAsync();
         var map = await roadmap.GetRoadmapAsync(roleId);
         var rows = map.IsCustomRole
             ? await customTasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken)
             : await tasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken);
-        return RoadmapTaskMapper.ToResponses(rows, map.Skills);
+        var responses = RoadmapTaskMapper.ToResponses(rows, map.Skills);
+        return await RoadmapTaskTranslation.LocalizeAsync(responses, AiLanguage.Normalize(language), translator, (task, detail) => map.IsCustomRole
+            ? customTasks.SetDetailAsync(identity.UserId, roleId, task.Id, detail, identity.AccessToken, currentUser.CancellationToken)
+            : tasks.SetDetailAsync(identity.UserId, roleId, task.Id, detail, identity.AccessToken, currentUser.CancellationToken), currentUser.CancellationToken);
     }
 
     public async Task<List<RoadmapTaskResponse>> CreatePlanAsync(Guid roleId, CreateRoadmapPlanRequest request)
@@ -62,23 +69,63 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         }
 
         var profile = await profiles.GetByIdAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, map.Skills, request.Weeks, request.WeeklyHours, AiLanguage.Normalize(request.Language), currentUser.CancellationToken);
+        var language = AiLanguage.Normalize(request.Language);
+        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, map.Skills, request.Weeks, request.WeeklyHours, language, currentUser.CancellationToken);
         ValidatePlan(generated, missing, request.Weeks, request.WeeklyHours);
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
         if (map.IsCustomRole)
         {
-            await customTasks.ReplacePlanAsync(roleId, generated.Tasks, map.Skills.ToDictionary(skill => skill.Id, skill => skill.Name), firstMonday, identity.AccessToken, currentUser.CancellationToken);
+            await customTasks.ReplacePlanAsync(roleId, generated.Tasks, map.Skills.ToDictionary(skill => skill.Id, skill => skill.Name), firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
         }
         else
         {
-            await tasks.ReplacePlanAsync(roleId, generated.Tasks, firstMonday, identity.AccessToken, currentUser.CancellationToken);
+            await tasks.ReplacePlanAsync(roleId, generated.Tasks, firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
         }
 
         var rows = map.IsCustomRole
             ? await customTasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken)
             : await tasks.ListAsync(identity.UserId, roleId, identity.AccessToken, currentUser.CancellationToken);
         return RoadmapTaskMapper.ToResponses(rows, map.Skills);
+    }
+
+    public async Task<ReadyPlanOfferResponse> GetReadyPlanAsync(Guid roleId)
+    {
+        var map = await roadmap.GetRoadmapAsync(roleId);
+        var picked = PickReadyPlan(map, roleId, "tr");
+        return new ReadyPlanOfferResponse
+        {
+            Available = picked.Count > 0,
+            TaskCount = picked.Count,
+            Weeks = picked.Count == 0 ? 0 : picked.Max(task => task.Week),
+            TotalHours = picked.Sum(task => task.EstimatedHours)
+        };
+    }
+
+    public async Task<List<RoadmapTaskResponse>> CreateReadyPlanAsync(Guid roleId, string? requestedLanguage)
+    {
+        var identity = await currentUser.ResolveAsync();
+        var map = await roadmap.GetRoadmapAsync(roleId);
+        var language = AiLanguage.Normalize(requestedLanguage);
+        var picked = PickReadyPlan(map, roleId, language);
+        if (picked.Count == 0)
+        {
+            throw new ApiException(ErrorCodes.Validation);
+        }
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
+        await tasks.ReplacePlanAsync(roleId, picked, firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
+        return await GetTasksAsync(roleId, language);
+    }
+
+    private List<GeneratedRoadmapTask> PickReadyPlan(RoadmapResponse map, Guid roleId, string language)
+    {
+        if (map.IsCustomRole) return [];
+        var role = map.Roles.FirstOrDefault(item => item.Id == roleId);
+        var plan = role is null ? null : readyPlans.Find(role.Name);
+        if (plan is null) return [];
+        var missing = map.Skills.Where(skill => !skill.Selected).ToList();
+        return ReadyRoadmapPlans.Build(plan, missing, language);
     }
 
     public async Task SetCompletedAsync(Guid roleId, Guid taskId, bool completed)

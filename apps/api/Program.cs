@@ -119,6 +119,8 @@ builder.Services.AddScoped<IRoadmapService, RoadmapServiceImpl>();
 builder.Services.AddScoped<IRoadmapTaskService, RoadmapTaskServiceImpl>();
 builder.Services.AddHttpClient<GeminiCvAnalyzer>();
 builder.Services.AddHttpClient<GeminiRoadmapPlanner>();
+builder.Services.AddSingleton<ReadyRoadmapPlans>();
+builder.Services.AddHttpClient<GeminiTranslator>(client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<CandidateRecordStore<ExperienceEntity>>();
 builder.Services.AddScoped<CandidateRecordStore<EducationEntity>>();
 builder.Services.AddScoped<CandidateRecordStore<CertificateEntity>>();

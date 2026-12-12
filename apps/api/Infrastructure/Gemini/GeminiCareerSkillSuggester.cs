@@ -31,8 +31,10 @@ public class GeminiCareerSkillSuggester
         var body = new
         {
             contents = new[] { new { parts = new[] { new { text = prompt } } } },
+            systemInstruction = AiLanguage.SystemPart(language),
             generationConfig = new
             {
+                thinkingConfig = AiLanguage.Thinking(configuration),
                 responseMimeType = "application/json",
                 responseSchema = new
                 {

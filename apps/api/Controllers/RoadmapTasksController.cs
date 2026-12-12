@@ -16,15 +16,27 @@ public class RoadmapTasksController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<RoadmapTaskResponse>>> Get(Guid roleId)
+    public async Task<ActionResult<List<RoadmapTaskResponse>>> Get(Guid roleId, [FromQuery] string? language)
     {
-        return await service.GetTasksAsync(roleId);
+        return await service.GetTasksAsync(roleId, language);
     }
 
     [HttpPost("plan")]
     public async Task<ActionResult<List<RoadmapTaskResponse>>> CreatePlan(Guid roleId, [FromBody] CreateRoadmapPlanRequest request)
     {
         return await service.CreatePlanAsync(roleId, request);
+    }
+
+    [HttpGet("ready-plan")]
+    public async Task<ActionResult<ReadyPlanOfferResponse>> GetReadyPlan(Guid roleId)
+    {
+        return await service.GetReadyPlanAsync(roleId);
+    }
+
+    [HttpPost("ready-plan")]
+    public async Task<ActionResult<List<RoadmapTaskResponse>>> CreateReadyPlan(Guid roleId, [FromBody] CreateRoadmapPlanRequest request)
+    {
+        return await service.CreateReadyPlanAsync(roleId, request.Language);
     }
 
     [HttpPatch("{taskId:guid}/completion")]
