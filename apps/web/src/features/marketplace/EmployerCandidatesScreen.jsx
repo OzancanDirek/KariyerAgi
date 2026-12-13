@@ -1,8 +1,9 @@
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
-import { BriefcaseBusiness, Eye, Filter, Search, Sparkles, Users } from 'lucide-react';
+import { Search, UserRound } from 'lucide-react';
 import { jobApi } from './jobApi.js';
-import { ApplicantDialog, CvPreviewDialog } from './ApplicantDialogs.jsx';
+import { ApplicantPanel, CvPreviewDialog } from './ApplicantDialogs.jsx';
+import { Avatar, alertBox, btnSmall, field, noticeBox, stagePill, stageTone, warnBox } from './employerUi.jsx';
 
 const statusLabels = {
   gonderildi: 'Yeni başvuru', inceleniyor: 'İnceleniyor', mulakat: 'Mülakat aşamasında',
@@ -13,15 +14,6 @@ const nextStatuses = {
   inceleniyor: ['mulakat', 'reddedildi'],
   mulakat: ['teklif', 'reddedildi'],
 };
-const statusColors = {
-  gonderildi: 'border-blue-200 bg-blue-50 text-blue-700',
-  inceleniyor: 'border-amber-200 bg-amber-50 text-amber-800',
-  mulakat: 'border-violet-200 bg-violet-50 text-violet-800',
-  teklif: 'border-ok/40 bg-ok-bg text-ok',
-  reddedildi: 'border-rose-200 bg-rose-50 text-rose-700',
-  geri_cekildi: 'border-line bg-paper text-muted',
-};
-
 function formatDate(value) {
   if (!value) {
     return i18n.t('Tarih belirtilmedi');
@@ -29,18 +21,15 @@ function formatDate(value) {
   return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'medium' }).format(new Date(value));
 }
 
-function CandidateRow({ application, match, matchesLoading, matchFailed, saving, onStatusChange, onInspect }) {
+function CandidateItem({ application, match, selected, onSelect }) {
   const name = application.candidateName?.trim() || i18n.t('Aday');
-  const matched = match?.evidence?.filter((item) => item.verdict === 'matched') ?? [];
-  const options = nextStatuses[application.status] ?? [];
-  return <tr className="border-t border-line align-top transition-colors hover:bg-surface">
-    <td className="px-5 py-5"><div className="flex min-w-48 items-start gap-3"><span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{name.charAt(0).toLocaleUpperCase('tr-TR')}</span><div><p className="font-bold text-ink">{name}</p><p className="mt-1 text-xs text-soft">{application.cvFileId ? i18n.t('CV eklendi') : i18n.t('CV eklenmedi')}</p></div></div></td>
-    <td className="px-5 py-5"><p className="min-w-40 font-semibold text-ink">{application.jobTitle}</p><p className="mt-1 text-xs text-soft">{formatDate(application.createdAt)}</p></td>
-    <td className="px-5 py-5">{match ? <div><span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-bold ${match.score >= 70 ? 'border-ok/40 bg-ok-bg text-ok' : 'border-blue-200 bg-blue-50 text-blue-700'}`}><Sparkles size={14} /> %{Math.min(100, Math.max(0, Number(match.score) || 0))}</span><p className="mt-1 text-[13px] text-soft">{i18n.t("Öneri puanı")}</p></div> : <span className="text-xs text-soft">{application.cvFileId ? matchesLoading ? i18n.t("Uyum yükleniyor...") : matchFailed ? i18n.t("Uyum yüklenemedi") : i18n.t("Değerlendirilmedi") : i18n.t('CV yok')}</span>}</td>
-    <td className="px-5 py-5">{matched.length ? <div className="flex max-w-64 flex-wrap gap-1.5">{matched.slice(0, 2).map((item, index) => <span key={`${item.title}-${index}`} className="max-w-48 truncate rounded-md border border-emerald-100 bg-ok-bg px-2 py-1 text-xs font-medium text-ok" title={item.title}>{item.title}</span>)}{matched.length > 2 && <span className="px-1 py-1 text-xs text-soft">+{matched.length - 2}</span>}</div> : <span className="text-xs text-soft">{match ? i18n.t("Tam eşleşen ölçüt yok") : matchesLoading && application.cvFileId ? i18n.t("Uyum yükleniyor...") : matchFailed && application.cvFileId ? i18n.t("Uyum yüklenemedi") : i18n.t("Değerlendirme bekleniyor")}</span>}</td>
-    <td className="px-5 py-5">{options.length ? <select aria-label={`${name} başvuru aşaması`} value={application.status} disabled={saving} onChange={(event) => onStatusChange(application.id, event.target.value)} className={`max-w-48 rounded-xl border px-3 py-2 text-xs font-semibold disabled:opacity-50 ${statusColors[application.status] ?? statusColors.gonderildi}`}><option value={application.status}>{i18n.t(statusLabels[application.status] ?? application.status)}</option>{options.map((status) => <option key={status} value={status}>{i18n.t(statusLabels[status])}</option>)}</select> : <span className={`inline-block rounded-xl border px-3 py-2 text-xs font-semibold ${statusColors[application.status] ?? statusColors.gonderildi}`}>{i18n.t(statusLabels[application.status] ?? application.status)}</span>}</td>
-    <td className="px-5 py-5">{application.status === 'geri_cekildi' ? <span className="text-xs text-soft">{i18n.t("Başvuru geri çekildi")}</span> : <button type="button" onClick={() => onInspect(application)} className="inline-flex min-w-32 items-center justify-center gap-2 rounded-xl border border-line bg-wash px-3 py-2 text-sm font-semibold text-ink hover:bg-wash"><Eye size={16} /> {application.cvFileId ? i18n.t('CV ve detay') : i18n.t("Aday detayı")}</button>}</td>
-  </tr>;
+  const score = match ? Math.min(100, Math.max(0, Number(match.score) || 0)) : null;
+  return <li><button type="button" aria-current={selected ? 'true' : undefined} onClick={() => onSelect(application)} className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-colors ${selected ? 'border-ink bg-surface' : 'border-transparent hover:bg-surface'}`}>
+    <Avatar name={name} />
+    <span className="min-w-0 flex-1"><span className="block truncate text-base font-semibold text-ink">{name}</span><span className="block truncate text-sm text-muted">{application.jobTitle}</span>
+      <span className="mt-2 flex flex-wrap items-center gap-2"><span className={`${stagePill} ${stageTone[application.status] ?? stageTone.gonderildi}`}>{i18n.t(statusLabels[application.status] ?? application.status)}</span><span className="text-[13px] text-soft">{formatDate(application.createdAt)}</span></span></span>
+    <span className="shrink-0 text-right">{score !== null ? <><span className={`block font-display text-2xl font-semibold leading-none tabular-nums ${score >= 70 ? 'text-ok' : 'text-ink'}`}>%{score}</span><span className="text-[13px] text-soft">{i18n.t("Uyum")}</span></> : <span className="text-[13px] text-soft">{application.cvFileId ? '' : i18n.t('CV yok')}</span>}</span>
+  </button></li>;
 }
 
 export function EmployerCandidatesScreen({ runAuthenticated }) {
@@ -203,21 +192,28 @@ export function EmployerCandidatesScreen({ runAuthenticated }) {
     }
   }
 
-  return <main className="mx-auto max-w-[1500px] px-5 py-9 sm:px-8">
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">{i18n.t("Aday yönetimi")}</h1><p className="mt-2 text-sm text-soft">{i18n.t("Şirketinin ilanlarına gelen başvuruları tek ekrandan incele ve aşamalarını yönet.")}</p></div><div className="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink"><Users size={17} className="mr-2 inline text-ok" />{applications.length} {i18n.language === "en" ? applications.length === 1 ? "application" : "applications" : "başvuru"}</div></div>
-    {error && <p role="alert" className="mb-5 rounded-xl bg-danger-bg p-4 text-sm text-danger">{error}</p>}
-    {loadError && <div role="alert" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><span>{loadError}</span><button type="button" onClick={() => setReloadKey((current) => current + 1)} className="rounded-lg border border-amber-300 bg-surface px-3 py-1.5 font-semibold hover:bg-amber-100">{i18n.t("Yeniden dene")}</button></div>}
-    {supplementalError && <div role="alert" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><span>{i18n.t("Bazı ilanların ölçütleri veya uyum sonuçları yüklenemedi. Başvurular görünmeye devam ediyor.")}</span><button type="button" onClick={() => setReloadKey((current) => current + 1)} className="rounded-lg border border-amber-300 bg-surface px-3 py-1.5 font-semibold hover:bg-amber-100">{i18n.t("Yeniden dene")}</button></div>}
-    {message && <p role="status" className="mb-5 rounded-xl bg-ok-bg p-4 text-sm text-ok">{message}</p>}
-    <div className="mb-5 grid gap-3 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-[minmax(180px,1fr)_minmax(150px,220px)_minmax(150px,220px)]">
-      <label className="relative"><Search size={18} className="absolute left-3 top-3 text-soft" /><span className="sr-only">{i18n.t("Aday veya ilan ara")}</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={i18n.t("Aday veya ilan ara")} className="w-full rounded-xl border border-line py-2.5 pl-10 pr-3 text-sm" /></label>
-      <label className="relative"><BriefcaseBusiness size={17} className="absolute left-3 top-3 text-soft" /><span className="sr-only">{i18n.t("İlana göre filtrele")}</span><select value={jobFilter} onChange={(event) => setJobFilter(event.target.value)} className="w-full rounded-xl border border-line bg-surface py-2.5 pl-10 pr-3 text-sm"><option value="all">{i18n.t("Tüm ilanlar")}</option>{jobs.map((job) => <option key={job.id} value={job.id}>{job.title}</option>)}</select></label>
-      <label className="relative"><Filter size={17} className="absolute left-3 top-3 text-soft" /><span className="sr-only">{i18n.t("Aşamaya göre filtrele")}</span><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="w-full rounded-xl border border-line bg-surface py-2.5 pl-10 pr-3 text-sm"><option value="all">{i18n.t("Tüm aşamalar")}</option>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{i18n.t(label)}</option>)}</select></label>
-    </div>
-    <section className="overflow-hidden rounded-2xl border border-line bg-surface "><div className="flex items-center justify-between border-b border-line px-5 py-4"><h2 className="font-bold text-ink">{i18n.t("Başvurular")}</h2><span className="text-xs text-soft">{visible.length} {i18n.language === "en" ? visible.length === 1 ? "result" : "results" : "sonuç"}</span></div>
-      {loading ? <p className="p-10 text-center text-sm text-soft">{i18n.t("Başvurular yükleniyor...")}</p> : visible.length === 0 ? <p className="p-10 text-center text-sm text-soft">{loadError ? i18n.t("Başvuruların tamamı yüklenemedi. Yeniden deneyin.") : applications.length ? i18n.t("Bu filtrelere uygun başvuru bulunamadı.") : i18n.t("Henüz başvuru bulunmuyor.")}</p> : <div className="overflow-x-auto"><table className="w-full min-w-[1100px] text-left text-sm"><thead className="bg-surface text-[13px] font-bold text-muted"><tr><th scope="col" className="px-5 py-4">{i18n.t("Aday bilgileri")}</th><th scope="col" className="px-5 py-4">{i18n.t("Başvurulan ilan")}</th><th scope="col" className="px-5 py-4">{i18n.t("İlan uyumu")}</th><th scope="col" className="px-5 py-4">{i18n.t("Eşleşen ölçütler")}</th><th scope="col" className="px-5 py-4">{i18n.t("Başvuru durumu")}</th><th scope="col" className="px-5 py-4">{i18n.t("İşlemler")}</th></tr></thead><tbody>{visible.map((application) => <CandidateRow key={application.id} application={application} match={matches[application.id]} matchesLoading={matchesLoading} matchFailed={Boolean(matchFailures[application.jobId])} saving={savingStatus === application.id} onStatusChange={updateStatus} onInspect={inspect} />)}</tbody></table></div>}
-    </section>
-    {selected && <ApplicantDialog detail={detail} loading={detailLoading} error={detailError} cvLoading={cvLoading} onLoadCv={() => loadCv()} onDownloadCv={() => loadCv(true)} onClose={() => { setSelected(null); setCvUrl(null); setPreviewOpen(false); }} match={matches[selected.id]} matchBusy={matchBusy} matchError={Boolean(matchFailures[selected.jobId])} onEvaluate={evaluate} criteriaReady={Boolean(criteria[selected.jobId]?.version)} criteriaLoading={matchesLoading && !criteria[selected.jobId]} criteriaError={Boolean(criteriaFailures[selected.jobId])} criteria={criteria[selected.jobId]} />}
+  const stageCounts = applications.reduce((acc, item) => ({ ...acc, [item.status]: (acc[item.status] ?? 0) + 1 }), {});
+  const en = i18n.language === 'en';
+  const tabs = [['all', i18n.t("Tüm aşamalar"), applications.length], ...Object.entries(statusLabels).map(([key, text]) => [key, i18n.t(text), stageCounts[key] ?? 0])];
+  const current = selected ? applications.find((item) => item.id === selected.id) ?? selected : null;
+  return <main className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 md:py-10">
+    <div className="page-in flex flex-wrap items-end justify-between gap-4"><div><h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t("Aday yönetimi")}</h1><p className="mt-2 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Şirketinin ilanlarına gelen başvuruları tek ekrandan incele ve aşamalarını yönet.")}</p></div>
+      <label className="w-full sm:w-72"><span className="sr-only">{i18n.t("İlana göre filtrele")}</span><select value={jobFilter} onChange={(event) => setJobFilter(event.target.value)} className={`${field} mt-0 font-semibold`}><option value="all">{i18n.t("Tüm ilanlar")}</option>{jobs.map((job) => <option key={job.id} value={job.id}>{job.title}</option>)}</select></label></div>
+    {error && <p role="alert" className={`${alertBox} mt-5`}>{error}</p>}
+    {loadError && <div role="alert" className={`${warnBox} mt-5 flex flex-wrap items-center justify-between gap-3`}><span>{loadError}</span><button type="button" onClick={() => setReloadKey((c) => c + 1)} className={btnSmall}>{i18n.t("Yeniden dene")}</button></div>}
+    {supplementalError && <div role="alert" className={`${warnBox} mt-5 flex flex-wrap items-center justify-between gap-3`}><span>{i18n.t("Bazı ilanların ölçütleri veya uyum sonuçları yüklenemedi. Başvurular görünmeye devam ediyor.")}</span><button type="button" onClick={() => setReloadKey((c) => c + 1)} className={btnSmall}>{i18n.t("Yeniden dene")}</button></div>}
+    {message && <p role="status" className={`${noticeBox} mt-5`}>{message}</p>}
+    <div role="tablist" aria-label={i18n.t("Aşamaya göre filtrele")} className="mt-7 flex gap-1 overflow-x-auto border-b border-line-strong">{tabs.map(([key, text, count]) => <button key={key} type="button" role="tab" aria-selected={statusFilter === key} onClick={() => setStatusFilter(key)} className={`-mb-px inline-flex min-h-12 shrink-0 items-center gap-2 border-b-2 px-4 text-base font-semibold transition-colors ${statusFilter === key ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>{text}<span className={`rounded px-1.5 text-[13px] tabular-nums ${statusFilter === key ? 'bg-ink text-white' : 'bg-wash text-muted'}`}>{count}</span></button>)}</div>
+    {loading ? <p className="mt-8 text-base text-muted">{i18n.t("Başvurular yükleniyor...")}</p> : <div className="mt-6 grid items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+      <div className={current ? 'hidden lg:block' : ''}>
+        <label className="flex min-h-12 items-center gap-3 rounded-lg border border-line-strong bg-surface px-3 text-muted focus-within:border-ink focus-within:ring-1 focus-within:ring-ink"><Search size={19} aria-hidden="true" /><span className="sr-only">{i18n.t("Aday veya ilan ara")}</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={i18n.t("Aday veya ilan ara")} className="w-full bg-transparent text-base text-ink placeholder:text-soft focus:outline-none" /></label>
+        <p className="mt-4 px-1 text-sm text-muted tabular-nums" aria-live="polite">{visible.length} {en ? visible.length === 1 ? 'result' : 'results' : 'sonuç'}</p>
+        {visible.length === 0 ? <p className="mt-2 px-1 py-8 text-base leading-7 text-muted">{loadError ? i18n.t("Başvuruların tamamı yüklenemedi. Yeniden deneyin.") : applications.length ? i18n.t("Bu filtrelere uygun başvuru bulunamadı.") : i18n.t("Henüz başvuru bulunmuyor.")}</p>
+          : <ul className="mt-2 space-y-1 lg:max-h-[calc(100vh-17rem)] lg:overflow-y-auto lg:pr-1">{visible.map((application) => <CandidateItem key={application.id} application={application} match={matches[application.id]} selected={current?.id === application.id} onSelect={inspect} />)}</ul>}
+      </div>
+      {current ? <ApplicantPanel application={current} detail={detail} loading={detailLoading} error={detailError} cvLoading={cvLoading} onLoadCv={() => loadCv()} onDownloadCv={() => loadCv(true)} onBack={() => { setSelected(null); setCvUrl(null); setPreviewOpen(false); }} match={matches[current.id]} matchBusy={matchBusy} matchError={Boolean(matchFailures[current.jobId])} onEvaluate={evaluate} criteriaReady={Boolean(criteria[current.jobId]?.version)} criteriaLoading={matchesLoading && !criteria[current.jobId]} criteriaError={Boolean(criteriaFailures[current.jobId])} criteria={criteria[current.jobId]} saving={savingStatus === current.id} onStatusChange={updateStatus} />
+        : <div className="hidden min-h-80 flex-col items-center justify-center rounded-lg border border-dashed border-line-strong px-8 text-center lg:flex"><UserRound size={34} className="text-soft" aria-hidden="true" /><p className="mt-4 font-display text-2xl font-semibold text-ink">{i18n.t("Bir aday seç")}</p><p className="mt-2 max-w-[40ch] text-base leading-7 text-muted">{i18n.t("Soldaki listeden bir başvuru seçince CV'si, ilan uyumu ve aşama işlemleri burada açılır.")}</p></div>}
+    </div>}
     {previewOpen && cvUrl && <CvPreviewDialog url={cvUrl} fileName={detail?.cvFileName || 'CV'} onDownload={() => loadCv(true)} onClose={() => setPreviewOpen(false)} />}
   </main>;
 }
