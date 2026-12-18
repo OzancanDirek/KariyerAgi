@@ -8,3 +8,11 @@
 .DS_Store
 .vscode/
 .idea/
+
+# Claude Code ve tasarım araçları (yerel, repoya girmez)
+.agents/
+.claude/
+.codex/
+.impeccable/
+skills-lock.json
+CLAUDE.md
