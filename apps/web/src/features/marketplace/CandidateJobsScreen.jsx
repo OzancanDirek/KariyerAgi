@@ -184,6 +184,7 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
   const [modelFilter, setModelFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [international, setInternational] = useState([]);
+  const [feedFailed, setFeedFailed] = useState({ international: false, matches: false });
   const [scope, setScope] = useState('local');
   const [missingSkills, setMissingSkills] = useState([]);
   const [entryOnly, setEntryOnly] = useState(false);
@@ -194,13 +195,13 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
 
   useEffect(() => {
     let active = true;
-    jobApi.international().then((value) => { if (active) setInternational(value); }).catch(() => {});
+    jobApi.international().then((value) => { if (active) setInternational(value); }).catch(() => { if (active) setFeedFailed((value) => ({ ...value, international: true })); });
     return () => { active = false; };
   }, []);
 
   useEffect(() => {
     let active = true;
-    runAuthenticated(jobApi.matches).then((value) => { if (active) setMatches(value); }).catch(() => {});
+    runAuthenticated(jobApi.matches).then((value) => { if (active) setMatches(value); }).catch(() => { if (active) setFeedFailed((value) => ({ ...value, matches: true })); });
     return () => { active = false; };
   }, [runAuthenticated]);
 
@@ -370,6 +371,8 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
       </div>
     </div>
     {error && <p role="alert" className="mt-5 rounded-md border border-danger/40 bg-danger-bg p-4 text-base text-danger">{error}</p>}{notice && <p role="status" className="mt-5 rounded-md border border-ok/40 bg-ok-bg p-4 text-base text-ok">{notice}</p>}
+    {scope === 'international' && feedFailed.international && <p role="alert" className="mt-5 rounded-md border border-danger/40 bg-danger-bg p-4 text-base text-danger">{en ? 'International listings could not be loaded. Refresh the page to try again.' : 'Uluslararası ilanlar yüklenemedi. Sayfayı yenileyip tekrar dene.'}</p>}
+    {feedFailed.matches && <p role="status" className="mt-5 rounded-md border border-line-strong bg-wash p-4 text-base text-ink">{en ? 'Match scores could not be loaded right now. Listings are still shown.' : 'Eşleşme yüzdeleri şu an yüklenemedi. İlanlar yine de listeleniyor.'}</p>}
     {loading ? <p className="mt-8 text-base text-muted">{i18n.t("İlanlar yükleniyor...")}</p> : view === 'applications' ? <section className="mt-8">
       {applications.length === 0 ? <div className={`${panel} flex flex-col items-center px-6 py-14 text-center`}><Briefcase size={28} className="text-soft" aria-hidden="true" /><p className="mt-4 font-display text-xl font-semibold text-ink">{i18n.t("Henüz başvurun yok.")}</p><p className="mt-2 max-w-[44ch] text-base leading-7 text-muted">{en ? 'Applications you send will appear here with their progress.' : 'Gönderdiğin başvurular ilerleme durumuyla burada görünür.'}</p><button type="button" onClick={() => setView('jobs')} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{en ? 'Browse jobs' : 'İlanlara göz at'}<ArrowRight size={17} aria-hidden="true" /></button></div>
       : <ul className="grid gap-4">{applications.map((item) => { const job = jobs.find((entry) => entry.id === item.jobId); const open = pipeline.includes(item.status); return <li key={item.id} className={`${panel} p-5 sm:p-6`}>

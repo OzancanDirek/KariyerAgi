@@ -154,7 +154,7 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
           <section className="grid gap-x-10 gap-y-6 border-t-2 border-ink pt-6 sm:grid-cols-[auto_minmax(0,1fr)]">
             {analysis.overallScore != null && <div><p className="text-sm font-semibold text-muted">{i18n.t("Genel CV puanı")}</p><p className="mt-1 leading-none"><strong className="font-display text-8xl font-semibold text-ink">{analysis.overallScore}</strong><span className="ml-1 text-base text-soft">/ 100</span></p></div>}
             <div className="min-w-0">
-              <h2 className="font-display text-2xl font-semibold text-ink [overflow-wrap:anywhere]">{selectedFile?.fileName || 'CV'} {i18n.t("için değerlendirme")}</h2>
+              <h2 className="font-display text-2xl font-semibold text-ink [overflow-wrap:anywhere]">{i18n.language === 'en' ? `${i18n.t("için değerlendirme")} ${selectedFile?.fileName || 'CV'}` : `${selectedFile?.fileName || 'CV'} ${i18n.t("için değerlendirme")}`}</h2>
               <p className="mt-3 max-w-[64ch] text-base leading-7 text-ink">{analysis.summary}</p>
               <p className="mt-4 text-sm text-soft">{analysis.createdAt && !Number.isNaN(Date.parse(analysis.createdAt)) ? new Date(analysis.createdAt).toLocaleString('tr-TR') : 'Analiz tarihi belirtilmedi'} · {analysis.modelVersion}</p>
             </div>

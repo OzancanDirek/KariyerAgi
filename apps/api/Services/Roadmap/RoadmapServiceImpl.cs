@@ -79,8 +79,9 @@ public class RoadmapServiceImpl : IRoadmapService
             : roles.FirstOrDefault(item => string.Equals(item.Name, targetTitle, StringComparison.OrdinalIgnoreCase));
         if (!roleId.HasValue && role is null && !string.IsNullOrWhiteSpace(targetTitle))
         {
-            var normalizedTitle = targetTitle.Replace("-", " ", StringComparison.OrdinalIgnoreCase).Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase);
-            role = roles.FirstOrDefault(item => string.Equals(item.Name.Replace("-", " "), normalizedTitle, StringComparison.OrdinalIgnoreCase));
+            var wanted = NormalizeRoleName(targetTitle);
+            role = roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == wanted)
+                ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == NormalizeRoleName(targetTitle.Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase)));
         }
         if (roleId.HasValue && role is null)
         {
@@ -120,5 +121,12 @@ public class RoadmapServiceImpl : IRoadmapService
         }
 
         return response;
+    }
+
+    // "Full Stack Developer", "Full-Stack Developer" ve "full_stack developer" aynı rol sayılır.
+    private static string NormalizeRoleName(string? value)
+    {
+        var separated = (value ?? string.Empty).Trim().ToLowerInvariant().Replace('-', ' ').Replace('_', ' ');
+        return string.Join(' ', separated.Split(' ', StringSplitOptions.RemoveEmptyEntries));
     }
 }

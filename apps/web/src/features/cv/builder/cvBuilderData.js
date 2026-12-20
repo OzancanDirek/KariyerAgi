@@ -21,6 +21,9 @@ function item(id, title, subtitle, startDate, endDate, description, link = '') {
   return { id, title: text(title), subtitle: text(subtitle), startDate: text(startDate), endDate: text(endDate), description: text(description), link: text(link) };
 }
 
+const degreeLabels = { lise: 'Lise', onlisans: 'Ön lisans', lisans: 'Lisans', yuksek_lisans: 'Yüksek lisans', doktora: 'Doktora', diger: 'Diğer' };
+const degreeLabel = (code) => (code && degreeLabels[code] ? i18n.t(degreeLabels[code]) : code);
+
 export function createCvDraft({ person, career, experiences, educations, projects, certificates }) {
   return {
     template: 'sade',
@@ -36,7 +39,7 @@ export function createCvDraft({ person, career, experiences, educations, project
     photoDataUrl: '',
     sections: sectionDefinitions.map(({ id }) => ({ id, visible: true })),
     experience: experiences.map((record) => item(record.id, record.position, [record.company, record.location].filter(Boolean).join(' · '), record.startDate, record.endDate, record.description)),
-    education: educations.map((record) => item(record.id, record.institution, [record.degree, record.fieldOfStudy].filter(Boolean).join(' · '), record.startDate, record.endDate, record.description)),
+    education: educations.map((record) => item(record.id, record.institution, [degreeLabel(record.degree), record.fieldOfStudy].filter(Boolean).join(' · '), record.startDate, record.endDate, record.description)),
     projects: projects.map((record) => item(record.id, record.name, [record.role, ...(record.technologies || [])].filter(Boolean).join(' · '), record.startDate, record.endDate, record.description, record.projectUrl || record.codeUrl)),
     certificates: certificates.map((record) => item(record.id, record.name, record.issuer, record.issueDate, record.expiryDate, '', record.verificationUrl)),
   };

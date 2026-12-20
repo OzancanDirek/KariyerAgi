@@ -60,7 +60,7 @@ export function ProfileOverviewScreen({ runAuthenticated, onEdit, onOpenGoals, o
     loadProfiles();
     runAuthenticated((token) => skillsApi.quizAttempts(token)).then((items) => {
       if (active) setVerifiedTests(items.filter((item) => item.gecti_mi && item.sinav_turu === 'skill_gate').length);
-    }).catch(() => {});
+    }).catch((failure) => { if (active) setError(failure.message); });
     return () => {
       active = false;
     };
@@ -88,7 +88,7 @@ export function ProfileOverviewScreen({ runAuthenticated, onEdit, onOpenGoals, o
         {loading && <p role="status" className="py-8 text-sm text-muted">{i18n.t("Profil bilgilerin yükleniyor...")}</p>}
         {error && <p role="alert" className="rounded-md border border-danger/40 bg-danger-bg px-5 py-4 text-sm text-danger">{error}</p>}
 
-        {personal && <div className="grid gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
+        {personal && !loading && <div className="grid gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
           <aside className="lg:sticky lg:top-8 lg:self-start">
             <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-md bg-ink font-display text-4xl font-semibold text-white">
               {photoSource ? <img src={photoSource} alt={i18n.t("Profil fotoğrafı")} className="h-full w-full object-cover" /> : initials}

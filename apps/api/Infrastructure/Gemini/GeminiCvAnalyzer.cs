@@ -143,9 +143,26 @@ public class GeminiCvAnalyzer
         return normalized[..Math.Min(normalized.Length, maxLength)];
     }
 
+    // Sınırı aşan metni cümle ortasında değil, son tam kelimede keser ve "…" ekler.
+    private static string LimitAtWord(string? value, int maxLength)
+    {
+        var normalized = (value ?? string.Empty).Trim();
+        if (normalized.Length <= maxLength)
+        {
+            return normalized;
+        }
+        var cut = normalized[..(maxLength - 1)];
+        var lastSpace = cut.LastIndexOf(' ');
+        if (lastSpace > maxLength / 2)
+        {
+            cut = cut[..lastSpace];
+        }
+        return cut.TrimEnd(' ', ',', ';', ':', '.', '-') + "…";
+    }
+
     private static List<string> CleanList(List<string>? values, int maxItems)
     {
         return (values ?? []).Where(value => !string.IsNullOrWhiteSpace(value))
-            .Select(value => Limit(value, 160)).Distinct(StringComparer.OrdinalIgnoreCase).Take(maxItems).ToList();
+            .Select(value => LimitAtWord(value, 240)).Distinct(StringComparer.OrdinalIgnoreCase).Take(maxItems).ToList();
     }
 }

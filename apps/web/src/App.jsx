@@ -29,6 +29,7 @@ import { CandidateJobsScreen } from './features/marketplace/CandidateJobsScreen.
 import { InterviewPracticeScreen } from './features/interview/InterviewPracticeScreen.jsx';
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
 import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
+import { Logo } from './shared/ui/Logo.jsx';
 
 const signedInScreens = new Set([
   'dashboard', 'profile-overview', 'profile-edit', 'career-goals',
@@ -171,9 +172,9 @@ export default function App() {
   // The same legal screen serves signed-in and public visitors.
   const publicLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion';
   if (!session && publicLegalPage) {
-    return <div className="min-h-screen bg-[#F7F8FA]">
-      <header className="flex items-center justify-between border-b border-[#DCE4EC] bg-white px-5 py-4">
-        <button type="button" onClick={() => handleNavigate('login')} className="font-bold text-[#243B64]">Pathora</button>
+    return <div className="min-h-screen bg-paper">
+      <header className="flex items-center justify-between border-b border-line bg-surface px-5 py-3 sm:px-8">
+        <button type="button" onClick={() => handleNavigate('login')} aria-label="Pathora" className="rounded-md"><Logo size="sm" /></button>
         <LanguageSwitch />
       </header>
       <LegalScreen kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={handleNavigate} />

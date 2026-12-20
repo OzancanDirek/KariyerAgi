@@ -56,7 +56,7 @@ export function SkillMapScreen({ runAuthenticated, roleId, onSelectRole }) {
       runAuthenticated((token) => skillsApi.quizAttempts(token)),
     ]).then(([banks, attempts]) => {
       if (active) { setQuizBanks(banks); setPassedSkillIds(new Set(attempts.filter((attempt) => attempt.sinav_turu === 'skill_gate' && attempt.gecti_mi).map((attempt) => attempt.beceri_id))); }
-    }).catch(() => {});
+    }).catch((failure) => { if (active) setError(failure.message); });
     return () => { active = false; };
   }, [runAuthenticated]);
 

@@ -75,7 +75,7 @@ export function CertificateManager({ runAuthenticated, previewLimit, onShowAll, 
     {!loading && !error && items.length === 0 && <p className="border-b border-line py-8 text-base text-muted">{i18n.t("Henüz sertifika eklenmedi.")}</p>}
     <div className="mt-2">{visibleProfileRecords(sortRecentFirst(items, 'issueDate'), previewLimit).map((item) => <article key={item.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-5 gap-y-2 border-b border-line py-6">
       <CertificateThumbnail certificate={item} runAuthenticated={runAuthenticated} />
-      <div className="min-w-0"><h3 className="font-display text-xl font-semibold text-ink">{item.name}</h3><p className="mt-1 text-base text-link">{item.issuer}</p>
+      <div className="min-w-0"><h3 className="font-display text-xl font-semibold text-ink [overflow-wrap:anywhere]">{item.name}</h3><p className="mt-1 text-base text-link">{item.issuer}</p>
         {(item.issueDate || item.expiryDate || item.credentialId) && <p className="mt-2 text-sm leading-6 text-muted">{[item.issueDate && `Veriliş: ${showDate(item.issueDate)}`, item.expiryDate && `Geçerlilik: ${showDate(item.expiryDate)}`, item.credentialId && `No: ${item.credentialId}`].filter(Boolean).join(' · ')}</p>}
         {(item.verificationUrl || item.hasDocument) && <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           {item.verificationUrl && <a href={item.verificationUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border-b-2 border-ink text-sm font-semibold text-ink hover:border-accent"><ExternalLink size={14} />{i18n.t("Doğrula")}</a>}
