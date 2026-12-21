@@ -1,5 +1,5 @@
 .cv-paper-frame {
-  overflow-x: auto;
+  overflow: hidden;
   border-radius: 6px;
 }
 
@@ -112,6 +112,8 @@
 
 @media print {
   @page { size: A4; margin: 0; }
+  .cv-paper-outer { height: auto !important; }
+  .cv-paper-scale { transform: none !important; width: auto !important; }
   html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
   body:has(.cv-builder) aside,
   body:has(.cv-builder) header:not(.cv-document-header),
