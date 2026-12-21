@@ -15,7 +15,8 @@ public static class JobValidator
         var statusCode = StringUtils.TrimToNull(request.Status) ?? JobStatus.Taslak.ToDatabaseCode();
 
         if (request.CompanyId == Guid.Empty || title.Length is < 5 or > 160
-            || description.Length is < 50 or > 10000 || location?.Length > 150)
+            || description.Length is < 50 or > 10000 || location?.Length > 150
+            || !TextSanitizer.HasMeaningfulLetters(title, 2) || !TextSanitizer.HasMeaningfulLetters(description, 20))
         {
             throw new ApiException(ErrorCodes.JobInvalid);
         }

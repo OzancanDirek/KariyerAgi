@@ -24,10 +24,26 @@ public static class CvFileValidator
         {
             throw new ApiException(ErrorCodes.CvFileInvalid);
         }
-        if (fileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) && bytes.AsSpan().StartsWith("%PDF-"u8))
+        if (fileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) && bytes.AsSpan().StartsWith("%PDF-"u8) && HasPdfStructure(bytes))
         {
             return (bytes, "application/pdf", "pdf", fileName);
         }
         throw new ApiException(ErrorCodes.CvFileInvalid);
+    }
+
+    // Gerçek bir PDF: nesneler (obj/endobj), dosya sonunda startxref ve %%EOF içerir.
+    // Yalnız "%PDF-" yazan dosyalar veya %PDF ile başlayan düz metinler reddedilir.
+    private static bool HasPdfStructure(byte[] bytes)
+    {
+        if (bytes.Length < 100)
+        {
+            return false;
+        }
+
+        var span = bytes.AsSpan();
+        var tail = span[Math.Max(0, span.Length - 4096)..];
+        return span.IndexOf("endobj"u8) >= 0
+            && tail.LastIndexOf("startxref"u8) >= 0
+            && tail.LastIndexOf("%%EOF"u8) >= 0;
     }
 }

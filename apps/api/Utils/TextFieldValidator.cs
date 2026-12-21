@@ -15,6 +15,17 @@ public static class TextFieldValidator
         return normalized;
     }
 
+    public static string PersonName(string? value, int maxLength, ErrorDefinition requiredError, ErrorDefinition lengthError)
+    {
+        var name = RequiredText(value, maxLength, requiredError, lengthError);
+        if (!name.Any(char.IsLetter))
+        {
+            throw new ApiException(requiredError);
+        }
+
+        return name;
+    }
+
     public static string? Text(string? value, int maxLength, ErrorDefinition error)
     {
         var normalized = StringUtils.TrimToNull(value);
@@ -26,11 +37,11 @@ public static class TextFieldValidator
         return normalized;
     }
 
-    public static string? HttpsUrl(string? value, int maxLength, ErrorDefinition error)
+    public static string? HttpsUrl(string? value, int maxLength, ErrorDefinition error, params string[] allowedDomains)
     {
         var normalized = Text(value, maxLength, error);
         if (normalized is not null &&
-            (!Uri.TryCreate(normalized, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps))
+            !InputRules.IsValidHttpsUrl(normalized, allowedDomains))
         {
             throw new ApiException(error);
         }

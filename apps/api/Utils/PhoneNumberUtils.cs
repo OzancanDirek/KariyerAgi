@@ -22,8 +22,19 @@ public static class PhoneNumberUtils
             return null;
         }
 
-        var digits = new string(value!.Where(char.IsAsciiDigit).ToArray());
-        if (digits.Length == 12 && digits.StartsWith("90", StringComparison.Ordinal))
+        var raw = TextSanitizer.Clean(value);
+        var body = raw.StartsWith('+') ? raw[1..] : raw;
+        if (body.Any(c => !(char.IsAsciiDigit(c) || c is ' ' or '-' or '(' or ')')))
+        {
+            throw new ApiException(ErrorCodes.PhoneInvalid);
+        }
+
+        var digits = new string(body.Where(char.IsAsciiDigit).ToArray());
+        if (digits.Length == 14 && digits.StartsWith("0090", StringComparison.Ordinal))
+        {
+            digits = digits[4..];
+        }
+        else if (digits.Length == 12 && digits.StartsWith("90", StringComparison.Ordinal))
         {
             digits = digits[2..];
         }

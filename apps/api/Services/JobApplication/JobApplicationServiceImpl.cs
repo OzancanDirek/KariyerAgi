@@ -100,7 +100,7 @@ public class JobApplicationServiceImpl : IJobApplicationService
 
         var coverLetter = StringUtils.TrimToNull(request.CoverLetter);
 
-        if (coverLetter?.Length > 3000)
+        if (coverLetter is not null && (coverLetter.Length > 3000 || !TextSanitizer.HasMeaningfulLetters(coverLetter, 20)))
         {
             throw new ApiException(ErrorCodes.Validation);
         }

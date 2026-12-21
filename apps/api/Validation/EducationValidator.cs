@@ -29,7 +29,7 @@ public static class EducationValidator
         {
             throw new ApiException(ErrorCodes.EducationInvalidGrade);
         }
-        if (request.GradeAverage is not null && (request.GradeScale is null || request.GradeAverage < 0 || request.GradeAverage > request.GradeScale))
+        if (request.GradeAverage is not null && (request.GradeScale is null || request.GradeAverage < 0 || request.GradeAverage > request.GradeScale || decimal.Round(request.GradeAverage.Value, 2) != request.GradeAverage))
         {
             throw new ApiException(ErrorCodes.EducationInvalidGrade);
         }

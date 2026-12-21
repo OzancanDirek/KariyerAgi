@@ -6,7 +6,7 @@ public static class StringUtils
 {
     public static bool IsBlank(string? value)
     {
-        return string.IsNullOrWhiteSpace(value);
+        return TextSanitizer.Clean(value).Length == 0;
     }
 
     public static string TrimRequired(string? value, ErrorDefinition error)
@@ -16,7 +16,7 @@ public static class StringUtils
             throw new ApiException(error);
         }
 
-        return value!.Trim();
+        return TextSanitizer.Clean(value);
     }
     public static string? TrimToNull(string? value)
     {
@@ -25,6 +25,6 @@ public static class StringUtils
             return null;
         }
 
-        return value!.Trim();
+        return TextSanitizer.Clean(value);
     }
 }

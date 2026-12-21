@@ -27,8 +27,8 @@ public class AuthenticationServiceImpl : IAuthenticationService
     public async Task<RegisterResponse> RegisterAsync(RegisterRequest request)
     {
         request.Email = ValidateCredentials(request.Email, request.Password);
-        request.Ad = StringUtils.TrimRequired(request.Ad, ErrorCodes.FullNameRequired);
-        request.Soyad = StringUtils.TrimRequired(request.Soyad, ErrorCodes.FullNameRequired);
+        request.Ad = TextFieldValidator.PersonName(request.Ad, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong);
+        request.Soyad = TextFieldValidator.PersonName(request.Soyad, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong);
         request.Telefon = PhoneNumberUtils.NormalizeRequired(request.Telefon);
 
         if (!AccountRoleExtensions.TryFromDatabaseCode(request.Rol, out var role) || role == AccountRole.Yonetici)
@@ -107,7 +107,7 @@ public class AuthenticationServiceImpl : IAuthenticationService
     private static string ValidateEmail(string? email)
     {
         var normalizedEmail = StringUtils.TrimRequired(email, ErrorCodes.InvalidEmail);
-        if (!MailAddress.TryCreate(normalizedEmail, out var parsed) || parsed.Address != normalizedEmail)
+        if (!InputRules.IsValidEmail(normalizedEmail))
         {
             throw new ApiException(ErrorCodes.InvalidEmail);
         }

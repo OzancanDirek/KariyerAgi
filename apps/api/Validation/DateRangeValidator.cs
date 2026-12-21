@@ -5,6 +5,7 @@ namespace CareerPath.Api.Validation;
 public static class DateRangeValidator
 {
     public static readonly DateOnly Earliest = new(1950, 1, 1);
+    public static readonly DateOnly Latest = new(2100, 12, 31);
 
     private const int TimeZoneToleranceDays = 1;
 
@@ -12,6 +13,10 @@ public static class DateRangeValidator
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var latestStart = today.AddDays(TimeZoneToleranceDays);
+        if (start > Latest || end > Latest)
+        {
+            throw new ApiException(error);
+        }
         var latestEnd = today.AddYears(endYearsAhead).AddDays(TimeZoneToleranceDays);
 
         if (start is not null && (start < Earliest || start > latestStart))

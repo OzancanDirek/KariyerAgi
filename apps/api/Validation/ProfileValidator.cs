@@ -11,8 +11,8 @@ public static class ProfileValidator
     {
         var profile = new SystemUser
         {
-            FirstName = TextFieldValidator.RequiredText(request.FirstName, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong),
-            LastName = TextFieldValidator.RequiredText(request.LastName, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong),
+            FirstName = TextFieldValidator.PersonName(request.FirstName, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong),
+            LastName = TextFieldValidator.PersonName(request.LastName, 100, ErrorCodes.FullNameRequired, ErrorCodes.ProfileNameTooLong),
             Phone = PhoneNumberUtils.Normalize(request.Phone),
             Location = TextFieldValidator.Text(request.Location, 150, ErrorCodes.ProfileLocationTooLong),
             PhotoUrl = TextFieldValidator.HttpsUrl(request.PhotoUrl, 2048, ErrorCodes.ProfilePhotoUrlInvalid)

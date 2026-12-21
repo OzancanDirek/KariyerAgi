@@ -19,7 +19,7 @@ public static class CompanyValidator
             throw new ApiException(ErrorCodes.CompanyInvalid);
         }
 
-        if (website is not null && (website.Length > 2048 || !Uri.TryCreate(website, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps || !string.IsNullOrEmpty(uri.UserInfo)))
+        if (website is not null && (website.Length > 2048 || !InputRules.IsValidHttpsUrl(website)))
         {
             throw new ApiException(ErrorCodes.CompanyInvalid);
         }

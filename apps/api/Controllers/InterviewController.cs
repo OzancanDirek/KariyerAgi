@@ -1,3 +1,4 @@
+using CareerPath.Api.Utils;
 using CareerPath.Api.Infrastructure.Gemini;
 using CareerPath.Api.Security;
 using CareerPath.Api.Exceptions;
@@ -35,8 +36,8 @@ public sealed class InterviewController(GeminiInterviewCoach coach, CurrentUserC
         if (!ValidJobText(request.JobText) || !ValidLanguage(request.Language)
             || request.Answers is not { Count: 5 }
             || request.Answers.Any(item => string.IsNullOrWhiteSpace(item.Question) || item.Question.Length > 500
-                || item.Answer?.Trim().Length is not (>= 20 and <= 3000)
-                || item.Answer?.Count(char.IsLetterOrDigit) is not >= 10))
+                || TextSanitizer.Clean(item.Answer).Length is not (>= 20 and <= 3000)
+                || !TextSanitizer.HasMeaningfulLetters(item.Answer, 20)))
             return Error(ErrorCodes.InterviewInvalid, "Beş sorunun her birine en az 20 karakterlik anlamlı yanıt verin.");
         var identity = await currentUser.ResolveAsync();
         var reservation = await quota.ReserveAsync(identity.AccessToken, cancellationToken);
