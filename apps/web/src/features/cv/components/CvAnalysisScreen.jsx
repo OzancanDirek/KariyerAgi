@@ -1,7 +1,7 @@
 import i18n from '../../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
-import { CheckCircle2, LoaderCircle, Sparkles, TriangleAlert } from 'lucide-react';
+import { Check, CheckCircle2, Copy, LoaderCircle, Sparkles, TriangleAlert } from 'lucide-react';
 import { cvApi } from '../../profile/api/cvApi.js';
 import { cvAnalysisApi } from '../api/cvAnalysisApi.js';
 
@@ -13,6 +13,28 @@ function Findings({ title, items, icon: Icon, danger = false }) {
     <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-ink"><Icon size={19} className={danger ? 'text-danger' : 'text-ok'} aria-hidden="true" />{title}</h2>
     <ul className="mt-3 divide-y divide-line text-base leading-7 text-ink">{items.map((item, index) => <li key={`${index}-${item}`} className="py-3">{item}</li>)}</ul>
   </section>;
+}
+
+const sectionNames = () => (i18n.language === 'en'
+  ? { ozet: 'Summary', deneyim: 'Experience', egitim: 'Education', beceriler: 'Skills', projeler: 'Projects', sertifikalar: 'Certificates', genel: 'General' }
+  : { ozet: 'Özet', deneyim: 'Deneyim', egitim: 'Eğitim', beceriler: 'Beceriler', projeler: 'Projeler', sertifikalar: 'Sertifikalar', genel: 'Genel' });
+
+// Öneri; varsa CV'deki cümle ve daha iyi hali yan yana.
+function Suggestion({ text, detail }) {
+  const [copied, setCopied] = useState(false);
+  const en = i18n.language === 'en';
+  const section = sectionNames()[detail?.section];
+  async function copy() {
+    try { await navigator.clipboard.writeText(detail.suggested); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* Pano kapalıysa cümle elle seçilebilir. */ }
+  }
+  return <li className="py-5">
+    {section && <p className="text-sm font-semibold text-link">{section}</p>}
+    <p className="max-w-[68ch] text-base leading-7 text-ink">{text}</p>
+    {detail?.current && detail?.suggested && <div className="mt-3 grid overflow-hidden rounded-md border border-line-strong md:grid-cols-2">
+      <div className="bg-wash p-4"><p className="text-sm font-semibold text-muted">{en ? 'In your CV now' : 'CV’nde şu an'}</p><p className="mt-1 text-base leading-7 text-ink [overflow-wrap:anywhere]">{detail.current}</p></div>
+      <div className="border-line-strong bg-surface p-4 max-md:border-t md:border-l"><p className="text-sm font-semibold text-ok">{en ? 'Write it like this' : 'Şöyle yazabilirsin'}</p><p className="mt-1 text-base leading-7 text-ink [overflow-wrap:anywhere]">{detail.suggested}</p><button type="button" onClick={copy} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-link hover:text-ink">{copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}<span aria-live="polite">{copied ? (en ? 'Copied' : 'Kopyalandı') : (en ? 'Copy sentence' : 'Cümleyi kopyala')}</span></button></div>
+    </div>}
+  </li>;
 }
 
 function ScoreRow({ title, score, checks, bar }) {
@@ -163,7 +185,12 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
             <ScoreRow title={i18n.t("Biçim ve düzen")} score={analysis.formatScore} checks={analysis.scoreDetails?.formatChecks} bar="bg-link" />
             <ScoreRow title={i18n.t("İçerik derinliği")} score={analysis.contentScore} checks={analysis.scoreDetails?.contentChecks} bar="bg-accent" />
           </ul>}
-          <div className="grid gap-10 xl:grid-cols-2"><Findings title={i18n.t("Güçlü yönler")} items={analysis.strengths} icon={CheckCircle2} /><Findings title={i18n.t("Geliştirilmesi gereken alanlar")} items={analysis.suggestions} icon={TriangleAlert} danger /></div>
+          {analysis.suggestions.length > 0 && <section className="border-t-2 border-ink pt-4">
+            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-ink"><TriangleAlert size={19} className="text-danger" aria-hidden="true" />{i18n.t("Geliştirilmesi gereken alanlar")}</h2>
+            {analysis.suggestionDetails.some((item) => item.suggested) && <p className="mt-1 max-w-[62ch] text-base leading-7 text-muted">{i18n.language === 'en' ? 'Use a suggested sentence only if it is true for you. Fill in the parts in [brackets] yourself.' : 'Önerilen cümleyi yalnızca senin için doğruysa kullan. [Köşeli parantez] içindeki yerleri kendin doldur.'}</p>}
+            <ul className="mt-1 divide-y divide-line">{analysis.suggestions.map((text, index) => <Suggestion key={`${index}-${text}`} text={text} detail={analysis.suggestionDetails[index]} />)}</ul>
+          </section>}
+          <Findings title={i18n.t("Güçlü yönler")} items={analysis.strengths} icon={CheckCircle2} />
           <dl className="border-b border-line"><Fact title={i18n.t('Deneyim')} content={analysis.experienceSummary || i18n.t('CV’de deneyim bilgisi tespit edilmedi.')} /><Fact title={i18n.t("Eğitim")} content={analysis.educationSummary || i18n.t("CV’de eğitim bilgisi tespit edilmedi.")} /></dl>
           <section className="border-t-2 border-ink pt-4">
             <h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Tespit edilen beceriler")} {analysis.skills?.length ? `(${analysis.skills.length})` : ''}</h2>

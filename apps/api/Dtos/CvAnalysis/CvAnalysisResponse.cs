@@ -14,6 +14,7 @@ public class CvAnalysisResponse
     [JsonPropertyName("deneyim_ozeti")] public string ExperienceSummary { get; set; } = string.Empty;
     [JsonPropertyName("guclu_yonler")] public List<string> Strengths { get; set; } = [];
     [JsonPropertyName("oneriler")] public List<string> Suggestions { get; set; } = [];
+    [JsonPropertyName("oneri_detaylari")] public List<CvSuggestionDetail> SuggestionDetails { get; set; } = [];
     [JsonPropertyName("olusturma_tarihi")] public DateTimeOffset CreatedAt { get; set; }
     [JsonPropertyName("girdi_token_sayisi")] public int InputTokens { get; set; }
     [JsonPropertyName("cikti_token_sayisi")] public int OutputTokens { get; set; }

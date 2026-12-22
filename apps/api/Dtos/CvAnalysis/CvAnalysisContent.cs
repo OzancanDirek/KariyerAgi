@@ -9,6 +9,17 @@ public class CvAnalysisContent
     public List<string> Strengths { get; set; } = [];
     public List<string> Suggestions { get; set; } = [];
     public CvContentEvidence? ContentEvidence { get; set; }
+    /// <summary>Modelin ham yanıtı; biçimi bozuk olsa da analiz geçersiz sayılmaz. Temiz hali <see cref="Details"/>.</summary>
+    public System.Text.Json.JsonElement? SuggestionDetails { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore] public List<CvSuggestionDetail> Details { get; set; } = [];
+}
+
+/// <summary>Bir önerinin isteğe bağlı ayrıntısı. "oneriler" listesiyle aynı sıradadır.</summary>
+public sealed class CvSuggestionDetail
+{
+    [System.Text.Json.Serialization.JsonPropertyName("bolum")] public string? Section { get; set; }
+    [System.Text.Json.Serialization.JsonPropertyName("mevcut_cumle")] public string? Current { get; set; }
+    [System.Text.Json.Serialization.JsonPropertyName("onerilen_cumle")] public string? Suggested { get; set; }
 }
 
 public class CvContentEvidence

@@ -35,23 +35,38 @@ public class SessionRepository
 
     public async Task<AuthUser> GetUserAsync(string accessToken, CancellationToken cancellationToken)
     {
-        using var result = await client.SendAsync(HttpMethod.Get, "user", null, accessToken, cancellationToken);
-        var user = SupabaseSessionMapper.ReadUser(result.RootElement);
-        if (!await accountClosure.IsOpenAsync(accessToken, cancellationToken))
+        // Her istek buradan geçer; birbirine bağlı olmayan sorgular aynı anda gider.
+        var openTask = accountClosure.IsOpenAsync(accessToken, cancellationToken);
+        AuthUser user;
+        try
+        {
+            using var result = await client.SendAsync(HttpMethod.Get, "user", null, accessToken, cancellationToken);
+            user = SupabaseSessionMapper.ReadUser(result.RootElement);
+        }
+        catch
+        {
+            // Geçersiz oturumun hatası kimlik servisinden gelir; diğer sorgunun hatası gözlenmiş sayılır.
+            _ = openTask.ContinueWith(task => _ = task.Exception, TaskScheduler.Default);
+            throw;
+        }
+        var rolesTask = restClient.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{user.Id}&select=roller(kod)", null, accessToken, cancellationToken);
+        var profileTask = Guid.TryParse(user.Id, out var userId)
+            ? profiles.GetByIdAsync(userId, accessToken, cancellationToken)
+            : Task.FromResult<CareerPath.Api.Entities.SystemUser?>(null);
+        try { await Task.WhenAll(openTask, rolesTask, profileTask); }
+        catch when (openTask.IsCompletedSuccessfully && !openTask.Result) { }
+        if (!await openTask)
         {
             throw new ApiException(ErrorCodes.AccountClosed);
         }
-        using var roles = await restClient.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{user.Id}&select=roller(kod)", null, accessToken, cancellationToken);
+        using var roles = await rolesTask;
         var assignments = System.Text.Json.JsonSerializer.Deserialize<List<UserRoleRow>>(roles.RootElement.GetRawText());
         user.Role = assignments?.Select(item => item.Role?.Code)
             .OrderBy(code => code switch { "yonetici" => 0, "isveren" => 1, "aday" => 2, _ => 3 })
             .FirstOrDefault();
-        if (Guid.TryParse(user.Id, out var userId))
-        {
-            var profile = await profiles.GetByIdAsync(userId, accessToken, cancellationToken);
-            user.FirstName = profile?.FirstName;
-            user.LastName = profile?.LastName;
-        }
+        var profile = await profileTask;
+        user.FirstName = profile?.FirstName;
+        user.LastName = profile?.LastName;
         return user;
     }
 

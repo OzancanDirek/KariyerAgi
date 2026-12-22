@@ -7,7 +7,7 @@ namespace CareerPath.Api.Repositories.CvAnalysis;
 
 public class CvAnalysisRepository
 {
-    private const string Columns = "id,cv_dosyasi_id,model_surumu,ozet,beceriler,egitim_ozeti,deneyim_ozeti,guclu_yonler,oneriler,olusturma_tarihi,girdi_token_sayisi,cikti_token_sayisi,toplam_token_sayisi,gorsel_token_sayisi,girdi_yontemi,ats_skoru,bicim_skoru,icerik_skoru,genel_skor,puan_detaylari,icerik_dili,cevirileri";
+    private const string Columns = "id,cv_dosyasi_id,model_surumu,ozet,beceriler,egitim_ozeti,deneyim_ozeti,guclu_yonler,oneriler,oneri_detaylari,olusturma_tarihi,girdi_token_sayisi,cikti_token_sayisi,toplam_token_sayisi,gorsel_token_sayisi,girdi_yontemi,ats_skoru,bicim_skoru,icerik_skoru,genel_skor,puan_detaylari,icerik_dili,cevirileri";
     private readonly SupabaseRestClient client;
 
     public CvAnalysisRepository(SupabaseRestClient client)
@@ -53,6 +53,7 @@ public class CvAnalysisRepository
             ["deneyim_ozeti"] = content.ExperienceSummary,
             ["guclu_yonler"] = content.Strengths,
             ["oneriler"] = content.Suggestions,
+            ["oneri_detaylari"] = content.Details,
             ["girdi_token_sayisi"] = analysis.InputTokens,
             ["cikti_token_sayisi"] = analysis.OutputTokens,
             ["toplam_token_sayisi"] = analysis.TotalTokens,

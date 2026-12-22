@@ -46,12 +46,19 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
   const [quiz, setQuiz] = useState(null);
 
   const load = useCallback(async () => {
-    const [job, map, matches] = await runAuthenticated((token) => Promise.all([abroad ? jobApi.internationalJob(jobId) : jobApi.get(token, jobId), skillsApi.getMap(token), abroad ? jobApi.internationalMatches(token) : jobApi.matches(token)]));
-    const [banks, applications, cvs] = await Promise.allSettled([runAuthenticated(skillsApi.quizBanks), abroad ? Promise.resolve([]) : runAuthenticated(jobApi.myApplications), runAuthenticated(cvApi.list)]);
-    const files = settled(cvs, []);
-    const cv = files.find((file) => file.isPrimary) ?? files[0] ?? null;
-    const [analysis] = await Promise.allSettled([cv ? runAuthenticated((token) => cvAnalysisApi.getLatest(token, cv.id)) : Promise.resolve(null)]);
-    return { job, skills: map.skills, match: matches.find((item) => item.jobId === jobId), banks: settled(banks, []), applied: settled(applications, []).some((item) => item.jobId === jobId && item.status !== 'geri_cekildi'), cv, cvSkills: settled(analysis, null)?.skills ?? null };
+    // Hepsi aynı anda istenir; yalnız CV değerlendirmesi CV listesini bekler.
+    const required = runAuthenticated((token) => Promise.all([abroad ? jobApi.internationalJob(jobId) : jobApi.get(token, jobId), skillsApi.getMap(token), abroad ? jobApi.internationalMatches(token) : jobApi.matches(token)]));
+    const cvInfo = async () => {
+      const files = await runAuthenticated(cvApi.list);
+      const cv = files.find((file) => file.isPrimary) ?? files[0] ?? null;
+      const analysis = cv ? await runAuthenticated((token) => cvAnalysisApi.getLatest(token, cv.id)).catch(() => null) : null;
+      return { cv, analysis };
+    };
+    const optional = Promise.allSettled([runAuthenticated(skillsApi.quizBanks), abroad ? Promise.resolve([]) : runAuthenticated(jobApi.myApplications), cvInfo()]);
+    const [job, map, matches] = await required;
+    const [banks, applications, cvs] = await optional;
+    const { cv, analysis } = settled(cvs, { cv: null, analysis: null });
+    return { job, skills: map.skills, match: matches.find((item) => item.jobId === jobId), banks: settled(banks, []), applied: settled(applications, []).some((item) => item.jobId === jobId && item.status !== 'geri_cekildi'), cv, cvSkills: analysis?.skills ?? null };
   }, [runAuthenticated, jobId, abroad]);
 
   useEffect(() => {
@@ -100,7 +107,7 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
         {!data.cv ? <p className="text-base leading-7 text-ink">{L('Henüz CV yüklemedin. CV hazırlayıcıyla 6 adımda oluşturabilirsin.', 'You have no CV yet. You can build one in 6 steps.')}</p>
           : cvNames === null ? <p className="text-base leading-7 text-ink">{L('CV’ni değerlendirirsen, ilandaki hangi becerilerin CV’nde yazmadığını burada gösteririz.', 'Review your CV and we will show which listing skills it does not mention.')}</p>
             : absentFromCv.length ? <SkillList title={L('Sende var ama CV’nde görünmüyor, ekle:', 'You have these but your CV does not show them. Add them:')} items={absentFromCv} tone="bg-accent/20 text-accent-ink" />
-              : <p className="text-base leading-7 text-ink">{L('İlandaki becerilerinin hepsi CV’nde geçiyor.', 'Your CV mentions all of your matching skills.')}</p>}
+              : <p className="text-base leading-7 text-ink">{have.length ? L('İlandaki becerilerinin hepsi CV’nde geçiyor.', 'Your CV mentions all of your matching skills.') : L('İlanda kayıtlı becerilerinden biri geçmiyor. Özetini ve deneyimlerini ilandaki göreve göre öne çıkar.', 'The listing names none of your saved skills. Highlight the experience that fits this role.')}</p>}
         {missing.length > 0 && <p className="text-base leading-7 text-muted">{L(`Bilmediğin bir beceriyi CV’ne yazma: ${names(missing)}.`, `Do not list skills you do not have: ${names(missing)}.`)}</p>}
         <div className="flex flex-wrap gap-3">{data.cv && cvNames === null ? <button type="button" onClick={onOpenCvAnalysis} className={primary}>{L('CV’mi değerlendir', 'Review my CV')}<ArrowRight size={18} aria-hidden="true" /></button> : <button type="button" onClick={onOpenCvBuilder} className={primary}>{L('CV’mi düzenle', 'Edit my CV')}<ArrowRight size={18} aria-hidden="true" /></button>}{!prep.cv && <button type="button" disabled={saving} onClick={() => mark({ cv: true })} className={outline}>{L('CV’m hazır', 'My CV is ready')}</button>}</div></> },
     { id: 'practice', done: Boolean(prep.practice), title: L('Mülakat provası yap', 'Practise the interview'), summary: L('Bu ilana göre 5 soru', '5 questions for this listing'),

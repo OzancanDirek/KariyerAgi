@@ -86,7 +86,7 @@ public class GeminiCvAnalyzer
             content.ExperienceSummary = Limit(content.ExperienceSummary, 500);
             content.Skills = CleanList(content.Skills, 20);
             content.Strengths = CleanList(content.Strengths, 5);
-            content.Suggestions = CleanList(content.Suggestions, 5);
+            (content.Suggestions, content.Details) = CvSuggestionReader.Read(content.Suggestions, content.SuggestionDetails, PdfPlainText.Read(bytes), value => LimitAtWord(value, 240));
             var usage = result.RootElement.TryGetProperty("usageMetadata", out var metadata) ? metadata : default;
             var imageTokens = 0;
             if (usage.ValueKind == JsonValueKind.Object && usage.TryGetProperty("promptTokensDetails", out var details) && details.ValueKind == JsonValueKind.Array)

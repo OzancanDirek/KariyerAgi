@@ -16,6 +16,8 @@ function toAnalysis(record) {
     experienceSummary: record.deneyim_ozeti,
     strengths: record.guclu_yonler ?? [],
     suggestions: record.oneriler ?? [],
+    // Önerilerle aynı sırada; eski analizlerde boştur.
+    suggestionDetails: (record.oneri_detaylari ?? []).map((item) => ({ section: item?.bolum ?? null, current: item?.mevcut_cumle ?? null, suggested: item?.onerilen_cumle ?? null })),
     createdAt: record.olusturma_tarihi,
     inputMethod: record.girdi_yontemi,
     atsScore: record.ats_skoru,

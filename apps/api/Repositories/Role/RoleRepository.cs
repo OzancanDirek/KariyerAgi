@@ -13,18 +13,17 @@ private readonly SupabaseRestClient client;
 
     public async Task<bool> HasRoleAsync(Guid userId, AccountRole role, string token, CancellationToken cancellationToken)
     {
-        using var roleResult = await client.SendAsync(HttpMethod.Get, $"roller?kod=eq.{role.ToDatabaseCode()}&select=id&limit=1", null, token, cancellationToken);
-        var id = SupabaseResponseReader.ReadSingle<RoleRow>(roleResult.RootElement)?.Id;
-        if (id is null)
-        {
-            return false;
-        }
-        using var assignment = await client.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{userId:D}&rol_id=eq.{id:D}&select=id&limit=1", null, token, cancellationToken);
-        return assignment.RootElement.GetArrayLength() > 0;
+        using var result = await client.SendAsync(HttpMethod.Get, $"kullanici_roller?kullanici_id=eq.{userId:D}&select=roller(kod)", null, token, cancellationToken);
+        return SupabaseResponseReader.ReadList<AssignmentRow>(result.RootElement).Any(row => row.Role?.Code == role.ToDatabaseCode());
+    }
+
+    private class AssignmentRow
+    {
+        [System.Text.Json.Serialization.JsonPropertyName("roller")] public RoleRow? Role { get; set; }
     }
 
     private class RoleRow
     {
-        [System.Text.Json.Serialization.JsonPropertyName("id")] public Guid Id { get; set; }
+        [System.Text.Json.Serialization.JsonPropertyName("kod")] public string? Code { get; set; }
     }
 }
