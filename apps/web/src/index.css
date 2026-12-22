@@ -24,6 +24,12 @@
   --color-danger: #B3382C;
   --color-danger-bg: #F8E9E6;
 
+  /* İşe alım aşamaları: açıktan koyuya, aday ilerledikçe koyulaşır */
+  --color-stage-1: #A9B9CF;
+  --color-stage-2: #6F8BB0;
+  --color-stage-3: #2F4F7A;
+  --color-stage-4: #14233B;
+
   /* Eski sürümde kullanılan adlar (geriye uyumluluk) */
   --color-primary: #14233B;
   --color-primary-hover: #0C1829;

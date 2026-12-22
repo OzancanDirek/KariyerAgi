@@ -1,69 +1,122 @@
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Check, ExternalLink, Pencil, Plus, Search } from 'lucide-react';
 import { request } from '../../shared/api/request.js';
+import { isStale } from '../admin/adminContent.js';
+import { Mark, alertBox, btnOutline, btnPrimary, btnSmall, field, label as labelCls, noticeBox, warnBox } from '../marketplace/employerUi.jsx';
+import { L, formatDate } from '../marketplace/recruitment.js';
 
 const blank = { skillId: '', title: '', url: '', provider: '', type: 'kurs', language: 'tr', level: 'baslangic', paid: false, active: true };
-const options = { type: [['kurs', 'Kurs'], ['dokumantasyon', 'Dokümantasyon'], ['makale', 'Makale'], ['video', 'Video'], ['uygulama', 'Uygulama']], language: [['tr', 'Türkçe'], ['en', 'İngilizce']], level: [['baslangic', 'Başlangıç'], ['orta', 'Orta'], ['ileri', 'İleri']] };
+const choices = () => ({
+  type: [L('Tür', 'Type'), [['kurs', L('Kurs', 'Course')], ['video', 'Video'], ['makale', L('Makale', 'Article')], ['dokumantasyon', L('Doküman', 'Docs')], ['uygulama', L('Uygulama', 'Practice')]]],
+  level: [L('Düzey', 'Level'), [['baslangic', L('Başlangıç', 'Beginner')], ['orta', L('Orta', 'Intermediate')], ['ileri', L('İleri', 'Advanced')]]],
+  language: [L('Dil', 'Language'), [['tr', L('Türkçe', 'Turkish')], ['en', L('İngilizce', 'English')]]],
+});
+const optionName = (group, value) => choices()[group][1].find(([key]) => key === value)?.[1] ?? value;
+const toForm = (item) => Object.fromEntries(Object.keys(blank).map((key) => [key, item[key]]));
+const sameUrl = (url) => url.trim().replace(/\/+$/, '').toLowerCase();
+
+function Choice({ name, value, onChange }) {
+  const [legend, options] = choices()[name];
+  return <fieldset><legend className={labelCls}>{legend}</legend><div className="mt-2 flex flex-wrap gap-2">{options.map(([key, text]) => <label key={key} className={`inline-flex min-h-11 cursor-pointer items-center rounded-md border px-4 text-base font-semibold focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${value === key ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}><input type="radio" name={name} checked={value === key} onChange={() => onChange(key)} className="sr-only" />{text}</label>)}</div></fieldset>;
+}
+
+function ResourceForm({ initial, editingId, skills, resources, saving, onSave, onCancel }) {
+  const [form, setForm] = useState(initial);
+  const set = (name, value) => setForm((current) => ({ ...current, [name]: value }));
+  const twin = form.url.trim() && resources.find((item) => item.id !== editingId && item.skillId === form.skillId && sameUrl(item.url) === sameUrl(form.url));
+  return <form onSubmit={(event) => { event.preventDefault(); onSave(form); }} className="mx-auto max-w-3xl">
+    <button type="button" onClick={onCancel} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{L('Kaynaklara dön', 'Back to resources')}</button>
+    <h1 className="mt-1 font-display text-3xl font-semibold text-ink">{editingId ? i18n.t('Kaynağı düzenle') : i18n.t('Yeni kaynak ekle')}</h1>
+    <div className="mt-6 space-y-6 rounded-md border border-line-strong bg-surface p-5 sm:p-7">
+      <label className={labelCls}>{L('Hangi beceriyi öğretiyor?', 'Which skill does it teach?')}<select required value={form.skillId} onChange={(event) => set('skillId', event.target.value)} className={field}><option value="">{i18n.t('Beceri seç')}</option>{skills.map((skill) => <option key={skill.id} value={skill.id}>{i18n.t(skill.name)}</option>)}</select></label>
+      <div><label className={labelCls}>{L('Bağlantı (https://)', 'Link (https://)')}<input required type="url" pattern="https://.*" title={L('https:// ile başlamalı', 'Must start with https://')} maxLength={2048} value={form.url} onChange={(event) => set('url', event.target.value)} className={field} /></label>{/^https:\/\/.+\..+/.test(form.url) && <a href={form.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-link hover:underline"><ExternalLink size={16} aria-hidden="true" />{L('Bağlantıyı dene', 'Test the link')}</a>}{twin && <p className={`${warnBox} mt-2`}>{L(`Bu bağlantı zaten kayıtlı: ${twin.title}`, `This link is already saved: ${twin.title}`)}</p>}</div>
+      <div className="grid gap-6 sm:grid-cols-2"><label className={labelCls}>{i18n.t('Kaynak başlığı')}<input required minLength={5} maxLength={160} value={form.title} onChange={(event) => set('title', event.target.value)} className={field} /></label><label className={labelCls}>{L('Hazırlayan', 'Provider')}<input required minLength={2} maxLength={100} placeholder={L('Örneğin: BTK Akademi', 'For example: freeCodeCamp')} value={form.provider} onChange={(event) => set('provider', event.target.value)} className={field} /></label></div>
+      <Choice name="type" value={form.type} onChange={(value) => set('type', value)} /><Choice name="level" value={form.level} onChange={(value) => set('level', value)} /><Choice name="language" value={form.language} onChange={(value) => set('language', value)} />
+      <div className="flex flex-wrap gap-x-8 gap-y-1 border-t border-line pt-4"><label className="flex min-h-11 items-center gap-3 text-base text-ink"><input type="checkbox" className="size-5 accent-ink" checked={form.active} onChange={(event) => set('active', event.target.checked)} />{L('Adaylar görsün', 'Visible to candidates')}</label><label className="flex min-h-11 items-center gap-3 text-base text-ink"><input type="checkbox" className="size-5 accent-ink" checked={form.paid} onChange={(event) => set('paid', event.target.checked)} />{L('Ücretli', 'Paid')}</label></div>
+    </div>
+    <div className="mt-5 flex flex-wrap gap-3"><button type="submit" disabled={saving} className={`${btnPrimary} min-h-12`}>{saving ? i18n.t('Kaydediliyor...') : i18n.t('Kaydet')}</button><button type="button" onClick={onCancel} className={`${btnOutline} min-h-12`}>{i18n.t('Vazgeç')}</button></div>
+  </form>;
+}
 
 export function ResourceManagementScreen({ runAuthenticated }) {
   const [resources, setResources] = useState([]);
   const [skills, setSkills] = useState([]);
-  const [form, setForm] = useState(blank);
-  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState(null);
+  const [show, setShow] = useState(() => new URLSearchParams(window.location.search).get('show') ?? 'all');
   const [search, setSearch] = useState('');
+  const [limit, setLimit] = useState(30);
   const [loading, setLoading] = useState(true);
-  const [working, setWorking] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [workingId, setWorkingId] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     runAuthenticated((token) => Promise.all([request('learning-resources', 'manage', { token }), request('learning-resources', 'manage/skills', { token })]))
-      .then(([items, catalog]) => { if (active) { setResources(items); setSkills(catalog); } })
-      .catch((cause) => { if (active) { setError(cause.message); } })
-      .finally(() => { if (active) { setLoading(false); } });
+      .then(([items, catalog]) => { if (active) { setResources(items); setSkills([...catalog].sort((left, right) => left.name.localeCompare(right.name, 'tr'))); setFailed(false); setError(''); } })
+      .catch((cause) => { if (active) { setFailed(true); setError(cause.message); } })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [runAuthenticated]);
+  }, [runAuthenticated, reloadKey]);
 
   const skillNames = useMemo(() => new Map(skills.map((skill) => [skill.id, skill.name])), [skills]);
-  const visible = resources.filter((item) => `${item.title} ${item.provider} ${skillNames.get(item.skillId) ?? ''}`.toLocaleLowerCase('tr-TR').includes(search.toLocaleLowerCase('tr-TR')));
+  const covered = new Set(resources.filter((item) => item.active).map((item) => item.skillId));
+  const missing = skills.filter((skill) => !covered.has(skill.id));
+  const groups = { all: resources, live: resources.filter((item) => item.active), hidden: resources.filter((item) => !item.active), stale: resources.filter((item) => item.active && isStale(item)) };
+  const tabs = [['all', L('Hepsi', 'All'), resources.length], ['live', i18n.t('Yayında'), groups.live.length], ['hidden', L('Gizli', 'Hidden'), groups.hidden.length], ['stale', L('Kontrol zamanı', 'Needs a check'), groups.stale.length], ['missing', L('Kaynağı olmayan beceriler', 'Skills with no resource'), missing.length]];
+  const needle = search.trim().toLocaleLowerCase('tr-TR');
+  const has = (text) => text.toLocaleLowerCase('tr-TR').includes(needle);
+  const visible = (groups[show] ?? resources).filter((item) => has(`${item.title} ${item.provider} ${skillNames.get(item.skillId) ?? ''}`));
+  const visibleMissing = missing.filter((skill) => has(skill.name));
 
-  function edit(item) {
-    setEditingId(item.id);
-    setForm({ skillId: item.skillId, title: item.title, url: item.url, provider: item.provider, type: item.type, language: item.language, level: item.level, paid: item.paid, active: item.active });
+  function open(values, id = null) {
+    setForm({ id, values });
     setError('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMessage('');
+    window.scrollTo(0, 0);
   }
 
-  async function save(event) {
-    event.preventDefault();
-    setWorking(true);
+  async function save(id, values, text) {
+    setWorkingId(id ?? 'new');
     setError('');
     setMessage('');
     try {
-      const saved = await runAuthenticated((token) => request('learning-resources', editingId ?? '', { method: editingId ? 'PUT' : 'POST', token, body: form }));
+      const saved = await runAuthenticated((token) => request('learning-resources', id ?? '', { method: id ? 'PUT' : 'POST', token, body: values }));
       setResources((current) => [...current.filter((item) => item.id !== saved.id), saved].sort((a, b) => a.title.localeCompare(b.title, 'tr')));
-      setEditingId(null);
-      setForm(blank);
-      setMessage(i18n.t('Kaynak kaydedildi. Aktif kaynaklar adayların öğrenme ekranında görünür.'));
+      setForm(null);
+      setMessage(text);
     } catch (cause) {
       setError(cause.message);
+      window.scrollTo(0, 0);
     } finally {
-      setWorking(false);
+      setWorkingId(null);
     }
   }
 
-  function field(key, label, type = 'text') {
-    return <label className="block text-sm font-semibold text-link">{label}<input required type={type} value={form[key]} onChange={(event) => setForm((current) => ({ ...current, [key]: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink" /></label>;
-  }
-
-  return <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8"><div><h1 className="mt-2 text-3xl font-bold text-ink">{i18n.t("Eğitim kaynakları")}</h1><p className="mt-2 text-muted">{i18n.t("Katalog becerilerine bağlanan kaynakları ekle, güncelle ve yayından kaldır.")}</p></div>
-    {error && <p role="alert" className="mt-5 rounded-xl bg-danger-bg p-4 text-danger">{error}</p>}{message && <p role="status" className="mt-5 rounded-xl bg-ok-bg p-4 text-ok">{message}</p>}
-    <form onSubmit={save} className="mt-7 grid gap-4 rounded-md border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8"><div className="sm:col-span-2 flex items-center justify-between gap-3"><h2 className="text-xl font-bold text-ink">{editingId ? i18n.t("Kaynağı düzenle") : i18n.t('Yeni kaynak ekle')}</h2>{editingId && <button type="button" onClick={() => { setEditingId(null); setForm(blank); }} className="text-sm font-semibold text-link">{i18n.t("Vazgeç")}</button>}</div>
-      <label className="block text-sm font-semibold text-link">{i18n.t("İlgili beceri")}<select required value={form.skillId} onChange={(event) => setForm((current) => ({ ...current, skillId: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal"><option value="">{i18n.t("Beceri seç")}</option>{skills.map((skill) => <option key={skill.id} value={skill.id}>{skill.name}</option>)}</select></label>{field('title', i18n.t("Kaynak başlığı"))}{field('url', i18n.t("HTTPS bağlantısı"), 'url')}{field('provider', i18n.t("Sağlayıcı"))}
-      {Object.entries(options).map(([key, values]) => <label key={key} className="block text-sm font-semibold text-link">{{ type: i18n.t("Tür"), language: i18n.t('Dil'), level: i18n.t("Düzey") }[key]}<select value={form[key]} onChange={(event) => setForm((current) => ({ ...current, [key]: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal">{values.map(([value, label]) => <option key={value} value={value}>{i18n.t(label)}</option>)}</select></label>)}
-      <div className="flex flex-wrap items-center gap-5 sm:col-span-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.paid} onChange={(event) => setForm((current) => ({ ...current, paid: event.target.checked }))} />{i18n.t("Ücretli")}</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.active} onChange={(event) => setForm((current) => ({ ...current, active: event.target.checked }))} />{i18n.t("Yayında")}</label><button type="submit" disabled={working || skills.length === 0} className="ml-auto rounded-xl bg-ink px-5 py-3 font-semibold text-white disabled:opacity-50">{working ? i18n.t('Kaydediliyor…') : i18n.t('Kaydet')}</button></div>
-    </form>
-    <section className="mt-7 rounded-md border border-line bg-surface p-6 sm:p-8"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold text-ink">{i18n.t("Kayıtlı kaynaklar (")}{resources.length})</h2><input aria-label={i18n.t('Kaynaklarda ara')} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={i18n.t("Başlık, sağlayıcı veya beceri ara")} className="rounded-xl border border-line px-4 py-2.5 text-sm" /></div>{loading ? <p className="mt-5 text-muted">{i18n.t("Yükleniyor…")}</p> : visible.length === 0 ? <p className="mt-5 text-muted">{i18n.t("Kaynak bulunamadı.")}</p> : <div className="mt-5 divide-y divide-line">{visible.map((item) => <div key={item.id} className="flex flex-wrap items-center justify-between gap-4 py-4"><div><p className="font-semibold text-ink">{item.title}</p><p className="mt-1 text-sm text-soft">{skillNames.get(item.skillId) ?? i18n.t('Bilinmeyen beceri')} · {item.provider} · {item.active ? i18n.t("Yayında") : i18n.t("Yayında değil")}</p></div><button type="button" onClick={() => edit(item)} className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink">{i18n.t("Düzenle")}</button></div>)}</div>}</section>
+  return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
+    {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
+    {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
+    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p> : failed ? null
+      : form ? <ResourceForm key={form.id ?? 'new'} initial={form.values} editingId={form.id} skills={skills} resources={resources} saving={workingId !== null} onCancel={() => { setForm(null); setError(''); }} onSave={(values) => save(form.id, values, values.active ? L('Kaynak kaydedildi. Adaylar görebilir.', 'Resource saved. Candidates can see it.') : L('Kaynak kaydedildi. Adaylar göremez.', 'Resource saved. Candidates cannot see it.'))} />
+        : <>
+          <h1 className="sr-only">{i18n.t('Eğitim kaynakları')}</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-md border border-line-strong bg-surface px-3 text-muted focus-within:border-ink focus-within:ring-1 focus-within:ring-ink sm:max-w-md"><Search size={19} aria-hidden="true" /><span className="sr-only">{i18n.t('Kaynaklarda ara')}</span><input value={search} onChange={(event) => { setSearch(event.target.value); setLimit(30); }} placeholder={L('Kaynak veya beceri ara', 'Search resources or skills')} className="w-full min-w-0 bg-transparent text-base text-ink placeholder:text-soft focus:outline-none" /></label>
+            <button type="button" onClick={() => open(blank)} className={`${btnPrimary} ml-auto max-sm:w-full`}><Plus size={18} aria-hidden="true" />{L('Yeni kaynak', 'New resource')}</button>
+          </div>
+          <div role="group" aria-label={L('Filtre', 'Filter')} className="mt-4 flex flex-wrap gap-2">{tabs.map(([key, text, count]) => <button key={key} type="button" aria-pressed={show === key} onClick={() => { setShow(key); setLimit(30); }} className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-semibold ${show === key ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}>{text}<span className="tabular-nums opacity-75">{count}</span></button>)}</div>
+          {show === 'missing' ? visibleMissing.length === 0 ? <p className="mt-5 rounded-md border border-line-strong bg-surface p-8 text-base text-muted">{needle ? L('Bu adla eşleşen beceri yok.', 'No skill matches.') : L('Her becerinin en az bir kaynağı var.', 'Every skill has at least one resource.')}</p>
+            : <><p className="mt-5 text-base text-muted">{L('Kaynak eklemek için beceriye dokun.', 'Pick a skill to add a resource.')}</p><ul className="mt-3 flex flex-wrap gap-2">{visibleMissing.map((skill) => <li key={skill.id}><button type="button" onClick={() => open({ ...blank, skillId: skill.id })} className={btnSmall + ' min-h-11'}><Plus size={16} aria-hidden="true" />{i18n.t(skill.name)}</button></li>)}</ul></>
+            : visible.length === 0 ? <p className="mt-5 rounded-md border border-line-strong bg-surface p-8 text-base text-muted">{i18n.t('Kaynak bulunamadı.')}</p>
+              : <><ul className="mt-5 divide-y divide-line rounded-md border border-line-strong bg-surface">{visible.slice(0, limit).map((item) => <li key={item.id} className="grid items-center gap-x-6 gap-y-3 p-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_170px_350px]">
+                <div className="min-w-0"><a href={/^https:\/\//i.test(item.url) ? item.url : undefined} target="_blank" rel="noopener noreferrer" className="text-base font-semibold text-ink [overflow-wrap:anywhere] hover:underline">{item.title}<ExternalLink size={14} className="ml-1.5 inline text-soft" aria-hidden="true" /></a><p className="text-sm text-muted"><strong className="font-semibold text-link">{skillNames.has(item.skillId) ? i18n.t(skillNames.get(item.skillId)) : i18n.t('Bilinmeyen beceri')}</strong>, {[item.provider, optionName('type', item.type), optionName('level', item.level), optionName('language', item.language), item.paid ? L('Ücretli', 'Paid') : null].filter(Boolean).join(', ')}</p></div>
+                <div><Mark tone={item.active ? 'bg-ok' : 'bg-soft'}>{item.active ? i18n.t('Yayında') : L('Gizli', 'Hidden')}</Mark>{item.checkedOn && <p className={`text-sm ${isStale(item) ? 'font-semibold text-danger' : 'text-soft'}`}>{L('Kontrol:', 'Checked:')} {formatDate(item.checkedOn)}</p>}</div>
+                <div className="flex flex-wrap gap-2 lg:justify-end">{item.active && isStale(item) && <button type="button" disabled={workingId === item.id} onClick={() => save(item.id, toForm(item), L('Kontrol tarihi bugün olarak kaydedildi.', 'Marked as checked today.'))} className={btnSmall}><Check size={16} aria-hidden="true" />{L('Bağlantı çalışıyor', 'Link works')}</button>}<button type="button" disabled={workingId === item.id} onClick={() => save(item.id, { ...toForm(item), active: !item.active }, item.active ? L('Kaynak gizlendi.', 'Resource hidden.') : L('Kaynak yayında.', 'Resource is live.'))} className={btnSmall}>{item.active ? L('Gizle', 'Hide') : L('Yayınla', 'Publish')}</button><button type="button" onClick={() => open(toForm(item), item.id)} className={btnSmall}><Pencil size={15} aria-hidden="true" />{i18n.t('Düzenle')}</button></div>
+              </li>)}</ul>{visible.length > limit && <button type="button" onClick={() => setLimit((count) => count + 30)} className={`${btnOutline} mt-4`}>{L(`Daha fazla göster (${visible.length - limit})`, `Show more (${visible.length - limit})`)}</button>}</>}
+        </>}
   </main>;
 }

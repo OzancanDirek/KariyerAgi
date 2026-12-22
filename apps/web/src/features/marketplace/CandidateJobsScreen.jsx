@@ -164,7 +164,7 @@ function InternationalDetail({ job, reasons, matched, missing, en, panel, onBack
     </div></section>;
 }
 
-export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap, onOpenResources, onPractice }) {
+export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap, onOpenResources, onPrepare }) {
   const [jobs, setJobs] = useState([]);
   const [applications, setApplications] = useState([]);
   const [cvs, setCvs] = useState([]);
@@ -349,6 +349,15 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
     }
   }
 
+  // “İlana hazırlan” ekranından gelindiğinde ilgili ilan doğrudan açılır.
+  useEffect(() => {
+    const linkedJob = new URLSearchParams(window.location.search).get('job');
+    if (linkedJob) {
+      window.history.replaceState(null, '', '/candidate-jobs');
+      openJob({ id: linkedJob });
+    }
+  }, []);
+
   const en = i18n.language === 'en';
   const fieldCls = 'mt-2 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink';
   const tabCls = (on) => `-mb-px min-h-12 border-b-2 px-1 text-base font-semibold transition-colors ${on ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`;
@@ -389,7 +398,7 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
           <div className={`${panel} p-6 sm:p-8`}><div className="whitespace-pre-wrap text-base leading-8 text-ink [overflow-wrap:anywhere]">{selectedJob.description}</div></div>
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className={`${panel} p-5`}>{activeApplication ? <p className="flex items-center gap-2 text-lg font-semibold text-ok"><CheckCircle2 size={20} aria-hidden="true" /> {i18n.t("Bu ilana başvurdun.")}</p> : <form onSubmit={apply} className="space-y-4"><h3 className="font-display text-xl font-semibold text-ink">{i18n.t("Başvur")}</h3>{cvs.length === 0 ? <p className="text-base text-muted">{i18n.t("CV eklemeden de başvurabilirsin. CV yüklemek istersen")} <button type="button" onClick={onOpenCvs} className="font-semibold text-link underline">{i18n.t("CV Dosyalarım")}</button> {i18n.t("ekranına git.")}</p> : <label className="block text-sm font-semibold text-ink">{i18n.t("CV dosyası")}<select value={cvId} onChange={(event) => setCvId(event.target.value)} className={`${fieldCls} font-normal`}><option value="">{i18n.t("CV ekleme")}</option>{cvs.map((file) => <option key={file.id} value={file.id}>{file.fileName || file.originalFileName || i18n.t("CV dosyası")}{file.isPrimary ? ` · ${i18n.t('Birincil')}` : ''}</option>)}</select></label>}<button type="button" disabled={busy} onClick={draftCoverLetter} className="min-h-11 w-full rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-wash disabled:opacity-50">{i18n.language === 'en' ? 'Draft with AI' : 'Yapay zekâ ile ön yazı taslağı'}</button><label className="block text-sm font-semibold text-ink">{i18n.t("Ön yazı (isteğe bağlı)")}<textarea maxLength={3000} rows={6} value={coverLetter} onChange={(event) => setCoverLetter(event.target.value)} className={`${fieldCls} font-normal`} placeholder={i18n.t("Bu pozisyona neden başvurduğunu anlat.")} /></label><button type="submit" disabled={busy} className="min-h-12 w-full rounded-md bg-ink px-6 text-base font-semibold text-white hover:bg-ink-hover disabled:opacity-50">{busy ? i18n.t("Gönderiliyor...") : i18n.t("Başvuruyu gönder")}</button></form>}</div>
-            {onPractice && <div className={`${panel} p-5`}><h3 className="text-lg font-semibold text-ink">{en ? 'Get ready for the interview' : 'Mülakatına hazırlan'}</h3><p className="mt-1 text-base leading-7 text-muted">{en ? 'Answer five questions written for this listing and see where to improve.' : 'Bu ilana göre hazırlanan beş soruyu yanıtla, neyi geliştireceğini gör.'}</p><button type="button" onClick={() => onPractice(selectedJob.id)} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-base font-semibold text-ink hover:bg-wash">{en ? 'Practise with this listing' : 'Bu ilanla prova yap'}<ArrowRight size={17} aria-hidden="true" /></button></div>}
+            {onPrepare && <div className={`${panel} p-5`}><h3 className="text-lg font-semibold text-ink">{en ? 'Not ready yet?' : 'Henüz hazır değil misin?'}</h3><p className="mt-1 text-base leading-7 text-muted">{en ? 'Close the skill gap, fit your CV, practise the interview, then apply. Five steps for this job.' : 'Eksik beceri, CV, mülakat provası ve başvuru: bu ilana 5 adımda hazırlan.'}</p><button type="button" onClick={() => onPrepare(selectedJob.id)} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-base font-semibold text-ink hover:bg-wash">{en ? 'Prepare for this job' : 'Bu ilana hazırlan'}<ArrowRight size={17} aria-hidden="true" /></button></div>}
             <div className={`${panel} border-accent/60 bg-surface p-5`}><h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Sparkles size={18} className="text-accent-ink" aria-hidden="true" />{i18n.t("Bu ilan neden ilgini çekebilir?")}</h3>{reasonsFor(selectedJob).length ? <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-7 text-ink">{reasonsFor(selectedJob).map((reason) => <li key={reason}>{reason}</li>)}</ul> : <p className="mt-2 text-base leading-7 text-muted">{i18n.t("Profilindeki hedef, çalışma tercihleri veya kaydettiğin becerilerle ilanın metni arasında açık bir eşleşme bulamadık. İlanı yine de inceleyip başvurabilirsin.")}</p>}<p className="mt-3 text-sm leading-6 text-muted">{i18n.t("Bu açıklama kayıtlı bilgilerin ve ilan metninin karşılaştırmasıdır; uygunluk puanı ya da işe alınma tahmini değildir.")}</p></div>
           </div>
         </div></section>

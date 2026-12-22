@@ -1,6 +1,6 @@
 import i18n from '../../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CalendarDays, Check, Clock, FilePenLine, FileSearch, MapPin, MessageCircleQuestion, Search, Undo2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Check, Clock, FilePenLine, FileSearch, MapPin, MessageCircleQuestion, Search, Target, Undo2 } from 'lucide-react';
 import { profileApi } from '../../profile/api/profileApi.js';
 import { careerProfileApi } from '../../profile/api/careerProfileApi.js';
 import { cvApi } from '../../profile/api/cvApi.js';
@@ -211,6 +211,8 @@ export function WelcomeDashboard({ user, runAuthenticated, selectedRoleId, onNav
     ['cv-builder', FilePenLine, tr('I need a CV', 'CV hazırlamak istiyorum'), tr('Six easy steps, then download it', '6 kolay adımda hazırla ve indir')],
     ['cv-analysis', FileSearch, tr('Is my CV good enough?', 'CV’m yeterince iyi mi?'), tr('Get a score and suggestions', 'Puanını ve önerileri gör')],
     ['interview-practice', MessageCircleQuestion, tr('I have an interview coming up', 'Mülakata gireceğim'), tr('Practise with five questions', '5 soruyla prova yap')],
+    ['skill-radar', Target, tr('What should I learn?', 'Ne öğrenmeliyim?'), tr('See which missing skill employers want most', 'İşverenler en çok hangi eksiğini istiyor, gör')],
+    ['skill-card', BadgeCheck, tr('I want to show my skills', 'Becerilerimi göstermek istiyorum'), tr('Get a card you can share', 'Paylaşabileceğin bir kart al')],
   ];
 
   return <main className="mx-auto max-w-7xl px-5 py-6 text-ink sm:px-8 md:py-10">

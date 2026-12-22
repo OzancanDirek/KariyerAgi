@@ -1,314 +1,234 @@
 import i18n from '../../i18n.js';
-import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Plus, Users } from 'lucide-react';
-import { companyApi } from './companyApi.js';
+import { useEffect, useState } from 'react';
+import { Archive, ArrowLeft, ArrowRight, ListChecks, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { useConfirm } from '../../shared/ui/ConfirmDialog.jsx';
 import { jobApi } from './jobApi.js';
-import { Mark, Ruler, alertBox, btnOutline, btnPrimary, field, label as labelCls, markTone, modalBackdrop, noticeBox, rowLink, rowLinkDanger, rowLinkQuiet, warnBox } from './employerUi.jsx';
+import { CompanyMark, Mark, StageBar, alertBox, btnDanger, btnOutline, btnPrimary, btnSmall, field, label as labelCls, markTone, noticeBox, warnBox } from './employerUi.jsx';
+import { L, countStages, deadlineText, isExpired, jobTerms, stageSummary, useRecruitment } from './recruitment.js';
 
 const emptyJob = {
   companyId: '', title: '', description: '', location: '', workModel: 'hibrit',
   employmentType: 'tam_zamanli', status: 'taslak', applicationDeadline: '',
 };
-
-const labels = {
-  taslak: 'Taslak', yayinda: 'Yayında', kapali: 'Kapalı',
-  uzaktan: 'Uzaktan', hibrit: 'Hibrit', ofis: 'Ofis',
-  tam_zamanli: 'Tam zamanlı', yari_zamanli: 'Yarı zamanlı',
-  staj: 'Staj', sozlesmeli: 'Sözleşmeli',
-  gonderildi: 'Gönderildi', inceleniyor: 'İnceleniyor', mulakat: 'Mülakat', teklif: 'Teklif', reddedildi: 'Reddedildi', geri_cekildi: 'Geri çekildi',
-};
-
-function dateLabel(value) {
-  if (!value) {
-    return i18n.t('Belirtilmedi');
-  }
-  return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'medium' }).format(new Date(value));
-}
+const jobStatus = (status) => ({ taslak: L('Taslak', 'Draft'), yayinda: L('Yayında', 'Live'), kapali: L('Kapalı', 'Closed') })[status] ?? status;
+const workModels = () => [['ofis', L('Ofis', 'On-site')], ['hibrit', L('Hibrit', 'Hybrid')], ['uzaktan', L('Uzaktan', 'Remote')]];
+const employmentTypes = () => [['tam_zamanli', L('Tam zamanlı', 'Full-time')], ['yari_zamanli', L('Yarı zamanlı', 'Part-time')], ['staj', L('Staj', 'Internship')], ['sozlesmeli', L('Sözleşmeli', 'Contract')]];
+const today = () => new Date().toLocaleDateString('sv-SE');
+const params = () => new URLSearchParams(window.location.search);
 
 function toForm(job) {
   return {
-    companyId: job.companyId,
-    title: job.title,
-    description: job.description,
-    location: job.location ?? '',
-    workModel: job.workModel,
-    employmentType: job.employmentType,
-    status: job.status,
-    applicationDeadline: job.applicationDeadline ? job.applicationDeadline.slice(0, 10) : '',
+    companyId: job.companyId, title: job.title, description: job.description, location: job.location ?? '',
+    workModel: job.workModel, employmentType: job.employmentType, status: job.status,
+    applicationDeadline: job.applicationDeadline ? new Date(job.applicationDeadline).toLocaleDateString('sv-SE') : '',
   };
 }
 
-function toRequest(form) {
+function toRequest(form, status) {
   return {
-    ...form,
-    location: form.location.trim() || null,
-    applicationDeadline: form.applicationDeadline
-      ? new Date(`${form.applicationDeadline}T23:59:59`).toISOString()
-      : null,
+    ...form, status, location: form.location.trim() || null,
+    applicationDeadline: form.applicationDeadline ? new Date(`${form.applicationDeadline}T23:59:59`).toISOString() : null,
   };
+}
+
+function Choice({ legend, name, options, value, onChange }) {
+  return <fieldset><legend className={labelCls}>{legend}</legend><div className="mt-2 flex flex-wrap gap-2">{options.map(([key, text]) => <label key={key} className={`inline-flex min-h-11 cursor-pointer items-center rounded-md border px-4 text-base font-semibold focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${value === key ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}><input type="radio" name={name} value={key} checked={value === key} onChange={() => onChange(key)} className="sr-only" />{text}</label>)}</div></fieldset>;
 }
 
 function JobForm({ companies, initialJob, onSave, onCancel, saving }) {
-  const [form, setForm] = useState(() => initialJob ? toForm(initialJob) : {
-    ...emptyJob, companyId: companies[0]?.id ?? '',
-  });
-  const selectedCompany = companies.find((company) => company.id === form.companyId);
-  const canPublish = selectedCompany?.verificationStatus === 'onaylandi';
-
-  function setField(fieldName, value) {
-    setForm((current) => ({ ...current, [fieldName]: value }));
-  }
+  const [form, setForm] = useState(() => initialJob ? toForm(initialJob) : { ...emptyJob, companyId: companies[0]?.id ?? '' });
+  const [unfilled, setUnfilled] = useState(false);
+  const company = companies.find((item) => item.id === form.companyId);
+  const canPublish = company?.verificationStatus === 'onaylandi';
+  const live = initialJob?.status === 'yayinda';
+  const set = (name) => (value) => setForm((current) => ({ ...current, [name]: value }));
+  const starter = L('Neler yapacaksın?\n- \n- \n\nSende aradıklarımız\n- \n- \n\nSana sunduklarımız\n- ', 'What you will do\n- \n- \n\nWhat we look for\n- \n- \n\nWhat we offer\n- ');
 
   function submit(event) {
     event.preventDefault();
-    onSave(toRequest(form));
+    if (form.description.trim() === starter.trim()) { setUnfilled(true); document.getElementById('job-description')?.focus(); return; }
+    onSave(toRequest(form, event.nativeEvent.submitter?.value || form.status));
   }
 
-  return <form onSubmit={submit} className="mt-6">
-    <button type="button" onClick={onCancel} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} aria-hidden="true" /> {i18n.t("İlanlara dön")}</button>
-    <h2 className="mt-1 font-display text-3xl font-semibold text-ink">{initialJob ? i18n.t("İlanı düzenle") : i18n.t("Yeni ilan oluştur")}</h2>
-    <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="space-y-6">
-        <label className={labelCls}>{i18n.t("Pozisyon adı *")}
-          <input required minLength={5} maxLength={160} value={form.title} onChange={(event) => setField('title', event.target.value)} placeholder={i18n.t("Örneğin: Yazılım Geliştirici")} className={field} />
-        </label>
-        <label className={labelCls}>{i18n.t("İlan açıklaması *")}
-          <textarea required minLength={50} maxLength={10000} rows={14} value={form.description} onChange={(event) => setField('description', event.target.value)} placeholder={i18n.t("Pozisyonun sorumluluklarını ve aranan nitelikleri yazın.")} className={`${field} leading-7`} />
-          <span className="mt-1 block text-sm font-normal text-soft">{i18n.t("En az 50 karakter ·")} <span className="tabular-nums">{form.description.length}/10000</span></span>
-        </label>
-      </div>
-      <div className="space-y-6 lg:sticky lg:top-24 lg:border-l lg:border-line-strong lg:pl-8">
-        <div className="space-y-4">
-          <label className={labelCls}>{i18n.t('Şirket *')}
-            <select required disabled={Boolean(initialJob)} value={form.companyId} onChange={(event) => setField('companyId', event.target.value)} className={field}>
-              {companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}
-            </select>
-          </label>
-          <label className={labelCls}>{i18n.t("İlan durumu *")}
-            <select value={form.status} onChange={(event) => setField('status', event.target.value)} className={field}>
-              <option value="taslak">{i18n.t("Taslak")}</option>
-              <option value="yayinda" disabled={!canPublish}>{i18n.t("Yayında")}</option>
-              <option value="kapali">{i18n.t("Kapalı")}</option>
-            </select>
-          </label>
-          {!canPublish && <p className={warnBox}>{i18n.t("Şirket onaylanana kadar ilanı taslak olarak kaydedebilirsin.")}</p>}
-          <label className={labelCls}>{i18n.t("Çalışma modeli *")}
-            <select value={form.workModel} onChange={(event) => setField('workModel', event.target.value)} className={field}><option value="uzaktan">{i18n.t("Uzaktan")}</option><option value="hibrit">{i18n.t("Hibrit")}</option><option value="ofis">{i18n.t("Ofis")}</option></select>
-          </label>
-          <label className={labelCls}>{i18n.t("İstihdam türü *")}
-            <select value={form.employmentType} onChange={(event) => setField('employmentType', event.target.value)} className={field}><option value="tam_zamanli">{i18n.t("Tam zamanlı")}</option><option value="yari_zamanli">{i18n.t("Yarı zamanlı")}</option><option value="staj">{i18n.t("Staj")}</option><option value="sozlesmeli">{i18n.t("Sözleşmeli")}</option></select>
-          </label>
-          <label className={labelCls}>{i18n.t("Konum")}
-            <input maxLength={150} value={form.location} onChange={(event) => setField('location', event.target.value)} placeholder={i18n.t("Örneğin: İstanbul")} className={field} />
-          </label>
-          <label className={labelCls}>{i18n.t("Son başvuru tarihi")}
-            <input type="date" min={form.status === 'yayinda' ? new Date().toISOString().slice(0, 10) : undefined} value={form.applicationDeadline} onChange={(event) => setField('applicationDeadline', event.target.value)} className={field} />
-          </label>
+  return <form onSubmit={submit}>
+    <button type="button" onClick={onCancel} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{i18n.t('İlanlara dön')}</button>
+    <h1 className="mt-1 font-display text-3xl font-semibold text-ink">{initialJob ? i18n.t('İlanı düzenle') : i18n.t('Yeni ilan oluştur')}</h1>
+    <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="space-y-6 rounded-md border border-line-strong bg-surface p-5 sm:p-7">
+        {companies.length > 1 && <label className={labelCls}>{i18n.t('Şirket *')}<select required disabled={Boolean(initialJob)} value={form.companyId} onChange={(event) => set('companyId')(event.target.value)} className={field}>{companies.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+        <label className={labelCls}>{i18n.t('Pozisyon adı *')}<input required minLength={5} maxLength={160} value={form.title} onChange={(event) => set('title')(event.target.value)} placeholder={i18n.t('Örneğin: Yazılım Geliştirici')} className={field} /></label>
+        <Choice legend={L('Nerede çalışacak?', 'Where is the work?')} name="workModel" options={workModels()} value={form.workModel} onChange={set('workModel')} />
+        <Choice legend={L('Çalışma şekli', 'Type of employment')} name="employmentType" options={employmentTypes()} value={form.employmentType} onChange={set('employmentType')} />
+        <div className="grid gap-6 sm:grid-cols-2">
+          <label className={labelCls}>{L('Şehir', 'City')}<input maxLength={150} value={form.location} onChange={(event) => set('location')(event.target.value)} placeholder={i18n.t('Örneğin: İstanbul')} className={field} /></label>
+          <label className={labelCls}>{i18n.t('Son başvuru tarihi')}<input type="date" min={form.status === 'yayinda' ? today() : undefined} value={form.applicationDeadline} onChange={(event) => set('applicationDeadline')(event.target.value)} className={field} /></label>
         </div>
-        <div className="flex flex-col gap-3">
-          <button type="submit" disabled={saving || !form.companyId} className={`${btnPrimary} w-full`}>{saving ? i18n.t('Kaydediliyor...') : initialJob ? i18n.t("Değişiklikleri kaydet") : i18n.t("İlanı kaydet")}</button>
-          <button type="button" onClick={onCancel} className={`${btnOutline} w-full`}>{i18n.t("Vazgeç")}</button>
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><label htmlFor="job-description" className={labelCls}>{i18n.t('İlan açıklaması *')}</label>{!form.description.trim() && <button type="button" onClick={() => set('description')(starter)} className={btnSmall}>{L('Hazır başlıkları ekle', 'Insert headings')}</button>}</div>
+          <textarea id="job-description" required minLength={50} maxLength={10000} rows={12} value={form.description} onChange={(event) => { setUnfilled(false); set('description')(event.target.value); }} placeholder={i18n.t('Pozisyonun sorumluluklarını ve aranan nitelikleri yazın.')} className={`${field} leading-7`} />
+          {unfilled && <p role="alert" className="mt-1 text-base font-semibold text-danger">{L('Başlıkların altını doldur.', 'Fill in the text under the headings.')}</p>}
+          <p className="mt-1 text-sm tabular-nums text-soft">{form.description.length < 50 ? L(`En az 50 karakter (${form.description.length}/50)`, `At least 50 characters (${form.description.length}/50)`) : `${form.description.length}/10000`}</p>
+        </div>
+      </div>
+      <div className="space-y-4 lg:sticky lg:top-6">
+        <section aria-labelledby="preview-title" className="rounded-md border border-line-strong bg-surface max-lg:hidden">
+          <h2 id="preview-title" className="border-b border-line px-5 py-3 font-sans text-sm font-semibold tracking-normal text-muted">{L('Aday böyle görecek', 'What candidates will see')}</h2>
+          <div className="p-5"><div className="flex items-start gap-3"><CompanyMark name={company?.name} /><div className="min-w-0"><p className="font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{form.title || L('Pozisyon adı', 'Position')}</p><p className="text-base text-muted">{company?.name}</p></div></div>
+            <p className="mt-3 text-sm font-semibold text-ink">{jobTerms(form)}</p>
+            <p className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap text-[15px] leading-6 text-muted [overflow-wrap:anywhere]">{form.description || L('Açıklama burada görünecek.', 'The description will appear here.')}</p></div>
+        </section>
+        {!canPublish && <p className={warnBox}>{i18n.t('Şirket onaylanana kadar ilanı taslak olarak kaydedebilirsin.')}</p>}
+        <div className="flex flex-col gap-2.5">
+          {live ? <><button type="submit" value="yayinda" disabled={saving} className={`${btnPrimary} min-h-12`}>{saving ? i18n.t('Kaydediliyor...') : i18n.t('Değişiklikleri kaydet')}</button><button type="submit" value="kapali" disabled={saving} className={btnOutline}>{L('Başvurulara kapat', 'Close to applications')}</button></>
+            : <><button type="submit" value="yayinda" disabled={saving || !canPublish} className={`${btnPrimary} min-h-12`}>{saving ? i18n.t('Kaydediliyor...') : L('Yayınla', 'Publish')}</button><button type="submit" value={initialJob?.status ?? 'taslak'} disabled={saving || !form.companyId} className={btnOutline}>{initialJob?.status === 'kapali' ? L('Yayınlamadan kaydet', 'Save without publishing') : L('Taslak olarak kaydet', 'Save as draft')}</button></>}
         </div>
       </div>
     </div>
   </form>;
 }
 
-function MatchCriteriaPanel({ criteria, onDraft, onSave, busy }) {
+const weightFills = ['bg-stage-4', 'bg-stage-3', 'bg-stage-2', 'bg-stage-1', 'bg-ok', 'bg-soft', 'bg-line-strong', 'bg-muted'];
+
+// Puanları toplam 100 olacak biçimde oranlarını koruyarak dağıtır.
+function balance(items) {
+  const total = items.reduce((sum, item) => sum + Math.max(1, Number(item.weight) || 1), 0);
+  const next = items.map((item) => ({ ...item, weight: Math.max(1, Math.round((Math.max(1, Number(item.weight) || 1) / total) * 100)) }));
+  let gap = 100 - next.reduce((sum, item) => sum + item.weight, 0);
+  while (gap !== 0) {
+    const index = next.reduce((best, item, position) => item.weight > next[best].weight ? position : best, 0);
+    next[index].weight += Math.sign(gap);
+    gap -= Math.sign(gap);
+  }
+  return next;
+}
+
+function CriteriaPanel({ criteria, onDraft, onSave, busy }) {
   const [items, setItems] = useState(criteria?.criteria ?? []);
   useEffect(() => { setItems(criteria?.criteria ?? []); }, [criteria]);
-  function change(index, fieldName, value) {
-    setItems((current) => current.map((item, position) => position === index ? { ...item, [fieldName]: value } : item));
-  }
+  const change = (index, name, value) => setItems((current) => current.map((item, position) => position === index ? { ...item, [name]: value } : item));
   const total = items.reduce((sum, item) => sum + Number(item.weight || 0), 0);
+  const incomplete = items.some((item) => !item.title.trim() || !item.description.trim());
+  const problem = items.length < 4 ? L(`En az 4 ölçüt gerekli (şu an ${items.length})`, `At least 4 criteria are needed (now ${items.length})`) : incomplete ? L('Boş ölçüt alanlarını doldur', 'Fill in the empty criteria') : total !== 100 ? L(`Puanların toplamı 100 olmalı (şu an ${total})`, `Points must add up to 100 (now ${total})`) : '';
   const cell = 'min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink';
-  return <div className="mt-6">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="max-w-[60ch] text-base leading-7 text-muted">{i18n.t("Yapay zekânın önerilerini inceleyip düzenle. Kaydedilen ölçütler başvuru uyumunda kullanılır.")}</p>
-      <button type="button" disabled={busy} onClick={onDraft} className={btnOutline}>{busy ? i18n.t("Hazırlanıyor...") : i18n.t("İlandan ölçüt öner")}</button>
+  if (!items.length) return <div className="mt-6 rounded-md border border-line-strong bg-surface p-6 sm:p-8">
+    <p className="max-w-[56ch] text-lg leading-8 text-ink">{L('Yapay zekâ ilan metnini okuyup neye bakılacağını önerir. Sen düzeltip onaylarsın.', 'AI reads the job text and suggests what to look for. You edit and approve.')}</p>
+    <button type="button" disabled={busy} onClick={onDraft} className={`${btnPrimary} mt-5`}><Sparkles size={18} aria-hidden="true" />{busy ? i18n.t('Hazırlanıyor...') : L('Ölçüt öner', 'Suggest criteria')}</button>
+  </div>;
+  return <div className="mt-6 rounded-md border border-line-strong bg-surface p-5 sm:p-7">
+    <div aria-hidden="true" className="flex h-8 gap-0.5 overflow-hidden rounded-sm">{items.map((item, index) => <span key={index} className={weightFills[index % weightFills.length]} style={{ flexGrow: Math.max(1, Number(item.weight) || 1), flexBasis: 0 }} />)}</div>
+    <ul className="mt-3 divide-y divide-line">{items.map((item, index) => <li key={index} className="grid gap-3 py-4 md:grid-cols-[14px_minmax(0,1fr)_minmax(0,1.6fr)_auto_auto_auto] md:items-center">
+      <span aria-hidden="true" className={`size-3.5 max-md:hidden ${weightFills[index % weightFills.length]}`} />
+      <input aria-label={L(`Ölçüt ${index + 1} adı`, `Criterion ${index + 1} name`)} placeholder={L('Ölçüt adı', 'Name')} maxLength={100} value={item.title} onChange={(event) => change(index, 'title', event.target.value)} className={`${cell} font-semibold`} />
+      <input aria-label={L(`Ölçüt ${index + 1} açıklaması`, `Criterion ${index + 1} description`)} placeholder={L('CV’de ne aranacak?', 'What to look for in the CV?')} maxLength={500} value={item.description} onChange={(event) => change(index, 'description', event.target.value)} className={cell} />
+      <div className="flex items-center gap-4 md:contents"><label className="flex items-center gap-2 text-sm text-muted"><input aria-label={L(`Ölçüt ${index + 1} puanı`, `Criterion ${index + 1} points`)} type="number" min="1" max="100" value={item.weight} onChange={(event) => change(index, 'weight', Number(event.target.value))} className={`${cell} !w-20 tabular-nums`} />{L('puan', 'points')}</label>
+      <label className="flex min-h-11 items-center gap-2 text-base text-ink"><input type="checkbox" className="size-5 accent-ink" checked={item.required} onChange={(event) => change(index, 'required', event.target.checked)} />{i18n.t('Gerekli')}</label>
+      <button type="button" aria-label={L(`${item.title || index + 1} ölçütünü kaldır`, `Remove ${item.title || index + 1}`)} onClick={() => setItems((current) => current.filter((_, position) => position !== index))} className={`${btnDanger} min-h-11 max-md:ml-auto`}><Trash2 size={18} aria-hidden="true" /></button></div>
+    </li>)}</ul>
+    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-5">
+      <button type="button" disabled={items.length >= 8} onClick={() => setItems((current) => [...current, { title: '', description: '', weight: 10, required: false }])} className={btnOutline}><Plus size={18} aria-hidden="true" />{i18n.t('Ölçüt ekle')}</button>
+      {total !== 100 && <button type="button" onClick={() => setItems(balance)} className={btnOutline}>{L('Puanları 100’e tamamla', 'Balance to 100')}</button>}
+      <span className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2"><span role="status" className="text-base text-accent-ink">{problem}</span><button type="button" disabled={busy || Boolean(problem)} onClick={() => onSave(items)} className={btnPrimary}>{i18n.t('Ölçütleri kaydet')}</button></span>
     </div>
-    {items.length > 0 && <div className="mt-5">
-      <ul className="divide-y divide-line border-y border-line-strong">{items.map((item, index) => <li key={index} className="grid gap-3 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_96px_auto_auto] lg:items-center">
-        <input aria-label={`Ölçüt ${index + 1} adı`} maxLength={100} value={item.title} onChange={(event) => change(index, 'title', event.target.value)} className={cell} />
-        <input aria-label={`Ölçüt ${index + 1} açıklaması`} maxLength={500} value={item.description} onChange={(event) => change(index, 'description', event.target.value)} className={cell} />
-        <input aria-label={`Ölçüt ${index + 1} ağırlığı`} type="number" min="1" max="100" value={item.weight} onChange={(event) => change(index, 'weight', Number(event.target.value))} className={`${cell} tabular-nums`} />
-        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" className="size-5 accent-ink" checked={item.required} onChange={(event) => change(index, 'required', event.target.checked)} /> {i18n.t("Gerekli")}</label>
-        <button type="button" aria-label={`${item.title} ölçütünü kaldır`} onClick={() => setItems((current) => current.filter((_, position) => position !== index))} className={btnDanger}>{i18n.t("Kaldır")}</button>
-      </li>)}</ul>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className={`text-base font-semibold tabular-nums ${total === 100 ? 'text-ok' : 'text-accent-ink'}`}>{i18n.t("Toplam ağırlık:")} {total}/100 · {items.length}{i18n.t("/8 ölçüt")}</p>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={items.length >= 8} onClick={() => setItems((current) => [...current, { title: '', description: '', weight: 1, required: false }])} className={btnOutline}>{i18n.t("Ölçüt ekle")}</button>
-          <button type="button" disabled={busy || total !== 100 || items.length < 4} onClick={() => onSave(items)} className={btnPrimary}>{i18n.t("Ölçütleri kaydet")}</button>
-        </div>
-      </div>
-    </div>}
-    {!items.length && <p className="mt-5 border-t border-line-strong py-10 text-base text-muted">{i18n.t("Henüz ölçüt kaydedilmedi. Bir taslak oluşturup onaylayabilirsin.")}</p>}
   </div>;
 }
 
 export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
-  const [companies, setCompanies] = useState([]);
-  const [jobs, setJobs] = useState([]);
-  const [activeJob, setActiveJob] = useState(null);
-  const [view, setView] = useState('list');
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const { companies, jobs, applications, criteria, loading, error: loadError, reload, saveCriteria } = useRecruitment(runAuthenticated);
+  const [route, setRoute] = useState(() => { const query = params(); return query.get('edit') ? { view: 'form', id: query.get('edit') } : query.get('criteria') ? { view: 'criteria', id: query.get('criteria') } : query.get('new') ? { view: 'form' } : { view: 'list' }; });
+  const [filter, setFilter] = useState('all');
+  const [busy, setBusy] = useState(false);
+  const [draft, setDraft] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [archiveTarget, setArchiveTarget] = useState(null);
-  const [criteria, setCriteria] = useState(null);
-  const [criteriaBusy, setCriteriaBusy] = useState(false);
-
-  const load = useCallback(async () => {
-    const [companyItems, jobItems] = await Promise.all([
-      runAuthenticated((token) => companyApi.mine(token)),
-      runAuthenticated((token) => jobApi.mine(token)),
-    ]);
-    setCompanies(companyItems);
-    setJobs(jobItems);
-  }, [runAuthenticated]);
+  const [confirm, confirmDialog] = useConfirm();
+  const job = route.id ? jobs.find((item) => item.id === route.id) : null;
 
   useEffect(() => {
-    let active = true;
-    Promise.all([
-      runAuthenticated((token) => companyApi.mine(token)),
-      runAuthenticated((token) => jobApi.mine(token)),
-    ]).then(([companyItems, jobItems]) => {
-      if (active) {
-        setCompanies(companyItems);
-        setJobs(jobItems);
-      }
-    }).catch((cause) => {
-      if (active) {
-        setError(cause.message);
-      }
-    }).finally(() => {
-      if (active) {
-        setLoading(false);
-      }
-    });
-    return () => { active = false; };
-  }, [runAuthenticated]);
+    const sync = () => { const query = params(); setRoute(query.get('edit') ? { view: 'form', id: query.get('edit') } : query.get('criteria') ? { view: 'criteria', id: query.get('criteria') } : query.get('new') ? { view: 'form' } : { view: 'list' }); };
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
 
-  function openForm(job = null) {
-    setActiveJob(job);
-    setView('form');
+  function open(view, id) {
+    const query = view === 'form' ? id ? `?edit=${id}` : '?new=1' : view === 'criteria' ? `?criteria=${id}` : '';
+    window.history.pushState(null, '', `/employer-jobs${query}`);
+    setRoute({ view, id });
+    setDraft(null);
     setError('');
     setMessage('');
+    window.scrollTo(0, 0);
   }
 
-  async function save(details) {
-    setSaving(true);
+  async function run(action) {
+    setBusy(true);
     setError('');
-    try {
-      if (activeJob) {
-        await runAuthenticated((token) => jobApi.update(token, activeJob.id, details));
-      } else {
-        await runAuthenticated((token) => jobApi.create(token, details));
-      }
-      await load();
-      setView('list');
-    setMessage(i18n.t(activeJob ? 'İlan güncellendi.' : 'İlan kaydedildi.'));
-    } catch (cause) {
-      setError(cause.message);
-    } finally {
-      setSaving(false);
-    }
+    setMessage('');
+    try { return await action(); } catch (cause) { setError(cause.message); window.scrollTo(0, 0); return undefined; } finally { setBusy(false); }
   }
 
-  async function archive() {
-    if (!archiveTarget) {
-      return;
-    }
-    setError('');
-    try {
-      await runAuthenticated((token) => jobApi.archive(token, archiveTarget.id));
-      setJobs((items) => items.filter((item) => item.id !== archiveTarget.id));
-      setArchiveTarget(null);
+  const save = (details) => run(async () => {
+    await runAuthenticated((token) => job ? jobApi.update(token, job.id, details) : jobApi.create(token, details));
+    open('list');
+    setMessage(details.status === 'yayinda' && job?.status !== 'yayinda' ? L('İlanın yayında. Adaylar artık görebilir.', 'Your job is live. Candidates can see it now.') : details.status === 'kapali' && job?.status === 'yayinda' ? L('İlan başvurulara kapatıldı.', 'The job is closed to applications.') : i18n.t(job ? 'İlan güncellendi.' : 'İlan kaydedildi.'));
+    reload();
+  });
+
+  async function archive(target) {
+    if (!(await confirm(L('İlan listenden kalkar. Kayıtları silinmez.', 'The job leaves your list. Its records are kept.'), { title: L(`“${target.title}” arşivlensin mi?`, `Archive “${target.title}”?`), confirmLabel: i18n.t('Arşivle') }))) return;
+    await run(async () => {
+      await runAuthenticated((token) => jobApi.archive(token, target.id));
       setMessage(i18n.t('İlan arşivlendi.'));
-    } catch (cause) {
-      setError(cause.message);
-    }
+      reload();
+    });
   }
 
-  async function openCriteria(job) {
-    setActiveJob(job);
-    setCriteria(null);
-    setView('criteria');
-    setError('');
-    setMessage('');
-    setCriteriaBusy(true);
-    try {
-      setCriteria(await runAuthenticated((token) => jobApi.matchCriteria(token, job.id)));
-    } catch (cause) {
-      setError(cause.message);
-    } finally {
-      setCriteriaBusy(false);
-    }
-  }
+  const suggest = () => run(async () => setDraft(await runAuthenticated((token) => jobApi.draftMatchCriteria(token, job.id))));
+  const storeCriteria = (items) => run(async () => {
+    const saved = await runAuthenticated((token) => jobApi.saveMatchCriteria(token, job.id, items));
+    saveCriteria(job.id, saved);
+    setDraft(null);
+    setMessage(L('Ölçütler kaydedildi. Artık CV’leri puanlayabilirsin.', 'Criteria saved. You can now score CVs.'));
+  });
 
-  async function draftCriteria() {
-    setCriteriaBusy(true);
-    setError('');
-    try {
-      setCriteria(await runAuthenticated((token) => jobApi.draftMatchCriteria(token, activeJob.id)));
-    } catch (cause) {
-      setError(cause.message);
-    } finally {
-      setCriteriaBusy(false);
-    }
-  }
-
-  async function saveCriteria(items) {
-    setCriteriaBusy(true);
-    setError('');
-    try {
-      setCriteria(await runAuthenticated((token) => jobApi.saveMatchCriteria(token, activeJob.id, items)));
-      setMessage(i18n.t('İlan ölçütleri kaydedildi. Önceki eşleşmeler yeni sürüm için yeniden değerlendirilir.'));
-    } catch (cause) {
-      setError(cause.message);
-    } finally {
-      setCriteriaBusy(false);
-    }
-  }
-
-  const count = (status) => jobs.filter((job) => job.status === status).length;
-  const statusName = (status) => i18n.t(labels[status] ?? status);
-  return <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-14">
-    <div className="page-in flex flex-wrap items-end justify-between gap-5">
-      <div><h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t("İş ilanlarım")}</h1><p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Şirketin için ilan oluştur, yayımla ve gelen başvuruları takip et.")}</p></div>
-      {view === 'list' && <button type="button" disabled={companies.length === 0} onClick={() => openForm()} className={btnPrimary}><Plus size={18} aria-hidden="true" /> {i18n.t("Yeni ilan")}</button>}
-    </div>
-    {error && <p role="alert" className={`${alertBox} mt-6`}>{error}</p>}
-    {message && <p role="status" className={`${noticeBox} mt-6`}>{message}</p>}
-    {view === 'form' ? <JobForm key={activeJob?.id ?? 'new'} companies={companies} initialJob={activeJob} onSave={save} onCancel={() => setView('list')} saving={saving} />
-      : view === 'criteria' ? <section className="mt-6">
-        <button type="button" onClick={() => setView('list')} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} aria-hidden="true" /> {i18n.t("İlanlara dön")}</button>
-        <h2 className="mt-1 font-display text-3xl font-semibold text-ink [overflow-wrap:anywhere]">{activeJob.title} {i18n.t("· Değerlendirme ölçütleri")}</h2>
-        <p className="mt-2 max-w-[60ch] text-base leading-7 text-muted">{i18n.t("Bu ilanın başvurularını değerlendirmeden önce ölçütleri burada belirleyebilirsin.")}</p>
-        <MatchCriteriaPanel key={activeJob.id} criteria={criteria} busy={criteriaBusy} onDraft={draftCriteria} onSave={saveCriteria} />
-      </section>
-        : <section className="mt-12" aria-busy={loading}>
-          {!loading && jobs.length > 0 && <Ruler label={i18n.t("Yayımladığın ve taslak ilanların")} items={[{ key: 'yayinda', label: statusName('yayinda'), count: count('yayinda') }, { key: 'taslak', label: statusName('taslak'), count: count('taslak') }, { key: 'kapali', label: statusName('kapali'), count: count('kapali') }, { key: 'all', label: i18n.t('ilan'), count: jobs.length }]} />}
-          {loading && <p className="text-base text-muted">{i18n.t("Yükleniyor...")}</p>}
-          {!loading && companies.length === 0 && <p className={warnBox}>{i18n.t("İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.")}</p>}
-          {!loading && jobs.length === 0 && <p className="max-w-[56ch] border-t border-line-strong py-10 text-base leading-7 text-muted">{i18n.t("Henüz ilan oluşturmadın. İlk ilanını taslak olarak hazırlayabilir veya onaylı şirketin için yayımlayabilirsin.")}</p>}
-          {jobs.length > 0 && <ul className="mt-10 border-b border-line">{jobs.map((job) => <li key={job.id} className="grid gap-x-8 gap-y-4 border-t border-line py-7 lg:grid-cols-[minmax(0,1fr)_auto]">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1"><h2 className="font-display text-3xl font-semibold leading-tight text-ink [overflow-wrap:anywhere]">{job.title}</h2><Mark tone={markTone[job.status] ?? 'bg-soft'}>{statusName(job.status)}</Mark></div>
-              <p className="mt-2 text-base text-muted">{job.companyName || companies.find((company) => company.id === job.companyId)?.name} · {i18n.t(labels[job.workModel] ?? job.workModel)} · {i18n.t(labels[job.employmentType] ?? job.employmentType)}{job.location ? ` · ${job.location}` : ''}</p>
-              <p className="mt-1 text-sm text-soft">{i18n.t("Oluşturulma:")} {dateLabel(job.createdAt)} {i18n.t("· Son başvuru:")} {dateLabel(job.applicationDeadline)}</p>
-              <p className="mt-3 line-clamp-2 max-w-[70ch] whitespace-pre-wrap text-base leading-7 text-muted">{job.description}</p>
-            </div>
-            <div className="flex flex-wrap items-start gap-x-5 lg:flex-col lg:items-end lg:gap-x-0">
-              <button type="button" onClick={() => onOpenCandidates?.(job.id)} className={rowLink}><Users size={16} aria-hidden="true" /> {i18n.t("Başvurular")}<ArrowRight size={15} aria-hidden="true" /></button>
-              <button type="button" onClick={() => openCriteria(job)} className={rowLinkQuiet}>{i18n.t("Ölçütler")}</button>
-              <button type="button" onClick={() => openForm(job)} className={rowLinkQuiet}>{i18n.t("Düzenle")}</button>
-              <button type="button" onClick={() => setArchiveTarget(job)} className={rowLinkDanger}>{i18n.t("Arşivle")}</button>
-            </div>
-          </li>)}</ul>}
-        </section>}
-    {archiveTarget && <div className={modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { setArchiveTarget(null); } }}><div role="dialog" aria-modal="true" aria-labelledby="archive-title" className="w-full max-w-md rounded-md border border-line-strong bg-surface p-6"><h2 id="archive-title" className="font-display text-2xl font-semibold text-ink">{i18n.t("İlanı arşivle")}</h2><p className="mt-3 text-base leading-7 text-muted">“{archiveTarget.title}{i18n.t("” ilanı listelerden kaldırılacak. Kaydı veritabanında korunacak.")}</p><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setArchiveTarget(null)} className={btnOutline}>{i18n.t("Vazgeç")}</button><button type="button" onClick={archive} className="inline-flex min-h-11 items-center rounded-md bg-danger px-5 text-base font-semibold text-white hover:opacity-90">{i18n.t("Arşivle")}</button></div></div></div>}
+  const filters = [['all', L('Hepsi', 'All')], ['yayinda', jobStatus('yayinda')], ['taslak', jobStatus('taslak')], ['kapali', jobStatus('kapali')]].map(([key, text]) => [key, text, key === 'all' ? jobs.length : jobs.filter((item) => item.status === key).length]);
+  const shown = jobs.filter((item) => filter === 'all' || item.status === filter);
+  const quiet = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-semibold text-muted hover:bg-wash hover:text-ink';
+  const ready = !loading && (route.view === 'list' || !route.id || job);
+  return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
+    {(error || loadError) && <p role="alert" className={`${alertBox} mb-5`}>{error || loadError}</p>}
+    {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
+    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
+      : !ready ? <div><p className="text-lg text-ink">{L('Bu ilan bulunamadı.', 'This job was not found.')}</p><button type="button" onClick={() => open('list')} className={`${btnOutline} mt-4`}>{i18n.t('İlanlara dön')}</button></div>
+        : companies.length === 0 ? <p className={warnBox}>{i18n.t('İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.')}</p>
+          : route.view === 'form' ? <JobForm key={job?.id ?? 'new'} companies={companies} initialJob={job} onSave={save} onCancel={() => open('list')} saving={busy} />
+            : route.view === 'criteria' ? <section>
+              <button type="button" onClick={() => open('list')} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{i18n.t('İlanlara dön')}</button>
+              <h1 className="mt-1 font-display text-3xl font-semibold text-ink">{L('CV’lerde neye bakılsın?', 'What should we look for in CVs?')}</h1>
+              <p className="mt-1 text-base text-muted [overflow-wrap:anywhere]">{job.title}</p>
+              <CriteriaPanel key={job.id} criteria={draft ?? criteria[job.id]} busy={busy} onDraft={suggest} onSave={storeCriteria} />
+            </section>
+              : <>
+                <h1 className="sr-only">{i18n.t('İş ilanlarım')}</h1>
+                <div className="page-in flex flex-wrap items-center justify-between gap-3">
+                  <div role="group" aria-label={L('Duruma göre filtrele', 'Filter by status')} className="flex max-w-full overflow-x-auto rounded-md border border-line-strong bg-surface p-[3px]">{filters.map(([key, text, count]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)} className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[5px] px-3 text-sm font-semibold sm:px-4 ${filter === key ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>{text}<span className="tabular-nums opacity-75">{count}</span></button>)}</div>
+                  <button type="button" onClick={() => open('form')} className={`${btnPrimary} max-sm:w-full`}><Plus size={18} aria-hidden="true" />{i18n.t('Yeni ilan')}</button>
+                </div>
+                {shown.length === 0 ? <p className="mt-5 rounded-md border border-line-strong bg-surface p-8 text-base text-muted">{jobs.length ? L('Bu durumda ilan yok.', 'No jobs with this status.') : L('Henüz ilanın yok. “Yeni ilan” ile başla.', 'No jobs yet. Start with “New job”.')}</p>
+                  : <ul className="mt-5 space-y-3">{shown.map((item) => {
+                    const own = applications.filter((entry) => entry.jobId === item.id);
+                    const counts = countStages(own);
+                    const summary = stageSummary(counts) || L('Henüz aday yok', 'No candidates yet');
+                    const missing = criteria[item.id] && !criteria[item.id].version;
+                    return <li key={item.id} className="rounded-md border border-line-strong bg-surface">
+                      <div className="grid items-center gap-x-8 gap-y-4 p-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto]">
+                        <div className="min-w-0"><Mark tone={markTone[item.status] ?? 'bg-soft'}>{jobStatus(item.status)}</Mark><h2 className="mt-1 font-display text-2xl font-semibold leading-tight text-ink [overflow-wrap:anywhere]">{item.title}</h2><p className="mt-1 text-base text-muted">{companies.length > 1 ? `${item.companyName}, ` : ''}{jobTerms(item)}</p></div>
+                        <div><StageBar counts={counts} label={summary} /><p className="mt-2 text-sm text-ink">{summary}</p><p className={`text-sm ${item.status === 'yayinda' && isExpired(item) ? 'font-semibold text-danger' : 'text-soft'}`}>{deadlineText(item)}</p></div>
+                        <button type="button" onClick={() => onOpenCandidates(item.id)} className={`${own.length ? btnPrimary : btnOutline} md:w-40`}><span className="tabular-nums">{own.length}</span>{L('başvuru', own.length === 1 ? 'application' : 'applications')}<ArrowRight size={17} aria-hidden="true" /></button>
+                      </div>
+                      <div className="flex flex-wrap border-t border-line px-2 py-1"><button type="button" onClick={() => open('form', item.id)} className={quiet}><Pencil size={16} aria-hidden="true" />{i18n.t('Düzenle')}</button><button type="button" onClick={() => open('criteria', item.id)} className={`${quiet} ${missing ? 'text-accent-ink' : ''}`}><ListChecks size={17} aria-hidden="true" />{missing ? L('Ölçüt belirle', 'Set criteria') : L('Ölçütler', 'Criteria')}</button><button type="button" disabled={busy} onClick={() => archive(item)} className={`${quiet} ml-auto`}><Archive size={16} aria-hidden="true" />{i18n.t('Arşivle')}</button></div>
+                    </li>;
+                  })}</ul>}
+              </>}
+    {confirmDialog}
   </main>;
 }

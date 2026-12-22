@@ -13,26 +13,28 @@ const L = (tr, en) => (i18n.language === 'en' ? en : tr);
 function candidateSections() {
   return [
     { id: 'home', icon: House, label: L('Ana Sayfa', 'Home'), hint: L('Bugün ne yapacağın', 'What to do today'), screens: [['dashboard']] },
-    { id: 'jobs', icon: BriefcaseBusiness, label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]] },
-    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Haftalık planım', 'Weekly plan')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]] },
+    { id: 'jobs', icon: BriefcaseBusiness, label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]], also: ['job-prep'] },
+    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Planım', 'My plan')], ['skill-radar', L('Eksiklerim', 'My gaps')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]] },
     { id: 'cv', icon: FileText, label: L('CV’m', 'My CV'), hint: L('Hazırla ve değerlendir', 'Build and review'), screens: [['cv-builder', L('CV hazırla', 'Build')], ['cv-analysis', L('Değerlendir', 'Review')], ['records-cv', L('Dosyalarım', 'My files')]] },
-    { id: 'profile', icon: UserRound, label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Kariyer hedefim', 'Career goal')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
+    { id: 'profile', icon: UserRound, label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Hedefim', 'My goal')], ['skill-card', L('Beceri kartım', 'Skill card')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
   ];
 }
 
 function employerSections() {
   return [
-    { id: 'company', icon: Building2, label: i18n.t('Şirketim'), screens: [['company']] },
-    { id: 'employer-jobs', icon: ClipboardList, label: i18n.t('İş İlanlarım'), short: L('İlanlar', 'Jobs'), screens: [['employer-jobs']] },
-    { id: 'employer-candidates', icon: Users, label: i18n.t('Aday Yönetimi'), short: L('Adaylar', 'Candidates'), screens: [['employer-candidates']] },
+    { id: 'employer-home', icon: House, label: L('Genel Bakış', 'Overview'), short: L('Bakış', 'Overview'), hint: L('Bugün seni bekleyenler', 'What needs you today'), screens: [['employer-home']] },
+    { id: 'employer-candidates', icon: Users, label: L('Adaylar', 'Candidates'), hint: L('Başvurular ve kararlar', 'Applications and decisions'), screens: [['employer-candidates']] },
+    { id: 'employer-jobs', icon: ClipboardList, label: L('İlanlar', 'Jobs'), hint: L('Oluştur ve yayınla', 'Create and publish'), screens: [['employer-jobs']] },
+    { id: 'company', icon: Building2, label: i18n.t('Şirketim'), hint: L('Bilgiler ve ekip', 'Details and team'), screens: [['company']] },
   ];
 }
 
 function adminSections() {
   return [
-    { id: 'company-review', icon: BadgeCheck, label: i18n.t('Şirket İncelemeleri'), short: L('Şirketler', 'Companies'), screens: [['company-review']] },
-    { id: 'resource-management', icon: LibraryBig, label: i18n.t('Eğitim Kaynakları'), short: L('Kaynaklar', 'Resources'), screens: [['resource-management']] },
-    { id: 'quiz-management', icon: GraduationCap, label: L('Ders ve Soru Yönetimi', 'Courses and Questions'), short: L('Sorular', 'Questions'), screens: [['quiz-management']] },
+    { id: 'admin-home', icon: House, label: L('Genel Bakış', 'Overview'), short: L('Bakış', 'Overview'), hint: L('Bekleyen işler', 'What is waiting'), screens: [['admin-home']] },
+    { id: 'company-review', icon: BadgeCheck, label: L('Şirket onayı', 'Company approval'), short: L('Şirketler', 'Companies'), hint: L('İncele ve karar ver', 'Review and decide'), screens: [['company-review']] },
+    { id: 'quiz-management', icon: GraduationCap, label: L('Dersler', 'Courses'), hint: L('Konu anlatımı ve sorular', 'Lessons and questions'), screens: [['quiz-management']] },
+    { id: 'resource-management', icon: LibraryBig, label: L('Kaynaklar', 'Resources'), hint: L('Eğitim bağlantıları', 'Learning links'), screens: [['resource-management']] },
   ];
 }
 
@@ -109,7 +111,7 @@ export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, 
           <p className="hidden font-display text-xl font-semibold text-ink lg:block">{title}</p>
           <div className="flex items-center gap-2"><LanguageSwitch /><AccountMenu displayName={displayName} initials={initials} role={role} onNavigate={onNavigate} onLogout={onLogout} onCloseAccount={() => setShowClosure(true)} /></div>
         </div>
-        {tabs && <nav aria-label={title} className="mx-auto max-w-7xl px-5 sm:px-8"><div className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] sm:gap-8">
+        {tabs && <nav aria-label={title} className="mx-auto max-w-7xl px-5 sm:px-8"><div className="-mb-px flex gap-4 overflow-x-auto [scrollbar-width:none] sm:gap-8">
           {tabs.map(([id, label]) => {
             const active = currentTab === id;
             return <button key={id} ref={active ? activeTab : undefined} type="button" onClick={() => onNavigate(id)} aria-current={active ? 'page' : undefined} className={`min-h-12 shrink-0 border-b-[3px] text-base font-semibold transition-colors ${active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>{label}</button>;

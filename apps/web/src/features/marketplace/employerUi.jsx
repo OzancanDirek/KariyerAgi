@@ -1,3 +1,5 @@
+import { stages, stageFill } from './recruitment.js';
+
 // İşveren ekranlarının ortak Pusula sınıfları (şirket, ilanlar, adaylar, pencereler).
 export const panel = 'rounded-md border border-line-strong bg-surface';
 export const field = 'mt-2 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base font-normal text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink disabled:bg-wash disabled:text-muted';
@@ -17,10 +19,10 @@ export const modalBackdrop = 'fixed inset-0 z-50 flex items-center justify-cente
 
 // Başvuru aşaması etiketi: renk tek başına anlam taşımaz, metin her zaman yazılı.
 export const stageTone = {
-  gonderildi: 'bg-accent/20 text-accent-ink',
-  inceleniyor: 'bg-link/10 text-link',
-  mulakat: 'bg-ok-bg text-ok',
-  teklif: 'bg-ok text-white',
+  gonderildi: 'bg-stage-1/45 text-ink',
+  inceleniyor: 'bg-stage-2/30 text-ink',
+  mulakat: 'bg-stage-3 text-white',
+  teklif: 'bg-stage-4 text-white',
   reddedildi: 'bg-danger-bg text-danger',
   geri_cekildi: 'bg-wash text-muted',
 };
@@ -61,11 +63,28 @@ export function Ruler({ items, label }) {
   })}</ol>;
 }
 
-const avatarTones = ['bg-ink text-white', 'bg-link text-white', 'bg-ok text-white', 'bg-accent text-ink'];
-export function Avatar({ name, size = 'md' }) {
-  const text = (name || '?').trim();
+const avatarTones = ['bg-[#4A6B6B] text-white', 'bg-link text-white', 'bg-ok text-white', 'bg-[#5B6675] text-white'];
+const avatarSizes = { lg: 'size-16 text-xl', md: 'size-12 text-base', sm: 'size-10 text-sm' };
+export function Avatar({ name, size = 'md', className = '' }) {
+  const text = (name || '?').trim() || '?';
+  const words = text.split(/\s+/);
+  const initials = `${words[0][0]}${words.length > 1 ? words.at(-1)[0] : ''}`.toLocaleUpperCase('tr-TR');
   const tone = avatarTones[[...text].reduce((sum, char) => sum + char.charCodeAt(0), 0) % avatarTones.length];
-  const dim = size === 'lg' ? 'size-16 text-2xl' : size === 'sm' ? 'size-10 text-base' : 'size-12 text-lg';
-  return <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-full font-display font-semibold ${tone} ${dim}`}>{text.charAt(0).toLocaleUpperCase('tr-TR')}</span>;
+  return <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-full font-semibold ${tone} ${avatarSizes[size]} ${className}`}>{initials}</span>;
 }
 export const stagePill = 'inline-flex items-center rounded-md px-2.5 py-1 text-[13px] font-semibold';
+
+// Puan: sayı + kısa çubuk. 70 ve üstü yeşil; anlamı sayı taşır.
+export function ScoreMeter({ score, wide = false }) {
+  const value = Math.min(100, Math.max(0, Number(score) || 0));
+  return <span className="inline-flex items-center gap-2">
+    <span aria-hidden="true" className={`h-1.5 overflow-hidden rounded-sm bg-wash ${wide ? 'w-24' : 'w-12'}`}><span className={`block h-full ${value >= 70 ? 'bg-ok' : 'bg-stage-2'}`} style={{ width: `${value}%` }} /></span>
+    <span className={`text-base font-semibold tabular-nums ${value >= 70 ? 'text-ok' : 'text-ink'}`}>%{value}</span>
+  </span>;
+}
+
+// Bir ilanın adayları hangi aşamada duruyor: tek satırlık oranlı çubuk.
+export function StageBar({ counts, label: text }) {
+  const total = stages.reduce((sum, key) => sum + (counts[key] ?? 0), 0);
+  return <div role="img" aria-label={text} className="flex h-3 w-full gap-0.5 overflow-hidden rounded-sm bg-wash">{total > 0 && stages.filter((key) => counts[key]).map((key) => <span key={key} className={stageFill[key]} style={{ flexGrow: counts[key], flexBasis: 0, minWidth: 6 }} />)}</div>;
+}

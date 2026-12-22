@@ -4,6 +4,7 @@ import { companyApi } from './companyApi.js';
 import { CompanyMembershipPanel } from './CompanyMembershipPanel.jsx';
 import { Check, Globe, MapPin, Plus, Tag } from 'lucide-react';
 import { alertBox, btnOutline, btnPrimary, field, label as labelCls, noticeBox } from './employerUi.jsx';
+import { L } from './recruitment.js';
 
 const emptyCompany = { name: '', description: '', sector: '', location: '', website: '' };
 
@@ -68,7 +69,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
       setEditingId(null);
       setCreating(false);
       setForm(emptyCompany);
-      setMessage(saved.verificationStatus === 'beklemede' ? 'Şirket bilgilerin kaydedildi ve incelemeye alındı.' : 'Şirket bilgilerin güncellendi.');
+      setMessage(saved.verificationStatus === 'beklemede' ? L('Şirket bilgilerin kaydedildi ve incelemeye alındı.', 'Your company details were saved and sent for review.') : L('Şirket bilgilerin güncellendi.', 'Your company details were updated.'));
     } catch (cause) {
       setError(cause.message);
     } finally {
@@ -95,14 +96,14 @@ export function CompanyWorkspace({ runAuthenticated }) {
       .catch((cause) => setError(cause.message));
   }
 
-  const fields = [['name', i18n.t("Şirket adı"), true], ['sector', i18n.t("Sektör"), false], ['location', 'Konum', false], ['website', 'Web sitesi (https://)', false]];
+  const fields = [['name', i18n.t("Şirket adı"), true], ['sector', i18n.t("Sektör"), false], ['location', i18n.t('Konum'), false], ['website', `${L('Web sitesi', 'Website')} (https://)`, false]];
   const company = companies.find((item) => item.id === activeId) ?? companies[0];
   const isOwner = company ? ownedCompanyIds.has(company.id) : false;
   const pendingInvites = memberships.filter((item) => item.role === 'ise_alim' && item.status === 'beklemede').length;
   const status = company?.verificationStatus ?? 'beklemede';
   const steps = [i18n.t("Bilgiler kaydedildi"), i18n.t("İnceleme"), i18n.t("Onaylandı")];
   const stepIndex = status === 'onaylandi' ? 3 : 2;
-  const checklist = company ? [[i18n.t("Şirket adı"), company.name], [i18n.t("Sektör"), company.sector], ['Konum', company.location], ['Web sitesi', company.website], [i18n.t("Açıklama"), company.description]] : [];
+  const checklist = company ? [[i18n.t("Şirket adı"), company.name], [i18n.t("Sektör"), company.sector], [i18n.t('Konum'), company.location], [L('Web sitesi', 'Website'), company.website], [i18n.t("Açıklama"), company.description]] : [];
   const doneCount = checklist.filter(([, value]) => value && String(value).trim()).length;
   const verifyText = status === 'onaylandi' ? i18n.t("Şirketin onaylandı. İlanlarını yayımlayabilirsin.") : status === 'reddedildi' ? i18n.t("Bilgileri düzelterek yeniden incelemeye gönderebilirsin.") : i18n.t("Şirket onaylanana kadar ilanı taslak olarak kaydedebilirsin.");
   const tabCls = (on) => `-mb-px inline-flex min-h-12 items-center gap-2 border-b-2 px-4 text-base font-semibold transition-colors ${on ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`;
@@ -116,30 +117,30 @@ export function CompanyWorkspace({ runAuthenticated }) {
       : !hasCompany || creating ? <section className="page-in" aria-labelledby="company-form-title">
         <h1 id="company-form-title" className="font-display text-4xl font-semibold text-ink sm:text-5xl">{hasCompany ? i18n.t("Yeni şirket ekle") : i18n.t("Şirketini tanıt")}</h1>
         <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Şirket bilgilerini kaydet. Yönetici incelemesinden sonra ilan yayımlayabileceksin.")}</p>
-        <form onSubmit={save} className={`${card} mt-8 grid max-w-3xl gap-4 sm:grid-cols-2`}>{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? 'Kaydediliyor...' : i18n.t("Şirketi kaydet")}</button>{hasCompany && <button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button>}</div></form>
+        <form onSubmit={save} className={`${card} mt-8 grid max-w-3xl gap-4 sm:grid-cols-2`}>{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Şirketi kaydet")}</button>{hasCompany && <button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button>}</div></form>
       </section> : <>
         <header className="page-in rounded-lg bg-ink p-6 text-white sm:p-8">
           <div className="flex flex-wrap items-start gap-5">
             <span aria-hidden="true" className="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white font-display text-4xl font-semibold text-ink">{company.name.trim().charAt(0).toLocaleUpperCase('tr-TR')}</span>
-            <div className="min-w-0 flex-1"><h1 className="font-display text-4xl font-semibold leading-tight [overflow-wrap:anywhere]">{company.name}</h1>
+            <div className="min-w-0 flex-1"><h1 className="font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{company.name}</h1>
               <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-base text-white/80">{company.sector && <span className="inline-flex items-center gap-1.5"><Tag size={16} aria-hidden="true" />{company.sector}</span>}{company.location && <span className="inline-flex items-center gap-1.5"><MapPin size={16} aria-hidden="true" />{company.location}</span>}{company.website && <span className="inline-flex items-center gap-1.5"><Globe size={16} aria-hidden="true" /><a href={company.website} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{company.website.replace(/^https?:\/\//, '')}</a></span>}</p></div>
-            <span className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold ${status === 'onaylandi' ? 'bg-ok-bg text-ok' : status === 'reddedildi' ? 'bg-danger-bg text-danger' : 'bg-accent text-ink'}`}>{status === 'onaylandi' && <Check size={16} aria-hidden="true" />}{statusText[status] ?? status}</span>
+            <span className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold ${status === 'onaylandi' ? 'bg-ok-bg text-ok' : status === 'reddedildi' ? 'bg-danger-bg text-danger' : 'bg-accent text-ink'}`}>{status === 'onaylandi' && <Check size={16} aria-hidden="true" />}{i18n.t(statusText[status] ?? status)}</span>
           </div>
           {(companies.length > 1 || ownedCompanyIds.size > 0) && <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/20 pt-5">{companies.length > 1 && companies.map((item) => <button key={item.id} type="button" aria-pressed={item.id === company.id} onClick={() => { setActiveId(item.id); setEditingId(null); }} className={`min-h-10 rounded-md px-3 text-sm font-semibold ${item.id === company.id ? 'bg-white text-ink' : 'text-white/80 hover:bg-white/10'}`}>{item.name}</button>)}{ownedCompanyIds.size > 0 && <button type="button" onClick={() => { setEditingId(null); setCreating(true); setForm(emptyCompany); setError(''); }} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/40 px-3 text-sm font-semibold text-white hover:bg-white/10"><Plus size={16} aria-hidden="true" />{i18n.t("Başka şirket ekle")}</button>}</div>}
         </header>
-        <section className={`${card} mt-4`} aria-label={i18n.t("Şirket onay durumu")}>
+        {status !== 'onaylandi' && <section className={`${card} mt-4`} aria-label={i18n.t("Şirket onay durumu")}>
           <ol className="grid grid-cols-3 gap-3">{steps.map((text, index) => { const done = index + 1 < stepIndex || (status === 'onaylandi'); const active = index + 1 === stepIndex && status !== 'onaylandi'; const bad = active && status === 'reddedildi'; return <li key={text}><div className="flex items-center gap-2"><span className={`flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${done ? 'border-ok bg-ok text-white' : bad ? 'border-danger bg-danger text-white' : active ? 'border-accent bg-accent text-ink' : 'border-line-strong text-soft'}`}>{done ? <Check size={16} aria-hidden="true" /> : index + 1}</span><span aria-hidden="true" className={`h-0.5 flex-1 ${index === 2 ? 'hidden' : done ? 'bg-ok' : 'bg-line-strong'}`} /></div><p className={`mt-2 text-sm ${active || done ? 'font-semibold text-ink' : 'text-soft'}`}>{text}</p></li>; })}</ol>
           <p className="mt-4 border-t border-line pt-4 text-base leading-7 text-muted">{verifyText}</p>
-        </section>
+        </section>}
         <div role="tablist" className="mt-6 flex gap-1 border-b border-line-strong"><button type="button" role="tab" aria-selected={tab === 'info'} onClick={() => setTab('info')} className={tabCls(tab === 'info')}>{i18n.t("Şirket bilgileri")}</button><button type="button" role="tab" aria-selected={tab === 'team'} onClick={() => setTab('team')} className={tabCls(tab === 'team')}>{i18n.t("Şirket ekibi")}{pendingInvites > 0 && <span className="rounded bg-accent px-1.5 text-[13px] font-bold tabular-nums text-ink">{pendingInvites}</span>}</button></div>
-        {tab === 'info' && <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {tab === 'info' && <div className={`mt-6 grid items-start gap-4 ${doneCount < checklist.length ? 'lg:grid-cols-[minmax(0,1fr)_320px]' : ''}`}>
           <section className={card} aria-labelledby="info-title"><div className="flex flex-wrap items-center justify-between gap-3"><h2 id="info-title" className="font-display text-2xl font-semibold text-ink">{editingId === company.id ? i18n.t("Şirketi düzenle") : i18n.t("Kayıtlı şirket bilgileri")}</h2>{isOwner && editingId !== company.id && <button type="button" onClick={() => startEdit(company)} className={btnOutline}>{i18n.t("Bilgileri düzenle")}</button>}</div>
-            {editingId === company.id ? <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? 'Kaydediliyor...' : i18n.t("Değişiklikleri kaydet")}</button><button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button></div></form>
-              : <dl className="mt-4 divide-y divide-line">{checklist.map(([text, value]) => <div key={text} className="grid gap-1 py-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6"><dt className="text-sm font-semibold text-soft">{text}</dt><dd className="break-words text-base leading-7 text-ink">{value || <span className="text-soft">Eklenmedi</span>}</dd></div>)}</dl>}</section>
-          <aside className={card} aria-labelledby="progress-title"><h2 id="progress-title" className="font-display text-xl font-semibold text-ink">{i18n.t("Profil tamamlama")}</h2>
+            {editingId === company.id ? <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Değişiklikleri kaydet")}</button><button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button></div></form>
+              : <dl className="mt-4 divide-y divide-line">{checklist.map(([text, value]) => <div key={text} className="grid gap-1 py-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6"><dt className="text-sm font-semibold text-soft">{text}</dt><dd className="break-words text-base leading-7 text-ink">{value || <span className="text-soft">{L('Eklenmedi', 'Not added')}</span>}</dd></div>)}</dl>}</section>
+          {doneCount < checklist.length && <aside className={card} aria-labelledby="progress-title"><h2 id="progress-title" className="font-display text-xl font-semibold text-ink">{i18n.t("Profil tamamlama")}</h2>
             <p className="mt-3 font-display text-4xl font-semibold tabular-nums text-ink">{doneCount}<span className="text-2xl text-soft">/{checklist.length}</span></p>
             <div role="progressbar" aria-label={i18n.t("Profil tamamlama")} aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={checklist.length} className="mt-3 h-2.5 overflow-hidden rounded-sm bg-wash"><div className="h-full bg-ok" style={{ width: `${(doneCount / checklist.length) * 100}%` }} /></div>
-            <ul className="mt-5 space-y-2">{checklist.map(([text, value]) => { const ok = value && String(value).trim(); return <li key={text} className="flex items-center gap-2 text-base"><span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${ok ? 'bg-ok text-white' : 'border-2 border-line-strong'}`}>{ok && <Check size={13} aria-hidden="true" />}</span><span className={ok ? 'text-ink' : 'text-muted'}>{text}</span></li>; })}</ul></aside>
+            <ul className="mt-5 space-y-2">{checklist.map(([text, value]) => { const ok = value && String(value).trim(); return <li key={text} className="flex items-center gap-2 text-base"><span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${ok ? 'bg-ok text-white' : 'border-2 border-line-strong'}`}>{ok && <Check size={13} aria-hidden="true" />}</span><span className={ok ? 'text-ink' : 'text-muted'}>{text}</span></li>; })}</ul></aside>}
         </div>}
       </>}
     <div hidden={!hasCompany || creating || tab !== 'team'} className="mt-6"><CompanyMembershipPanel companies={companies} activeCompanyId={company?.id} runAuthenticated={runAuthenticated} onMembershipsChange={refreshAfterMembershipChange} /></div>

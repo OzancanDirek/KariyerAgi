@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
 import i18n from '../../i18n.js';
 import { interviewApi } from './interviewApi.js';
 import { jobApi } from '../marketplace/jobApi.js';
+import { savePrep } from '../marketplace/jobPrepStorage.js';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-6 text-base font-semibold text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50';
@@ -27,7 +28,7 @@ function Feedback({ title, tone, children }) {
   return <div className={`border-l-4 pl-4 ${tone}`}><h4 className="text-base font-semibold text-ink">{title}</h4><p className="mt-1 text-base leading-7 text-ink">{children}</p></div>;
 }
 
-export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs }) {
+export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPrep }) {
   const { t } = useTranslation();
   const [jobs, setJobs] = useState([]);
   const [source, setSource] = useState('listing');
@@ -35,6 +36,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs }) {
   const [pasted, setPasted] = useState('');
   const [acknowledged, setAcknowledged] = useState(false);
   const [jobText, setJobText] = useState('');
+  const [practisedJobId, setPractisedJobId] = useState('');
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
   const [index, setIndex] = useState(0);
@@ -75,6 +77,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs }) {
     try {
       const result = await runAuthenticated((token) => interviewApi.questions(token, candidateText, language));
       setJobText(candidateText);
+      setPractisedJobId(source === 'listing' ? jobId : '');
       setQuestions(result.questions);
       setAnswers(Array(result.questions.length).fill(''));
       setIndex(0); top();
@@ -89,6 +92,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs }) {
     try {
       const pairs = questions.map((question, position) => ({ question, answer: answers[position].trim() }));
       const result = await runAuthenticated((token) => interviewApi.review(token, jobText, pairs, language));
+      if (practisedJobId) savePrep(practisedJobId, { practice: true });
       setFeedback(result); top();
     } catch (cause) { setError(cause.message); }
     finally { setBusy(false); }
@@ -109,7 +113,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs }) {
           <Feedback title={L('Bunu geliştirebilirsin', 'You can improve this')} tone="border-accent">{feedback.feedback[position]?.improvement}</Feedback>
           <Feedback title={L('Bir dahaki sefere şunu dene', 'Try this next time')} tone="border-link">{feedback.feedback[position]?.suggestion}</Feedback>
         </div></li>)}</ol>
-      <div className="mt-12 flex flex-wrap gap-3 border-t border-line-strong pt-6"><button type="button" onClick={reset} className={primary}><RotateCcw size={18} aria-hidden="true" />{L('Yeni bir prova yap', 'Practise again')}</button><button type="button" onClick={onOpenJobs} className={outline}>{L('İlanlara dön', 'Back to jobs')}</button></div>
+      <div className="mt-12 flex flex-wrap gap-3 border-t border-line-strong pt-6">{practisedJobId && <button type="button" onClick={() => onOpenPrep(practisedJobId)} className={primary}>{L('Bu ilana hazırlanmaya devam et', 'Continue preparing for this job')}<ArrowRight size={18} aria-hidden="true" /></button>}<button type="button" onClick={reset} className={practisedJobId ? outline : primary}><RotateCcw size={18} aria-hidden="true" />{L('Yeni bir prova yap', 'Practise again')}</button><button type="button" onClick={onOpenJobs} className={outline}>{L('İlanlara dön', 'Back to jobs')}</button></div>
     </main>;
   }
 
