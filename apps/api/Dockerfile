@@ -3,7 +3,8 @@ WORKDIR /source
 COPY apps/api/CareerPath.Api.csproj apps/api/
 RUN dotnet restore apps/api/CareerPath.Api.csproj
 COPY apps/api/ apps/api/
-RUN dotnet publish apps/api/CareerPath.Api.csproj -c Release --no-restore -o /app/publish /p:UseAppHost=false
+RUN dotnet publish apps/api/CareerPath.Api.csproj -c Release --no-restore -o /app/publish /p:UseAppHost=false \
+    && chmod -R a+rX /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
