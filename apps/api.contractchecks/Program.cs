@@ -51,6 +51,7 @@ SupabaseServiceRoleChecks.Run();
 SkillCategoryChecks.Run();
 DateRangeChecks.Run();
 InternationalJobChecks.Run();
+SkillMatchChecks.Run();
 
 void Check<TEntity>(string databaseJson, Func<TEntity, object> map, Dictionary<string, string> expected)
 {

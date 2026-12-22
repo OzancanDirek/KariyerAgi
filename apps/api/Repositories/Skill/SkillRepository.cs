@@ -36,6 +36,11 @@ public class SkillRepository
         return await ReadAsync<SkillRow>("beceriler?aktif_mi=eq.true&select=id,kategori_id,ad,ad_en", token, cancellationToken);
     }
 
+    public async Task<List<SkillAliasRow>> GetAliasesAsync(string token, CancellationToken cancellationToken)
+    {
+        return await ReadAsync<SkillAliasRow>("beceri_esanlamlilari?select=beceri_id,esanlamli", token, cancellationToken);
+    }
+
     public async Task<List<SelectedSkillRow>> GetSelectionsAsync(Guid candidateId, string token, CancellationToken cancellationToken)
     {
         return await ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted,gizlendi_mi", token, cancellationToken);

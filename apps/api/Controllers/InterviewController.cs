@@ -33,10 +33,12 @@ public sealed class InterviewController(GeminiInterviewCoach coach, CurrentUserC
     [HttpPost("review")]
     public async Task<ActionResult<InterviewFeedback>> Review(ReviewRequest request, CancellationToken cancellationToken)
     {
+        if (request.Answers?.Any(item => item.Answer?.Length > 3000) == true)
+            return Error(ErrorCodes.InterviewInvalid, "Her yanıt en fazla 3000 karakter olabilir. Yanıtını kısaltıp yeniden gönder.");
         if (!ValidJobText(request.JobText) || !ValidLanguage(request.Language)
             || request.Answers is not { Count: 5 }
             || request.Answers.Any(item => string.IsNullOrWhiteSpace(item.Question) || item.Question.Length > 500
-                || TextSanitizer.Clean(item.Answer).Length is not (>= 20 and <= 3000)
+                || TextSanitizer.Clean(item.Answer).Length < 20
                 || !TextSanitizer.HasMeaningfulLetters(item.Answer, 20)))
             return Error(ErrorCodes.InterviewInvalid, "Beş sorunun her birine en az 20 karakterlik anlamlı yanıt verin.");
         var identity = await currentUser.ResolveAsync();
@@ -49,7 +51,7 @@ public sealed class InterviewController(GeminiInterviewCoach coach, CurrentUserC
         finally { await FinishReservationAsync(reservation, identity.AccessToken); }
     }
 
-    private static bool ValidJobText(string? value) => value?.Trim().Length is >= 100 and <= 10000;
+    private static bool ValidJobText(string? value) => value?.Trim().Length is >= 100 and <= 10000 && TextSanitizer.HasMeaningfulLetters(value, 20);
     private static bool ValidLanguage(string? value) => value is "tr" or "en";
 
     private ActionResult Error(ErrorDefinition definition, string? message = null) =>

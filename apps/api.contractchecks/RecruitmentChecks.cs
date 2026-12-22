@@ -15,7 +15,7 @@ internal static class RecruitmentChecks
         {
             CompanyId = Guid.NewGuid(),
             Title = "  Yazılım Geliştirici  ",
-            Description = new string('A', 50),
+            Description = "Ekibimizle birlikte web uygulamaları geliştirecek bir yazılımcı arıyoruz.",
             WorkModel = JobWorkModel.Hibrit.ToDatabaseCode(),
             EmploymentType = JobEmploymentType.TamZamanli.ToDatabaseCode(),
             Status = JobStatus.Yayinda.ToDatabaseCode(),

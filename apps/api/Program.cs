@@ -85,6 +85,9 @@ builder.Services.AddScoped<CandidateRecordStore<CvDraftEntity>>();
 builder.Services.AddScoped<CvDraftRepository>();
 builder.Services.AddScoped<ICvDraftService, CvDraftServiceImpl>();
 builder.Services.AddScoped<SkillRepository>();
+builder.Services.AddSingleton<SkillNameCatalog>();
+builder.Services.AddScoped<JobSkillMatchService>();
+builder.Services.AddScoped<CareerPath.Api.Repositories.JobPreparation.JobPreparationRepository>();
 builder.Services.AddScoped<ISkillService, SkillServiceImpl>();
 builder.Services.AddScoped<RoadmapRepository>();
 builder.Services.AddScoped<LearningResourceRepository>();
@@ -161,7 +164,7 @@ var candidateOnlyPaths = new[]
     "/api/career-profile", "/api/educations", "/api/experiences", "/api/certificates",
     "/api/projects", "/api/cv", "/api/cv-drafts", "/api/skills",
     "/api/roadmap", "/api/custom-careers", "/api/quiz/attempts",
-    "/api/interview", "/api/cover-letter", "/api/recommendation-feedback"
+    "/api/interview", "/api/cover-letter", "/api/recommendation-feedback", "/api/job-preparations"
 };
 app.Use(async (context, next) =>
 {

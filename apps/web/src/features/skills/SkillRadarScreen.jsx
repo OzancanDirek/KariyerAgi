@@ -6,7 +6,6 @@ import { skillsApi } from './skillsApi.js';
 import { SkillQuizModal } from './SkillQuizModal.jsx';
 import { courseFor, findSkill, jobSkillGap } from './skillGap.js';
 import { jobApi } from '../marketplace/jobApi.js';
-import { skillsInJob } from '../marketplace/jobRecommendation.js';
 import { roadmapApi } from '../roadmap/roadmapApi.js';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
@@ -30,11 +29,11 @@ export function SkillRadarScreen({ runAuthenticated, selectedRoleId, onOpenGoals
   const [learned, setLearned] = useState('');
 
   const load = useCallback(async () => {
-    const [published, map, roadmap] = await runAuthenticated((token) => Promise.all([jobApi.published(token), skillsApi.getMap(token), roadmapApi.get(token, selectedRoleId)]));
+    const [published, map, roadmap, matches] = await runAuthenticated((token) => Promise.all([jobApi.published(token), skillsApi.getMap(token), roadmapApi.get(token, selectedRoleId), jobApi.matches(token, selectedRoleId)]));
     // Bunlar gelmese de ekran çalışır.
-    const [matches, banks, international] = await Promise.allSettled([runAuthenticated(jobApi.matches), runAuthenticated(skillsApi.quizBanks), jobApi.international()]);
+    const [banks, international, abroad] = await Promise.allSettled([runAuthenticated(skillsApi.quizBanks), jobApi.international(), runAuthenticated((token) => jobApi.internationalMatches(token, selectedRoleId))]);
     const value = (result) => (result.status === 'fulfilled' ? result.value : []);
-    return { jobs: published, skills: map.skills, roadmap, matches: value(matches), banks: value(banks), international: value(international) };
+    return { jobs: published, skills: map.skills, roadmap, matches: new Map([...matches, ...value(abroad)].map((item) => [item.jobId, item])), banks: value(banks), international: value(international) };
   }, [runAuthenticated, selectedRoleId]);
 
   useEffect(() => {
@@ -48,7 +47,7 @@ export function SkillRadarScreen({ runAuthenticated, selectedRoleId, onOpenGoals
     const owned = new Set(data.skills.filter((skill) => skill.selected).map((skill) => skill.name));
     const wanted = data.roadmap.skills.filter((skill) => !skill.selected && !owned.has(skill.name));
     const count = (jobs) => wanted
-      .map((skill) => ({ name: skill.name, required: skill.required, course: courseFor(skill.name, data.banks), jobs: jobs.filter((job) => skillsInJob(job, [skill.name]).length > 0) }))
+      .map((skill) => ({ name: skill.name, required: skill.required, course: courseFor(skill.name, data.banks), jobs: jobs.filter((job) => data.matches.get(job.id)?.missingSkills.includes(skill.name)) }))
       .filter((item) => item.jobs.length > 0)
       .sort((a, b) => b.jobs.length - a.jobs.length || Number(Boolean(b.course)) - Number(Boolean(a.course)) || Number(b.required) - Number(a.required));
     return { wanted, local: count(data.jobs), international: count(data.international) };
@@ -64,7 +63,6 @@ export function SkillRadarScreen({ runAuthenticated, selectedRoleId, onOpenGoals
   const focus = list.find((item) => item.name === chosen) ?? top;
   const role = data.roadmap.roles.find((item) => item.id === data.roadmap.roleId);
   const roleName = (i18n.language === 'en' && role?.nameEn) || role?.name || data.roadmap.targetTitle;
-  const matchByJob = new Map(data.matches.map((item) => [item.jobId, item]));
   const nothing = !data.roadmap.roleId
     ? [L('Önce hedefini seç.', 'Pick your goal first.'), L('Hangi işi istediğini bilirsek, ilanlarda sende eksik olan becerileri sayabiliriz.', 'Once we know the job you want, we can count the skills you are missing.'), L('Hedefimi seç', 'Set my goal'), onOpenGoals]
     : demand.wanted.length === 0
@@ -106,17 +104,15 @@ export function SkillRadarScreen({ runAuthenticated, selectedRoleId, onOpenGoals
               <span className="col-span-2 sm:order-2 sm:col-span-1"><CountBar count={item.jobs.length} total={total} active={active} /></span>
             </button></li>;
           })}</ul>
-          <p className="mt-3 text-sm leading-6 text-muted">{L('Sayılar, becerinin adının ilan metninde geçip geçmediğine bakar.', 'Counts check whether the skill name appears in the listing text.')}</p>
+          <p className="mt-3 text-sm leading-6 text-muted">{L('Sayılar, becerinin Türkçe veya İngilizce adının ilan metninde geçip geçmediğine bakar.', 'Counts check whether the skill’s Turkish or English name appears in the listing text.')}</p>
         </section>
 
         <section aria-labelledby="radar-focus" className="rounded-lg bg-ink p-6 text-white sm:p-8 lg:sticky lg:top-8">
           <h2 id="radar-focus" className="font-display text-2xl font-semibold">{L(`${i18n.t(focus.name)} isteyen ilanlar`, `Listings asking for ${i18n.t(focus.name)}`)}</h2>
           <ul className="mt-4 divide-y divide-white/20 border-y border-white/20">{focus.jobs.slice(0, 3).map((job) => {
-            const { have, missing } = jobSkillGap(job, data.skills, matchByJob.get(job.id));
+            const { have, missing } = jobSkillGap(data.matches.get(job.id));
             const body = <><span className="min-w-0 flex-1"><span className="block text-lg font-semibold leading-snug [overflow-wrap:anywhere]">{job.title}</span><span className="block text-base text-white/80">{job.companyName}</span><span className="block text-base text-white/80">{L(`${have.length + missing.length} beceriden ${have.length} tanesi sende`, `You have ${have.length} of ${have.length + missing.length} skills`)}</span></span></>;
-            return <li key={job.id}>{activeScope === 'local'
-              ? <button type="button" onClick={() => onPrepare(job.id)} className="group flex min-h-16 w-full items-center gap-4 py-3 text-left focus-visible:outline-white">{body}<span className="flex shrink-0 items-center gap-1.5 text-base font-semibold underline-offset-4 group-hover:underline">{L('Hazırlan', 'Prepare')}<ArrowRight size={18} aria-hidden="true" /></span></button>
-              : <div className="flex min-h-16 items-center gap-4 py-3">{body}</div>}</li>;
+            return <li key={job.id}><button type="button" onClick={() => onPrepare(job.id)} className="group flex min-h-16 w-full items-center gap-4 py-3 text-left focus-visible:outline-white">{body}<span className="flex shrink-0 items-center gap-1.5 text-base font-semibold underline-offset-4 group-hover:underline">{L('Hazırlan', 'Prepare')}<ArrowRight size={18} aria-hidden="true" /></span></button></li>;
           })}</ul>
           {focus.jobs.length > 3 && <p className="mt-3 text-base text-white/80">{L(`ve ${focus.jobs.length - 3} ilan daha`, `and ${focus.jobs.length - 3} more`)}</p>}
           {focus.course && findSkill(focus.name, data.skills)

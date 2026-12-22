@@ -1,16 +1,8 @@
-import { skillsInJob } from '../marketplace/jobRecommendation.js';
-
 const key = (name) => (name ?? '').trim().toLocaleLowerCase('tr-TR');
-const unique = (names) => [...new Map(names.map((name) => [key(name), name])).values()];
 
-/** Bir ilanın metninde geçen becerilerden hangileri kullanıcıda var, hangileri yok. */
-export function jobSkillGap(job, skills, match) {
-  const inText = new Set(skillsInJob(job, skills.map((skill) => skill.name)).map(key));
-  const owned = new Set(skills.filter((skill) => skill.selected).map((skill) => key(skill.name)));
-  const have = unique([...(match?.matchedSkills ?? []), ...skills.filter((skill) => skill.selected && inText.has(key(skill.name))).map((skill) => skill.name)]);
-  const missing = unique([...(match?.missingSkills ?? []), ...skills.filter((skill) => !skill.selected && inText.has(key(skill.name))).map((skill) => skill.name)])
-    .filter((name) => !owned.has(key(name)));
-  return { have, missing };
+/** Sunucunun ilan karşılaştırması: hangi beceriler sende var, hangileri eksik. */
+export function jobSkillGap(match) {
+  return { have: match?.matchedSkills ?? [], missing: match?.missingSkills ?? [] };
 }
 
 /** Becerinin Pathora'da dersi ve testi varsa bankasını döndürür. */

@@ -33,7 +33,7 @@ public static class TextSanitizer
 
     public static int LetterCount(string? value) => (value ?? string.Empty).Count(char.IsLetter);
 
-    /// <summary>Yalnız rakam, noktalama, emoji veya tek karakter tekrarı ("aaaa…") anlamlı sayılmaz.</summary>
+    /// <summary>Yalnız rakam, noktalama, emoji, tek karakter tekrarı ("aaaa…") veya aynı kelimenin tekrarı ("test test test") anlamlı sayılmaz.</summary>
     public static bool HasMeaningfulLetters(string? value, int minLetters)
     {
         var letters = Clean(value).Where(char.IsLetter).Select(char.ToLowerInvariant).ToList();
@@ -42,6 +42,14 @@ public static class TextSanitizer
             return false;
         }
 
-        return minLetters < 6 || letters.Distinct().Count() >= 3;
+        if (minLetters < 6)
+        {
+            return true;
+        }
+
+        // Uzun metinlerde en az üç farklı kelime beklenir.
+        return letters.Distinct().Count() >= 3
+            && Clean(value).ToLowerInvariant().Split(value!.Where(c => !char.IsLetter(c)).Distinct().ToArray(), StringSplitOptions.RemoveEmptyEntries)
+                .Where(word => word.Length > 1).Distinct(StringComparer.Ordinal).Take(3).Count() == 3;
     }
 }

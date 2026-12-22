@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
 import i18n from '../../i18n.js';
 import { jobApi } from './jobApi.js';
-import { readPrep, savePrep } from './jobPrepStorage.js';
+import { isInternational, loadPrep, savePrep } from './jobPrepStorage.js';
 import { skillsApi } from '../skills/skillsApi.js';
 import { SkillQuizModal } from '../skills/SkillQuizModal.jsx';
 import { courseFor, findSkill, jobSkillGap } from '../skills/skillGap.js';
@@ -39,42 +39,51 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
   const [jobId] = useState(() => new URLSearchParams(window.location.search).get('job') ?? '');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [prep, setPrep] = useState(() => readPrep(jobId));
+  const [prep, setPrep] = useState({});
+  const [saving, setSaving] = useState(false);
+  const abroad = isInternational(jobId);
   const [opened, setOpened] = useState(null);
   const [quiz, setQuiz] = useState(null);
 
   const load = useCallback(async () => {
-    const [job, map] = await runAuthenticated((token) => Promise.all([jobApi.get(token, jobId), skillsApi.getMap(token)]));
-    const [matches, banks, applications, cvs] = await Promise.allSettled([runAuthenticated(jobApi.matches), runAuthenticated(skillsApi.quizBanks), runAuthenticated(jobApi.myApplications), runAuthenticated(cvApi.list)]);
+    const [job, map, matches] = await runAuthenticated((token) => Promise.all([abroad ? jobApi.internationalJob(jobId) : jobApi.get(token, jobId), skillsApi.getMap(token), abroad ? jobApi.internationalMatches(token) : jobApi.matches(token)]));
+    const [banks, applications, cvs] = await Promise.allSettled([runAuthenticated(skillsApi.quizBanks), abroad ? Promise.resolve([]) : runAuthenticated(jobApi.myApplications), runAuthenticated(cvApi.list)]);
     const files = settled(cvs, []);
     const cv = files.find((file) => file.isPrimary) ?? files[0] ?? null;
     const [analysis] = await Promise.allSettled([cv ? runAuthenticated((token) => cvAnalysisApi.getLatest(token, cv.id)) : Promise.resolve(null)]);
-    return { job, skills: map.skills, match: settled(matches, []).find((item) => item.jobId === jobId), banks: settled(banks, []), applied: settled(applications, []).some((item) => item.jobId === jobId && item.status !== 'geri_cekildi'), cv, cvSkills: settled(analysis, null)?.skills ?? null };
-  }, [runAuthenticated, jobId]);
+    return { job, skills: map.skills, match: matches.find((item) => item.jobId === jobId), banks: settled(banks, []), applied: settled(applications, []).some((item) => item.jobId === jobId && item.status !== 'geri_cekildi'), cv, cvSkills: settled(analysis, null)?.skills ?? null };
+  }, [runAuthenticated, jobId, abroad]);
 
   useEffect(() => {
     if (!jobId) return undefined;
     let active = true;
-    load().then((result) => { if (active) setData(result); }).catch((failure) => { if (active) setError(failure.message); });
+    Promise.all([load(), loadPrep(runAuthenticated, jobId)]).then(([result, saved]) => { if (active) { setPrep(saved); setData(result); } }).catch((failure) => { if (active) setError(failure.message); });
     return () => { active = false; };
-  }, [load, jobId]);
+  }, [load, jobId, runAuthenticated]);
 
   if (!jobId || error) return <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8"><h1 className="font-display text-4xl font-semibold text-ink">{L('Hangi ilana hazırlanıyorsun?', 'Which job are you preparing for?')}</h1>{error && <p role="alert" className="mt-5 rounded-md bg-danger-bg p-4 text-base text-danger">{error}</p>}<p className="mt-4 text-lg leading-8 text-muted">{L('Bir ilanı aç ve “Bu ilana hazırlan” düğmesine bas.', 'Open a listing and press “Prepare for this job”.')}</p><button type="button" onClick={onOpenJobs} className={`${primary} mt-6`}>{L('İlanlara git', 'Go to jobs')}<ArrowRight size={18} aria-hidden="true" /></button></main>;
   if (!data) return <main className="mx-auto max-w-3xl px-5 py-10 text-lg text-muted sm:px-8">{L('Adımların hazırlanıyor...', 'Preparing your steps...')}</main>;
 
-  const { job, applied } = data;
-  const { have, missing } = jobSkillGap(job, data.skills, data.match);
+  const { job } = data;
+  const applied = abroad ? Boolean(prep.applied) : data.applied;
+  const { have, missing } = jobSkillGap(data.match);
   const target = missing.find((name) => courseFor(name, data.banks) && findSkill(name, data.skills)) ?? missing[0] ?? null;
   const course = target ? courseFor(target, data.banks) : null;
   const targetSkill = target ? findSkill(target, data.skills) : null;
   const cvNames = data.cvSkills?.map((name) => name.trim().toLocaleLowerCase('tr-TR')) ?? null;
   const absentFromCv = cvNames ? have.filter((name) => !cvNames.some((item) => item === name.toLocaleLowerCase('tr-TR'))) : [];
-  const closed = job.status !== 'yayinda' || (job.applicationDeadline && new Date(job.applicationDeadline) <= new Date());
+  const closed = !abroad && (job.status !== 'yayinda' || (job.applicationDeadline && new Date(job.applicationDeadline) <= new Date()));
 
-  function mark(changes) { setPrep(savePrep(jobId, changes)); setOpened(null); }
+  async function mark(changes) {
+    if (saving) return;
+    setSaving(true);
+    setPrep(await savePrep(runAuthenticated, jobId, changes));
+    setOpened(null);
+    setSaving(false);
+  }
   async function skillPassed(skill) {
     if (!skill.selected) await runAuthenticated((token) => skillsApi.add(token, skill.id));
-    setPrep(savePrep(jobId, { skill: true, learned: skill.name }));
+    setPrep(await savePrep(runAuthenticated, jobId, { skill: true, learned: skill.name }));
     setData(await load());
   }
 
@@ -85,7 +94,7 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
       summary: missing.length === 0 ? L('Eksik becerin yok', 'Nothing is missing') : prep.learned ? L(`${i18n.t(prep.learned)} testini geçtin`, `You passed the ${i18n.t(prep.learned)} test`) : prep.skill ? L('Çalıştığını işaretledin', 'You marked this as done') : course ? L('Kısa ders ve 8 soru', 'Short lesson and 8 questions') : L('Önerilen kaynaklarla çalış', 'Study with suggested resources'),
       body: missing.length === 0 ? <p className="text-base leading-7 text-ink">{L('İlanda geçen becerilerin hepsi sende var.', 'You have every skill the listing mentions.')}</p> : <>
         <p className="text-base leading-7 text-ink">{course && targetSkill ? L('Dersi oku ve soruları yanıtla. Geçersen beceri profiline eklenir ve kartında görünür.', 'Read the lesson and answer the questions. If you pass, the skill joins your profile and your card.') : L(`${i18n.t(target)} için Pathora’da henüz ders yok. Kaynaklardan çalış, hazır hissedince işaretle.`, `There is no Pathora lesson for ${i18n.t(target)} yet. Study from the resources and mark it when you feel ready.`)}</p>
-        <div className="flex flex-wrap gap-3">{course && targetSkill ? <button type="button" onClick={() => setQuiz({ skill: targetSkill, bankId: course.id })} className={primary}>{L(`${i18n.t(target)} dersine başla`, `Start the ${i18n.t(target)} lesson`)}<ArrowRight size={18} aria-hidden="true" /></button> : <button type="button" onClick={onOpenResources} className={primary}>{L('Kaynakları gör', 'See resources')}<ArrowRight size={18} aria-hidden="true" /></button>}{!prep.skill && <button type="button" onClick={() => mark({ skill: true })} className={outline}>{course ? L('Bu adımı geç', 'Skip this step') : L('Çalıştım', 'I studied it')}</button>}</div></> },
+        <div className="flex flex-wrap gap-3">{course && targetSkill ? <button type="button" onClick={() => setQuiz({ skill: targetSkill, bankId: course.id })} className={primary}>{L(`${i18n.t(target)} dersine başla`, `Start the ${i18n.t(target)} lesson`)}<ArrowRight size={18} aria-hidden="true" /></button> : <button type="button" onClick={onOpenResources} className={primary}>{L('Kaynakları gör', 'See resources')}<ArrowRight size={18} aria-hidden="true" /></button>}{!prep.skill && <button type="button" disabled={saving} onClick={() => mark({ skill: true })} className={outline}>{course ? L('Bu adımı geç', 'Skip this step') : L('Çalıştım', 'I studied it')}</button>}</div></> },
     { id: 'cv', done: Boolean(prep.cv), title: L('CV’ni bu ilana göre düzenle', 'Fit your CV to this job'), summary: absentFromCv.length ? L(`${absentFromCv.length} becerin CV’nde görünmüyor`, `${absentFromCv.length} of your skills are not on your CV`) : L('İlandaki kelimeler CV’nde var mı?', 'Does your CV use the listing’s words?'),
       body: <>
         {!data.cv ? <p className="text-base leading-7 text-ink">{L('Henüz CV yüklemedin. CV hazırlayıcıyla 6 adımda oluşturabilirsin.', 'You have no CV yet. You can build one in 6 steps.')}</p>
@@ -93,16 +102,18 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
             : absentFromCv.length ? <SkillList title={L('Sende var ama CV’nde görünmüyor, ekle:', 'You have these but your CV does not show them. Add them:')} items={absentFromCv} tone="bg-accent/20 text-accent-ink" />
               : <p className="text-base leading-7 text-ink">{L('İlandaki becerilerinin hepsi CV’nde geçiyor.', 'Your CV mentions all of your matching skills.')}</p>}
         {missing.length > 0 && <p className="text-base leading-7 text-muted">{L(`Bilmediğin bir beceriyi CV’ne yazma: ${names(missing)}.`, `Do not list skills you do not have: ${names(missing)}.`)}</p>}
-        <div className="flex flex-wrap gap-3">{data.cv && cvNames === null ? <button type="button" onClick={onOpenCvAnalysis} className={primary}>{L('CV’mi değerlendir', 'Review my CV')}<ArrowRight size={18} aria-hidden="true" /></button> : <button type="button" onClick={onOpenCvBuilder} className={primary}>{L('CV’mi düzenle', 'Edit my CV')}<ArrowRight size={18} aria-hidden="true" /></button>}{!prep.cv && <button type="button" onClick={() => mark({ cv: true })} className={outline}>{L('CV’m hazır', 'My CV is ready')}</button>}</div></> },
+        <div className="flex flex-wrap gap-3">{data.cv && cvNames === null ? <button type="button" onClick={onOpenCvAnalysis} className={primary}>{L('CV’mi değerlendir', 'Review my CV')}<ArrowRight size={18} aria-hidden="true" /></button> : <button type="button" onClick={onOpenCvBuilder} className={primary}>{L('CV’mi düzenle', 'Edit my CV')}<ArrowRight size={18} aria-hidden="true" /></button>}{!prep.cv && <button type="button" disabled={saving} onClick={() => mark({ cv: true })} className={outline}>{L('CV’m hazır', 'My CV is ready')}</button>}</div></> },
     { id: 'practice', done: Boolean(prep.practice), title: L('Mülakat provası yap', 'Practise the interview'), summary: L('Bu ilana göre 5 soru', '5 questions for this listing'),
-      body: <><p className="text-base leading-7 text-ink">{L('Soruları yanıtla, neyi geliştireceğini gör. Prova bitince bu adım kendiliğinden tamamlanır.', 'Answer the questions and see what to improve. This step completes itself when you finish.')}</p><div className="flex flex-wrap gap-3"><button type="button" onClick={() => onPractice(jobId)} className={primary}>{L('Provaya başla', 'Start practising')}<ArrowRight size={18} aria-hidden="true" /></button>{!prep.practice && <button type="button" onClick={() => mark({ practice: true })} className={outline}>{L('Bu adımı geç', 'Skip this step')}</button>}</div></> },
-    { id: 'apply', done: applied, title: L('Ön yazını yaz ve başvur', 'Write your cover letter and apply'), summary: applied ? L('Başvurun gönderildi', 'Your application was sent') : L('Taslağı sen onaylarsın', 'You approve the draft'),
+      body: <><p className="text-base leading-7 text-ink">{L('Soruları yanıtla, neyi geliştireceğini gör. Prova bitince bu adım kendiliğinden tamamlanır.', 'Answer the questions and see what to improve. This step completes itself when you finish.')}</p><div className="flex flex-wrap gap-3"><button type="button" onClick={() => onPractice(jobId)} className={primary}>{L('Provaya başla', 'Start practising')}<ArrowRight size={18} aria-hidden="true" /></button>{!prep.practice && <button type="button" disabled={saving} onClick={() => mark({ practice: true })} className={outline}>{L('Bu adımı geç', 'Skip this step')}</button>}</div></> },
+    abroad ? { id: 'apply', done: applied, title: L('İlanın sitesinde başvur', 'Apply on the employer’s site'), summary: applied ? L('Başvurdum diye işaretledin', 'You marked this as applied') : L('Başvuru Pathora dışında yapılır', 'You apply outside Pathora'),
+      body: applied ? <><p className="text-base leading-7 text-ink">{L('Bu ilanın durumunu işverenin sitesinden veya e-postandan izle. Pathora göremez.', 'Follow this one on the employer’s site or by e-mail. Pathora cannot see it.')}</p><button type="button" disabled={saving} onClick={() => mark({ applied: false })} className={outline}>{L('Henüz başvurmadım', 'I have not applied yet')}</button></> : <><p className="text-base leading-7 text-ink">{L('İlan yeni sekmede açılır. Başvurunu gönderdikten sonra buraya dönüp “Başvurdum” düğmesine bas.', 'The listing opens in a new tab. After you send your application, come back and press “I applied”.')}</p><div className="flex flex-wrap gap-3"><a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className={primary}>{L('İlanın sitesine git', 'Go to the listing site')}<ExternalLink size={18} aria-hidden="true" /></a><button type="button" disabled={saving} onClick={() => mark({ applied: true })} className={outline}>{L('Başvurdum', 'I applied')}</button></div></> }
+    : { id: 'apply', done: applied, title: L('Ön yazını yaz ve başvur', 'Write your cover letter and apply'), summary: applied ? L('Başvurun gönderildi', 'Your application was sent') : L('Taslağı sen onaylarsın', 'You approve the draft'),
       body: applied ? <p className="text-base leading-7 text-ink">{L('Başvurunun durumunu “İlanlar ve başvurularım” sayfasından izleyebilirsin.', 'Follow its status under “Jobs and applications”.')}</p> : closed ? <p className="text-base leading-7 text-ink">{L('Bu ilan artık başvuru kabul etmiyor.', 'This listing no longer accepts applications.')}</p> : <><p className="text-base leading-7 text-ink">{L('Ön yazıyı kendin yazabilir ya da yapay zekâdan taslak isteyebilirsin. Sen göndermeden hiçbir şey gitmez.', 'Write it yourself or ask AI for a draft. Nothing is sent until you send it.')}</p><button type="button" onClick={() => onOpenJob(jobId)} className={primary}>{L('Başvuru formuna git', 'Go to the application form')}<ArrowRight size={18} aria-hidden="true" /></button></> },
   ];
   const left = steps.filter((step) => !step.done).length;
   const current = steps.find((step) => !step.done)?.id ?? null;
   const openId = opened ?? current;
-  const heading = applied ? L('Başvurun gönderildi.', 'Your application is in.') : left === 1 ? L('Son adım: başvur.', 'Last step: apply.') : L(`Başvuruya ${left} adım kaldı.`, `${left} steps to your application.`);
+  const heading = applied ? abroad ? L('Bu ilana başvurdun.', 'You applied for this job.') : L('Başvurun gönderildi.', 'Your application is in.') : left === 1 ? L('Son adım: başvur.', 'Last step: apply.') : L(`Başvuruya ${left} adım kaldı.`, `${left} steps to your application.`);
 
   return <main className="mx-auto max-w-4xl px-5 py-6 sm:px-8 md:py-10">
     <button type="button" onClick={onOpenJobs} className="mb-4 inline-flex min-h-11 items-center gap-2 pr-3 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{L('İlanlara dön', 'Back to jobs')}</button>
@@ -112,7 +123,7 @@ export function JobPrepScreen({ runAuthenticated, onOpenJobs, onOpenJob, onPract
       <div className="mt-6 flex gap-1.5" role="img" aria-label={L(`${steps.length} adımdan ${steps.length - left} tanesi tamam`, `${steps.length - left} of ${steps.length} steps done`)}>{steps.map((step) => <span key={step.id} className={`h-2.5 flex-1 rounded-sm ${step.done ? 'bg-white' : step.id === current ? 'bg-accent' : 'bg-white/25'}`} />)}</div>
     </div></MapPanel>
     <ol className="mt-8">{steps.map((step, index) => <Step key={step.id} number={index + 1} step={step} open={openId === step.id} last={index === steps.length - 1} onOpen={() => setOpened(openId === step.id ? 'none' : step.id)} />)}</ol>
-    <p className="mt-2 text-sm leading-6 text-muted">{L('Elle işaretlediğin adımlar bu tarayıcıda saklanır. Başvuru ve test sonuçların hesabında tutulur.', 'Steps you mark by hand are kept in this browser. Applications and test results are kept in your account.')}</p>
+    <p className="mt-2 text-sm leading-6 text-muted">{prep.unsaved ? L('Adımların hesabına kaydedilemedi, şimdilik bu tarayıcıda duruyor. Bağlantı gelince kendiliğinden kaydedilir.', 'Your steps could not be saved to your account and are kept in this browser for now. They will be saved when the connection is back.') : L('Adımların hesabında saklanır, telefonundan da devam edebilirsin.', 'Your steps are kept in your account, so you can continue on your phone.')}</p>
     {quiz && <SkillQuizModal skill={quiz.skill} bankId={quiz.bankId} runAuthenticated={runAuthenticated} onClose={() => { setQuiz(null); setOpened(null); }} onPassed={() => skillPassed(quiz.skill)} />}
   </main>;
 }

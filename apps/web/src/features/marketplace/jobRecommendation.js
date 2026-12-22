@@ -16,13 +16,13 @@ function mentions(text, phrase) {
   return false;
 }
 
-export function explainJob(job, profile, selectedSkills, language = 'tr', translateSkill = (skill) => skill) {
+export function explainJob(job, profile, skillsInListing, language = 'tr', translateSkill = (skill) => skill) {
   if (!profile) { return []; }
   const reasons = [];
   if (mentions(job.title, profile.targetTitle)) {
     reasons.push(language === 'en' ? `The job title mentions your target role, “${profile.targetTitle}”.` : `Hedeflediğin “${profile.targetTitle}” rolü ilan başlığında geçiyor.`);
   }
-  const matchedSkills = selectedSkills.filter((skill) => mentions(`${job.title} ${job.description}`, skill)).slice(0, 4);
+  const matchedSkills = skillsInListing.slice(0, 4);
   if (matchedSkills.length) {
     reasons.push(language === 'en' ? `The listing mentions your saved skills: ${matchedSkills.map(translateSkill).join(', ')}.` : `Kaydettiğin beceriler ilanda geçiyor: ${matchedSkills.join(', ')}.`);
   }
@@ -35,31 +35,23 @@ export function explainJob(job, profile, selectedSkills, language = 'tr', transl
   return reasons;
 }
 
-// Uluslararası ilanlar: hedef rol başlıkta ya da kayıtlı beceriler ilanda geçiyorsa "uygun" sayılır.
+// Hedef rol başlıkta ya da kayıtlı beceriler ilanda geçiyorsa ilan "uygun" sayılır. Eşleşmeler sunucudan gelir.
 // onlyRelevant=false iken uygun olmayanlar da listelenir, uygun olanlar öne alınır.
-export function rankInternationalJobs(jobs, profile, selectedSkills, { onlyRelevant = true, limit = Infinity, sortByScore = true } = {}) {
-  if (!profile && onlyRelevant) { return []; }
+export function rankInternationalJobs(jobs, matchByJob, { onlyRelevant = true, sortByScore = true } = {}) {
   return jobs
     .map((job) => {
-      const skills = selectedSkills.filter((skill) => mentions(`${job.title} ${job.description}`, skill));
-      const role = profile ? mentions(job.title, profile.targetTitle) : false;
-      return { job, score: skills.length + (role ? 3 : 0), relevant: role || skills.length > 0 };
+      const match = matchByJob.get(job.id);
+      const count = match?.matchedSkills?.length ?? 0;
+      return { job, score: count + (match?.targetRoleMatch ? 3 : 0), relevant: Boolean(match?.targetRoleMatch) || count > 0 };
     })
     .filter((item) => item.relevant || !onlyRelevant)
     .sort((a, b) => (sortByScore ? b.score - a.score : 0))
-    .slice(0, limit)
     .map((item) => item.job);
 }
 
-export function skillsInJob(job, skills) {
-  const content = `${job.title} ${job.description}`;
-  return skills.filter((skill) => mentions(content, skill));
-}
-
-// Her beceri kaç ilanda geçiyor; hiç geçmeyenler çıkarılır, en sık geçenler başta.
-export function marketDemand(jobs, skills) {
-  return skills
-    .map((name) => ({ name, count: jobs.filter((job) => mentions(`${job.title} ${job.description}`, name)).length }))
-    .filter((item) => item.count > 0)
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+// Her beceri kaç ilanda geçiyor; en sık geçenler başta. field: matchedSkills veya missingSkills.
+export function marketDemand(matches, field) {
+  const counts = new Map();
+  matches.forEach((match) => match[field]?.forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1)));
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

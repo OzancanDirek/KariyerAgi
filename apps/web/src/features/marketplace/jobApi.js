@@ -5,7 +5,12 @@ export const jobApi = {
     return request('jobs', '', { token });
   },
   international() { return request('jobs', 'international'); },
-  matches(token) { return request('jobs', 'matches', { token }); },
+  internationalJob(id) { return request('jobs', `international/${encodeURIComponent(id)}`); },
+  // Beceri karşılaştırması yalnız sunucuda yapılır; mobil de aynı sonucu gösterir.
+  matches(token, roleId) { return request('jobs', roleId ? `matches?roleId=${roleId}` : 'matches', { token }); },
+  internationalMatches(token, roleId) { return request('jobs', roleId ? `international/matches?roleId=${roleId}` : 'international/matches', { token }); },
+  preparation(token, jobId) { return request('job-preparations', encodeURIComponent(jobId), { token }); },
+  savePreparation(token, jobId, changes) { return request('job-preparations', encodeURIComponent(jobId), { method: 'PUT', token, body: changes }); },
   feedback(token, targetId, useful) { return request('recommendation-feedback', '', { method: 'PUT', token, body: { type: 'ilan', targetId, useful } }); },
   draftCoverLetter(token, jobId, language) { return request('cover-letter', 'draft', { method: 'POST', token, body: { jobId, language } }); },
   get(token, id) {

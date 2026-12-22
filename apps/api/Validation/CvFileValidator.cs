@@ -1,4 +1,5 @@
 using CareerPath.Api.Exceptions;
+using UglyToad.PdfPig;
 
 namespace CareerPath.Api.Validation;
 
@@ -24,11 +25,25 @@ public static class CvFileValidator
         {
             throw new ApiException(ErrorCodes.CvFileInvalid);
         }
-        if (fileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) && bytes.AsSpan().StartsWith("%PDF-"u8) && HasPdfStructure(bytes))
+        if (fileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) && bytes.AsSpan().StartsWith("%PDF-"u8) && HasPdfStructure(bytes) && OpensAsPdf(bytes))
         {
             return (bytes, "application/pdf", "pdf", fileName);
         }
         throw new ApiException(ErrorCodes.CvFileInvalid);
+    }
+
+    // İmza ve yapı tutsa da dosya bozuk olabilir: gerçekten açılmalı ve en az bir sayfası okunmalı.
+    private static bool OpensAsPdf(byte[] bytes)
+    {
+        try
+        {
+            using var document = PdfDocument.Open(bytes);
+            return document.NumberOfPages > 0 && document.GetPage(1).Width > 0;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
     // Gerçek bir PDF: nesneler (obj/endobj), dosya sonunda startxref ve %%EOF içerir.

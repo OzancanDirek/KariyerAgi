@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
 import i18n from '../../i18n.js';
 import { interviewApi } from './interviewApi.js';
 import { jobApi } from '../marketplace/jobApi.js';
-import { savePrep } from '../marketplace/jobPrepStorage.js';
+import { isInternational, savePrep } from '../marketplace/jobPrepStorage.js';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-6 text-base font-semibold text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50';
@@ -15,13 +15,14 @@ function textOfJob(job) {
   return [job.title, job.companyName, job.location, i18n.t(models[job.workModel] ?? job.workModel ?? ''), '', job.description].filter((part) => part != null).join('\n').trim().slice(0, 10000);
 }
 
-// Sunucudaki kuralın aynısı: en az 20 harf ve en az üç farklı harf.
+// Sunucudaki kuralın aynısı: en az 20 harf, en az üç farklı harf ve üç farklı kelime.
 function letterCount(value) {
   return [...(value ?? '')].filter((char) => /\p{L}/u.test(char)).length;
 }
 function answerReady(value) {
   const letters = [...(value ?? '').toLocaleLowerCase('tr-TR')].filter((char) => /\p{L}/u.test(char));
-  return letters.length >= 20 && new Set(letters).size >= 3;
+  const words = (value ?? '').toLocaleLowerCase('tr-TR').split(/[^\p{L}]+/u).filter((word) => word.length > 1);
+  return letters.length >= 20 && new Set(letters).size >= 3 && new Set(words).size >= 3;
 }
 
 function Feedback({ title, tone, children }) {
@@ -46,9 +47,10 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
 
   useEffect(() => {
     let active = true;
-    Promise.allSettled([runAuthenticated(jobApi.published), runAuthenticated(jobApi.myApplications)]).then(([published, mine]) => {
+    const linked = new URLSearchParams(window.location.search).get('job') ?? '';
+    Promise.allSettled([runAuthenticated(jobApi.published), runAuthenticated(jobApi.myApplications), isInternational(linked) ? jobApi.internationalJob(linked) : Promise.resolve(null)]).then(([published, mine, abroad]) => {
       if (!active) return;
-      const list = (published.status === 'fulfilled' ? published.value : []).filter((job) => textOfJob(job).length >= 100);
+      const list = [abroad.status === 'fulfilled' ? abroad.value : null, ...(published.status === 'fulfilled' ? published.value : [])].filter(Boolean).filter((job) => textOfJob(job).length >= 100);
       const applied = new Set((mine.status === 'fulfilled' ? mine.value : []).filter((item) => item.status !== 'geri_cekildi' && item.status !== 'reddedildi').map((item) => item.jobId));
       setJobs(list.map((job) => ({ ...job, applied: applied.has(job.id) })));
       if (list.length === 0) setSource('paste');
@@ -92,7 +94,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
     try {
       const pairs = questions.map((question, position) => ({ question, answer: answers[position].trim() }));
       const result = await runAuthenticated((token) => interviewApi.review(token, jobText, pairs, language));
-      if (practisedJobId) savePrep(practisedJobId, { practice: true });
+      if (practisedJobId) await savePrep(runAuthenticated, practisedJobId, { practice: true });
       setFeedback(result); top();
     } catch (cause) { setError(cause.message); }
     finally { setBusy(false); }

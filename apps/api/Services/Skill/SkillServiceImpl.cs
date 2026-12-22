@@ -6,6 +6,7 @@ using CareerPath.Api.Mappers;
 using CareerPath.Api.Infrastructure.Supabase;
 using System.Text.Json;
 using CareerPath.Api.Services.Quiz;
+using CareerPath.Api.Utils;
 
 namespace CareerPath.Api.Services.Skill;
 
@@ -15,13 +16,15 @@ public class SkillServiceImpl : ISkillService
     private readonly CurrentUserContextProvider currentUser;
     private readonly SupabaseRestClient client;
     private readonly QuizBankStore quizStore;
+    private readonly SkillNameCatalog names;
 
-    public SkillServiceImpl(SkillRepository repository, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore)
+    public SkillServiceImpl(SkillRepository repository, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore, SkillNameCatalog names)
     {
         this.repository = repository;
         this.currentUser = currentUser;
         this.client = client;
         this.quizStore = quizStore;
+        this.names = names;
     }
 
     public async Task<SkillMapResponse> GetSkillMapAsync()
@@ -68,7 +71,8 @@ public class SkillServiceImpl : ISkillService
         var normalized = NormalizeName(name);
         var identity = await currentUser.ResolveAsync();
         var catalog = await repository.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
-        var match = catalog.FirstOrDefault(item => string.Equals(item.Name, normalized, StringComparison.OrdinalIgnoreCase) || string.Equals(item.EnglishName, normalized, StringComparison.OrdinalIgnoreCase));
+        // İngilizce ad, eş anlamlı, boşluk veya harf farkı test şartını atlatamaz: katalogdaki beceriye yönlendirilir.
+        var match = names.Find(normalized, catalog, await repository.GetAliasesAsync(identity.AccessToken, currentUser.CancellationToken));
         if (match is not null)
         {
             await AddSkillAsync(match.Id);
@@ -82,7 +86,7 @@ public class SkillServiceImpl : ISkillService
         }
 
         var selected = await repository.GetSelectionsAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        if (selected.Any(item => !item.IsDeleted && string.Equals(item.CustomName, normalized, StringComparison.OrdinalIgnoreCase)))
+        if (selected.Any(item => !item.IsDeleted && SkillTextMatcher.Same(item.CustomName, normalized)))
         {
             return;
         }
@@ -124,8 +128,8 @@ public class SkillServiceImpl : ISkillService
 
     private static string NormalizeName(string? name)
     {
-        var normalized = name?.Trim();
-        if (string.IsNullOrWhiteSpace(normalized) || normalized.Length > 80)
+        var normalized = string.Join(' ', TextSanitizer.Clean(name).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        if (normalized.Length is 0 or > 80 || !normalized.Any(char.IsLetter))
         {
             throw new ApiException(ErrorCodes.SkillNameInvalid);
         }
@@ -139,7 +143,7 @@ public class SkillServiceImpl : ISkillService
         {
             if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
             using var bank = quizStore.ReadDocument(id)!;
-            if (string.Equals(bank.RootElement.GetProperty("skillName").GetString(), name, StringComparison.OrdinalIgnoreCase))
+            if (SkillTextMatcher.Same(bank.RootElement.GetProperty("skillName").GetString(), name))
                 return true;
         }
         return false;

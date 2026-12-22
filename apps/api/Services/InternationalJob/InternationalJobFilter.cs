@@ -20,6 +20,18 @@ public static class InternationalJobFilter
         @"(german\s+(language\s+)?(is\s+)?(required|mandatory|a must|essential|needed)|(fluent|native|business[- ]level|proficient|excellent|strong|good|very good|advanced)\s+(in\s+)?german|german\s+(language\s+)?(skills|proficiency|speaker|level)|(b2|c1|c2)\s*(level\s*)?(in\s*)?german|german\s*\((b2|c1|c2)|deutschkenntnisse|fließend(es)?\s+deutsch|verhandlungssicher|sehr gute[sn]?\s+deutsch|gute[sn]?\s+deutsch|muttersprache)",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+    private const string Languages = "german|french|dutch|flemish|spanish|italian|polish|swedish|danish|norwegian|finnish|portuguese|czech|hungarian";
+    // "German is a plus", "French would be nice" gibi isteğe bağlı ifadeler şart sayılmaz.
+    private const string Optional = @"(?![^.\n;]{0,40}\b(plus|bonus|nice|advantage|advantageous|beneficial|desirable|desired|optional|preferred|preferable|asset|helpful)\b)";
+
+    private static readonly Regex OtherLanguageRequired = new(
+        $@"((fluent|native|business[- ]level|proficient|proficiency|fluency|excellent|strong|very good|advanced)\s+(command\s+of\s+|knowledge\s+of\s+)?(in\s+)?(both\s+)?(written\s+and\s+(spoken|verbal)\s+)?(english\s*(and|&|/|\+|as\s+well\s+as)\s*)?({Languages})\b{Optional}"
+        + $@"|\b({Languages})\s+(language\s+)?(is\s+)?(required|mandatory|a\s+must|essential|needed)\b"
+        + $@"|\b({Languages})\s+(language\s+)?(skills|proficiency|fluency)\b{Optional}"
+        + $@"|\b({Languages})[- ](speaking|speaker)\b{Optional}|\b(b2|c1|c2)\s*(level\s*)?(in\s*)?({Languages})\b{Optional}|\b({Languages})\s*[(:–-]\s*(b2|c1|c2|native|fluent)"
+        + @"|ma[iî]trise\s+du\s+fran[cç]ais|fran[cç]ais\s+courant|parlez\s+(couramment\s+)?fran[cç]ais)",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     private static readonly Regex EntryLevel = new(
         @"\b(junior|graduate|entry[- ]level|new grad|working student|werkstudent|trainee|praktikum|praktikant|apprentice(ship)?|intern(ship)?s?)\b",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -53,6 +65,10 @@ public static class InternationalJobFilter
     public static bool RequiresGerman(string title, string description) =>
         GermanRequired.IsMatch(title + " " + description);
 
+    /// <summary>İngilizce dışında bir dil şart koşuluyor mu.</summary>
+    public static bool RequiresOtherLanguage(string title, string description) =>
+        RequiresGerman(title, description) || OtherLanguageRequired.IsMatch(title + "\n" + description);
+
     public static bool IsEligible(string title, string description) =>
-        IsEnglish(title, description) && !RequiresGerman(title, description);
+        IsEnglish(title, description) && !RequiresOtherLanguage(title, description);
 }
