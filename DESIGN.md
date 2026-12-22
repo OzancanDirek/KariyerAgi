@@ -87,7 +87,7 @@ Cool sage neutrals, deep navy ink, one saffron accent, with green and red reserv
 - **Confirm Green** (#24694B / #E2EFE8) and **Alert Red** (#B3382C / #F8E9E6): success and error text and tint.
 
 ### Named Rules
-**The One Marker Rule.** Saffron appears only as a small marker (the active-nav square, a key highlight), never as a large fill or button.
+**The One Marker Rule.** Saffron means "here" or "goal": the active-nav square, the current route stop, the current step. Never a large fill or button.
 
 ## Typography
 **Display:** Bricolage Grotesque (headings h1-h3, tracking -0.012em, optical sizing auto). **Body/Label:** Instrument Sans.
@@ -117,7 +117,10 @@ Surface fill, Line border, 44px tall, no focus glow; focus shows the 2px ink out
 Surface fill, 1px Line border, 8px corners, no shadow.
 
 ### Navigation
-Sidebar items in white at 78% on ink; hover lifts to 10% white; the active item gets 12% white and a trailing 8px saffron square. Mobile uses Wash for hover and active.
+Candidates get five sections (Home, Find a job, My roadmap, My CV, My profile), each with a one-line plain hint. Sub-pages are tabs under the header, never extra sidebar rows. Phones show the same five sections in a fixed bottom bar. Legal links, sign-out and account closure live in the account menu. Sidebar items are white at 78% on ink; the active item gets 12% white and a trailing 8px saffron square.
+
+### Route map (signature)
+`shared/ui/RouteMap.jsx`, always on the ink grid panel (`MapPanel`). Walked path is a solid line, the rest is dashed; done stops are white circles with a check, the saffron square means "you are here", the saffron-outlined flag is the goal and is never shown as reached. It rises left to right on wide screens and runs top to bottom on phones.
 
 ### Focus
 `:focus-visible` is a 2px ink outline with 2px offset on buttons, links and summaries.

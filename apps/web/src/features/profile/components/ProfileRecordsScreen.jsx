@@ -23,7 +23,7 @@ export function ProfileRecordsScreen({ kind, runAuthenticated, onBack }) {
 
   return <div className="page-in px-5 py-8 text-ink sm:px-8">
     <main className="mx-auto max-w-5xl">
-      <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-wash"><ArrowLeft size={17} />{i18n.t("Kariyer profilime dön")}</button>
+      {kind !== 'cv' && <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-wash"><ArrowLeft size={17} />{i18n.t("Kariyer profilime dön")}</button>}
       <div className="mt-6">
         <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{page.title}</h1>
         <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{page.description}</p>

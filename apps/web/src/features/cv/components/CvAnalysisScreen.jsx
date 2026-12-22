@@ -1,7 +1,7 @@
 import i18n from '../../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, LoaderCircle, Sparkles, TriangleAlert } from 'lucide-react';
+import { CheckCircle2, LoaderCircle, Sparkles, TriangleAlert } from 'lucide-react';
 import { cvApi } from '../../profile/api/cvApi.js';
 import { cvAnalysisApi } from '../api/cvAnalysisApi.js';
 
@@ -131,9 +131,8 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
   const selectedFile = files.find((file) => file.id === selectedId);
   const analyzeDisabled = !selectedId || analyzing || quota?.remaining === 0 || !acknowledged;
   return <main className="mx-auto max-w-7xl px-5 py-10 text-ink sm:px-8 md:py-16">
-    <button type="button" onClick={onOpenCvs} className="inline-flex min-h-11 items-center gap-2 rounded-md pr-3 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} aria-hidden="true" />{i18n.t("CV dosyalarıma dön")}</button>
     <header className="page-in mt-4 max-w-3xl">
-      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t('CV Analiz Raporu')}</h1>
+      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.language === 'en' ? 'Review my CV' : 'CV’mi değerlendir'}</h1>
       <p className="mt-4 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("CV’ndeki beceri, eğitim ve deneyim bilgilerini incele. Öneriler yapay zekâ değerlendirmesidir.")}</p>
     </header>
     {error && <p role="alert" className="mt-8 max-w-3xl rounded-md border border-danger/40 bg-danger-bg p-4 text-sm text-danger">{error}</p>}

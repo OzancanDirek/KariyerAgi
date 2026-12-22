@@ -32,7 +32,7 @@ function Row({ id, title, hint, children }) {
   </div>;
 }
 
-export function CareerGoalsScreen({ runAuthenticated, onHome, onProfile }) {
+export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
   const [form, setForm] = useState(initialCareerForm);
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState(false);
@@ -100,7 +100,6 @@ export function CareerGoalsScreen({ runAuthenticated, onHome, onProfile }) {
   return (
     <div className="page-in text-ink">
       <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
-        <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm" aria-label="Sayfa yolu"><button type="button" onClick={onHome} className="text-muted hover:text-ink">{i18n.t('Ana sayfa')}</button><span className="text-soft">/</span><button type="button" onClick={onProfile} className="text-muted hover:text-ink">{i18n.t('Kariyer Profilim')}</button><span className="text-soft">/</span><span aria-current="page" className="font-semibold text-ink">{i18n.t('Kariyer Hedeflerim')}</span></nav>
         <div className="mb-10"><h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t('Kariyer Hedeflerim')}</h1><p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Hedeflediğin pozisyonu ve çalışma tercihlerini belirle.")}</p></div>
         {loading && <p role="status" className="py-4 text-sm text-muted">{i18n.t("Kariyer hedeflerin yükleniyor...")}</p>}
         {error && <p role="alert" className="mb-5 rounded-md border border-danger/40 bg-danger-bg p-5 text-sm text-danger">{error}</p>}

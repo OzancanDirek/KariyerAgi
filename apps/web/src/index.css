@@ -96,8 +96,18 @@ aside .nav-btn.is-active::after {
 }
 .page-in { animation: page-in 320ms ease-out both; }
 
+/* Rota haritası: kareli zemin ve yürünen yolun bir kez çizilmesi */
+.route-panel {
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@keyframes route-walk { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes route-arrive { from { transform: scale(0.4); } to { transform: scale(1); } }
+.route-walked { animation: route-walk 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.route-here { animation: route-arrive 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 600ms both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .page-in { animation: none; }
+  .page-in, .route-walked, .route-here { animation: none; }
 }
 
 /* ---- Geçiş katmanı ----

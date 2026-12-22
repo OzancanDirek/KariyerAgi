@@ -108,13 +108,14 @@ export default function App() {
     }
   }, [session?.user?.role, signedInScreen]);
 
-  function navigateSignedIn(nextScreen) {
+  function navigateSignedIn(nextScreen, query = '') {
     if (!signedInScreens.has(nextScreen)) {
       return;
     }
 
-    window.history.pushState(null, '', pathForScreen(nextScreen));
+    window.history.pushState(null, '', `${pathForScreen(nextScreen)}${query}`);
     setSignedInScreen(nextScreen);
+    window.scrollTo(0, 0);
   }
 
   function selectRole(roleId) {
@@ -210,7 +211,7 @@ export default function App() {
     } else if (signedInScreen === 'profile-edit') {
       page = <PersonalProfileScreen runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'career-goals') {
-      page = <CareerGoalsScreen runAuthenticated={runAuthenticated} onHome={() => navigateSignedIn('dashboard')} onProfile={() => navigateSignedIn('profile-overview')} />;
+      page = <CareerGoalsScreen runAuthenticated={runAuthenticated} onProfile={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen.startsWith('records-')) {
       page = <ProfileRecordsScreen kind={signedInScreen.slice('records-'.length)} runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'cv-analysis') {
@@ -224,13 +225,13 @@ export default function App() {
     } else if (signedInScreen === 'learning-resources') {
       page = <LearningResourcesScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenRoadmap={() => navigateSignedIn('roadmap')} />;
     } else if (signedInScreen === 'candidate-jobs') {
-      page = <CandidateJobsScreen runAuthenticated={runAuthenticated} onOpenCvs={() => navigateSignedIn('records-cv')} onOpenRoadmap={() => navigateSignedIn('roadmap')} onOpenResources={() => navigateSignedIn('learning-resources')} />;
+      page = <CandidateJobsScreen runAuthenticated={runAuthenticated} onOpenCvs={() => navigateSignedIn('records-cv')} onOpenRoadmap={() => navigateSignedIn('roadmap')} onOpenResources={() => navigateSignedIn('learning-resources')} onPractice={(jobId) => navigateSignedIn('interview-practice', `?job=${encodeURIComponent(jobId)}`)} />;
     } else if (signedInScreen === 'interview-practice') {
-      page = <InterviewPracticeScreen runAuthenticated={runAuthenticated} />;
+      page = <InterviewPracticeScreen runAuthenticated={runAuthenticated} onOpenJobs={() => navigateSignedIn('candidate-jobs')} />;
     } else if (signedInScreen === 'profile-overview') {
       page = <ProfileOverviewScreen runAuthenticated={runAuthenticated} onEdit={() => navigateSignedIn('profile-edit')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenRecords={(kind) => navigateSignedIn(`records-${kind}`)} onOpenInterview={() => navigateSignedIn('interview-practice')} />;
     } else {
-      page = <WelcomeDashboard user={session.user} runAuthenticated={runAuthenticated} onNavigate={navigateSignedIn} />;
+      page = <WelcomeDashboard user={session.user} runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onNavigate={navigateSignedIn} />;
     }
 
     return <AuthenticatedLayout screen={activeScreen} role={role} user={session.user} onNavigate={navigateSignedIn} onLogout={handleLogout} runAuthenticated={runAuthenticated}>{page}</AuthenticatedLayout>;

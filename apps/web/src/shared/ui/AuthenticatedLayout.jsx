@@ -1,78 +1,135 @@
 import i18n from '../../i18n.js';
-import { Award, BadgeCheck, BookOpen, BriefcaseBusiness, Building2, ClipboardList, Compass, FilePenLine, FileSearch, FileText, FolderGit2, GraduationCap, LayoutDashboard, LibraryBig, LogOut, MessageCircleQuestion, Network, ShieldCheck, Target, UserRound, UserRoundX, Users } from 'lucide-react';
-import { useState } from 'react';
+import { BadgeCheck, BriefcaseBusiness, Building2, ChevronDown, ClipboardList, FileText, GraduationCap, House, LibraryBig, LogOut, Route, ShieldCheck, Target, UserRound, UserRoundX, Users } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { AccountClosureDialog } from '../../features/auth/components/AccountClosureDialog.jsx';
 import { Logo } from './Logo.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { useTranslation } from 'react-i18next';
 
-const recordTitles = {
-  experiences: ['İş ve Staj Deneyimlerim', BriefcaseBusiness],
-  educations: ['Eğitim Geçmişim', GraduationCap],
-  projects: ['Projelerim', FolderGit2],
-  certificates: ['Sertifikalarım', Award],
-  cv: ['CV Dosyalarım', FileText],
-};
+const L = (tr, en) => (i18n.language === 'en' ? en : tr);
 
-function NavigationButton({ icon: Icon, label, active, onClick }) {
-  const { t } = useTranslation();
-  return <button type="button" onClick={onClick} aria-current={active ? 'page' : undefined} className={`nav-btn flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${active ? 'is-active' : ''}`}><Icon size={18} strokeWidth={active ? 2.2 : 1.8} />{t(label)}</button>;
+/* Menü beş ana duraktan oluşur. Alt sayfalar menüyü uzatmak yerine
+   sayfanın üstünde sekme olarak durur; telefon ve bilgisayarda düzen aynıdır. */
+function candidateSections() {
+  return [
+    { id: 'home', icon: House, label: L('Ana Sayfa', 'Home'), hint: L('Bugün ne yapacağın', 'What to do today'), screens: [['dashboard']] },
+    { id: 'jobs', icon: BriefcaseBusiness, label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]] },
+    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Haftalık planım', 'Weekly plan')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]] },
+    { id: 'cv', icon: FileText, label: L('CV’m', 'My CV'), hint: L('Hazırla ve değerlendir', 'Build and review'), screens: [['cv-builder', L('CV hazırla', 'Build')], ['cv-analysis', L('Değerlendir', 'Review')], ['records-cv', L('Dosyalarım', 'My files')]] },
+    { id: 'profile', icon: UserRound, label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Kariyer hedefim', 'Career goal')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
+  ];
+}
+
+function employerSections() {
+  return [
+    { id: 'company', icon: Building2, label: i18n.t('Şirketim'), screens: [['company']] },
+    { id: 'employer-jobs', icon: ClipboardList, label: i18n.t('İş İlanlarım'), short: L('İlanlar', 'Jobs'), screens: [['employer-jobs']] },
+    { id: 'employer-candidates', icon: Users, label: i18n.t('Aday Yönetimi'), short: L('Adaylar', 'Candidates'), screens: [['employer-candidates']] },
+  ];
+}
+
+function adminSections() {
+  return [
+    { id: 'company-review', icon: BadgeCheck, label: i18n.t('Şirket İncelemeleri'), short: L('Şirketler', 'Companies'), screens: [['company-review']] },
+    { id: 'resource-management', icon: LibraryBig, label: i18n.t('Eğitim Kaynakları'), short: L('Kaynaklar', 'Resources'), screens: [['resource-management']] },
+    { id: 'quiz-management', icon: GraduationCap, label: L('Ders ve Soru Yönetimi', 'Courses and Questions'), short: L('Sorular', 'Questions'), screens: [['quiz-management']] },
+  ];
+}
+
+function AccountMenu({ displayName, initials, role, onNavigate, onLogout, onCloseAccount }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const trigger = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    function onPointer(event) { if (!box.current?.contains(event.target)) setOpen(false); }
+    function onKey(event) { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus(); } }
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+
+  const item = 'flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-base text-ink hover:bg-wash';
+  const run = (action) => () => { setOpen(false); action(); };
+  return <div ref={box} className="relative">
+    <button ref={trigger} type="button" aria-expanded={open} aria-controls="account-menu" onClick={() => setOpen((value) => !value)} className="flex min-h-11 items-center gap-2.5 rounded-md border border-line-strong bg-surface py-1 pl-1 pr-2.5 text-ink hover:bg-wash">
+      <span className="flex size-9 items-center justify-center rounded-[5px] bg-ink text-sm font-semibold text-white" aria-hidden="true">{initials}</span>
+      <span className="hidden max-w-[12rem] truncate text-sm font-semibold sm:block">{displayName}</span>
+      <span className="sr-only">{L('Hesap menüsü', 'Account menu')}</span>
+      <ChevronDown size={17} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+    </button>
+    {open && <div id="account-menu" className="absolute right-0 top-full z-40 mt-2 w-72 rounded-md border border-line-strong bg-surface p-2 shadow-md">
+      <p className="truncate border-b border-line px-3 pb-3 pt-1 text-base font-semibold text-ink">{displayName}</p>
+      <div className="pt-2">
+        {role === 'aday' && <><button type="button" onClick={run(() => onNavigate('profile-overview'))} className={item}><UserRound size={18} aria-hidden="true" />{L('Bilgilerim', 'My details')}</button>
+          <button type="button" onClick={run(() => onNavigate('career-goals'))} className={item}><Target size={18} aria-hidden="true" />{L('Kariyer hedefim', 'Career goal')}</button></>}
+        <button type="button" onClick={run(() => onNavigate('legal/privacy'))} className={item}><ShieldCheck size={18} aria-hidden="true" />{L('Gizlilik Politikası', 'Privacy Policy')}</button>
+        <button type="button" onClick={run(() => onNavigate('legal/account-deletion'))} className={item}><UserRoundX size={18} aria-hidden="true" />{L('Hesap silme bilgisi', 'About account deletion')}</button>
+        <button type="button" onClick={run(onLogout)} className={item}><LogOut size={18} aria-hidden="true" />{i18n.t('Çıkış yap')}</button>
+      </div>
+      <div className="mt-2 border-t border-line pt-2"><button type="button" onClick={run(onCloseAccount)} className="flex min-h-11 w-full items-center rounded-md px-3 text-left text-base font-semibold text-danger hover:bg-danger-bg">{i18n.t('Hesabımı kapat')}</button></div>
+    </div>}
+  </div>;
 }
 
 export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, runAuthenticated, children }) {
-  const { t } = useTranslation();
+  useTranslation();
   const [showClosure, setShowClosure] = useState(false);
-  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim() || user?.email || t('Hesabım');
-  const recordKind = screen.startsWith('records-') ? screen.slice('records-'.length) : null;
-  const title = screen === 'legal/privacy' ? (i18n.language === 'en' ? 'Privacy Policy' : 'Gizlilik Politikası') : screen === 'legal/account-deletion' ? (i18n.language === 'en' ? 'Account Deletion' : 'Hesap Silme') : screen === 'company' ? 'Şirketim' : screen === 'employer-jobs' ? 'İş İlanlarım' : screen === 'employer-candidates' ? 'Aday Yönetimi' : screen === 'company-review' ? 'Şirket İncelemeleri' : screen === 'resource-management' ? 'Eğitim Kaynakları' : screen === 'quiz-management' ? 'Ders ve Soru Yönetimi' : screen === 'dashboard' ? 'Ana Sayfa'
-    : screen === 'career-goals' ? 'Kariyer Hedeflerim'
-      : screen === 'cv-analysis' ? 'CV Analiz Raporu'
-      : screen === 'cv-builder' ? 'CV Oluşturucu'
-      : screen === 'skill-map' ? 'Beceri Haritam'
-      : screen === 'roadmap' ? 'Kariyer Yol Haritam'
-      : screen === 'learning-resources' ? 'Eğitim ve Kaynaklar'
-      : screen === 'candidate-jobs' ? 'İş İlanları'
-      : screen === 'interview-practice' ? 'Mülakat Provası'
-      : screen === 'profile-edit' ? 'Profil Bilgilerimi Düzenle'
-        : recordTitles[recordKind]?.[0] || 'Kariyer Profilim';
+  const activeTab = useRef(null);
+  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim() || user?.email || i18n.t('Hesabım');
+  const initials = `${user?.firstName?.[0] ?? displayName[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toLocaleUpperCase('tr-TR');
+  const sections = role === 'isveren' ? employerSections() : role === 'yonetici' ? adminSections() : candidateSections();
+  const section = sections.find((item) => item.screens.some(([id]) => id === screen) || item.also?.includes(screen));
+  const tabs = section && section.screens.length > 1 ? section.screens : null;
+  const currentTab = section?.also?.includes(screen) ? section.screens[0][0] : screen;
+  const title = section?.label ?? (screen === 'legal/privacy' ? L('Gizlilik Politikası', 'Privacy Policy') : L('Hesap Silme', 'Account Deletion'));
+
+  useEffect(() => { activeTab.current?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [currentTab]);
 
   return <div className="min-h-screen bg-paper text-ink lg:flex">
-    <aside className="hidden w-72 shrink-0 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-hidden">
-      <div className="border-b border-white/15 px-6 py-6"><Logo size="md" variant="light" showSubtitle /></div>
-      <nav className="min-h-0 flex-1 space-y-8 overflow-y-auto px-4 py-7" aria-label={i18n.t("Ana menü")}>
-        {role === 'isveren' || role === 'yonetici' ? <div><p className="px-3 text-xs font-semibold text-white/60">{t(role === 'isveren' ? i18n.t("İşveren alanı") : i18n.t("Yönetim alanı"))}</p><div className="mt-4 space-y-1">{role === 'isveren' ? <><NavigationButton icon={Building2} label={i18n.t("Şirketim")} active={screen === 'company'} onClick={() => onNavigate('company')} /><NavigationButton icon={ClipboardList} label={i18n.t("İş İlanlarım")} active={screen === 'employer-jobs'} onClick={() => onNavigate('employer-jobs')} /><NavigationButton icon={Users} label={i18n.t("Aday Yönetimi")} active={screen === 'employer-candidates'} onClick={() => onNavigate('employer-candidates')} /></> : <><NavigationButton icon={BadgeCheck} label={i18n.t("Şirket İncelemeleri")} active={screen === 'company-review'} onClick={() => onNavigate('company-review')} /><NavigationButton icon={LibraryBig} label={i18n.t("Eğitim Kaynakları")} active={screen === 'resource-management'} onClick={() => onNavigate('resource-management')} /><NavigationButton icon={GraduationCap} label={i18n.language === 'en' ? 'Courses and Questions' : 'Ders ve Soru Yönetimi'} active={screen === 'quiz-management'} onClick={() => onNavigate('quiz-management')} /></>}</div></div> : <>
-        <div>
-          <p className="px-3 text-xs font-semibold text-white/60">{t('Kariyer ve Profil')}</p>
-          <div className="mt-4 space-y-1">
-            <NavigationButton icon={LayoutDashboard} label="Ana Sayfa" active={screen === 'dashboard'} onClick={() => onNavigate('dashboard')} />
-            <NavigationButton icon={UserRound} label="Kariyer Profilim" active={screen === 'profile-overview' || screen === 'profile-edit' || Boolean(recordKind)} onClick={() => onNavigate('profile-overview')} />
-            <NavigationButton icon={Target} label="Kariyer Hedeflerim" active={screen === 'career-goals'} onClick={() => onNavigate('career-goals')} />
-          </div>
-        </div>
-        <div><p className="px-3 text-xs font-semibold text-white/60">{t('CV Merkezi')}</p><div className="mt-4 space-y-1"><NavigationButton icon={FileSearch} label="CV Analiz Raporu" active={screen === 'cv-analysis'} onClick={() => onNavigate('cv-analysis')} /><NavigationButton icon={FilePenLine} label={i18n.t("CV Oluşturucu")} active={screen === 'cv-builder'} onClick={() => onNavigate('cv-builder')} /></div></div>
-        <div><p className="px-3 text-xs font-semibold text-white/60">{t("Beceri Haritası")}</p><div className="mt-4"><NavigationButton icon={Network} label="Beceri Haritam" active={screen === 'skill-map'} onClick={() => onNavigate('skill-map')} /></div></div>
-        <div><p className="px-3 text-xs font-semibold text-white/60">{t("Yol Haritası")}</p><div className="mt-4"><NavigationButton icon={Compass} label="Kariyer Yol Haritam" active={screen === 'roadmap'} onClick={() => onNavigate('roadmap')} /><NavigationButton icon={BookOpen} label={i18n.t("Eğitim ve Kaynaklar")} active={screen === 'learning-resources'} onClick={() => onNavigate('learning-resources')} /></div></div>
-        <div><p className="px-3 text-xs font-semibold text-white/60">{t("İş İlanları")}</p><div className="mt-4 space-y-1"><NavigationButton icon={BriefcaseBusiness} label={i18n.t("İş İlanları ve Başvurularım")} active={screen === 'candidate-jobs'} onClick={() => onNavigate('candidate-jobs')} /><NavigationButton icon={MessageCircleQuestion} label={i18n.t("Mülakat Provası")} active={screen === 'interview-practice'} onClick={() => onNavigate('interview-practice')} /></div></div>
-        </>}
+    <aside className="hidden w-64 shrink-0 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+      <div className="px-5 pb-5 pt-6"><Logo size="md" variant="light" showSubtitle /></div>
+      <nav className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 py-3" aria-label={i18n.t('Ana menü')}>
+        {sections.map(({ id, icon: Icon, label, hint, screens }) => {
+          const active = section?.id === id;
+          return <button key={id} type="button" onClick={() => onNavigate(screens[0][0])} aria-current={active ? 'page' : undefined} className={`nav-btn flex min-h-[60px] w-full items-center gap-3.5 rounded-md px-3.5 py-2 text-left transition-colors ${active ? 'is-active' : ''}`}>
+            <Icon size={22} strokeWidth={active ? 2.3 : 1.8} className="shrink-0" aria-hidden="true" />
+            <span className="min-w-0"><span className="block text-base font-semibold leading-6">{label}</span>{hint && <span className="block text-[13px] font-normal leading-[18px] text-white/70">{hint}</span>}</span>
+          </button>;
+        })}
       </nav>
-      <div className="mx-4 mb-5 shrink-0 space-y-1 border-t border-white/15 pt-3">
-        <NavigationButton icon={ShieldCheck} label={i18n.language === 'en' ? 'Privacy Policy' : 'Gizlilik Politikası'} active={screen === 'legal/privacy'} onClick={() => onNavigate('legal/privacy')} />
-        <NavigationButton icon={UserRoundX} label={i18n.language === 'en' ? 'Account Deletion' : 'Hesap Silme'} active={screen === 'legal/account-deletion'} onClick={() => onNavigate('legal/account-deletion')} />
-        <button type="button" onClick={() => setShowClosure(true)} className="w-full rounded-md px-3 py-2 text-left text-xs text-white/60 hover:bg-white/10 hover:text-white">{t("Hesabımı kapat")}</button>
-        <button type="button" onClick={onLogout} className="nav-btn flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm"><LogOut size={18} />{t("Çıkış yap")}</button>
-      </div>
+      <div className="mx-3 mb-4 border-t border-white/15 pt-3"><button type="button" onClick={onLogout} className="nav-btn flex min-h-11 w-full items-center gap-3.5 rounded-md px-3.5 text-left text-base"><LogOut size={20} aria-hidden="true" />{i18n.t('Çıkış yap')}</button></div>
     </aside>
-    <div className="min-w-0 flex-1">
-      <header className="border-b border-line bg-paper"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8"><div className="lg:hidden"><Logo size="sm" /></div><div className="hidden lg:block"><h1 className="font-display text-xl font-semibold text-ink">{t(title)}</h1></div><div className="flex items-center gap-2"><LanguageSwitch /><span className="hidden items-center px-2 text-sm font-medium text-ink sm:inline-flex">{displayName}</span><button type="button" onClick={onLogout} className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 text-sm font-semibold text-muted hover:bg-wash hover:text-ink" aria-label={i18n.t("Çıkış yap")}><LogOut size={17} /><span className="hidden sm:inline">{t("Çıkış yap")}</span></button></div></div>
-        {role === 'isveren' || role === 'yonetici' ? <nav className="flex gap-2 overflow-x-auto px-5 pb-3 lg:hidden sm:px-8" aria-label={i18n.t("Mobil menü")}>{role === 'isveren' ? <><NavigationButton icon={Building2} label={i18n.t("Şirketim")} active={screen === 'company'} onClick={() => onNavigate('company')} /><NavigationButton icon={ClipboardList} label={i18n.t("İş İlanlarım")} active={screen === 'employer-jobs'} onClick={() => onNavigate('employer-jobs')} /><NavigationButton icon={Users} label={i18n.t("Aday Yönetimi")} active={screen === 'employer-candidates'} onClick={() => onNavigate('employer-candidates')} /></> : <><NavigationButton icon={BadgeCheck} label={i18n.t("Şirket İncelemeleri")} active={screen === 'company-review'} onClick={() => onNavigate('company-review')} /><NavigationButton icon={LibraryBig} label={i18n.t("Eğitim Kaynakları")} active={screen === 'resource-management'} onClick={() => onNavigate('resource-management')} /><NavigationButton icon={GraduationCap} label={i18n.language === 'en' ? 'Courses and Questions' : 'Ders ve Soru Yönetimi'} active={screen === 'quiz-management'} onClick={() => onNavigate('quiz-management')} /></>}</nav> : <nav className="flex gap-2 overflow-x-auto px-5 pb-3 lg:hidden sm:px-8" aria-label={i18n.t("Mobil menü")}><NavigationButton icon={LayoutDashboard} label={i18n.t("Ana sayfa")} active={screen === 'dashboard'} onClick={() => onNavigate('dashboard')} /><NavigationButton icon={UserRound} label={i18n.t("Profilim")} active={screen === 'profile-overview' || screen === 'profile-edit' || Boolean(recordKind)} onClick={() => onNavigate('profile-overview')} /><NavigationButton icon={Target} label={i18n.t("Hedeflerim")} active={screen === 'career-goals'} onClick={() => onNavigate('career-goals')} /><NavigationButton icon={FileSearch} label={i18n.t("CV analizi")} active={screen === 'cv-analysis'} onClick={() => onNavigate('cv-analysis')} /><NavigationButton icon={FilePenLine} label={i18n.t("CV oluştur")} active={screen === 'cv-builder'} onClick={() => onNavigate('cv-builder')} /><NavigationButton icon={Network} label={i18n.t("Becerilerim")} active={screen === 'skill-map'} onClick={() => onNavigate('skill-map')} /><NavigationButton icon={Compass} label={i18n.t("Yol haritam")} active={screen === 'roadmap'} onClick={() => onNavigate('roadmap')} /><NavigationButton icon={BookOpen} label={i18n.t("Kaynaklar")} active={screen === 'learning-resources'} onClick={() => onNavigate('learning-resources')} /><NavigationButton icon={BriefcaseBusiness} label={i18n.t("İş ilanları")} active={screen === 'candidate-jobs'} onClick={() => onNavigate('candidate-jobs')} /><NavigationButton icon={MessageCircleQuestion} label={i18n.t("Mülakat Provası")} active={screen === 'interview-practice'} onClick={() => onNavigate('interview-practice')} /></nav>}
+
+    <div className="min-w-0 flex-1 max-lg:pb-20 print:pb-0">
+      <header className="border-b border-line bg-paper print:hidden">
+        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
+          <div className="lg:hidden"><Logo size="sm" /></div>
+          <p className="hidden font-display text-xl font-semibold text-ink lg:block">{title}</p>
+          <div className="flex items-center gap-2"><LanguageSwitch /><AccountMenu displayName={displayName} initials={initials} role={role} onNavigate={onNavigate} onLogout={onLogout} onCloseAccount={() => setShowClosure(true)} /></div>
+        </div>
+        {tabs && <nav aria-label={title} className="mx-auto max-w-7xl px-5 sm:px-8"><div className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] sm:gap-8">
+          {tabs.map(([id, label]) => {
+            const active = currentTab === id;
+            return <button key={id} ref={active ? activeTab : undefined} type="button" onClick={() => onNavigate(id)} aria-current={active ? 'page' : undefined} className={`min-h-12 shrink-0 border-b-[3px] text-base font-semibold transition-colors ${active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>{label}</button>;
+          })}
+        </div></nav>}
       </header>
       {children}
-      <footer className="flex flex-wrap gap-4 border-t border-line bg-paper px-5 py-4 text-xs text-muted lg:hidden">
-        <button type="button" onClick={() => onNavigate('legal/privacy')} className="underline">{i18n.language === 'en' ? 'Privacy Policy' : 'Gizlilik Politikası'}</button>
-        <button type="button" onClick={() => onNavigate('legal/account-deletion')} className="underline">{i18n.language === 'en' ? 'Account Deletion' : 'Hesap Silme'}</button>
-        <div className="basis-full border-t border-line pt-3"><button type="button" onClick={() => setShowClosure(true)} className="font-semibold text-danger underline">{t("Hesabımı kapat")}</button></div>
-      </footer>
       {showClosure && <AccountClosureDialog runAuthenticated={runAuthenticated} onClosed={onLogout} onClose={() => setShowClosure(false)} />}
     </div>
+
+    <nav aria-label={i18n.t('Mobil menü')} className="fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
+      <div className="mx-auto grid max-w-xl" style={{ gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))` }}>
+        {sections.map(({ id, icon: Icon, label, short, screens }) => {
+          const active = section?.id === id;
+          return <button key={id} type="button" onClick={() => onNavigate(screens[0][0])} aria-current={active ? 'page' : undefined} className={`relative flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[13px] leading-4 ${active ? 'font-semibold text-ink' : 'text-muted'}`}>
+            {active && <span className="absolute top-0 h-[3px] w-10 bg-ink" aria-hidden="true" />}
+            <Icon size={23} strokeWidth={active ? 2.3 : 1.8} aria-hidden="true" /><span className="max-w-full truncate">{short ?? label}</span>
+          </button>;
+        })}
+      </div>
+    </nav>
   </div>;
 }

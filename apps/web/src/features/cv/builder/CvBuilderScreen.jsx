@@ -386,10 +386,9 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   const summaryVisible = draft.sections.find((section) => section.id === 'summary')?.visible !== false;
 
   return <main className="cv-builder mx-auto max-w-7xl px-5 py-8 text-ink sm:px-8 md:py-12">
-    <button type="button" onClick={onBack} className="cv-builder-back inline-flex min-h-11 items-center gap-2 rounded-md pr-3 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{i18n.t('Profilime dön')}</button>
 
     <div className="cv-builder-toolbar page-in mt-3">
-      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t('CV Oluşturucu')}</h1>
+      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{L('CV’ni hazırla', 'Build your CV')}</h1>
       <p className="mt-3 max-w-[60ch] text-lg leading-8 text-muted">{L('6 kolay adımda CV’ni hazırla. Bilgilerin profilinden geldi; burada yaptığın değişiklik profilini değiştirmez.', 'Build your CV in 6 easy steps. Your details came from your profile; changes here do not change your profile.')}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md border border-line-strong bg-surface px-4 py-3">
@@ -498,7 +497,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
               <div>
                 <h3 className="text-xl font-semibold text-ink">{L('4. Bilgisayarına indir', '4. Download')}</h3>
                 <p className="mt-1 text-base leading-7 text-muted">{L('Düğmeye basınca yazdırma penceresi açılır. “Hedef” kısmında “PDF olarak kaydet” seç ve Kaydet’e bas.', 'A print window opens. Choose “Save as PDF” as the destination and press Save.')}</p>
-                <button type="button" onClick={printSinglePage} className="mt-4 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-accent px-6 text-lg font-semibold text-ink hover:brightness-95"><FileDown size={22} aria-hidden="true" />{L('PDF olarak indir', 'Download as PDF')}</button>
+                <button type="button" onClick={printSinglePage} className="mt-4 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-ink px-6 text-lg font-semibold text-white hover:bg-ink-hover"><FileDown size={22} aria-hidden="true" />{L('PDF olarak indir', 'Download as PDF')}</button>
               </div>
 
               <details className="border-t border-line pt-5">
