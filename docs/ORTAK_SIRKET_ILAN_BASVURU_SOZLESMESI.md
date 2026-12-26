@@ -1,6 +1,8 @@
 # Şirket, ilan ve başvuru ortak sözleşmesi
 
-Durum: **veritabanı ve .NET API uygulandı; web ve mobil arayüz bağlantısı bekliyor**
+> Bu belge ilk sürümü anlatır. Şirket üyelikleri, başvuru aşamaları ve işverenin CV erişimi sonradan değişti; güncel kurallar için [ORTAK_ESLESME_VE_BASVURU_SOZLESMESI.md](ORTAK_ESLESME_VE_BASVURU_SOZLESMESI.md) ve [SIRKET_UYELIKLERI.md](SIRKET_UYELIKLERI.md) belgelerine bakın.
+
+Durum: **veritabanı, .NET API ve web uygulandı**
 Tarih: 2026-11-04
 Kapsam: React web, mobil istemci ve .NET API
 

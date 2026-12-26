@@ -1,30 +1,89 @@
-# CareerPath
+# Pathora
 
-Tek VS Code çalışma klasörü içinde iki uygulama:
+Kariyer gelişimi ve beceri takip platformu. Canlı adres: [pathora.com.tr](https://pathora.com.tr)
 
-- `apps/web`: React ve JSX web uygulaması
-- `apps/api`: ASP.NET Core 8 API
+Adaylar profilini ve CV'sini hazırlar, hedeflediği role göre eksik becerilerini görür, öğrenme planını izler ve ilanlara başvurur. İşverenler ilan yayımlar, başvuruları aşama aşama yönetir. Yöneticiler şirketleri inceler, dersleri ve eğitim kaynaklarını düzenler. Arayüz Türkçe ve İngilizcedir.
 
-## Kurulum
+Projenin ilk adı CareerPath'tir; bazı klasör, ad alanı ve hizmet adlarında bu ad durur.
 
-1. `apps/api/appsettings.Development.example.json` dosyasını `apps/api/appsettings.Development.json` olarak kopyalayıp kendi Supabase URL ve publishable key değerlerinizi girin. Yerel ayar dosyası Git’e eklenmez.
-2. `apps/api` içinde `dotnet run` çalıştırın. API `http://localhost:5088` adresinde açılır.
-3. Ayrı terminalde `apps/web` içinde `npm install` ve `npm run dev` çalıştırın.
+## Özellikler
 
-Sertifikalar için `sql/migrations/20261029_certificates_documents.sql` Supabase projesine uygulanmıştır. Bu değişiklik sertifika belgesi alanlarını ve kullanıcıya özel dosya saklama alanını oluşturur.
+**Aday**
+- Profil, deneyim, eğitim, proje ve sertifika kayıtları
+- CV yükleme, CV hazırlama ve yapay zekâ destekli CV değerlendirmesi
+- Beceri haritası, hedef role göre yol haritası, dersler ve testler
+- Şirket ilanları ve uluslararası ilanlar, ilana hazırlık adımları, mülakat provası
 
-Profil fotoğrafı için `sql/migrations/20261030_profile_photos.sql` Supabase projesine uygulanmıştır. Fotoğraflar kullanıcıya özel alanda tutulur. Web ekranı 20 MB'a kadar JPG ve PNG dosyalarını kabul eder, gerekirse yüklemeden önce küçültür; saklanan dosya en fazla 3 MB olabilir.
+**İşveren**
+- Şirket kaydı ve ekip üyelikleri
+- İlan oluşturma, başvuru aşamaları, aday karşılaştırma ve ilan ölçütlerine göre eşleşme
 
-Silme işlemlerinin veri kaybetmeden çalışması için `sql/migrations/20261030_soft_delete.sql` geçişi Supabase projesine uygulanmıştır. Yeni bir ortama kurulurken geçiş, güncel API çalıştırılmadan önce uygulanmalıdır. Kural ve kapsam `docs/SOFT_DELETE.md` dosyasında açıklanır.
+**Yönetici**
+- Şirket incelemesi, ders ve soru yönetimi, eğitim kaynakları
 
-Web giriş ve kayıt isteklerini .NET API’ye gönderir. API bu işlemler için Supabase Auth ile konuşur. `GET /api/health` sağlık kontrolüdür.
+## Teknolojiler
 
-Profil özetinde deneyim, eğitim, sertifika, proje ve CV kayıtlarının en yeni üçü görünür. Her bölümdeki “Tümünü gör” bağlantısı bütün kayıtların yönetilebildiği ayrı ekrana açılır. CV yönetim ekranında PDF/DOCX yükleme, indirme, birincil CV seçme ve silme çalışır. Dosyalar kullanıcıya özel Supabase alanında tutulur. Canlı yayın öncesi veri işleme ve aktarım bilgileri `docs/CV_VERI_AKTARIMI.md` dosyasında ayrıca takip edilir.
+| Katman | Kullanılan |
+| --- | --- |
+| Web | React 19, Vite, Tailwind CSS, i18next |
+| API | ASP.NET Core 8 (C#) |
+| Veritabanı, kimlik ve dosyalar | Supabase (PostgreSQL, Auth, Storage) |
+| Yapay zekâ | Google Gemini API; yalnızca sunucudan çağrılır |
+| Yayın | Docker Compose, Nginx, Caddy |
+
+## Klasörler
+
+| Klasör | İçerik |
+| --- | --- |
+| `apps/web` | Web uygulaması |
+| `apps/api` | API |
+| `apps/api.contractchecks` | API ve veri kurallarını denetleyen kontroller |
+| `sql/migrations` | Tarih sırasıyla veritabanı değişiklikleri |
+| `supabase/functions` | Hesap imha işi |
+| `deploy/vps` | Sunucu kurulumu |
+| `tools` | Beceri kataloğu ve soru yükleme betikleri |
+| `docs` | Özellik ve sözleşme belgeleri |
+
+## Yerelde çalıştırma
+
+Gerekenler: .NET 8 SDK, Node.js 22 ve bir Supabase projesi.
+
+1. `sql/migrations` içindeki dosyaları tarih sırasıyla Supabase projesine uygulayın.
+2. `apps/api/appsettings.Development.example.json` dosyasını `appsettings.Development.json` adıyla kopyalayıp Supabase adresinizi ve publishable anahtarınızı yazın. Bu dosya Git'e eklenmez.
+3. API'yi başlatın. Adresi `http://localhost:5088`:
+
+   ```sh
+   cd apps/api
+   dotnet run
+   ```
+
+4. Ayrı bir terminalde web uygulamasını başlatın. Adresi `http://localhost:3000`:
+
+   ```sh
+   cd apps/web
+   npm install
+   npm run dev
+   ```
+
+Yapay zekâ özellikleri için API sürecinde `Gemini__ApiKey` gerekir. Gizli anahtarlar yalnızca sunucuda tutulur; web uygulamasına veya Git'e yazılmaz.
+
+## Kontroller
+
+```sh
+dotnet run --project apps/api.contractchecks/CareerPath.ContractChecks.csproj
+npm run build --prefix apps/web
+```
+
+## Belgeler
+
+- [API](apps/api/README.md) ve [web](apps/web/README.md) ayrıntıları
+- [Mobil ekip için API sözleşmesi](docs/MOBIL_API_20261130.md)
+- [Başvuru ve ilan eşleşmesi](docs/ORTAK_ESLESME_VE_BASVURU_SOZLESMESI.md)
+- [CV puanlama ölçütleri](docs/CV_PUANLAMA.md)
+- [Veritabanı envanteri](docs/VERITABANI_ENVANTERI.md)
+- [Silme kuralları](docs/SOFT_DELETE.md) ve [hesap kapatma](docs/HESAP_KAPATMA_VE_IMHA.md)
+- [Sunucu kurulumu](deploy/vps/README.md)
 
 ## Git akışı
 
-`main` kararlı sürümleri, `develop` devam eden geliştirmeyi tutar. Yeni özellikler `feature/<kisa-ad>` dalında geliştirilir, inceleme sonrası `develop` dalına birleştirilir. Sürüm hazır olduğunda `develop` içeriği `main` dalına alınır.
-
-CV analizi için `sql/migrations/20261030_cv_analyses.sql` veritabanı değişikliği ve API sunucusunda `Gemini__ApiKey` gerekir. Anahtar yalnızca sunucuda tutulur. Analiz ekranı sabit örnek puan göstermez; sonuçlar seçilen CV'ye bağlı olarak saklanır.
-
-Analiz maliyetini sınırlamak için `sql/migrations/20261031_cv_analysis_daily_quota.sql` aday başına Türkiye saatiyle günlük iki analiz hakkı tanımlar. Ekran kalan hakkı gösterir; sınır API ve veritabanında uygulanır.
+`main` canlıdaki sürümü tutar. Yeni işler ayrı bir dalda geliştirilir, canlıya alındıktan sonra `main` dalına birleştirilir.

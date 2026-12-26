@@ -1,4 +1,4 @@
-# CareerPath Web
+# Pathora Web
 
 React ve JSX tabanlı web uygulaması. API projesi `../api` klasöründedir.
 
@@ -8,31 +8,29 @@ React ve JSX tabanlı web uygulaması. API projesi `../api` klasöründedir.
 2. Ayrı terminalde `../api` projesini `dotnet run` ile başlatın.
 3. `npm run dev`
 
-Tarayıcı adresi: `http://localhost:3000`. Üretim derlemesi: `npm run build`.
+Tarayıcı adresi `http://localhost:3000`. Geliştirme sunucusu `/api` isteklerini `http://localhost:5088` adresine yönlendirir. Üretim derlemesi: `npm run build`.
 
 ## Yayın
 
-Kökteki `render.yaml`, web uygulamasını Render statik sitesi olarak kurar. `VITE_API_URL` mevcut API yayın adresine ayarlanmıştır. API adresi değişirse bu değeri güncelleyin. Bu değer derleme sırasında web dosyalarına yazılır; gizli anahtar girmeyin.
-
-API hizmetinin `Web__Origin` değeri `https://careerpath-web.onrender.com` adresidir (sonunda `/` yok). Supabase Authentication → URL Configuration altında Site URL aynı canlı adrese ayarlıdır. Redirect URLs listesinde canlı adres, `http://localhost:3000` ve mobilin `careerpath://auth-callback` adresi bulunur. Özel alan adı bağlandığında API, Supabase ve Render ayarlarını birlikte güncelleyin.
+Canlı sürüm `deploy/vps` altındaki Docker Compose ile yayımlanır. Web ve API aynı alan adındadır, bu yüzden `VITE_API_URL` boş bırakılır. API başka bir adresteyse tam HTTPS adresini derlemeden önce bu değişkene yazın. Değer web dosyalarına gömülür; gizli anahtar girmeyin.
 
 ## Yapı
 
-- `src/App.jsx`: oturum durumuna göre ekran seçimi.
-- `src/features/auth`: giriş, kayıt, oturum yenileme ve çıkış akışı.
-- `src/features/profile`: gerçek API'ye bağlı kişisel profil ekranı ve çağrıları.
-- `src/features/dashboard/components/WelcomeDashboard.jsx`: başlangıç ekranı.
-- `src/features/dashboard/components` ve `data`: ileride API'ye bağlanacak örnek modül ekranları. Canlı uygulamada açılmaz.
+- `src/App.jsx`: oturuma, role ve adrese göre ekran seçimi.
+- `src/features/auth`: giriş, kayıt, oturum yenileme ve şifre işlemleri.
+- `src/features/onboarding`: yeni adayın ilk kurulumu.
+- `src/features/dashboard`: aday ana sayfası.
+- `src/features/profile`: profil, kayıtlar ve beceri kartı.
+- `src/features/cv`: CV hazırlama ve değerlendirme.
+- `src/features/skills`, `roadmap`, `resources`: beceriler, yol haritası ve eğitim kaynakları.
+- `src/features/marketplace`: ilanlar, başvurular, ilana hazırlık ve işveren ekranları.
+- `src/features/interview`: mülakat provası.
+- `src/features/admin`: yönetici ekranları.
+- `src/features/legal`: gizlilik ve hesap silme sayfaları.
 - `src/shared/api`: ortak API isteği ve hata okuma.
 - `src/shared/ui`: paylaşılan arayüz bileşenleri.
-- `src/features/onboarding`: ileride bağlanacak CV yükleme taslağı.
+- `src/locales`: İngilizce metinler.
 
-Kayıtta API `emailConfirmationRequired` döndürürse kullanıcı e-postasındaki bağlantıyı açıp giriş yapar. Profil ekranında e-posta salt okunurdur. Google ile giriş, şifre sıfırlama ve profil fotoğrafı dosya yükleme henüz uygulanmadı.
+## Üniversite listesi
 
-Tek profil formunun kariyer bölümü `aday_profilleri` tablosundaki unvan, özet, deneyim seviyesi, bağlantılar, hedefler, çalışma modelleri, tercih edilen konumlar, kariyer notları ve görünürlük alanlarını düzenler. İşveren hesabı için aday profili bulunmaz.
-
-Profil özetinde kişisel bilgiler ve kariyer özeti canlı API’den gelir. Deneyim ve eğitim kartları gerçek API kayıtlarını listeler; ekleme, düzenleme ve silme işlemleri yapılabilir. Proje, CV ve sertifika kartları henüz gerçek veriye bağlanmadı; taslaktaki örnek kayıtlar kullanılmaz.
-
-Kişisel ve kariyer alanları tek formda, tek düğmeyle kaydedilir. İki ayrı tabloya yazıldığı için kariyer kaydı başarısız olursa kişisel bilgilerin kaydedildiği ekranda açıkça belirtilir.
-
-Eğitim formundaki üniversite ve bölüm seçenekleri `src/features/profile/data/universityPrograms.json` dosyasından gelir. Kaynak ve kapsam için aynı klasördeki `DATA_SOURCE.md` dosyasına bakın. Okul seçilince yalnızca o okulun bölümleri gösterilir; listede olmayan lise/kurum ve bölümler için "Diğer" seçeneği vardır. Backend kodu değiştirildikten sonra çalışan API sürecini yeniden başlatın; eski süreç yeni uç noktalara 404 döner.
+Eğitim formundaki üniversite ve bölüm seçenekleri `src/features/profile/data/universityPrograms.json` dosyasından gelir. Kaynağı ve kapsamı aynı klasördeki `DATA_SOURCE.md` dosyasında yazar. Listede olmayan okul ve bölümler için "Diğer" seçeneği vardır.

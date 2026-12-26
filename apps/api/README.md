@@ -1,16 +1,16 @@
-# CareerPath API
+# Pathora API
 
 ASP.NET Core 8 backend. Kimlik doğrulama Supabase Auth üzerinden, profil okuma ve güncelleme Supabase REST üzerinden kullanıcının kendi JWT'siyle yapılır. İlan eşleşmesi sonucunu yazmak için yalnızca sunucuda saklanan `Supabase:SecretKey` (`sb_secret_...`) kullanılır; istemcilere verilmez. Bu anahtar yoksa eşleşme kaydı `JOB-009` ile durur. Yerel ortamda `dotnet user-secrets`, canlı ortamda sunucu gizli ayarları kullanılmalıdır.
 
-## Render üzerinde yayımlama
+## Yayımlama
 
-Kökteki `render.yaml`, API'yi `apps/api/Dockerfile` ile Render Web Service olarak kurar. GitHub deposunu Render Blueprint olarak bağlarken `Supabase__Url`, `Supabase__PublishableKey`, `Supabase__SecretKey` ve `Gemini__ApiKey` değerlerini Render'ın gizli ortam ayarlarına girin. Bu değerleri Git'e, React ortam dosyasına veya mobil uygulamaya koymayın. `Web__Origin` web sitesinin tam kökeni olmalıdır; yalnızca yerel web ile denemede `http://localhost:3000` kalabilir.
+Canlı API, `deploy/vps` altındaki Docker Compose ile çalışır; kurulum ve gerekli ortam ayarları `../../deploy/vps/README.md` dosyasındadır. Gizli değerleri Git'e, web ortam dosyasına veya mobil uygulamaya koymayın.
 
-Render'ın verdiği HTTPS adresinde `/api/health` yanıtını kontrol edin. Web uygulamasında `VITE_API_URL` değerini bu adres yapıp yeniden derleyin. Mobil uygulama aynı adrese Supabase oturum token'ını `Authorization: Bearer <token>` başlığıyla gönderir. `render.yaml` ilk kurulum için ücretsiz planı seçer; boşta uykuya geçtiği için canlı kullanıcı trafiğinden önce uygun ücretli plana alınmalıdır. Sunucu gizli ayarları yeni hizmete ayrıca taşınır; yerel `dotnet user-secrets` otomatik aktarılmaz.
+Kökteki `render.yaml` önceki Render kurulumuna aittir.
 
 ## Yapı
 
-- `Controllers`: Authentication, Session, Profile, CareerProfile, Experiences, Education, Certificates, Projects ve Cv uç noktaları.
+- `Controllers`: kimlik, profil, CV, beceri, yol haritası, ilan, başvuru, şirket, mülakat ve yönetim uç noktaları.
 - `Services/*`: kimlik, profil, aday kayıtları ve CV iş kuralları ile interface'ler.
 - `Repositories/*`: Supabase veri erişimi ve interface'ler.
 - `Infrastructure/Supabase`: ortak Supabase istek oluşturma ve HTTP istemcileri.
@@ -23,6 +23,8 @@ Render'ın verdiği HTTPS adresinde `/api/health` yanıtını kontrol edin. Web 
 - `Utils`: tekrar kullanılabilir metin işlemleri.
 
 ## Uç noktalar
+
+Temel uç noktalar aşağıdadır. Tam ve güncel liste çalışan API'de `/api/docs` adresindedir.
 
 | Yöntem | Yol | Açıklama |
 |---|---|---|
@@ -51,7 +53,7 @@ Render'ın verdiği HTTPS adresinde `/api/health` yanıtını kontrol edin. Web 
 | DELETE | `/api/cv/{id}` | CV dosyasını sil |
 | GET | `/api/health` | Sağlık kontrolü |
 
-`/api/session/me`, `/api/profile/me`, `/api/career-profile/me` ve çıkış için `Authorization: Bearer <accessToken>` gerekir. Profil uç noktalarında kullanıcı ID'si istemciden alınmaz; Supabase Auth'ta doğrulanan kimlik kullanılır. Veritabanındaki RLS de aynı kullanıcıyla sınırlar. E-posta profil güncellemesinin parçası değildir. Profil kaydı `auth.users` kayıt tetikleyicisiyle oluşur; silme ise hesap silme akışı tasarlandığında ele alınacaktır.
+`/api/session/me`, `/api/profile/me`, `/api/career-profile/me` ve çıkış için `Authorization: Bearer <accessToken>` gerekir. Profil uç noktalarında kullanıcı ID'si istemciden alınmaz; Supabase Auth'ta doğrulanan kimlik kullanılır. Veritabanındaki RLS de aynı kullanıcıyla sınırlar. E-posta profil güncellemesinin parçası değildir. Profil kaydı `auth.users` kayıt tetikleyicisiyle oluşur. Hesap kapatma ve silme `../../docs/HESAP_KAPATMA_VE_IMHA.md` dosyasında anlatılır.
 
 `appsettings.Development.json` içindeki Supabase URL ve publishable key geliştirme ortamına aittir. Canlı ortamda aynı ayarlar güvenli yapılandırmayla verilmelidir.
 
