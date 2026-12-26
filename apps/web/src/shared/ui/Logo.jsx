@@ -20,7 +20,7 @@ const Logo = ({
   const subtitleColor = light ? "text-white/65" : "text-muted";
   return <div className={`inline-flex items-center gap-2.5 ${className}`}>
       {/* Pathora simgesi: projenin kendi logo dosyası. */}
-      <img src="/brand/pathora-icon-1024.png" alt="" aria-hidden="true" width="40" height="40" className={`${iconSizes[size]} shrink-0 rounded-[22%] ${light ? "ring-1 ring-white/25" : ""}`} />
+      <img src="/brand/pathora-icon.svg" alt="" aria-hidden="true" width="40" height="40" className={`${iconSizes[size]} shrink-0 rounded-[22%] ${light ? "ring-1 ring-white/25" : ""}`} />
 
       <div className="flex flex-col leading-none">
         <span className={`font-display font-semibold tracking-tight ${textSizes[size]} ${textColor}`} style={{ fontFamily: 'var(--font-display)' }}>

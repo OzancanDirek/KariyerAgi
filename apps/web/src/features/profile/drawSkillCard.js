@@ -34,7 +34,7 @@ function loadLogo() {
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image); image.onerror = () => resolve(null);
-    image.src = '/brand/pathora-icon-1024.png';
+    image.src = '/brand/pathora-icon-1024.png?v=2';
   });
 }
 
