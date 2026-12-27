@@ -59,7 +59,8 @@ public sealed class WritingAssistantController(
     private async Task<string> GenerateAsync(string instruction, object input)
     {
         try { return await assistant.GenerateAsync(instruction, input, HttpContext.RequestAborted); }
-        catch (Exception error) when (error is HttpRequestException or System.Text.Json.JsonException or InvalidOperationException or KeyNotFoundException or IndexOutOfRangeException)
+        catch (Exception error) when (error is HttpRequestException or System.Text.Json.JsonException or InvalidOperationException or KeyNotFoundException or IndexOutOfRangeException
+            || error is OperationCanceledException && !HttpContext.RequestAborted.IsCancellationRequested)
         { throw new ApiException(ErrorCodes.WritingFailed); }
     }
 

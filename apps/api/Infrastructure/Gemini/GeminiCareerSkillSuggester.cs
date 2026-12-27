@@ -76,7 +76,7 @@ public class GeminiCareerSkillSuggester
             var generated = JsonSerializer.Deserialize<GeneratedSkills>(raw ?? "", new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             return generated?.Skills ?? throw new ApiException(ErrorCodes.CustomCareerGenerationFailed);
         }
-        catch (HttpRequestException)
+        catch (Exception exception) when (exception is HttpRequestException || exception is OperationCanceledException && !cancellationToken.IsCancellationRequested)
         {
             throw new ApiException(ErrorCodes.CustomCareerGenerationFailed);
         }

@@ -53,7 +53,9 @@ export function RoadmapTaskBoard({ roleId, runAuthenticated, tasks, setTasks, lo
   const [confirm, confirmDialog] = useConfirm();
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
-  const [weeks, setWeeks] = useState(4);
+  const [chosenWeeks, setWeeks] = useState(4);
+  // Haftada en çok iki görev olur; bütün eksik beceriler sığsın.
+  const weeks = Math.max(chosenWeeks, Math.min(8, Math.ceil(missingCount / 2)));
   const [weeklyHours, setWeeklyHours] = useState(4);
   const [offer, setOffer] = useState(null);
   const [quizBanks, setQuizBanks] = useState([]);
@@ -133,7 +135,7 @@ export function RoadmapTaskBoard({ roleId, runAuthenticated, tasks, setTasks, lo
   }
 
   const settings = <div className="flex flex-wrap gap-5">
-    <label className="text-base font-semibold text-ink">{L('Kaç haftada bitsin?', 'How many weeks?')}<select value={weeks} onChange={(event) => setWeeks(Number(event.target.value))} className={selectClass}>{[2, 3, 4, 5, 6, 7, 8].map((value) => <option key={value} value={value}>{value} {i18n.t('hafta')}</option>)}</select></label>
+    <label className="text-base font-semibold text-ink">{L('Kaç haftada bitsin?', 'How many weeks?')}<select value={weeks} onChange={(event) => setWeeks(Number(event.target.value))} className={selectClass}>{[2, 3, 4, 5, 6, 7, 8].filter((value) => value * 2 >= Math.min(missingCount, 16)).map((value) => <option key={value} value={value}>{value} {i18n.t('hafta')}</option>)}</select></label>
     <label className="text-base font-semibold text-ink">{L('Haftada kaç saat ayırırsın?', 'How many hours a week?')}<select value={weeklyHours} onChange={(event) => setWeeklyHours(Number(event.target.value))} className={selectClass}>{[2, 4, 6, 8, 10, 12, 16, 20].map((value) => <option key={value} value={value}>{value} {i18n.t('saat')}</option>)}</select></label>
   </div>;
 

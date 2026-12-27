@@ -63,15 +63,17 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         var map = await roadmap.GetRoadmapAsync(roleId);
         var role = map.Roles.First(item => item.Id == roleId);
         var missing = map.Skills.Where(skill => !skill.Selected).ToList();
-        if (missing.Count == 0 || missing.Count > Math.Min(32, request.Weeks * 2))
+        if (missing.Count == 0)
         {
             throw new ApiException(ErrorCodes.Validation);
         }
 
         var profile = await profiles.GetByIdAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
         var language = AiLanguage.Normalize(request.Language);
-        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, map.Skills, request.Weeks, request.WeeklyHours, language, currentUser.CancellationToken);
-        ValidatePlan(generated, missing, request.Weeks, request.WeeklyHours);
+        var planned = RoadmapScheduler.SelectSkills(missing, request.Weeks, request.WeeklyHours);
+        var known = map.Skills.Where(skill => skill.Selected).Select(skill => skill.Name).ToList();
+        var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, known, planned, request.Weeks, request.WeeklyHours, language, currentUser.CancellationToken);
+        ValidatePlan(generated, planned, request.Weeks, request.WeeklyHours);
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
         if (map.IsCustomRole)

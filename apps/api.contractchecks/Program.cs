@@ -53,6 +53,7 @@ DateRangeChecks.Run();
 InternationalJobChecks.Run();
 SkillMatchChecks.Run();
 CvSuggestionChecks.Run();
+RoadmapSchedulerChecks.Run();
 
 void Check<TEntity>(string databaseJson, Func<TEntity, object> map, Dictionary<string, string> expected)
 {
