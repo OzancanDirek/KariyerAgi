@@ -108,7 +108,9 @@ export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, 
   const { tasks } = plan;
   const done = tasks.filter((task) => task.completed).length;
   const currentWeek = nextTask(tasks)?.week ?? null;
-  const week = chosenWeek ?? currentWeek ?? tasks[tasks.length - 1]?.week ?? null;
+  // Seçili haftanın son görevi silinirse boş hafta gösterilmez.
+  const openedWeek = tasks.some((task) => task.week === chosenWeek) ? chosenWeek : null;
+  const week = openedWeek ?? currentWeek ?? tasks[tasks.length - 1]?.week ?? null;
   const selectedRole = data?.roles.find((role) => role.id === data.roleId);
   const roleName = (language === 'en' && selectedRole?.nameEn) || selectedRole?.name || data?.targetTitle || '';
 

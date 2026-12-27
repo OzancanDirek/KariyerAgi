@@ -55,7 +55,7 @@ export function CareerProfileFields({ form, updateField }) {
           <p className="mt-1 text-sm text-muted">{i18n.t("Unvanın ve kısa özetin profilinin ilk izlenimini oluşturur.")}</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <label className="block text-sm font-medium">{i18n.t("Güncel unvan")}<input className={fieldClass} value={form.title} maxLength={150} placeholder={i18n.t("Örn. Yazılım geliştirici")} onChange={(event) => updateField('title', event.target.value)} /></label>
-            <label className="block text-sm font-medium">{i18n.t("Deneyim seviyesi")}<select className={fieldClass} value={form.experienceLevel} onChange={(event) => updateField('experienceLevel', event.target.value)}><option value="">{i18n.t("Seçiniz")}</option>{levelOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+            <label className="block text-sm font-medium">{i18n.t("Deneyim seviyesi")}<select className={fieldClass} value={form.experienceLevel} onChange={(event) => updateField('experienceLevel', event.target.value)}><option value="">{i18n.t("Seçiniz")}</option>{levelOptions.map(([value, label]) => <option key={value} value={value}>{i18n.t(label)}</option>)}</select></label>
           </div>
           <label className="mt-5 block text-sm font-medium">{i18n.t("Hakkımda")}<textarea className={`${fieldClass} min-h-32 resize-y`} value={form.summary} maxLength={2000} placeholder={i18n.t("Becerilerini, deneyimlerini ve ilgilendiğin alanları anlat...")} onChange={(event) => updateField('summary', event.target.value)} /><span className="mt-1 block text-right text-xs font-normal text-soft">{form.summary.length}/2000</span></label>
         </div>

@@ -48,7 +48,7 @@ export function ProjectManager({ runAuthenticated, previewLimit, onShowAll, head
       <div className="flex gap-1 sm:justify-end"><button type="button" onClick={() => openProject(item)} aria-label={i18n.t("Projeyi düzenle")} className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-wash hover:text-ink"><Pencil size={15} /></button><button type="button" disabled={deleting === item.id} onClick={async () => { if (await confirm(i18n.t('Bu projeyi silmek istiyor musun?'))) { remove(item.id); } }} aria-label="Projeyi sil" className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-danger-bg hover:text-danger"><Trash2 size={15} /></button></div>
     </article>)}</div>
     {onShowAll && items.length > 0 && <div className="mt-5"><button type="button" onClick={onShowAll} className="border-b-2 border-ink text-sm font-semibold text-ink hover:border-accent">{i18n.t("Tümünü gör (")}{items.length})</button></div>}
-    <Modal isOpen={Boolean(editing)} onClose={close} title={editing === 'new' ? 'Proje ekle' : i18n.t("Projeyi düzenle")} maxWidth="xl">
+    <Modal isOpen={Boolean(editing)} onClose={close} title={editing === 'new' ? i18n.t('Proje ekle') : i18n.t("Projeyi düzenle")} maxWidth="xl">
       <form onSubmit={save} className="space-y-4">
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         <label className="block text-sm font-medium">{i18n.t("Proje adı *")}<input className={fieldClass} required maxLength={200} value={form.name || ''} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>

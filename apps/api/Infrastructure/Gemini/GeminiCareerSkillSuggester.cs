@@ -34,7 +34,7 @@ public class GeminiCareerSkillSuggester
             systemInstruction = AiLanguage.SystemPart(language),
             generationConfig = new
             {
-                thinkingConfig = AiLanguage.Thinking(configuration),
+                thinkingConfig = AiLanguage.Thinking(configuration) ?? new { thinkingLevel = "low" },
                 responseMimeType = "application/json",
                 responseSchema = new
                 {

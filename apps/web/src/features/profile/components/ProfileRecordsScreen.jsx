@@ -25,8 +25,8 @@ export function ProfileRecordsScreen({ kind, runAuthenticated, onBack }) {
     <main className="mx-auto max-w-5xl">
       {kind !== 'cv' && <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-wash"><ArrowLeft size={17} />{i18n.t("Kariyer profilime dön")}</button>}
       <div className="mt-6">
-        <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{page.title}</h1>
-        <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{page.description}</p>
+        <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t(page.title)}</h1>
+        <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t(page.description)}</p>
       </div>
       <div className="mt-8"><Manager runAuthenticated={runAuthenticated} /></div>
     </main>

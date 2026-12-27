@@ -35,7 +35,7 @@ export function SkillCatalogModal({ isOpen, onClose, categories, skills, busy, e
     }
   }
 
-  return <Modal isOpen={isOpen} onClose={onClose} title="Beceri ekle" subtitle="Bir kategori seç veya beceri adıyla ara." maxWidth="2xl">
+  return <Modal isOpen={isOpen} onClose={onClose} title={i18n.t("Beceri ekle")} subtitle={i18n.t("Bir kategori seç veya beceri adıyla ara.")} maxWidth="2xl">
     <div className="space-y-5">
       <label className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-soft focus-within:border-line-strong focus-within:ring-2 focus-within:ring-line-strong/15">
         <Search size={19} aria-hidden="true" />

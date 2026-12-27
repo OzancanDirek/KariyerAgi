@@ -73,7 +73,11 @@ export function LegalScreen({ kind, onNavigate }) {
   const page = deletion ? locale.deletion : locale.privacy;
   const Icon = deletion ? UserRoundX : ShieldCheck;
 
-  useEffect(() => { document.title = `${page.title} | Pathora`; }, [page.title]);
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${page.title} | Pathora`;
+    return () => { document.title = previous; };
+  }, [page.title]);
 
   return <main className="min-h-[70vh] bg-wash px-4 py-8 text-ink sm:px-6 sm:py-12">
     <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-surface ">
