@@ -1,11 +1,14 @@
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
+import { FieldError, FormFailure, ValidatedForm } from '../../shared/forms/ValidatedForm.jsx';
 import { companyApi } from './companyApi.js';
 import { CompanyMembershipPanel } from './CompanyMembershipPanel.jsx';
 import { Check, Globe, MapPin, Plus, Tag } from 'lucide-react';
 import { alertBox, btnOutline, btnPrimary, field, label as labelCls, noticeBox } from './employerUi.jsx';
 import { L } from './recruitment.js';
 
+// API'deki uzunluk sınırlarıyla aynı.
+const companyLimits = { name: 160, description: 2000, sector: 120, location: 150, website: 2048 };
 const emptyCompany = { name: '', description: '', sector: '', location: '', website: '' };
 
 const statusText = {
@@ -23,6 +26,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null);
   const [message, setMessage] = useState('');
   const [tab, setTab] = useState('info');
   const [activeId, setActiveId] = useState(null);
@@ -60,7 +64,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
 
   async function save(event) {
     event.preventDefault();
-    setError('');
+    setFailure(null);
     setMessage('');
     setSaving(true);
     try {
@@ -71,7 +75,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
       setForm(emptyCompany);
       setMessage(saved.verificationStatus === 'beklemede' ? L('Şirket bilgilerin kaydedildi ve incelemeye alındı.', 'Your company details were saved and sent for review.') : L('Şirket bilgilerin güncellendi.', 'Your company details were updated.'));
     } catch (cause) {
-      setError(cause.message);
+      setFailure(cause);
     } finally {
       setSaving(false);
     }
@@ -87,6 +91,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
     setCreating(false);
     setForm(emptyCompany);
     setError('');
+    setFailure(null);
   }
 
   function refreshAfterMembershipChange(items) {
@@ -108,8 +113,8 @@ export function CompanyWorkspace({ runAuthenticated }) {
   const verifyText = status === 'onaylandi' ? i18n.t("Şirketin onaylandı. İlanlarını yayımlayabilirsin.") : status === 'reddedildi' ? i18n.t("Bilgileri düzelterek yeniden incelemeye gönderebilirsin.") : i18n.t("Şirket onaylanana kadar ilanı taslak olarak kaydedebilirsin.");
   const tabCls = (on) => `-mb-px inline-flex min-h-12 items-center gap-2 border-b-2 px-4 text-base font-semibold transition-colors ${on ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`;
   const card = 'rounded-lg border border-line-strong bg-surface p-5 sm:p-6';
-  const formFields = <>{fields.map(([name, text, required]) => <label key={name} className={labelCls}>{text}{required && ' *'}<input type={name === 'website' ? 'url' : 'text'} required={required} value={form[name]} onChange={(event) => setForm((current) => ({ ...current, [name]: event.target.value }))} className={field} /></label>)}
-    <label className={`${labelCls} sm:col-span-2`}>{i18n.t("Açıklama")}<textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} rows={5} className={`${field} leading-7`} /></label></>;
+  const formFields = <>{fields.map(([name, text, required]) => <label key={name} className={labelCls}>{text}{required && ' *'}<input name={name} type={name === 'website' ? 'url' : 'text'} required={required} maxLength={companyLimits[name]} value={form[name]} onChange={(event) => setForm((current) => ({ ...current, [name]: event.target.value }))} className={field} /><FieldError name={name} /></label>)}
+    <label className={`${labelCls} sm:col-span-2`}>{i18n.t("Açıklama")}<textarea name="description" maxLength={companyLimits.description} value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} rows={5} className={`${field} leading-7`} /><FieldError name="description" /></label>{failure && <div className="sm:col-span-2"><FormFailure failure={failure} /></div>}</>;
   return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 md:py-10">
     {error && <p role="alert" className={`${alertBox} mb-5`}>{error}</p>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
@@ -117,7 +122,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
       : !hasCompany || creating ? <section className="page-in" aria-labelledby="company-form-title">
         <h1 id="company-form-title" className="font-display text-4xl font-semibold text-ink sm:text-5xl">{hasCompany ? i18n.t("Yeni şirket ekle") : i18n.t("Şirketini tanıt")}</h1>
         <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Şirket bilgilerini kaydet. Yönetici incelemesinden sonra ilan yayımlayabileceksin.")}</p>
-        <form onSubmit={save} className={`${card} mt-8 grid max-w-3xl gap-4 sm:grid-cols-2`}>{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Şirketi kaydet")}</button>{hasCompany && <button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button>}</div></form>
+        <ValidatedForm onSubmit={save} failure={failure} className={`${card} mt-8 grid max-w-3xl gap-4 sm:grid-cols-2`}>{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Şirketi kaydet")}</button>{hasCompany && <button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button>}</div></ValidatedForm>
       </section> : <>
         <header className="page-in rounded-lg bg-ink p-6 text-white sm:p-8">
           <div className="flex flex-wrap items-start gap-5">
@@ -135,7 +140,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
         <div role="tablist" className="mt-6 flex gap-1 border-b border-line-strong"><button type="button" role="tab" aria-selected={tab === 'info'} onClick={() => setTab('info')} className={tabCls(tab === 'info')}>{i18n.t("Şirket bilgileri")}</button><button type="button" role="tab" aria-selected={tab === 'team'} onClick={() => setTab('team')} className={tabCls(tab === 'team')}>{i18n.t("Şirket ekibi")}{pendingInvites > 0 && <span className="rounded bg-accent px-1.5 text-[13px] font-bold tabular-nums text-ink">{pendingInvites}</span>}</button></div>
         {tab === 'info' && <div className={`mt-6 grid items-start gap-4 ${doneCount < checklist.length ? 'lg:grid-cols-[minmax(0,1fr)_320px]' : ''}`}>
           <section className={card} aria-labelledby="info-title"><div className="flex flex-wrap items-center justify-between gap-3"><h2 id="info-title" className="font-display text-2xl font-semibold text-ink">{editingId === company.id ? i18n.t("Şirketi düzenle") : i18n.t("Kayıtlı şirket bilgileri")}</h2>{isOwner && editingId !== company.id && <button type="button" onClick={() => startEdit(company)} className={btnOutline}>{i18n.t("Bilgileri düzenle")}</button>}</div>
-            {editingId === company.id ? <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Değişiklikleri kaydet")}</button><button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button></div></form>
+            {editingId === company.id ? <ValidatedForm onSubmit={save} failure={failure} className="mt-5 grid gap-4 sm:grid-cols-2">{formFields}<div className="flex flex-wrap gap-3 sm:col-span-2"><button disabled={saving} type="submit" className={btnPrimary}>{saving ? i18n.t('Kaydediliyor...') : i18n.t("Değişiklikleri kaydet")}</button><button type="button" onClick={cancelForm} className={btnOutline}>{i18n.t("Vazgeç")}</button></div></ValidatedForm>
               : <dl className="mt-4 divide-y divide-line">{checklist.map(([text, value]) => <div key={text} className="grid gap-1 py-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6"><dt className="text-sm font-semibold text-soft">{text}</dt><dd className="break-words text-base leading-7 text-ink">{value || <span className="text-soft">{L('Eklenmedi', 'Not added')}</span>}</dd></div>)}</dl>}</section>
           {doneCount < checklist.length && <aside className={card} aria-labelledby="progress-title"><h2 id="progress-title" className="font-display text-xl font-semibold text-ink">{i18n.t("Profil tamamlama")}</h2>
             <p className="mt-3 font-display text-4xl font-semibold tabular-nums text-ink">{doneCount}<span className="text-2xl text-soft">/{checklist.length}</span></p>

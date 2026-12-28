@@ -4,6 +4,7 @@ public class SkillCategoryResponse
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
+    public string? NameEn { get; set; }
     public int SortOrder { get; set; }
 }
 
@@ -12,6 +13,7 @@ public class SkillResponse
     public Guid Id { get; set; }
     public Guid? CategoryId { get; set; }
     public string Name { get; set; } = string.Empty;
+    public string? NameEn { get; set; }
     public bool Selected { get; set; }
     public bool SuggestedFromCv { get; set; }
     public bool Custom { get; set; }

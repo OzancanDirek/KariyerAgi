@@ -1,151 +1,69 @@
-import { CuratedRoadmaps } from './CuratedRoadmaps.jsx';
-import { RoleOptions } from '../roadmap/RoleOptions.jsx';
-import i18n from '../../i18n.js';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { roadmapApi } from '../roadmap/roadmapApi.js';
-import { learningResourceApi } from './learningResourceApi.js';
-import { customCareerApi } from './customCareerApi.js';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Search } from 'lucide-react';
+import { catalogName, searchKey } from '../../shared/i18n/catalogName.js';
+import { skillsToLearn } from '../learning/learningModel.js';
+import { useLearningPath } from '../learning/useLearningPath.js';
+import { CuratedRoadmaps } from './CuratedRoadmaps.jsx';
 
-const types = { dokumantasyon: 'Dokümantasyon', kurs: 'Kurs', makale: 'Makale', video: 'Video', uygulama: 'Uygulama' };
-const levels = { baslangic: 'Başlangıç', orta: 'Orta', ileri: 'İleri' };
+const MAX_RESULTS = 8;
 
-function isCustomTarget(roadmap) {
-  if (roadmap.isCustomRole) {
-    return true;
-  }
-  const target = roadmap.targetTitle?.trim();
-  if (!target) {
-    return false;
-  }
-
-  const normalizedTarget = target.replaceAll('-', ' ').replace(/developer/gi, 'Geliştirici').toLocaleLowerCase('tr-TR');
-  return !roadmap.roles.some((role) => role.name.replaceAll('-', ' ').toLocaleLowerCase('tr-TR') === normalizedTarget);
+function SkillEntry({ skill, L, onOpen }) {
+  const links = skill.resources.slice(0, 2);
+  return <li className="grid gap-x-10 gap-y-2 border-b border-line-strong py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <button type="button" onClick={() => onOpen(skill)} className="group flex min-h-11 min-w-0 items-start gap-3 text-left"><span className="min-w-0 flex-1"><span className="block text-xl font-semibold text-ink underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{skill.selected && <Check size={19} className="mr-1.5 inline text-ok" aria-hidden="true" />}{catalogName(skill)}</span><span className="mt-0.5 inline-flex items-center gap-1.5 text-base font-semibold text-link">{L('Konular, kaynaklar ve test', 'Topics, resources and test')}<ArrowRight size={17} aria-hidden="true" /></span></span></button>
+    {links.length > 0 && <ul className="min-w-0">{links.map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 py-1 text-base text-ink"><span className="min-w-0 flex-1 underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{item.title} <span className="text-muted">({item.provider}{item.paid ? L(', ücretli', ', paid') : ''})</span></span><ArrowUpRight size={18} className="shrink-0 text-muted" aria-hidden="true" /></a></li>)}</ul>}
+    {links.length === 0 && <p className="self-center text-base text-muted">{L('Konu videoları, hazır aramalar ve küçük bir çalışma var.', 'Topic videos, ready searches and a small exercise.')}</p>}
+  </li>;
 }
 
-function ResourceList({ items, exercise }) {
-  return <div>
-    {items.length > 0 && <ul className="divide-y divide-line border-y border-line">{items.map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-start gap-3 px-1 py-3 hover:bg-wash"><div className="min-w-0 flex-1"><p className="text-base font-semibold text-ink group-hover:underline">{item.title}</p><p className="mt-0.5 text-sm text-muted">{item.provider} · {i18n.t(types[item.type] ?? item.type)} · {i18n.t(levels[item.level] ?? item.level)} · {item.language?.toUpperCase()} · {item.paid ? i18n.t("Ücretli") : i18n.t("Ücretsiz")}</p></div><ArrowUpRight size={17} className="mt-1 shrink-0 text-soft" aria-hidden="true" /></a></li>)}</ul>}
-    {items.length === 0 && <div className="border-y border-line py-4 text-base text-muted"><p>{i18n.t("Bu beceri için henüz incelenmiş kaynak eklenmedi.")}</p>{exercise && <p className="mt-2"><strong className="text-ink">{i18n.t("Başlamak için:")}</strong> {exercise}</p>}</div>}
-  </div>;
-}
+/** Kaynaklar: istenen her beceriyi arayıp öğrenme sayfasını açan kütüphane; hedef mesleğin becerileri önde durur. */
+export function LearningResourcesScreen({ runAuthenticated, selectedRoleId, onOpenSkill, onOpenSkills }) {
+  const { i18n, t } = useTranslation();
+  const L = (tr, en) => (i18n.language === 'en' ? en : tr);
+  const { roadmap, map, skills, error, reload } = useLearningPath(runAuthenticated, selectedRoleId);
+  const [text, setText] = useState('');
 
-function SkillBlock({ title, meta, count, children }) {
-  return <section className="grid gap-4 border-t border-line py-7 md:grid-cols-[250px_minmax(0,1fr)] md:gap-10">
-    <div><h2 className="font-display text-xl font-semibold text-ink">{title}</h2><p className="mt-1 text-sm leading-5 text-muted">{meta}</p>{count != null && <p className="mt-2 text-sm text-muted">{count} {i18n.t('kaynak')}</p>}</div>
-    <div className="min-w-0">{children}</div>
-  </section>;
-}
+  const query = searchKey(text).trim();
+  const results = useMemo(() => {
+    if (query.length < 2 || !map) return [];
+    const starts = (skill) => [skill.name, skill.nameEn].some((name) => name && searchKey(name).startsWith(query));
+    return map.skills.filter((skill) => searchKey(skill.name, skill.nameEn).includes(query)).sort((a, b) => Number(starts(b)) - Number(starts(a))).slice(0, MAX_RESULTS);
+  }, [query, map]);
+  const areas = useMemo(() => (map?.categories ?? []).map((category) => ({ ...category, skills: map.skills.filter((skill) => skill.categoryId === category.id && !skill.custom).sort((a, b) => catalogName(a).localeCompare(catalogName(b), i18n.language)) })).filter((category) => category.skills.length > 0), [map, i18n.language]);
 
-function CatalogGroup({ skill, items }) {
-  return <SkillBlock title={<span className="flex items-center gap-2">{skill.selected && <Check size={18} className="shrink-0 text-ok" aria-hidden="true" />}{skill.name}</span>} meta={`${skill.category} · ${i18n.t(skill.required ? 'Temel beceri' : 'Destekleyici beceri')} · ${skill.selected ? i18n.t("Kaydettiğin beceri") : i18n.t("Öğrenme önerisi")}`} count={items.length}><ResourceList items={items} /></SkillBlock>;
-}
+  const open = (skill) => onOpenSkill({ skillId: skill.custom ? null : skill.skillId ?? skill.id ?? null, name: skill.name });
+  const learn = skillsToLearn(skills);
+  const have = skills.filter((skill) => skill.inRole && skill.selected);
+  const role = roadmap?.roles.find((item) => item.id === roadmap.roleId);
+  const roleName = role ? catalogName(role) : roadmap?.targetTitle;
 
-export function LearningResourcesScreen({ runAuthenticated, selectedRoleId, onSelectRole, onOpenRoadmap }) {
-  const { t } = useTranslation();
-  const [roadmap, setRoadmap] = useState(null);
-  const [resources, setResources] = useState([]);
-  const [career, setCareer] = useState(null);
-  const [roleId, setRoleId] = useState(selectedRoleId);
-  const [mode, setMode] = useState(null);
-  const [customTitle, setCustomTitle] = useState('');
-  const [selectedIndexes, setSelectedIndexes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [working, setWorking] = useState(false);
-  const [error, setError] = useState('');
-  const [retry, setRetry] = useState(0);
-
-  useEffect(() => { setRoleId(selectedRoleId); }, [selectedRoleId]);
-
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      setLoading(true);
-      setError('');
-      try {
-        const [nextRoadmap, nextResources, latestCareer] = await runAuthenticated((token) => Promise.all([roadmapApi.get(token, roleId), learningResourceApi.list(token), customCareerApi.latest(token)]));
-        if (active) {
-          setRoadmap(nextRoadmap);
-          setResources(nextResources);
-          setCareer(latestCareer);
-          const customTarget = isCustomTarget(nextRoadmap);
-          const openCustom = new URLSearchParams(window.location.search).get('custom') === '1';
-          setMode(openCustom || customTarget ? 'custom' : 'catalog');
-          setCustomTitle((current) => current || (customTarget ? nextRoadmap.targetTitle : ''));
-          if (latestCareer?.status === 'draft') {
-            setSelectedIndexes(latestCareer.suggestedSkills.map((_, index) => index));
-          }
-        }
-      } catch (failure) {
-        if (active) { setError(failure.message); }
-      } finally {
-        if (active) { setLoading(false); }
-      }
-    }
-    load();
-    return () => { active = false; };
-  }, [runAuthenticated, roleId, retry]);
-
-  const groups = useMemo(() => {
-    if (!roadmap) { return []; }
-    const bySkill = new Map();
-    for (const resource of resources) {
-      const list = bySkill.get(resource.skillId) ?? [];
-      list.push(resource);
-      bySkill.set(resource.skillId, list);
-    }
-    return [...roadmap.skills].sort((a, b) => Number(a.selected) - Number(b.selected) || Number(b.required) - Number(a.required)).map((skill) => ({ skill, items: bySkill.get(skill.id) ?? [] }));
-  }, [roadmap, resources]);
-
-  async function generateDraft() {
-    setWorking(true);
-    setError('');
-    try {
-      const result = await runAuthenticated((token) => customCareerApi.createDraft(token, customTitle.trim()));
-      setCareer(result);
-      setSelectedIndexes(result.suggestedSkills.map((_, index) => index));
-    } catch (failure) {
-      setError(failure.message);
-    } finally {
-      setWorking(false);
-    }
+  function submit(event) {
+    event.preventDefault();
+    if (results[0]) open(results[0]); else if (query.length >= 2) onOpenSkill({ name: text.trim() });
   }
 
-  async function confirmSkills() {
-    setWorking(true);
-    setError('');
-    try {
-      const result = await runAuthenticated((token) => customCareerApi.confirm(token, career.id, selectedIndexes));
-      setCareer(result);
-    } catch (failure) {
-      setError(failure.message);
-    } finally {
-      setWorking(false);
-    }
-  }
-
-  function changeSelection(index) {
-    setSelectedIndexes((current) => current.includes(index) ? current.filter((item) => item !== index) : [...current, index]);
-  }
-
-  const showCareer = career && career.title.toLocaleLowerCase('tr-TR') === customTitle.trim().toLocaleLowerCase('tr-TR');
-  const resourceCount = groups.reduce((count, group) => count + group.items.length, 0);
-
-  const inputCls = 'min-h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink';
-  const primary = 'min-h-12 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50';
-  return <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-16">
-    <div className="page-in flex flex-wrap items-end justify-between gap-6"><div className="max-w-2xl"><h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{t("Öğrenme kütüphanen")}</h1><p className="mt-4 max-w-[56ch] text-base leading-7 text-muted">{t("Hedef mesleğinin becerilerine uygun, incelenmiş kaynaklar ve uygulanabilir çalışma adımları.")}</p></div><button type="button" onClick={onOpenRoadmap} className="inline-flex min-h-11 items-center rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-wash">{i18n.t("Yol haritama dön")}</button></div>
-    {error && <div role="alert" className="mt-8 rounded-md border border-danger/40 bg-danger-bg p-4 text-sm text-danger">{error} <button type="button" onClick={() => setRetry((value) => value + 1)} className="ml-2 font-semibold underline">{t('Tekrar dene')}</button></div>}
-    {loading && <p className="mt-10 text-base text-muted">{t("Kaynaklar yükleniyor...")}</p>}
-    {!loading && roadmap && <>
-      <section className="mt-12 flex flex-wrap items-end justify-between gap-5 border-t-2 border-ink pt-5"><div className="w-full max-w-lg"><label htmlFor="resources-role" className="block text-sm font-semibold text-ink">{t('Hedef meslek')}</label><select id="resources-role" value={mode === 'custom' ? 'custom' : roadmap.roleId ?? ''} onChange={(event) => { if (event.target.value === 'custom') { setMode('custom'); setCustomTitle(roadmap.targetTitle ?? career?.title ?? ''); } else { setMode('catalog'); setRoleId(event.target.value); onSelectRole(event.target.value); } }} className="mt-2 min-h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base font-semibold text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"><option value="" disabled>{i18n.t("Meslek seç")}</option><RoleOptions roles={roadmap.roles} /><option value="custom">{mode === 'custom' && customTitle ? customTitle : i18n.t("Listede olmayan mesleğim…")}</option></select></div><p className="text-base text-muted">{mode === 'catalog' ? `${groups.filter(({ skill }) => !skill.selected).length} ${t('öğrenilecek beceri')} · ${resourceCount} ${t('kaynak')}` : i18n.t("Mesleğine özel becerileri birlikte belirle")}</p></section>
-      {mode === 'catalog' && <><div className="mt-6">{groups.map(({ skill, items }) => <CatalogGroup key={skill.id} skill={skill} items={items} />)}</div>{groups.length === 0 && <div className="mt-6 border-y border-line py-8 text-base text-muted">{t("Bu meslek için beceriler henüz tanımlanmadı. Listede olmayan meslek seçeneğini kullanabilirsin.")}</div>}</>}
-      {mode === 'custom' && <><section className="mt-8 max-w-3xl"><h2 className="font-display text-2xl font-semibold text-ink">{t("Kendi mesleğim")}</h2><p className="mt-2 max-w-[62ch] text-base leading-7 text-muted">{i18n.t("Mesleğini yaz; yapay zekâ beceri ve küçük çalışma önerileri hazırlasın. Önerileri sen seçtikten sonra varsa katalogdaki incelenmiş kaynaklar gösterilir.")}</p><div className="mt-5 flex flex-col gap-3 sm:flex-row"><input aria-label={i18n.t("Meslek adı")} value={customTitle} onChange={(event) => setCustomTitle(event.target.value)} maxLength={100} placeholder={i18n.t("Örneğin: Restoratör")} className={inputCls} /><button type="button" disabled={working || customTitle.trim().length < 3} onClick={generateDraft} className={primary}>{working ? i18n.t("Hazırlanıyor…") : showCareer ? i18n.t("Yeni taslak hazırla") : i18n.t("Beceri taslağı oluştur")}</button></div><p className="mt-3 text-sm text-muted">{i18n.t("Günlük en fazla 2 taslak oluşturulabilir. Meslek adı ve kaydettiğin beceriler öneri için Gemini’ye gönderilir.")}</p>{career && !showCareer && <button type="button" onClick={() => setCustomTitle(career.title)} className="mt-3 min-h-11 text-sm font-semibold text-link underline">{i18n.t("Kaydettiğim “")}{career.title}{i18n.t("” taslağını aç")}</button>}</section>
-        {showCareer && career.status === 'draft' && <section className="mt-12 border-t-2 border-ink pt-4"><h2 className="font-display text-2xl font-semibold text-ink">{t('Becerileri onayla')}</h2><p className="mt-2 max-w-[62ch] text-base leading-7 text-muted">{i18n.t("Bunlar yapay zekâ önerisidir. Mesleğine uygun gördüklerini seç; kaydettikten sonra öğrenme alanında görünür.")}</p><ul className="mt-4 divide-y divide-line border-y border-line">{career.suggestedSkills.map((skill, index) => <li key={`${skill.name}-${index}`}><label className="flex cursor-pointer items-start gap-4 px-1 py-4 hover:bg-wash"><input type="checkbox" checked={selectedIndexes.includes(index)} onChange={() => changeSelection(index)} className="mt-1.5 size-5 shrink-0 accent-ink" /><span><strong className="text-base text-ink">{skill.name}</strong><span className="mt-1 block max-w-[70ch] text-base leading-7 text-muted">{skill.reason}</span></span></label></li>)}</ul><button type="button" disabled={working || selectedIndexes.length === 0} onClick={confirmSkills} className={`${primary} mt-5`}>{t("Seçtiklerimi kaydet")}</button></section>}
-        {showCareer && career.status === 'confirmed' && <div className="mt-10">{career.confirmedSkills.map((skill) => <SkillBlock key={skill.name} title={skill.name} meta={skill.reason}><ResourceList items={resources.filter((item) => item.skillId === skill.catalogSkillId)} exercise={skill.exercise} /></SkillBlock>)}</div>}
-      </>}
+  return <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 md:py-12">
+    <div className="page-in max-w-3xl"><h1 id="library-title" className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">{L('Ne öğrenmek istiyorsun?', 'What do you want to learn?')}</h1>
+      <p className="mt-4 max-w-[56ch] text-lg leading-8 text-muted">{L('Bir beceri yaz. Konularını, kaynaklarını ve küçük bir çalışmasını tek sayfada açalım.', 'Type a skill. We will open its topics, resources and a small exercise on one page.')}</p>
+      <form role="search" onSubmit={submit} className="relative mt-7"><Search size={22} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" /><input type="search" value={text} maxLength={80} aria-labelledby="library-title" onChange={(event) => setText(event.target.value)} placeholder={L('Örneğin: Excel, maden planlama, müzakere', 'For example: Excel, mine planning, negotiation')} className="min-h-16 w-full rounded-md border-2 border-ink bg-surface pl-12 pr-4 text-lg text-ink focus:outline-none focus:ring-2 focus:ring-ink" /></form>
+      {query.length >= 2 && map && <div aria-live="polite" className="mt-3">
+        {results.length > 0 && <ul className="divide-y divide-line rounded-md border border-line-strong bg-surface">{results.map((skill) => <li key={skill.id}><button type="button" onClick={() => open(skill)} className="group flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-wash"><span className="min-w-0 flex-1 text-lg font-semibold text-ink">{catalogName(skill)}</span>{skill.selected && <span className="inline-flex items-center gap-1.5 text-base text-ok"><Check size={18} aria-hidden="true" />{L('Sende var', 'You have it')}</span>}<ArrowRight size={19} className="shrink-0 text-muted group-hover:text-ink" aria-hidden="true" /></button></li>)}</ul>}
+        {results.length === 0 && <button type="button" onClick={() => onOpenSkill({ name: text.trim() })} className="group flex min-h-14 w-full items-center gap-3 rounded-md border border-line-strong bg-surface px-4 py-3 text-left hover:bg-wash"><span className="min-w-0 flex-1 text-base text-ink [overflow-wrap:anywhere]">{L('Listemizde yok, yine de kaynak bulalım: ', 'Not in our list, but we can still find resources: ')}<strong>{text.trim()}</strong></span><ArrowRight size={19} className="shrink-0 text-muted" aria-hidden="true" /></button>}
+      </div>}
+    </div>
+    {error && <p role="alert" className="mt-8 rounded-md bg-danger-bg p-4 text-base text-danger">{error} <button type="button" onClick={reload} className="ml-2 min-h-11 font-semibold underline">{t('Tekrar dene')}</button></p>}
+    {!roadmap && !error && <p role="status" className="mt-10 text-lg text-muted">{t('Kaynaklar yükleniyor...')}</p>}
+    {roadmap && <>
+      <section aria-labelledby="goal-title" className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-3"><h2 id="goal-title" className="font-display text-3xl font-semibold text-ink">{learn.length || have.length ? L(`${roleName} için`, `For ${roleName}`) : L('Hedefine göre', 'For your goal')}</h2><button type="button" onClick={onOpenSkills} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link underline underline-offset-4 hover:text-ink">{L('Hedef mesleğimi değiştir', 'Change my target profession')}<ArrowRight size={18} aria-hidden="true" /></button></div>
+        {learn.length > 0 && <ul className="mt-4 border-t border-line-strong">{learn.map((skill) => <SkillEntry key={skill.key} skill={skill} L={L} onOpen={open} />)}</ul>}
+        {learn.length === 0 && <p className="mt-3 max-w-[56ch] text-lg leading-8 text-muted">{have.length ? L('Bu iş için gereken her beceri sende var. Yukarıdan başka bir beceri arayabilirsin.', 'You have every skill this job needs. You can search for another skill above.') : L('Hedef mesleğini belirleyince öğrenmen gerekenler burada sıralanır.', 'Once you set your target profession, the skills to learn are listed here.')}</p>}
+        {have.length > 0 && <details className="group mt-3"><summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden"><ChevronDown size={19} className="transition-transform group-open:rotate-180" aria-hidden="true" />{L(`Sende olanları tazele (${have.length})`, `Refresh what you know (${have.length})`)}</summary><ul className="border-t border-line-strong">{have.map((skill) => <SkillEntry key={skill.key} skill={skill} L={L} onOpen={open} />)}</ul></details>}
+      </section>
+      <CuratedRoadmaps runAuthenticated={runAuthenticated} roleName={role?.name ?? roadmap.targetTitle} />
+      {areas.length > 0 && <section aria-labelledby="areas-title" className="mt-16"><h2 id="areas-title" className="font-display text-3xl font-semibold text-ink">{L('Alanlara göre gez', 'Browse by area')}</h2>
+        <div className="mt-4 grid gap-x-10 border-t border-line-strong md:grid-cols-2">{areas.map((area) => <details key={area.id} className="group border-b border-line-strong"><summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1">{catalogName(area)} <span className="text-base font-normal text-muted">({area.skills.length})</span></span><ChevronDown size={20} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" /></summary><ul className="pb-4">{area.skills.map((skill) => <li key={skill.id}><button type="button" onClick={() => open(skill)} className="min-h-11 text-left text-base text-link underline-offset-4 hover:text-ink hover:underline">{catalogName(skill)}</button></li>)}</ul></details>)}</div></section>}
     </>}
-    <CuratedRoadmaps runAuthenticated={runAuthenticated} />
   </main>;
 }

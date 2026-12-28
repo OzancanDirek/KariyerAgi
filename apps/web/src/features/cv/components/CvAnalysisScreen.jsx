@@ -130,7 +130,7 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
 
   async function analyze() {
     if (!acknowledged) {
-      setError('Analizden önce CV işleme bilgilendirmesini onayla.');
+      setError(i18n.t('Analizden önce CV işleme bilgilendirmesini onayla.'));
       return;
     }
     setAnalyzing(true);
@@ -165,7 +165,7 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
           <select id="analysis-cv" value={selectedId} onChange={(event) => { setSelectedId(event.target.value); setAcknowledged(false); }} className="mt-2 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink">{files.map((file) => <option key={file.id} value={file.id}>{file.fileName}{file.isPrimary ? ` · ${i18n.t('Birincil')}` : ''}</option>)}</select>
           <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-muted"><input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} className="mt-1.5 size-4 shrink-0 accent-ink" /><span>{i18n.t("Seçtiğim CV dosyasının analiz için Google Gemini hizmetine gönderileceğini ve analiz sonucunun hesabımda saklanacağını anladım. Bu işlem isteğe bağlıdır; onay vermeden diğer özellikleri kullanabilirim.")}</span></label>
           <button type="button" disabled={analyzeDisabled} onClick={analyze} className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50">{analyzing ? <LoaderCircle size={17} className="animate-spin" aria-hidden="true" /> : <Sparkles size={17} aria-hidden="true" />}{i18n.t(analyzing ? 'Analiz ediliyor...' : analysis ? 'Yeniden analiz et' : 'CV’yi analiz et')}</button>
-          {quota && <p className="mt-4 text-sm text-muted">{i18n.t("Bugün kalan analiz hakkı:")} <strong className="text-ink">{quota.remaining}/{quota.dailyLimit}</strong>{quota.remaining === 0 && ` · ${new Date(quota.resetsAt).toLocaleString('tr-TR')} tarihinde yenilenir.`}</p>}
+          {quota && <p className="mt-4 text-sm text-muted">{i18n.t("Bugün kalan analiz hakkı:")} <strong className="text-ink">{quota.remaining}/{quota.dailyLimit}</strong>{quota.remaining === 0 && (i18n.language === 'en' ? ` · Resets on ${new Date(quota.resetsAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}.` : ` · ${new Date(quota.resetsAt).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })} tarihinde yenilenir.`)}</p>}
         </div> : !loading && <div className="border-t-2 border-ink pt-4"><p className="text-base font-semibold text-ink">{i18n.t("Analiz için önce CV yükle.")}</p><button type="button" onClick={onOpenCvs} className="mt-4 min-h-11 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{i18n.t("CV yükle")}</button></div>}
       </aside>
       <div className="min-w-0">
@@ -177,7 +177,7 @@ export function CvAnalysisScreen({ runAuthenticated, onOpenCvs }) {
             <div className="min-w-0">
               <h2 className="font-display text-2xl font-semibold text-ink [overflow-wrap:anywhere]">{i18n.language === 'en' ? `${i18n.t("için değerlendirme")} ${selectedFile?.fileName || 'CV'}` : `${selectedFile?.fileName || 'CV'} ${i18n.t("için değerlendirme")}`}</h2>
               <p className="mt-3 max-w-[64ch] text-base leading-7 text-ink">{analysis.summary}</p>
-              <p className="mt-4 text-sm text-soft">{analysis.createdAt && !Number.isNaN(Date.parse(analysis.createdAt)) ? new Date(analysis.createdAt).toLocaleString('tr-TR') : 'Analiz tarihi belirtilmedi'} · {analysis.modelVersion}</p>
+              <p className="mt-4 text-sm text-soft">{analysis.createdAt && !Number.isNaN(Date.parse(analysis.createdAt)) ? new Date(analysis.createdAt).toLocaleString(i18n.language === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'long', timeStyle: 'short' }) : i18n.t('Analiz tarihi belirtilmedi')}</p>
             </div>
           </section>
           {(analysis.atsScore != null || analysis.formatScore != null || analysis.contentScore != null) && <ul className="divide-y divide-line border-y border-line">

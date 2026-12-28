@@ -23,6 +23,10 @@ public static class SkillTextMatcher
         return Spaces.Replace(text, " ").Trim();
     }
 
+    /// <summary>Aksanları da kaldırır: "Öğrenim" → "ogrenim".</summary>
+    public static string Ascii(string? value) => new(Fold(value).Normalize(NormalizationForm.FormD)
+        .Where(letter => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(letter) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
+
     public static bool Same(string? left, string? right)
     {
         var key = Fold(left);

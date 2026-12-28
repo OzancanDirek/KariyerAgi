@@ -1,7 +1,7 @@
 import i18n from '../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Clock, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronDown, Clock, Plus, Trash2 } from 'lucide-react';
 import { roadmapTaskApi } from './roadmapApi.js';
 import { isOverdue, weekList } from './roadmapProgress.js';
 import { skillsApi } from '../skills/skillsApi.js';
@@ -18,7 +18,7 @@ function shortDate(value) {
   return new Date(`${value}T12:00:00`).toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long' });
 }
 
-function TaskCard({ task, open, working, onToggle, onRemove }) {
+function TaskCard({ task, open, working, onToggle, onRemove, onOpenSkill }) {
   const { detail } = task;
   const hasHelp = Boolean(detail?.why || detail?.expectedOutput || detail?.steps?.length || detail?.resources?.length);
   const overdue = isOverdue(task);
@@ -35,6 +35,7 @@ function TaskCard({ task, open, working, onToggle, onRemove }) {
           {task.dueDate && <span className={`inline-flex items-center gap-2 ${overdue ? 'font-semibold text-accent-ink' : ''}`}><CalendarDays size={17} className={overdue ? '' : 'text-muted'} aria-hidden="true" />{shortDate(task.dueDate)}{overdue && ` · ${L('tarihi geçti', 'date passed')}`}</span>}
           <span className="text-muted">{i18n.t(types[task.type] ?? task.type)} · {i18n.t(task.skillName)}</span>
         </p>
+        {!task.completed && <button type="button" onClick={() => onOpenSkill(task)} className={`${outline} mt-4`}><BookOpen size={18} aria-hidden="true" />{L('Kaynakları ve testi aç', 'Open resources and test')}</button>}
         {hasHelp && !task.completed && <details open={open} className="group mt-4 max-w-[70ch]">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-link hover:text-ink [&::-webkit-details-marker]:hidden"><ChevronDown size={19} className="transition-transform group-open:rotate-180" aria-hidden="true" />{L('Nasıl yapacağım?', 'How do I do it?')}</summary>
           <div className="mt-2 space-y-4 text-base leading-7 text-ink">
@@ -48,7 +49,7 @@ function TaskCard({ task, open, working, onToggle, onRemove }) {
   </li>;
 }
 
-export function RoadmapTaskBoard({ roleId, runAuthenticated, tasks, setTasks, loading, loadError, week, currentWeek, onWeekChange, missingCount }) {
+export function RoadmapTaskBoard({ roleId, runAuthenticated, tasks, setTasks, loading, loadError, week, currentWeek, onWeekChange, missingCount, onOpenSkill }) {
   useTranslation();
   const [confirm, confirmDialog] = useConfirm();
   const [working, setWorking] = useState(false);
@@ -167,7 +168,7 @@ export function RoadmapTaskBoard({ roleId, runAuthenticated, tasks, setTasks, lo
         </div>
       </div>
       {overdueCount > 0 && <p role="status" className="mt-5 border-l-4 border-accent bg-wash px-4 py-3 text-base leading-7 text-ink">{L(`${overdueCount} görevin tarihi geçti. Sorun değil, kaldığın yerden devam edebilirsin. Tarihleri yenilemek istersen aşağıdaki “Planımı değiştir” bölümünü aç.`, `${overdueCount} ${overdueCount > 1 ? 'tasks are' : 'task is'} past the date. That is fine, carry on from here. To get new dates, open “Change my plan” below.`)}</p>}
-      <ul className="mt-6 space-y-4">{weekTasks.map((task) => <TaskCard key={task.id} task={task} open={task.id === firstOpenId && week === currentWeek} working={working} onToggle={toggle} onRemove={remove} />)}</ul>
+      <ul className="mt-6 space-y-4">{weekTasks.map((task) => <TaskCard key={task.id} task={task} open={task.id === firstOpenId && week === currentWeek} working={working} onToggle={toggle} onRemove={remove} onOpenSkill={onOpenSkill} />)}</ul>
       {openCount === 0 && currentWeek !== null && currentWeek !== week && <button type="button" onClick={() => onWeekChange(null)} className={`${primary} mt-6`}>{L(`${currentWeek}. haftaya geç`, `Go to week ${currentWeek}`)}<ArrowRight size={18} aria-hidden="true" /></button>}
       {quiz && <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line-strong p-5"><div><h3 className="text-lg font-semibold text-ink">{L('Haftanın kısa testi', 'Short test for this week')}</h3><p className="mt-0.5 text-base text-muted">{passedWeek(week) ? L('Bu testi geçtin.', 'You passed this test.') : openCount > 0 ? L('Haftanın görevlerini bitirince açılır.', 'Opens when you finish this week’s tasks.') : L('Öğrendiklerini birkaç soruyla dene.', 'Check what you learned with a few questions.')}</p></div>{passedWeek(week) ? <span className="inline-flex items-center gap-2 text-base font-semibold text-ok"><Check size={19} aria-hidden="true" />{L('Geçtin', 'Passed')}</span> : <button type="button" disabled={openCount > 0} onClick={() => setWeeklyQuiz({ bank: quiz, week })} className={outline}>{L('Testi çöz', 'Take the test')}</button>}</div>}
       <details className="group mt-8 border-y border-line-strong py-2">

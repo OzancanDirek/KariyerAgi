@@ -1,0 +1,6362 @@
+{
+ "C#": {
+  "topics": [
+   {
+    "tr": "Tipler ve sınıflar",
+    "en": "Types and classes"
+   },
+   {
+    "tr": "LINQ",
+    "en": "LINQ"
+   },
+   {
+    "tr": "Asenkron programlama",
+    "en": "Async programming"
+   }
+  ],
+  "exercise": {
+   "tr": "Harcamalarını ekleyip listeleyen küçük bir konsol uygulaması yaz.",
+   "en": "Write a small console app that adds and lists your expenses."
+  }
+ },
+ "Bulut altyapısı": {
+  "topics": [
+   {
+    "tr": "Sanal makine ve depolama",
+    "en": "Virtual machines and storage"
+   },
+   {
+    "tr": "Ağ ve güvenlik kuralları",
+    "en": "Networks and security rules"
+   },
+   {
+    "tr": "Maliyet takibi",
+    "en": "Cost tracking"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir web sitesinin bulutta hangi parçalardan oluşacağını çiz ve aylık maliyetini tahmin et.",
+   "en": "Draw the cloud parts a simple website needs and estimate its monthly cost."
+  }
+ },
+ "CI/CD süreçleri": {
+  "topics": [
+   {
+    "tr": "Derleme ve test adımları",
+    "en": "Build and test steps"
+   },
+   {
+    "tr": "Otomatik dağıtım",
+    "en": "Automated deployment"
+   },
+   {
+    "tr": "Geri alma",
+    "en": "Rollback"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendi deponda her gönderimde testleri çalıştıran bir iş akışı kur.",
+   "en": "Set up a workflow in your repository that runs the tests on every push."
+  }
+ },
+ "Veri analizi": {
+  "topics": [
+   {
+    "tr": "Soruyu netleştirme",
+    "en": "Framing the question"
+   },
+   {
+    "tr": "Veri temizleme",
+    "en": "Cleaning data"
+   },
+   {
+    "tr": "Özet ve yorum",
+    "en": "Summary and interpretation"
+   }
+  ],
+  "exercise": {
+   "tr": "Açık bir veri kümesi indir, bir soru seç ve cevabını üç cümle ile bir tabloda göster.",
+   "en": "Download an open dataset, choose one question and answer it with three sentences and a table."
+  }
+ },
+ "Veri görselleştirme": {
+  "topics": [
+   {
+    "tr": "Doğru grafik türü",
+    "en": "Choosing a chart type"
+   },
+   {
+    "tr": "Eksen ve renk seçimi",
+    "en": "Axes and colour"
+   },
+   {
+    "tr": "Hikâyeyi öne çıkarma",
+    "en": "Highlighting the story"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı veriyi iki farklı grafikle göster ve hangisinin daha anlaşılır olduğunu yaz.",
+   "en": "Show the same data in two charts and write which one is clearer and why."
+  }
+ },
+ "Kullanıcı araştırması": {
+  "topics": [
+   {
+    "tr": "Görüşme soruları",
+    "en": "Interview questions"
+   },
+   {
+    "tr": "Gözlem",
+    "en": "Observation"
+   },
+   {
+    "tr": "Bulguları gruplama",
+    "en": "Grouping findings"
+   }
+  ],
+  "exercise": {
+   "tr": "Sık kullandığın bir uygulama için iki kişiyle 15 dakikalık görüşme yap ve üç bulgu yaz.",
+   "en": "Interview two people for 15 minutes about an app you use and write three findings."
+  }
+ },
+ "Prototipleme": {
+  "topics": [
+   {
+    "tr": "Ekran akışı",
+    "en": "Screen flow"
+   },
+   {
+    "tr": "Tıklanabilir prototip",
+    "en": "Clickable prototype"
+   },
+   {
+    "tr": "Hızlı deneme",
+    "en": "Quick testing"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç ekranlı bir akışı tıklanabilir hâle getir ve bir kişiye denet.",
+   "en": "Make a three-screen flow clickable and let one person try it."
+  }
+ },
+ "Bütçe takibi": {
+  "topics": [
+   {
+    "tr": "Planlanan ve gerçekleşen",
+    "en": "Planned versus actual"
+   },
+   {
+    "tr": "Sapma analizi",
+    "en": "Variance analysis"
+   },
+   {
+    "tr": "Tahmin güncelleme",
+    "en": "Updating the forecast"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir aylık planlanan ve gerçekleşen harcamaları tabloya yaz, en büyük sapmayı açıkla.",
+   "en": "List one month of planned and actual spending and explain the largest variance."
+  }
+ },
+ "İş kırılım yapısı oluşturma": {
+  "topics": [
+   {
+    "tr": "Teslimatlar",
+    "en": "Deliverables"
+   },
+   {
+    "tr": "İş paketleri",
+    "en": "Work packages"
+   },
+   {
+    "tr": "Sorumlu atama",
+    "en": "Assigning owners"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir taşınma veya etkinlik işini en az on iş paketine böl.",
+   "en": "Break a house move or an event into at least ten work packages."
+  }
+ },
+ "Kaynak planlama": {
+  "topics": [
+   {
+    "tr": "Kapasite hesabı",
+    "en": "Capacity calculation"
+   },
+   {
+    "tr": "İş yükü dağılımı",
+    "en": "Workload distribution"
+   },
+   {
+    "tr": "Çakışma çözümü",
+    "en": "Resolving conflicts"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç kişilik bir ekip için iki haftalık iş yükü tablosu hazırla.",
+   "en": "Prepare a two-week workload table for a team of three."
+  }
+ },
+ "Paydaş yönetimi": {
+  "topics": [
+   {
+    "tr": "Paydaş haritası",
+    "en": "Stakeholder map"
+   },
+   {
+    "tr": "Beklenti yönetimi",
+    "en": "Managing expectations"
+   },
+   {
+    "tr": "İletişim planı",
+    "en": "Communication plan"
+   }
+  ],
+  "exercise": {
+   "tr": "Bildiğin bir projenin paydaşlarını etki ve ilgi düzeyine göre yerleştir.",
+   "en": "Place the stakeholders of a project you know by influence and interest."
+  }
+ },
+ "Proje planlama": {
+  "topics": [
+   {
+    "tr": "Hedef ve kapsam",
+    "en": "Goals and scope"
+   },
+   {
+    "tr": "Görev sırası",
+    "en": "Task order"
+   },
+   {
+    "tr": "Kilometre taşları",
+    "en": "Milestones"
+   }
+  ],
+  "exercise": {
+   "tr": "Dört haftalık küçük bir proje için görev, süre ve sorumlu listesi hazırla.",
+   "en": "Prepare tasks, durations and owners for a small four-week project."
+  }
+ },
+ "Proje raporlama": {
+  "topics": [
+   {
+    "tr": "Durum özeti",
+    "en": "Status summary"
+   },
+   {
+    "tr": "Risk ve engeller",
+    "en": "Risks and blockers"
+   },
+   {
+    "tr": "Sonraki adımlar",
+    "en": "Next steps"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir proje için tek sayfalık haftalık durum raporu yaz.",
+   "en": "Write a one-page weekly status report for a project."
+  }
+ },
+ "Risk yönetimi": {
+  "topics": [
+   {
+    "tr": "Risk belirleme",
+    "en": "Identifying risks"
+   },
+   {
+    "tr": "Olasılık ve etki",
+    "en": "Probability and impact"
+   },
+   {
+    "tr": "Önlem planı",
+    "en": "Response plan"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir proje için beş riski olasılık ve etki puanıyla listele, en yükseğine önlem yaz.",
+   "en": "List five project risks with probability and impact, then plan a response to the highest."
+  }
+ },
+ "Zaman çizelgesi yönetimi": {
+  "topics": [
+   {
+    "tr": "Görev bağımlılıkları",
+    "en": "Task dependencies"
+   },
+   {
+    "tr": "Kritik yol",
+    "en": "Critical path"
+   },
+   {
+    "tr": "Gecikme yönetimi",
+    "en": "Handling delays"
+   }
+  ],
+  "exercise": {
+   "tr": "On görevli bir çizelge çiz ve gecikirse projeyi geciktirecek görevleri işaretle.",
+   "en": "Draw a ten-task schedule and mark the tasks that would delay the whole project."
+  }
+ },
+ "Değişim yönetimi": {
+  "topics": [
+   {
+    "tr": "Değişimin nedeni",
+    "en": "Reason for change"
+   },
+   {
+    "tr": "Etkilenen kişiler",
+    "en": "People affected"
+   },
+   {
+    "tr": "Benimsetme adımları",
+    "en": "Adoption steps"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir iş yerinde yeni bir yazılıma geçiş için kısa bir duyuru ve eğitim planı yaz.",
+   "en": "Write a short announcement and training plan for moving a workplace to new software."
+  }
+ },
+ "İş modeli geliştirme": {
+  "topics": [
+   {
+    "tr": "Değer önerisi",
+    "en": "Value proposition"
+   },
+   {
+    "tr": "Gelir kaynakları",
+    "en": "Revenue streams"
+   },
+   {
+    "tr": "Maliyet yapısı",
+    "en": "Cost structure"
+   }
+  ],
+  "exercise": {
+   "tr": "Bildiğin bir işletmenin iş modelini tek sayfada dokuz kutuyla anlat.",
+   "en": "Describe a business you know on one page using the nine business model blocks."
+  }
+ },
+ "İş süreçleri analizi": {
+  "topics": [
+   {
+    "tr": "Süreç haritası",
+    "en": "Process map"
+   },
+   {
+    "tr": "Darboğaz bulma",
+    "en": "Finding bottlenecks"
+   },
+   {
+    "tr": "İyileştirme önerisi",
+    "en": "Improvement proposal"
+   }
+  ],
+  "exercise": {
+   "tr": "Günlük bir işi adım adım çiz ve en çok zaman kaybettiren adımı işaretle.",
+   "en": "Map an everyday process step by step and mark the step that wastes the most time."
+  }
+ },
+ "Pazar araştırması": {
+  "topics": [
+   {
+    "tr": "Hedef kitle",
+    "en": "Target audience"
+   },
+   {
+    "tr": "Rakip inceleme",
+    "en": "Reviewing competitors"
+   },
+   {
+    "tr": "Veri kaynakları",
+    "en": "Data sources"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için üç rakibin fiyatını ve öne çıkan özelliğini karşılaştır.",
+   "en": "Compare the price and main feature of three competitors for one product."
+  }
+ },
+ "Performans göstergeleri belirleme": {
+  "topics": [
+   {
+    "tr": "Hedef ile gösterge bağı",
+    "en": "Linking goals and indicators"
+   },
+   {
+    "tr": "Ölçülebilirlik",
+    "en": "Measurability"
+   },
+   {
+    "tr": "Takip sıklığı",
+    "en": "Tracking frequency"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ekip için üç gösterge seç; nasıl ölçüleceğini ve hedef değerini yaz.",
+   "en": "Choose three indicators for a team and write how each is measured and its target."
+  }
+ },
+ "Rekabet analizi": {
+  "topics": [
+   {
+    "tr": "Rakip belirleme",
+    "en": "Identifying competitors"
+   },
+   {
+    "tr": "Güçlü ve zayıf yönler",
+    "en": "Strengths and weaknesses"
+   },
+   {
+    "tr": "Farklılaşma",
+    "en": "Differentiation"
+   }
+  ],
+  "exercise": {
+   "tr": "İki rakip işletme için güçlü ve zayıf yön tablosu hazırla.",
+   "en": "Prepare a strengths and weaknesses table for two competing businesses."
+  }
+ },
+ "Stratejik planlama": {
+  "topics": [
+   {
+    "tr": "Durum analizi",
+    "en": "Situation analysis"
+   },
+   {
+    "tr": "Hedef belirleme",
+    "en": "Setting goals"
+   },
+   {
+    "tr": "Eylem planı",
+    "en": "Action plan"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir işletme için SWOT analizi yap ve ondan iki yıllık hedef çıkar.",
+   "en": "Do a SWOT analysis for a business and derive a two-year goal from it."
+  }
+ },
+ "Süreç iyileştirme": {
+  "topics": [
+   {
+    "tr": "Mevcut durumu ölçme",
+    "en": "Measuring the current state"
+   },
+   {
+    "tr": "İsrafı bulma",
+    "en": "Finding waste"
+   },
+   {
+    "tr": "Yeni süreci deneme",
+    "en": "Trying the new process"
+   }
+  ],
+  "exercise": {
+   "tr": "Tekrarladığın bir işi ölç, bir adımını kaldır ve farkı yaz.",
+   "en": "Time a task you repeat, remove one step and write down the difference."
+  }
+ },
+ "CRM yönetimi": {
+  "topics": [
+   {
+    "tr": "Müşteri kaydı",
+    "en": "Customer records"
+   },
+   {
+    "tr": "Satış hunisi",
+    "en": "Sales pipeline"
+   },
+   {
+    "tr": "Takip görevleri",
+    "en": "Follow-up tasks"
+   }
+  ],
+  "exercise": {
+   "tr": "On örnek müşteri için aşama, son görüşme ve sonraki adım tablosu oluştur.",
+   "en": "Create a table of ten sample customers with stage, last contact and next step."
+  }
+ },
+ "Dijital pazarlama": {
+  "topics": [
+   {
+    "tr": "Kanal seçimi",
+    "en": "Choosing channels"
+   },
+   {
+    "tr": "Hedef kitle",
+    "en": "Target audience"
+   },
+   {
+    "tr": "Sonuç ölçümü",
+    "en": "Measuring results"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için iki kanallı, bir haftalık küçük bir kampanya planı yaz.",
+   "en": "Write a one-week campaign plan for one product using two channels."
+  }
+ },
+ "E-posta pazarlaması": {
+  "topics": [
+   {
+    "tr": "Liste ve izin",
+    "en": "Lists and consent"
+   },
+   {
+    "tr": "Konu satırı",
+    "en": "Subject lines"
+   },
+   {
+    "tr": "Açılma ve tıklama oranı",
+    "en": "Open and click rates"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı duyuru için üç konu satırı ve kısa bir e-posta metni yaz.",
+   "en": "Write three subject lines and a short email for the same announcement."
+  }
+ },
+ "Kampanya analizi": {
+  "topics": [
+   {
+    "tr": "Dönüşüm oranı",
+    "en": "Conversion rate"
+   },
+   {
+    "tr": "Maliyet hesabı",
+    "en": "Cost calculation"
+   },
+   {
+    "tr": "Karşılaştırma",
+    "en": "Comparison"
+   }
+  ],
+  "exercise": {
+   "tr": "İki örnek kampanyanın müşteri başına maliyetini hesapla ve kazananı seç.",
+   "en": "Calculate the cost per customer of two sample campaigns and pick the winner."
+  }
+ },
+ "Müşteri ihtiyaç analizi": {
+  "topics": [
+   {
+    "tr": "Açık uçlu sorular",
+    "en": "Open questions"
+   },
+   {
+    "tr": "Gerçek ihtiyacı bulma",
+    "en": "Finding the real need"
+   },
+   {
+    "tr": "Önceliklendirme",
+    "en": "Prioritising"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir müşteriye soracağın sekiz açık uçlu soruyu yaz ve biriyle dene.",
+   "en": "Write eight open questions for a customer and try them with someone."
+  }
+ },
+ "Müzakere": {
+  "topics": [
+   {
+    "tr": "Hazırlık ve alternatif",
+    "en": "Preparation and alternatives"
+   },
+   {
+    "tr": "Karşı tarafın çıkarı",
+    "en": "The other side’s interests"
+   },
+   {
+    "tr": "Taviz ve kapanış",
+    "en": "Concessions and closing"
+   }
+  ],
+  "exercise": {
+   "tr": "Maaş görüşmesi için hedefini, alt sınırını ve üç gerekçeni yaz; biriyle prova et.",
+   "en": "Write your target, limit and three reasons for a salary talk and rehearse it."
+  }
+ },
+ "Satış görüşmesi yürütme": {
+  "topics": [
+   {
+    "tr": "Açılış",
+    "en": "Opening"
+   },
+   {
+    "tr": "İhtiyaç soruları",
+    "en": "Needs questions"
+   },
+   {
+    "tr": "İtiraz karşılama",
+    "en": "Handling objections"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için beş dakikalık satış görüşmesi prova et ve iki itiraza cevap hazırla.",
+   "en": "Rehearse a five-minute sales call for a product and prepare answers to two objections."
+  }
+ },
+ "SEO": {
+  "topics": [
+   {
+    "tr": "Anahtar kelime",
+    "en": "Keywords"
+   },
+   {
+    "tr": "Sayfa içi düzen",
+    "en": "On-page structure"
+   },
+   {
+    "tr": "Bağlantı ve hız",
+    "en": "Links and speed"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sayfanın başlığını ve açıklamasını seçtiğin anahtar kelimeye göre yeniden yaz.",
+   "en": "Rewrite a page’s title and description for a keyword you chose."
+  }
+ },
+ "Sosyal medya yönetimi": {
+  "topics": [
+   {
+    "tr": "İçerik takvimi",
+    "en": "Content calendar"
+   },
+   {
+    "tr": "Topluluk yanıtları",
+    "en": "Community replies"
+   },
+   {
+    "tr": "Etkileşim ölçümü",
+    "en": "Measuring engagement"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir işletme için bir haftalık paylaşım takvimi hazırla.",
+   "en": "Prepare a one-week posting calendar for a small business."
+  }
+ },
+ "Teklif hazırlama": {
+  "topics": [
+   {
+    "tr": "Kapsam yazma",
+    "en": "Writing the scope"
+   },
+   {
+    "tr": "Fiyatlandırma",
+    "en": "Pricing"
+   },
+   {
+    "tr": "Koşullar",
+    "en": "Terms"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir hizmet için kapsamı, süresi ve fiyatı olan tek sayfalık teklif yaz.",
+   "en": "Write a one-page proposal for a small service with scope, time and price."
+  }
+ },
+ "Bilanço analizi": {
+  "topics": [
+   {
+    "tr": "Varlık ve kaynaklar",
+    "en": "Assets and liabilities"
+   },
+   {
+    "tr": "Likidite oranları",
+    "en": "Liquidity ratios"
+   },
+   {
+    "tr": "Borçluluk",
+    "en": "Leverage"
+   }
+  ],
+  "exercise": {
+   "tr": "Halka açık bir şirketin bilançosundan cari oranı hesapla ve yorumla.",
+   "en": "Calculate and interpret the current ratio from a public company’s balance sheet."
+  }
+ },
+ "Bütçe hazırlama": {
+  "topics": [
+   {
+    "tr": "Gelir tahmini",
+    "en": "Income forecast"
+   },
+   {
+    "tr": "Sabit ve değişken gider",
+    "en": "Fixed and variable costs"
+   },
+   {
+    "tr": "Senaryo",
+    "en": "Scenarios"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir kafe için üç aylık gelir ve gider bütçesi hazırla.",
+   "en": "Prepare a three-month income and expense budget for a small cafe."
+  }
+ },
+ "Denetim hazırlığı": {
+  "topics": [
+   {
+    "tr": "Belge listesi",
+    "en": "Document list"
+   },
+   {
+    "tr": "Örnekleme",
+    "en": "Sampling"
+   },
+   {
+    "tr": "Bulgu takibi",
+    "en": "Tracking findings"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ay için denetçiye sunulacak belgelerin kontrol listesini yaz.",
+   "en": "Write a checklist of documents to give an auditor for one month."
+  }
+ },
+ "Fatura yönetimi": {
+  "topics": [
+   {
+    "tr": "Zorunlu fatura bilgileri",
+    "en": "Required invoice details"
+   },
+   {
+    "tr": "Vade takibi",
+    "en": "Due dates"
+   },
+   {
+    "tr": "Kayıt ve arşiv",
+    "en": "Recording and archiving"
+   }
+  ],
+  "exercise": {
+   "tr": "On örnek faturayı vade tarihine göre sırala ve gecikenleri işaretle.",
+   "en": "Sort ten sample invoices by due date and mark the overdue ones."
+  }
+ },
+ "Finansal modelleme": {
+  "topics": [
+   {
+    "tr": "Varsayımlar",
+    "en": "Assumptions"
+   },
+   {
+    "tr": "Bağlantılı tablolar",
+    "en": "Linked sheets"
+   },
+   {
+    "tr": "Duyarlılık analizi",
+    "en": "Sensitivity analysis"
+   }
+  ],
+  "exercise": {
+   "tr": "Fiyat ve satış adedi değişince kârı hesaplayan bir tablo kur.",
+   "en": "Build a sheet that recalculates profit when price and volume change."
+  }
+ },
+ "Finansal raporlama": {
+  "topics": [
+   {
+    "tr": "Gelir tablosu",
+    "en": "Income statement"
+   },
+   {
+    "tr": "Bilanço",
+    "en": "Balance sheet"
+   },
+   {
+    "tr": "Nakit akış tablosu",
+    "en": "Cash flow statement"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek verilerle basit bir gelir tablosu hazırla ve iki cümleyle yorumla.",
+   "en": "Prepare a simple income statement from sample data and comment in two sentences."
+  }
+ },
+ "Maliyet analizi": {
+  "topics": [
+   {
+    "tr": "Sabit ve değişken maliyet",
+    "en": "Fixed and variable cost"
+   },
+   {
+    "tr": "Birim maliyet",
+    "en": "Unit cost"
+   },
+   {
+    "tr": "Başabaş noktası",
+    "en": "Break-even point"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürünün birim maliyetini ve başabaş satış adedini hesapla.",
+   "en": "Calculate a product’s unit cost and break-even volume."
+  }
+ },
+ "Nakit akışı yönetimi": {
+  "topics": [
+   {
+    "tr": "Giriş ve çıkış tahmini",
+    "en": "Forecasting inflows and outflows"
+   },
+   {
+    "tr": "Tahsilat",
+    "en": "Collections"
+   },
+   {
+    "tr": "Tampon nakit",
+    "en": "Cash buffer"
+   }
+  ],
+  "exercise": {
+   "tr": "Sekiz haftalık nakit giriş çıkış tablosu yap ve açık veren haftayı bul.",
+   "en": "Make an eight-week cash table and find the week that runs short."
+  }
+ },
+ "Ön muhasebe": {
+  "topics": [
+   {
+    "tr": "Fatura ve fiş kaydı",
+    "en": "Recording invoices and receipts"
+   },
+   {
+    "tr": "Cari hesap",
+    "en": "Customer accounts"
+   },
+   {
+    "tr": "Kasa ve banka takibi",
+    "en": "Cash and bank tracking"
+   }
+  ],
+  "exercise": {
+   "tr": "On işlemi kasa, banka ve cari hesap olarak tabloya işle.",
+   "en": "Enter ten transactions into a table as cash, bank and account entries."
+  }
+ },
+ "Vergi mevzuatı takibi": {
+  "topics": [
+   {
+    "tr": "KDV ve gelir vergisi",
+    "en": "VAT and income tax"
+   },
+   {
+    "tr": "Beyan takvimi",
+    "en": "Filing calendar"
+   },
+   {
+    "tr": "Resmî kaynaklar",
+    "en": "Official sources"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir işletmenin yıllık beyan takvimini resmî kaynaktan çıkar.",
+   "en": "Build a small business’s yearly filing calendar from the official source."
+  }
+ },
+ "Aday değerlendirme": {
+  "topics": [
+   {
+    "tr": "Ölçüt belirleme",
+    "en": "Setting criteria"
+   },
+   {
+    "tr": "Puanlama",
+    "en": "Scoring"
+   },
+   {
+    "tr": "Önyargıyı azaltma",
+    "en": "Reducing bias"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ilan için beş ölçütlü puan tablosu hazırla ve iki örnek CV’yi puanla.",
+   "en": "Prepare a five-criteria scorecard for a job and score two sample CVs."
+  }
+ },
+ "Bordro süreçleri": {
+  "topics": [
+   {
+    "tr": "Brüt ve net ücret",
+    "en": "Gross and net pay"
+   },
+   {
+    "tr": "SGK kesintileri",
+    "en": "Social security deductions"
+   },
+   {
+    "tr": "Bordro takvimi",
+    "en": "Payroll calendar"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir brüt ücretten kesintileri sırasıyla göstererek neti hesapla.",
+   "en": "Calculate net pay from a sample gross salary, showing each deduction."
+  }
+ },
+ "Çalışan bağlılığı yönetimi": {
+  "topics": [
+   {
+    "tr": "Anket",
+    "en": "Surveys"
+   },
+   {
+    "tr": "Geri bildirim",
+    "en": "Feedback"
+   },
+   {
+    "tr": "Eylem planı",
+    "en": "Action plan"
+   }
+  ],
+  "exercise": {
+   "tr": "Sekiz soruluk kısa bir çalışan anketi hazırla.",
+   "en": "Prepare a short employee survey of eight questions."
+  }
+ },
+ "Eğitim ihtiyacı analizi": {
+  "topics": [
+   {
+    "tr": "Beceri açığı",
+    "en": "Skill gaps"
+   },
+   {
+    "tr": "Veri toplama",
+    "en": "Collecting data"
+   },
+   {
+    "tr": "Önceliklendirme",
+    "en": "Prioritising"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ekip için mevcut ve beklenen beceri düzeylerini tabloda karşılaştır.",
+   "en": "Compare current and expected skill levels of a team in a table."
+  }
+ },
+ "İş hukuku uygulamaları": {
+  "topics": [
+   {
+    "tr": "İş sözleşmesi türleri",
+    "en": "Types of employment contract"
+   },
+   {
+    "tr": "İzin ve fazla mesai",
+    "en": "Leave and overtime"
+   },
+   {
+    "tr": "Fesih süreci",
+    "en": "Termination process"
+   }
+  ],
+  "exercise": {
+   "tr": "4857 sayılı Kanun’dan yıllık izin sürelerini bul ve özetle.",
+   "en": "Find and summarise annual leave periods in Labour Act No. 4857."
+  }
+ },
+ "İşe alım": {
+  "topics": [
+   {
+    "tr": "İlan yazma",
+    "en": "Writing job ads"
+   },
+   {
+    "tr": "Aday bulma",
+    "en": "Sourcing"
+   },
+   {
+    "tr": "Süreç takibi",
+    "en": "Tracking the process"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir pozisyon için açık ve kısa bir iş ilanı yaz.",
+   "en": "Write a clear, short job advert for one position."
+  }
+ },
+ "Mülakat yürütme": {
+  "topics": [
+   {
+    "tr": "Yapılandırılmış sorular",
+    "en": "Structured questions"
+   },
+   {
+    "tr": "Dinleme ve not",
+    "en": "Listening and notes"
+   },
+   {
+    "tr": "Adil değerlendirme",
+    "en": "Fair evaluation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir pozisyon için altı davranış sorusu yaz ve biriyle prova yap.",
+   "en": "Write six behavioural questions for a position and rehearse with someone."
+  }
+ },
+ "Performans değerlendirme": {
+  "topics": [
+   {
+    "tr": "Hedef belirleme",
+    "en": "Setting goals"
+   },
+   {
+    "tr": "Somut örnek",
+    "en": "Concrete examples"
+   },
+   {
+    "tr": "Geri bildirim görüşmesi",
+    "en": "Feedback conversation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir çalışan için bir güçlü yön ve bir gelişim alanı içeren geri bildirim yaz.",
+   "en": "Write feedback for an employee with one strength and one area to improve."
+  }
+ },
+ "Aktif dinleme": {
+  "topics": [
+   {
+    "tr": "Dikkati verme",
+    "en": "Paying attention"
+   },
+   {
+    "tr": "Özetleyerek onaylama",
+    "en": "Summarising"
+   },
+   {
+    "tr": "Soru sorma",
+    "en": "Asking questions"
+   }
+  ],
+  "exercise": {
+   "tr": "On dakikalık bir konuşmada yalnız dinle, sonunda duyduğunu özetle ve onay al.",
+   "en": "Only listen in a ten-minute talk, then summarise what you heard and check it."
+  }
+ },
+ "Çağrı yönetimi": {
+  "topics": [
+   {
+    "tr": "Karşılama",
+    "en": "Greeting"
+   },
+   {
+    "tr": "Sorunu netleştirme",
+    "en": "Clarifying the issue"
+   },
+   {
+    "tr": "Kapanış ve kayıt",
+    "en": "Closing and logging"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir şikâyet çağrısı için karşılama ve kapanış metni yaz, sesli prova et.",
+   "en": "Write a greeting and closing for a complaint call and rehearse aloud."
+  }
+ },
+ "Hizmet kalitesi takibi": {
+  "topics": [
+   {
+    "tr": "Kalite ölçütleri",
+    "en": "Quality criteria"
+   },
+   {
+    "tr": "Gözlem formu",
+    "en": "Observation form"
+   },
+   {
+    "tr": "İyileştirme",
+    "en": "Improvement"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir hizmet noktası için on maddelik gözlem formu hazırla.",
+   "en": "Prepare a ten-item observation form for a service point."
+  }
+ },
+ "Müşteri ilişkileri yönetimi": {
+  "topics": [
+   {
+    "tr": "Müşteri geçmişi",
+    "en": "Customer history"
+   },
+   {
+    "tr": "Düzenli iletişim",
+    "en": "Regular contact"
+   },
+   {
+    "tr": "Sadakat",
+    "en": "Loyalty"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş müşteri tipi için ne zaman ve nasıl iletişim kuracağını yaz.",
+   "en": "Write when and how you would contact five types of customer."
+  }
+ },
+ "Müşteri memnuniyeti ölçümü": {
+  "topics": [
+   {
+    "tr": "Memnuniyet puanı",
+    "en": "Satisfaction score"
+   },
+   {
+    "tr": "Tavsiye skoru",
+    "en": "Recommendation score"
+   },
+   {
+    "tr": "Yorum analizi",
+    "en": "Reading comments"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç soruluk bir memnuniyet anketi hazırla ve on örnek yanıttan ortalama çıkar.",
+   "en": "Prepare a three-question survey and average ten sample answers."
+  }
+ },
+ "Şikayet çözümü": {
+  "topics": [
+   {
+    "tr": "Sakin dinleme",
+    "en": "Listening calmly"
+   },
+   {
+    "tr": "Özür ve çözüm",
+    "en": "Apology and solution"
+   },
+   {
+    "tr": "Takip",
+    "en": "Follow-up"
+   }
+  ],
+  "exercise": {
+   "tr": "Geciken bir sipariş için kısa ve çözüm odaklı bir yanıt yaz.",
+   "en": "Write a short, solution-focused reply about a late order."
+  }
+ },
+ "Teknik destek": {
+  "topics": [
+   {
+    "tr": "Sorunu tekrar üretme",
+    "en": "Reproducing the issue"
+   },
+   {
+    "tr": "Adım adım teşhis",
+    "en": "Step-by-step diagnosis"
+   },
+   {
+    "tr": "Kayıt tutma",
+    "en": "Logging"
+   }
+  ],
+  "exercise": {
+   "tr": "“İnternet çalışmıyor” sorunu için sıralı bir kontrol listesi yaz.",
+   "en": "Write an ordered checklist for the problem “the internet does not work”."
+  }
+ },
+ "Zor müşterilerle iletişim": {
+  "topics": [
+   {
+    "tr": "Sakin kalma",
+    "en": "Staying calm"
+   },
+   {
+    "tr": "Sınır koyma",
+    "en": "Setting limits"
+   },
+   {
+    "tr": "Üst birime aktarma",
+    "en": "Escalating"
+   }
+  ],
+  "exercise": {
+   "tr": "Bağıran bir müşteriye vereceğin üç cümleyi yaz ve sesli dene.",
+   "en": "Write three sentences you would say to a shouting customer and say them aloud."
+  }
+ },
+ "Çevrim içi eğitim verme": {
+  "topics": [
+   {
+    "tr": "Katılım sağlama",
+    "en": "Engaging learners"
+   },
+   {
+    "tr": "Ekran ve ses düzeni",
+    "en": "Screen and sound setup"
+   },
+   {
+    "tr": "Kısa etkinlikler",
+    "en": "Short activities"
+   }
+  ],
+  "exercise": {
+   "tr": "Bildiğin bir konuda on dakikalık çevrim içi ders kaydet ve izle.",
+   "en": "Record and watch a ten-minute online lesson on a topic you know."
+  }
+ },
+ "Ders planlama": {
+  "topics": [
+   {
+    "tr": "Kazanım",
+    "en": "Learning outcome"
+   },
+   {
+    "tr": "Etkinlik akışı",
+    "en": "Activity flow"
+   },
+   {
+    "tr": "Süre dağılımı",
+    "en": "Timing"
+   }
+  ],
+  "exercise": {
+   "tr": "40 dakikalık bir ders için giriş, etkinlik ve kapanış içeren plan yaz.",
+   "en": "Write a plan for a 40-minute lesson with opening, activity and closing."
+  }
+ },
+ "Eğitim programı tasarlama": {
+  "topics": [
+   {
+    "tr": "İhtiyaç",
+    "en": "Needs"
+   },
+   {
+    "tr": "Modüller",
+    "en": "Modules"
+   },
+   {
+    "tr": "Değerlendirme",
+    "en": "Evaluation"
+   }
+  ],
+  "exercise": {
+   "tr": "Dört haftalık bir kursun modüllerini ve her haftanın kazanımını yaz.",
+   "en": "Write the modules of a four-week course and each week’s outcome."
+  }
+ },
+ "Öğrenci geri bildirimi verme": {
+  "topics": [
+   {
+    "tr": "Somut ve zamanında",
+    "en": "Specific and timely"
+   },
+   {
+    "tr": "Güçlü yön",
+    "en": "Strengths"
+   },
+   {
+    "tr": "Sonraki adım",
+    "en": "Next step"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir ödeve bir güçlü yön ve bir öneri içeren geri bildirim yaz.",
+   "en": "Write feedback on a sample assignment with one strength and one suggestion."
+  }
+ },
+ "Öğrenme hedefleri belirleme": {
+  "topics": [
+   {
+    "tr": "Ölçülebilir fiiller",
+    "en": "Measurable verbs"
+   },
+   {
+    "tr": "Bloom basamakları",
+    "en": "Bloom’s levels"
+   },
+   {
+    "tr": "Ölçme bağı",
+    "en": "Link to assessment"
+   }
+  ],
+  "exercise": {
+   "tr": "“Konuyu bilir” gibi üç belirsiz hedefi ölçülebilir hâle getir.",
+   "en": "Turn three vague goals such as “knows the topic” into measurable ones."
+  }
+ },
+ "Öğretim materyali hazırlama": {
+  "topics": [
+   {
+    "tr": "Sade anlatım",
+    "en": "Plain explanation"
+   },
+   {
+    "tr": "Görsel kullanımı",
+    "en": "Using visuals"
+   },
+   {
+    "tr": "Çalışma kâğıdı",
+    "en": "Worksheets"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir konu için tek sayfalık çalışma kâğıdı hazırla.",
+   "en": "Prepare a one-page worksheet for one topic."
+  }
+ },
+ "Ölçme ve değerlendirme": {
+  "topics": [
+   {
+    "tr": "Soru türleri",
+    "en": "Question types"
+   },
+   {
+    "tr": "Puanlama anahtarı",
+    "en": "Scoring rubric"
+   },
+   {
+    "tr": "Sonuç yorumu",
+    "en": "Interpreting results"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir konu için beş soru ve puanlama anahtarı yaz.",
+   "en": "Write five questions and a scoring key for a topic."
+  }
+ },
+ "Sınıf yönetimi": {
+  "topics": [
+   {
+    "tr": "Kurallar",
+    "en": "Rules"
+   },
+   {
+    "tr": "Geçişler",
+    "en": "Transitions"
+   },
+   {
+    "tr": "Olumlu yönlendirme",
+    "en": "Positive guidance"
+   }
+  ],
+  "exercise": {
+   "tr": "Yeni bir sınıf için beş kuralı olumlu cümlelerle yaz.",
+   "en": "Write five rules for a new class as positive sentences."
+  }
+ },
+ "Fotoğraf düzenleme": {
+  "topics": [
+   {
+    "tr": "Işık ve renk",
+    "en": "Light and colour"
+   },
+   {
+    "tr": "Kırpma",
+    "en": "Cropping"
+   },
+   {
+    "tr": "Dışa aktarma",
+    "en": "Exporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı fotoğrafın iki farklı düzenlemesini yap ve farkı açıkla.",
+   "en": "Edit the same photo in two ways and explain the difference."
+  }
+ },
+ "Görsel kimlik tasarımı": {
+  "topics": [
+   {
+    "tr": "Logo",
+    "en": "Logo"
+   },
+   {
+    "tr": "Renk ve yazı tipi",
+    "en": "Colour and type"
+   },
+   {
+    "tr": "Kullanım kılavuzu",
+    "en": "Usage guide"
+   }
+  ],
+  "exercise": {
+   "tr": "Hayalî bir kafe için renk paleti ve iki yazı tipi seçip tek sayfada göster.",
+   "en": "Choose a palette and two typefaces for an imaginary cafe and show them on one page."
+  }
+ },
+ "Grafik tasarım": {
+  "topics": [
+   {
+    "tr": "Hizalama ve hiyerarşi",
+    "en": "Alignment and hierarchy"
+   },
+   {
+    "tr": "Renk",
+    "en": "Colour"
+   },
+   {
+    "tr": "Tipografi",
+    "en": "Typography"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir etkinlik afişini tek yazı tipi ve iki renkle tasarla.",
+   "en": "Design an event poster with one typeface and two colours."
+  }
+ },
+ "İçerik stratejisi": {
+  "topics": [
+   {
+    "tr": "Hedef kitle",
+    "en": "Audience"
+   },
+   {
+    "tr": "Konu başlıkları",
+    "en": "Topics"
+   },
+   {
+    "tr": "Yayın takvimi",
+    "en": "Publishing calendar"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir marka için üç ana konu ve her birine iki içerik fikri yaz.",
+   "en": "Write three main topics for a brand and two content ideas for each."
+  }
+ },
+ "Metin yazarlığı": {
+  "topics": [
+   {
+    "tr": "Başlık",
+    "en": "Headlines"
+   },
+   {
+    "tr": "Fayda anlatımı",
+    "en": "Describing benefits"
+   },
+   {
+    "tr": "Harekete geçirme",
+    "en": "Call to action"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı ürün için beş farklı başlık yaz ve en açık olanı seç.",
+   "en": "Write five headlines for the same product and pick the clearest."
+  }
+ },
+ "Sunum tasarımı": {
+  "topics": [
+   {
+    "tr": "Tek slaytta tek fikir",
+    "en": "One idea per slide"
+   },
+   {
+    "tr": "Görsel düzen",
+    "en": "Visual layout"
+   },
+   {
+    "tr": "Akış",
+    "en": "Flow"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş slaytlık kısa bir sunum hazırla, her slaytta tek fikir olsun.",
+   "en": "Prepare a five-slide deck with a single idea on each slide."
+  }
+ },
+ "Video kurgu": {
+  "topics": [
+   {
+    "tr": "Kesme ve sıralama",
+    "en": "Cutting and ordering"
+   },
+   {
+    "tr": "Ses düzeni",
+    "en": "Audio"
+   },
+   {
+    "tr": "Dışa aktarma",
+    "en": "Exporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Telefonunla çektiğin görüntülerden 30 saniyelik bir video kurgula.",
+   "en": "Edit a 30-second video from clips shot on your phone."
+  }
+ },
+ "Yayın planlama": {
+  "topics": [
+   {
+    "tr": "Takvim",
+    "en": "Calendar"
+   },
+   {
+    "tr": "Onay akışı",
+    "en": "Approval flow"
+   },
+   {
+    "tr": "Son tarihler",
+    "en": "Deadlines"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ay için dört yayınlık bir takvim ve sorumlu listesi yap.",
+   "en": "Make a one-month calendar for four publications with owners."
+  }
+ },
+ "Depo operasyonları": {
+  "topics": [
+   {
+    "tr": "Mal kabul",
+    "en": "Goods receipt"
+   },
+   {
+    "tr": "Raf adresleme",
+    "en": "Location addressing"
+   },
+   {
+    "tr": "Toplama ve sevk",
+    "en": "Picking and shipping"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir depo için raf adresleme sistemi çiz.",
+   "en": "Draw a shelf addressing system for a small warehouse."
+  }
+ },
+ "Operasyonel raporlama": {
+  "topics": [
+   {
+    "tr": "Günlük göstergeler",
+    "en": "Daily indicators"
+   },
+   {
+    "tr": "Sapma notu",
+    "en": "Variance notes"
+   },
+   {
+    "tr": "Görsel özet",
+    "en": "Visual summary"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir haftalık sipariş verisinden günlük özet tablo hazırla.",
+   "en": "Prepare a daily summary table from one week of order data."
+  }
+ },
+ "Satın alma": {
+  "topics": [
+   {
+    "tr": "İhtiyaç tanımı",
+    "en": "Defining needs"
+   },
+   {
+    "tr": "Teklif karşılaştırma",
+    "en": "Comparing quotes"
+   },
+   {
+    "tr": "Sipariş takibi",
+    "en": "Tracking orders"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için üç teklifi fiyat, süre ve kaliteye göre puanla.",
+   "en": "Score three quotes for a product by price, lead time and quality."
+  }
+ },
+ "Sevkiyat planlama": {
+  "topics": [
+   {
+    "tr": "Araç kapasitesi",
+    "en": "Vehicle capacity"
+   },
+   {
+    "tr": "Teslim zamanı",
+    "en": "Delivery times"
+   },
+   {
+    "tr": "Belge kontrolü",
+    "en": "Document checks"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş teslimatı iki araca dağıt ve teslim saatlerini yaz.",
+   "en": "Assign five deliveries to two vehicles and write the delivery times."
+  }
+ },
+ "Stok yönetimi": {
+  "topics": [
+   {
+    "tr": "Emniyet stoku",
+    "en": "Safety stock"
+   },
+   {
+    "tr": "Yeniden sipariş noktası",
+    "en": "Reorder point"
+   },
+   {
+    "tr": "Sayım",
+    "en": "Counting"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için günlük satış ve temin süresinden sipariş noktasını hesapla.",
+   "en": "Calculate a product’s reorder point from daily sales and lead time."
+  }
+ },
+ "Talep tahmini": {
+  "topics": [
+   {
+    "tr": "Geçmiş veri",
+    "en": "Past data"
+   },
+   {
+    "tr": "Mevsimsellik",
+    "en": "Seasonality"
+   },
+   {
+    "tr": "Tahmin hatası",
+    "en": "Forecast error"
+   }
+  ],
+  "exercise": {
+   "tr": "Altı aylık satıştan hareketli ortalamayla gelecek ayı tahmin et.",
+   "en": "Forecast next month from six months of sales with a moving average."
+  }
+ },
+ "Tedarik zinciri planlama": {
+  "topics": [
+   {
+    "tr": "Talep ve arz dengesi",
+    "en": "Balancing demand and supply"
+   },
+   {
+    "tr": "Üretim ve dağıtım",
+    "en": "Production and distribution"
+   },
+   {
+    "tr": "Risk",
+    "en": "Risk"
+   }
+  ],
+  "exercise": {
+   "tr": "Günlük bir ürünün ham maddeden rafa yolculuğunu çiz.",
+   "en": "Draw the journey of an everyday product from raw material to shelf."
+  }
+ },
+ "Tedarikçi yönetimi": {
+  "topics": [
+   {
+    "tr": "Seçim ölçütleri",
+    "en": "Selection criteria"
+   },
+   {
+    "tr": "Performans takibi",
+    "en": "Performance tracking"
+   },
+   {
+    "tr": "Sözleşme",
+    "en": "Contracts"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir tedarikçi için beş ölçütlü performans kartı hazırla.",
+   "en": "Prepare a five-criteria scorecard for a supplier."
+  }
+ },
+ "Bakım planlama": {
+  "topics": [
+   {
+    "tr": "Önleyici bakım",
+    "en": "Preventive maintenance"
+   },
+   {
+    "tr": "Arıza kaydı",
+    "en": "Failure records"
+   },
+   {
+    "tr": "Yedek parça",
+    "en": "Spare parts"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir makine için aylık ve yıllık bakım kontrol listesi yaz.",
+   "en": "Write monthly and yearly maintenance checklists for a machine."
+  }
+ },
+ "İş sağlığı ve güvenliği": {
+  "topics": [
+   {
+    "tr": "Tehlike ve risk",
+    "en": "Hazard and risk"
+   },
+   {
+    "tr": "Koruyucu donanım",
+    "en": "Protective equipment"
+   },
+   {
+    "tr": "Acil durum",
+    "en": "Emergencies"
+   }
+  ],
+  "exercise": {
+   "tr": "Bulunduğun ortamda beş tehlike belirle ve her birine önlem yaz.",
+   "en": "Identify five hazards around you and write a control for each."
+  }
+ },
+ "Kalite dokümantasyonu": {
+  "topics": [
+   {
+    "tr": "Prosedür ve talimat",
+    "en": "Procedures and instructions"
+   },
+   {
+    "tr": "Sürüm kontrolü",
+    "en": "Version control"
+   },
+   {
+    "tr": "Kayıtlar",
+    "en": "Records"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir iş için numaralı ve sürümlü bir talimat yaz.",
+   "en": "Write a numbered, versioned work instruction for a simple task."
+  }
+ },
+ "Kalite kontrol": {
+  "topics": [
+   {
+    "tr": "Numune alma",
+    "en": "Sampling"
+   },
+   {
+    "tr": "Ölçüm",
+    "en": "Measurement"
+   },
+   {
+    "tr": "Uygunsuzluk kaydı",
+    "en": "Nonconformity records"
+   }
+  ],
+  "exercise": {
+   "tr": "On ürünü bir ölçüte göre kontrol et ve hata oranını hesapla.",
+   "en": "Check ten items against one criterion and calculate the defect rate."
+  }
+ },
+ "Kök neden analizi": {
+  "topics": [
+   {
+    "tr": "Beş neden",
+    "en": "Five whys"
+   },
+   {
+    "tr": "Balık kılçığı",
+    "en": "Fishbone diagram"
+   },
+   {
+    "tr": "Kalıcı önlem",
+    "en": "Permanent fix"
+   }
+  ],
+  "exercise": {
+   "tr": "Yaşadığın bir sorun için beş kez “neden” sor ve kök nedeni yaz.",
+   "en": "Ask “why” five times about a problem you had and write the root cause."
+  }
+ },
+ "Süreç denetimi": {
+  "topics": [
+   {
+    "tr": "Denetim planı",
+    "en": "Audit plan"
+   },
+   {
+    "tr": "Kanıt toplama",
+    "en": "Collecting evidence"
+   },
+   {
+    "tr": "Bulgu yazma",
+    "en": "Writing findings"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir süreç için sekiz maddelik denetim kontrol listesi hazırla.",
+   "en": "Prepare an eight-item audit checklist for a process."
+  }
+ },
+ "Üretim planlama": {
+  "topics": [
+   {
+    "tr": "Kapasite",
+    "en": "Capacity"
+   },
+   {
+    "tr": "İş emri",
+    "en": "Work orders"
+   },
+   {
+    "tr": "Çizelgeleme",
+    "en": "Scheduling"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç siparişi tek makinede teslim tarihine göre sırala.",
+   "en": "Schedule three orders on one machine by due date."
+  }
+ },
+ "Yalın üretim": {
+  "topics": [
+   {
+    "tr": "Yedi israf",
+    "en": "Seven wastes"
+   },
+   {
+    "tr": "Değer akışı",
+    "en": "Value stream"
+   },
+   {
+    "tr": "Sürekli iyileştirme",
+    "en": "Continuous improvement"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir çalışma alanında üç israf örneği bul ve çözüm öner.",
+   "en": "Find three examples of waste in a workspace and suggest fixes."
+  }
+ },
+ "Dava dosyası yönetimi": {
+  "topics": [
+   {
+    "tr": "Dosya düzeni",
+    "en": "File structure"
+   },
+   {
+    "tr": "Süre takibi",
+    "en": "Tracking deadlines"
+   },
+   {
+    "tr": "Belge listesi",
+    "en": "Document list"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir dava için evrak ve süre takip tablosu hazırla.",
+   "en": "Prepare a document and deadline table for a sample case."
+  }
+ },
+ "Hukuki yazışma": {
+  "topics": [
+   {
+    "tr": "Resmî dil",
+    "en": "Formal language"
+   },
+   {
+    "tr": "Yapı ve ekler",
+    "en": "Structure and attachments"
+   },
+   {
+    "tr": "Tebligat",
+    "en": "Service of notice"
+   }
+  ],
+  "exercise": {
+   "tr": "Kısa bir ihtar yazısı taslağı hazırla ve gereksiz cümleleri çıkar.",
+   "en": "Draft a short formal notice and remove unnecessary sentences."
+  }
+ },
+ "Kişisel veri koruma": {
+  "topics": [
+   {
+    "tr": "KVKK ilkeleri",
+    "en": "KVKK principles"
+   },
+   {
+    "tr": "Aydınlatma metni",
+    "en": "Privacy notice"
+   },
+   {
+    "tr": "Veri güvenliği",
+    "en": "Data security"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir başvuru formunun hangi verileri neden topladığını tabloya yaz.",
+   "en": "List which data an application form collects and why."
+  }
+ },
+ "Mevzuat araştırması": {
+  "topics": [
+   {
+    "tr": "Resmî kaynaklar",
+    "en": "Official sources"
+   },
+   {
+    "tr": "Madde yorumu",
+    "en": "Reading articles"
+   },
+   {
+    "tr": "Güncellik kontrolü",
+    "en": "Checking validity"
+   }
+  ],
+  "exercise": {
+   "tr": "Mevzuat.gov.tr’de bir kanunun güncel hâlini bul ve bir maddesini özetle.",
+   "en": "Find the current version of an act on mevzuat.gov.tr and summarise one article."
+  }
+ },
+ "Politika hazırlama": {
+  "topics": [
+   {
+    "tr": "Amaç ve kapsam",
+    "en": "Purpose and scope"
+   },
+   {
+    "tr": "Kurallar",
+    "en": "Rules"
+   },
+   {
+    "tr": "Gözden geçirme",
+    "en": "Review"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir iş yeri için tek sayfalık uzaktan çalışma politikası yaz.",
+   "en": "Write a one-page remote work policy for a workplace."
+  }
+ },
+ "Risk değerlendirmesi": {
+  "topics": [
+   {
+    "tr": "Tehlike tanımı",
+    "en": "Describing hazards"
+   },
+   {
+    "tr": "Risk puanı",
+    "en": "Risk score"
+   },
+   {
+    "tr": "Kontrol önlemi",
+    "en": "Control measures"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir iş için olasılık ve şiddet puanlı beş satırlık risk tablosu hazırla.",
+   "en": "Prepare a five-row risk table with likelihood and severity for a job."
+  }
+ },
+ "Sözleşme inceleme": {
+  "topics": [
+   {
+    "tr": "Taraflar ve konu",
+    "en": "Parties and subject"
+   },
+   {
+    "tr": "Süre ve fesih",
+    "en": "Term and termination"
+   },
+   {
+    "tr": "Riskli maddeler",
+    "en": "Risky clauses"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir kira sözleşmesinde dikkat edilecek beş maddeyi işaretle.",
+   "en": "Mark five clauses to watch in a sample lease."
+  }
+ },
+ "Uyum denetimi": {
+  "topics": [
+   {
+    "tr": "Yükümlülük listesi",
+    "en": "List of obligations"
+   },
+   {
+    "tr": "Kanıt",
+    "en": "Evidence"
+   },
+   {
+    "tr": "Düzeltici faaliyet",
+    "en": "Corrective action"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir kural için kanıt ve durum sütunlu uyum tablosu hazırla.",
+   "en": "Prepare a compliance table with evidence and status for a rule."
+  }
+ },
+ "Bakım planı hazırlama": {
+  "topics": [
+   {
+    "tr": "Veri toplama",
+    "en": "Collecting data"
+   },
+   {
+    "tr": "Bakım hedefi",
+    "en": "Care goals"
+   },
+   {
+    "tr": "Değerlendirme",
+    "en": "Evaluation"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir vaka için gereksinim, hedef ve değerlendirme içeren plan yaz.",
+   "en": "Write a plan with needs, goals and evaluation for a sample case."
+  }
+ },
+ "Enfeksiyon kontrolü": {
+  "topics": [
+   {
+    "tr": "El hijyeni",
+    "en": "Hand hygiene"
+   },
+   {
+    "tr": "Koruyucu ekipman",
+    "en": "Protective equipment"
+   },
+   {
+    "tr": "İzolasyon",
+    "en": "Isolation"
+   }
+  ],
+  "exercise": {
+   "tr": "El hijyeninin beş anını yaz ve doğru el yıkama adımlarını uygula.",
+   "en": "Write the five moments of hand hygiene and practise the washing steps."
+  }
+ },
+ "Hasta iletişimi": {
+  "topics": [
+   {
+    "tr": "Anlaşılır dil",
+    "en": "Plain language"
+   },
+   {
+    "tr": "Empati",
+    "en": "Empathy"
+   },
+   {
+    "tr": "Anladığını doğrulama",
+    "en": "Checking understanding"
+   }
+  ],
+  "exercise": {
+   "tr": "Tıbbi bir işlemi hiç terim kullanmadan üç cümlede anlat.",
+   "en": "Explain a medical procedure in three sentences without jargon."
+  }
+ },
+ "Hasta kayıt yönetimi": {
+  "topics": [
+   {
+    "tr": "Doğru kayıt",
+    "en": "Accurate records"
+   },
+   {
+    "tr": "Gizlilik",
+    "en": "Privacy"
+   },
+   {
+    "tr": "Arşiv",
+    "en": "Archiving"
+   }
+  ],
+  "exercise": {
+   "tr": "Kurgusal bir hasta için eksiksiz bir kayıt formu tasarla.",
+   "en": "Design a complete record form for a fictional patient."
+  }
+ },
+ "Klinik dokümantasyon": {
+  "topics": [
+   {
+    "tr": "Nesnel yazım",
+    "en": "Objective writing"
+   },
+   {
+    "tr": "Zaman sırası",
+    "en": "Chronology"
+   },
+   {
+    "tr": "Kısaltmalar",
+    "en": "Abbreviations"
+   }
+  ],
+  "exercise": {
+   "tr": "Kurgusal bir vaka için kısa ve nesnel bir gözlem notu yaz.",
+   "en": "Write a short, objective observation note for a fictional case."
+  }
+ },
+ "Sağlık eğitimi verme": {
+  "topics": [
+   {
+    "tr": "Hedef kitle",
+    "en": "Audience"
+   },
+   {
+    "tr": "Sade materyal",
+    "en": "Simple material"
+   },
+   {
+    "tr": "Geri bildirim",
+    "en": "Feedback"
+   }
+  ],
+  "exercise": {
+   "tr": "El yıkama için tek sayfalık, herkesin anlayacağı bir broşür hazırla.",
+   "en": "Prepare a one-page leaflet about hand washing that anyone can understand."
+  }
+ },
+ "Temel yaşam desteği": {
+  "topics": [
+   {
+    "tr": "Ortam güvenliği",
+    "en": "Scene safety"
+   },
+   {
+    "tr": "Bilinç ve solunum kontrolü",
+    "en": "Checking response and breathing"
+   },
+   {
+    "tr": "Kalp masajı ilkeleri",
+    "en": "Principles of compressions"
+   }
+  ],
+  "exercise": {
+   "tr": "Sertifikalı bir ilk yardım kursu bul ve uygulamalı eğitime kaydol.",
+   "en": "Find a certified first aid course and sign up for hands-on training."
+  }
+ },
+ "Tıbbi ekipman kullanımı": {
+  "topics": [
+   {
+    "tr": "Kullanım kılavuzu",
+    "en": "User manual"
+   },
+   {
+    "tr": "Ön kontrol",
+    "en": "Pre-use check"
+   },
+   {
+    "tr": "Temizlik",
+    "en": "Cleaning"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir tansiyon aletinin kılavuzunu okuyup kullanım kontrol listesi yaz.",
+   "en": "Read a blood pressure monitor’s manual and write a usage checklist."
+  }
+ },
+ "Dart": {
+  "topics": [
+   {
+    "tr": "Değişken ve fonksiyon",
+    "en": "Variables and functions"
+   },
+   {
+    "tr": "Sınıflar",
+    "en": "Classes"
+   },
+   {
+    "tr": "Future ve async",
+    "en": "Futures and async"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir alışveriş listesini yöneten küçük bir Dart programı yaz.",
+   "en": "Write a small Dart program that manages a shopping list."
+  }
+ },
+ "Java": {
+  "topics": [
+   {
+    "tr": "Sınıf ve nesne",
+    "en": "Classes and objects"
+   },
+   {
+    "tr": "Koleksiyonlar",
+    "en": "Collections"
+   },
+   {
+    "tr": "Hata yönetimi",
+    "en": "Exceptions"
+   }
+  ],
+  "exercise": {
+   "tr": "Kitap ekleyen ve arayan küçük bir kütüphane programı yaz.",
+   "en": "Write a small library program that adds and finds books."
+  }
+ },
+ "JavaScript": {
+  "topics": [
+   {
+    "tr": "Değişken ve fonksiyon",
+    "en": "Variables and functions"
+   },
+   {
+    "tr": "DOM",
+    "en": "The DOM"
+   },
+   {
+    "tr": "Fetch ve asenkron",
+    "en": "Fetch and async"
+   }
+  ],
+  "exercise": {
+   "tr": "Tarayıcıda çalışan basit bir yapılacaklar listesi yaz.",
+   "en": "Write a simple to-do list that runs in the browser."
+  }
+ },
+ "Python": {
+  "topics": [
+   {
+    "tr": "Veri tipleri",
+    "en": "Data types"
+   },
+   {
+    "tr": "Fonksiyonlar",
+    "en": "Functions"
+   },
+   {
+    "tr": "Dosya okuma",
+    "en": "Reading files"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir metin dosyasındaki en sık on kelimeyi bulan program yaz.",
+   "en": "Write a program that finds the ten most common words in a text file."
+  }
+ },
+ "SQL": {
+  "topics": [
+   {
+    "tr": "SELECT ve WHERE",
+    "en": "SELECT and WHERE"
+   },
+   {
+    "tr": "JOIN",
+    "en": "JOIN"
+   },
+   {
+    "tr": "GROUP BY",
+    "en": "GROUP BY"
+   }
+  ],
+  "exercise": {
+   "tr": "İki tablo oluştur ve müşteri başına toplam siparişi listele.",
+   "en": "Create two tables and list the total orders per customer."
+  }
+ },
+ "TypeScript": {
+  "topics": [
+   {
+    "tr": "Tipler ve arayüzler",
+    "en": "Types and interfaces"
+   },
+   {
+    "tr": "Generics",
+    "en": "Generics"
+   },
+   {
+    "tr": "Sıkı mod",
+    "en": "Strict mode"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir JavaScript dosyasını TypeScript’e çevir ve hataları gider.",
+   "en": "Convert a small JavaScript file to TypeScript and fix the errors."
+  }
+ },
+ "CSS": {
+  "topics": [
+   {
+    "tr": "Kutu modeli",
+    "en": "Box model"
+   },
+   {
+    "tr": "Flexbox ve Grid",
+    "en": "Flexbox and Grid"
+   },
+   {
+    "tr": "Duyarlı tasarım",
+    "en": "Responsive design"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç kartı telefonda alt alta, bilgisayarda yan yana gösteren sayfa yap.",
+   "en": "Make a page whose three cards stack on phones and sit side by side on desktop."
+  }
+ },
+ "HTML": {
+  "topics": [
+   {
+    "tr": "Anlamlı etiketler",
+    "en": "Semantic tags"
+   },
+   {
+    "tr": "Formlar",
+    "en": "Forms"
+   },
+   {
+    "tr": "Erişilebilirlik",
+    "en": "Accessibility"
+   }
+  ],
+  "exercise": {
+   "tr": "Başlık, liste ve form içeren kişisel bir tanıtım sayfası yaz.",
+   "en": "Write a personal page with headings, a list and a form."
+  }
+ },
+ "Next.js": {
+  "topics": [
+   {
+    "tr": "Sayfa yönlendirme",
+    "en": "Routing"
+   },
+   {
+    "tr": "Sunucu bileşenleri",
+    "en": "Server components"
+   },
+   {
+    "tr": "Veri çekme",
+    "en": "Fetching data"
+   }
+  ],
+  "exercise": {
+   "tr": "İki sayfalı, bir API’den veri gösteren küçük bir site kur.",
+   "en": "Build a small two-page site that shows data from an API."
+  }
+ },
+ "React": {
+  "topics": [
+   {
+    "tr": "Bileşen ve props",
+    "en": "Components and props"
+   },
+   {
+    "tr": "State",
+    "en": "State"
+   },
+   {
+    "tr": "Etkiler",
+    "en": "Effects"
+   }
+  ],
+  "exercise": {
+   "tr": "Arama kutusuyla süzülen bir liste bileşeni yaz.",
+   "en": "Write a list component filtered by a search box."
+  }
+ },
+ "Tailwind CSS": {
+  "topics": [
+   {
+    "tr": "Yardımcı sınıflar",
+    "en": "Utility classes"
+   },
+   {
+    "tr": "Duyarlı ekler",
+    "en": "Responsive prefixes"
+   },
+   {
+    "tr": "Tema",
+    "en": "Theme"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir fiyat kartını yalnız Tailwind sınıflarıyla tasarla.",
+   "en": "Design a pricing card using only Tailwind classes."
+  }
+ },
+ "Node.js": {
+  "topics": [
+   {
+    "tr": "Modüller",
+    "en": "Modules"
+   },
+   {
+    "tr": "HTTP sunucusu",
+    "en": "HTTP server"
+   },
+   {
+    "tr": "npm",
+    "en": "npm"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir listeyi JSON olarak döndüren küçük bir sunucu yaz.",
+   "en": "Write a small server that returns a list as JSON."
+  }
+ },
+ "RESTful API": {
+  "topics": [
+   {
+    "tr": "HTTP metotları",
+    "en": "HTTP methods"
+   },
+   {
+    "tr": "Durum kodları",
+    "en": "Status codes"
+   },
+   {
+    "tr": "Kaynak tasarımı",
+    "en": "Resource design"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir kitap servisi için uçları, metotları ve durum kodlarını tabloya yaz.",
+   "en": "List endpoints, methods and status codes for a book service."
+  }
+ },
+ "Flutter": {
+  "topics": [
+   {
+    "tr": "Widget ağacı",
+    "en": "Widget tree"
+   },
+   {
+    "tr": "Durum yönetimi",
+    "en": "State management"
+   },
+   {
+    "tr": "Gezinme",
+    "en": "Navigation"
+   }
+  ],
+  "exercise": {
+   "tr": "İki ekranlı ve listeli küçük bir uygulama yap.",
+   "en": "Build a small two-screen app with a list."
+  }
+ },
+ "PostgreSQL": {
+  "topics": [
+   {
+    "tr": "Tablo ve kısıtlar",
+    "en": "Tables and constraints"
+   },
+   {
+    "tr": "İndeks",
+    "en": "Indexes"
+   },
+   {
+    "tr": "İşlemler",
+    "en": "Transactions"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir blog için üç tablolu şema oluştur ve örnek veri ekle.",
+   "en": "Create a three-table schema for a blog and add sample data."
+  }
+ },
+ "Docker": {
+  "topics": [
+   {
+    "tr": "İmaj ve konteyner",
+    "en": "Images and containers"
+   },
+   {
+    "tr": "Dockerfile",
+    "en": "Dockerfile"
+   },
+   {
+    "tr": "Compose",
+    "en": "Compose"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir uygulamayı Dockerfile ile paketleyip çalıştır.",
+   "en": "Package a small app with a Dockerfile and run it."
+  }
+ },
+ "Makine Öğrenmesi": {
+  "topics": [
+   {
+    "tr": "Eğitim ve test verisi",
+    "en": "Training and test data"
+   },
+   {
+    "tr": "Sınıflandırma",
+    "en": "Classification"
+   },
+   {
+    "tr": "Model ölçümü",
+    "en": "Evaluating models"
+   }
+  ],
+  "exercise": {
+   "tr": "Hazır bir veri kümesinde basit bir sınıflandırma modeli eğit ve doğruluğunu ölç.",
+   "en": "Train a simple classifier on a ready dataset and measure its accuracy."
+  }
+ },
+ "Birim Testi": {
+  "topics": [
+   {
+    "tr": "Test yapısı",
+    "en": "Test structure"
+   },
+   {
+    "tr": "Sınır durumları",
+    "en": "Edge cases"
+   },
+   {
+    "tr": "Sahte nesneler",
+    "en": "Mocks"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir hesaplama fonksiyonu için en az beş test yaz.",
+   "en": "Write at least five tests for a calculation function."
+  }
+ },
+ "UI/UX Tasarımı": {
+  "topics": [
+   {
+    "tr": "Kullanıcı akışı",
+    "en": "User flow"
+   },
+   {
+    "tr": "Görsel hiyerarşi",
+    "en": "Visual hierarchy"
+   },
+   {
+    "tr": "Geri bildirim",
+    "en": "Feedback"
+   }
+  ],
+  "exercise": {
+   "tr": "Karışık bulduğun bir ekranı yeniden çiz ve üç değişikliği gerekçelendir.",
+   "en": "Redraw a screen you find confusing and justify three changes."
+  }
+ },
+ "Figma": {
+  "topics": [
+   {
+    "tr": "Çerçeve ve otomatik düzen",
+    "en": "Frames and auto layout"
+   },
+   {
+    "tr": "Bileşenler",
+    "en": "Components"
+   },
+   {
+    "tr": "Prototip",
+    "en": "Prototyping"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir giriş ekranını bileşen ve otomatik düzen kullanarak çiz.",
+   "en": "Draw a login screen using components and auto layout."
+  }
+ },
+ "Git": {
+  "topics": [
+   {
+    "tr": "Commit",
+    "en": "Commits"
+   },
+   {
+    "tr": "Dal ve birleştirme",
+    "en": "Branches and merging"
+   },
+   {
+    "tr": "Çakışma çözme",
+    "en": "Resolving conflicts"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir depoda dal aç, iki commit at ve ana dala birleştir.",
+   "en": "Create a branch, make two commits and merge it into main."
+  }
+ },
+ "Scrum": {
+  "topics": [
+   {
+    "tr": "Roller",
+    "en": "Roles"
+   },
+   {
+    "tr": "Sprint",
+    "en": "Sprints"
+   },
+   {
+    "tr": "Toplantılar",
+    "en": "Events"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir haftalık kişisel sprint planla ve sonunda değerlendirme yaz.",
+   "en": "Plan a one-week personal sprint and write a retrospective."
+  }
+ },
+ "İngilizce": {
+  "topics": [
+   {
+    "tr": "Günlük konuşma",
+    "en": "Everyday conversation"
+   },
+   {
+    "tr": "İş yazışması",
+    "en": "Business writing"
+   },
+   {
+    "tr": "Dinleme",
+    "en": "Listening"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendini tanıtan iki dakikalık İngilizce bir ses kaydı yap.",
+   "en": "Record a two-minute introduction of yourself in English."
+  }
+ },
+ "Problem Çözme": {
+  "topics": [
+   {
+    "tr": "Sorunu tanımlama",
+    "en": "Defining the problem"
+   },
+   {
+    "tr": "Seçenek üretme",
+    "en": "Generating options"
+   },
+   {
+    "tr": "Sonucu ölçme",
+    "en": "Measuring results"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sorunu tek cümleyle tanımla, üç çözüm yaz ve birini dene.",
+   "en": "Define a problem in one sentence, write three solutions and try one."
+  }
+ },
+ "Takım Çalışması": {
+  "topics": [
+   {
+    "tr": "Rol paylaşımı",
+    "en": "Sharing roles"
+   },
+   {
+    "tr": "Açık iletişim",
+    "en": "Open communication"
+   },
+   {
+    "tr": "Sorumluluk",
+    "en": "Responsibility"
+   }
+  ],
+  "exercise": {
+   "tr": "Birlikte yaptığın bir işte kimin neyi üstlendiğini ve öğrendiklerini yaz.",
+   "en": "Write who did what in a group task and what you learned."
+  }
+ },
+ "Nesne Yönelimli Programlama": {
+  "topics": [
+   {
+    "tr": "Sınıf ve kapsülleme",
+    "en": "Classes and encapsulation"
+   },
+   {
+    "tr": "Kalıtım ve arayüz",
+    "en": "Inheritance and interfaces"
+   },
+   {
+    "tr": "Bileşim",
+    "en": "Composition"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir otopark sistemini üç dört sınıfla modelle.",
+   "en": "Model a parking system with three or four classes."
+  }
+ },
+ "Go": {
+  "topics": [
+   {
+    "tr": "Paket ve fonksiyon",
+    "en": "Packages and functions"
+   },
+   {
+    "tr": "Hata yönetimi",
+    "en": "Error handling"
+   },
+   {
+    "tr": "Goroutine",
+    "en": "Goroutines"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir dosyadaki satırları sayan komut satırı aracı yaz.",
+   "en": "Write a command line tool that counts lines in a file."
+  }
+ },
+ "Kotlin": {
+  "topics": [
+   {
+    "tr": "Null güvenliği",
+    "en": "Null safety"
+   },
+   {
+    "tr": "Veri sınıfları",
+    "en": "Data classes"
+   },
+   {
+    "tr": "Coroutine",
+    "en": "Coroutines"
+   }
+  ],
+  "exercise": {
+   "tr": "Veri sınıflarıyla küçük bir rehber uygulaması yaz.",
+   "en": "Write a small contacts program with data classes."
+  }
+ },
+ "Swift": {
+  "topics": [
+   {
+    "tr": "Optional",
+    "en": "Optionals"
+   },
+   {
+    "tr": "Struct ve class",
+    "en": "Structs and classes"
+   },
+   {
+    "tr": "SwiftUI temelleri",
+    "en": "SwiftUI basics"
+   }
+  ],
+  "exercise": {
+   "tr": "Sayaç gösteren tek ekranlı bir SwiftUI uygulaması yap.",
+   "en": "Build a one-screen SwiftUI counter app."
+  }
+ },
+ "PHP": {
+  "topics": [
+   {
+    "tr": "Söz dizimi",
+    "en": "Syntax"
+   },
+   {
+    "tr": "Form işleme",
+    "en": "Handling forms"
+   },
+   {
+    "tr": "PDO ile veritabanı",
+    "en": "Databases with PDO"
+   }
+  ],
+  "exercise": {
+   "tr": "Gelen mesajı doğrulayıp kaydeden bir iletişim formu yaz.",
+   "en": "Write a contact form that validates and stores a message."
+  }
+ },
+ "C++": {
+  "topics": [
+   {
+    "tr": "İşaretçi ve referans",
+    "en": "Pointers and references"
+   },
+   {
+    "tr": "STL",
+    "en": "STL"
+   },
+   {
+    "tr": "Bellek yönetimi",
+    "en": "Memory management"
+   }
+  ],
+  "exercise": {
+   "tr": "STL ile öğrenci notlarını sıralayan bir program yaz.",
+   "en": "Write a program that sorts student grades with the STL."
+  }
+ },
+ "R": {
+  "topics": [
+   {
+    "tr": "Veri çerçevesi",
+    "en": "Data frames"
+   },
+   {
+    "tr": "dplyr",
+    "en": "dplyr"
+   },
+   {
+    "tr": "ggplot2",
+    "en": "ggplot2"
+   }
+  ],
+  "exercise": {
+   "tr": "Hazır bir veri kümesinin özetini ve bir grafiğini çıkar.",
+   "en": "Produce a summary and one chart from a built-in dataset."
+  }
+ },
+ "Bash betikleri": {
+  "topics": [
+   {
+    "tr": "Değişken ve döngü",
+    "en": "Variables and loops"
+   },
+   {
+    "tr": "Boru ve yönlendirme",
+    "en": "Pipes and redirection"
+   },
+   {
+    "tr": "İzinler",
+    "en": "Permissions"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir klasörü tarihli adla yedekleyen betik yaz.",
+   "en": "Write a script that backs up a folder with a dated name."
+  }
+ },
+ "Vue.js": {
+  "topics": [
+   {
+    "tr": "Şablon",
+    "en": "Templates"
+   },
+   {
+    "tr": "Reaktif veri",
+    "en": "Reactive data"
+   },
+   {
+    "tr": "Bileşenler",
+    "en": "Components"
+   }
+  ],
+  "exercise": {
+   "tr": "Ürün ekleyip silen küçük bir sepet bileşeni yaz.",
+   "en": "Write a small cart component that adds and removes items."
+  }
+ },
+ "Angular": {
+  "topics": [
+   {
+    "tr": "Bileşen ve servis",
+    "en": "Components and services"
+   },
+   {
+    "tr": "Yönlendirme",
+    "en": "Routing"
+   },
+   {
+    "tr": "Formlar",
+    "en": "Forms"
+   }
+  ],
+  "exercise": {
+   "tr": "İki sayfalı ve doğrulamalı formu olan bir uygulama kur.",
+   "en": "Build a two-page app with a validated form."
+  }
+ },
+ "Duyarlı web tasarımı": {
+  "topics": [
+   {
+    "tr": "Akışkan düzen",
+    "en": "Fluid layout"
+   },
+   {
+    "tr": "Medya sorguları",
+    "en": "Media queries"
+   },
+   {
+    "tr": "Dokunma alanları",
+    "en": "Touch targets"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sayfayı 360, 768 ve 1280 piksel genişlikte düzgün çalıştır.",
+   "en": "Make a page work well at 360, 768 and 1280 pixels."
+  }
+ },
+ "Web erişilebilirliği": {
+  "topics": [
+   {
+    "tr": "Klavye kullanımı",
+    "en": "Keyboard use"
+   },
+   {
+    "tr": "Renk karşıtlığı",
+    "en": "Colour contrast"
+   },
+   {
+    "tr": "Ekran okuyucu",
+    "en": "Screen readers"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir siteyi yalnız klavyeyle kullan ve bulduğun üç sorunu yaz.",
+   "en": "Use a website with only the keyboard and write three problems you find."
+  }
+ },
+ "Web performansı": {
+  "topics": [
+   {
+    "tr": "Yükleme ölçümleri",
+    "en": "Loading metrics"
+   },
+   {
+    "tr": "Görsel boyutu",
+    "en": "Image size"
+   },
+   {
+    "tr": "Önbellek",
+    "en": "Caching"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sayfayı Lighthouse ile ölç ve en büyük sorunu düzelt.",
+   "en": "Measure a page with Lighthouse and fix its largest problem."
+  }
+ },
+ "Durum yönetimi": {
+  "topics": [
+   {
+    "tr": "Yerel ve paylaşılan durum",
+    "en": "Local and shared state"
+   },
+   {
+    "tr": "Tek kaynak",
+    "en": "Single source of truth"
+   },
+   {
+    "tr": "Sunucu verisi",
+    "en": "Server data"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sepet uygulamasında hangi verinin nerede tutulacağını çiz.",
+   "en": "Draw where each piece of data lives in a cart app."
+  }
+ },
+ "ASP.NET Core": {
+  "topics": [
+   {
+    "tr": "Yönlendirme",
+    "en": "Routing"
+   },
+   {
+    "tr": "Bağımlılık ekleme",
+    "en": "Dependency injection"
+   },
+   {
+    "tr": "Kimlik doğrulama",
+    "en": "Authentication"
+   }
+  ],
+  "exercise": {
+   "tr": "Not ekleyen ve listeleyen küçük bir Web API yaz.",
+   "en": "Write a small web API that adds and lists notes."
+  }
+ },
+ "Spring Boot": {
+  "topics": [
+   {
+    "tr": "Controller ve servis",
+    "en": "Controllers and services"
+   },
+   {
+    "tr": "Veri erişimi",
+    "en": "Data access"
+   },
+   {
+    "tr": "Yapılandırma",
+    "en": "Configuration"
+   }
+  ],
+  "exercise": {
+   "tr": "Kitap ekleme ve listeleme uçları olan bir servis yaz.",
+   "en": "Write a service with endpoints to add and list books."
+  }
+ },
+ "Django": {
+  "topics": [
+   {
+    "tr": "Model ve göç",
+    "en": "Models and migrations"
+   },
+   {
+    "tr": "Görünüm ve şablon",
+    "en": "Views and templates"
+   },
+   {
+    "tr": "Yönetim paneli",
+    "en": "Admin site"
+   }
+  ],
+  "exercise": {
+   "tr": "Yazı ekleyip listeleyen basit bir blog kur.",
+   "en": "Build a simple blog that adds and lists posts."
+  }
+ },
+ "Mikroservis mimarisi": {
+  "topics": [
+   {
+    "tr": "Servis sınırı",
+    "en": "Service boundaries"
+   },
+   {
+    "tr": "Servisler arası iletişim",
+    "en": "Communication"
+   },
+   {
+    "tr": "Hata dayanıklılığı",
+    "en": "Fault tolerance"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir e-ticaret sistemini üç dört servise ayırıp çiz.",
+   "en": "Split an online shop into three or four services and draw them."
+  }
+ },
+ "Kimlik doğrulama ve yetkilendirme": {
+  "topics": [
+   {
+    "tr": "Parola güvenliği",
+    "en": "Password security"
+   },
+   {
+    "tr": "Oturum ve jeton",
+    "en": "Sessions and tokens"
+   },
+   {
+    "tr": "Roller",
+    "en": "Roles"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç rol için kimin hangi işlemi yapabileceğini tabloya yaz.",
+   "en": "Write a table of what three roles are allowed to do."
+  }
+ },
+ "Mesaj kuyrukları": {
+  "topics": [
+   {
+    "tr": "Üretici ve tüketici",
+    "en": "Producers and consumers"
+   },
+   {
+    "tr": "Tekrar deneme",
+    "en": "Retries"
+   },
+   {
+    "tr": "Sıralama",
+    "en": "Ordering"
+   }
+  ],
+  "exercise": {
+   "tr": "E-posta gönderimini kuyruğa alan bir akış çiz ve hata durumunu ekle.",
+   "en": "Draw a flow that queues emails and include the failure case."
+  }
+ },
+ "GraphQL": {
+  "topics": [
+   {
+    "tr": "Şema",
+    "en": "Schema"
+   },
+   {
+    "tr": "Sorgu ve mutasyon",
+    "en": "Queries and mutations"
+   },
+   {
+    "tr": "Çözümleyiciler",
+    "en": "Resolvers"
+   }
+  ],
+  "exercise": {
+   "tr": "Kitap ve yazar için küçük bir şema ve iki sorgu yaz.",
+   "en": "Write a small schema for books and authors with two queries."
+  }
+ },
+ "Android geliştirme": {
+  "topics": [
+   {
+    "tr": "Activity ve yaşam döngüsü",
+    "en": "Activities and lifecycle"
+   },
+   {
+    "tr": "Compose",
+    "en": "Compose"
+   },
+   {
+    "tr": "Veri saklama",
+    "en": "Storing data"
+   }
+  ],
+  "exercise": {
+   "tr": "Notları cihazda saklayan tek ekranlı uygulama yap.",
+   "en": "Build a one-screen app that stores notes on the device."
+  }
+ },
+ "iOS geliştirme": {
+  "topics": [
+   {
+    "tr": "SwiftUI",
+    "en": "SwiftUI"
+   },
+   {
+    "tr": "Uygulama yaşam döngüsü",
+    "en": "App lifecycle"
+   },
+   {
+    "tr": "Veri saklama",
+    "en": "Storing data"
+   }
+  ],
+  "exercise": {
+   "tr": "Listeye öğe ekleyen küçük bir iOS uygulaması yap.",
+   "en": "Build a small iOS app that adds items to a list."
+  }
+ },
+ "React Native": {
+  "topics": [
+   {
+    "tr": "Temel bileşenler",
+    "en": "Core components"
+   },
+   {
+    "tr": "Gezinme",
+    "en": "Navigation"
+   },
+   {
+    "tr": "Cihaz özellikleri",
+    "en": "Device features"
+   }
+  ],
+  "exercise": {
+   "tr": "İki ekranlı ve listeli küçük bir mobil uygulama yap.",
+   "en": "Build a small two-screen mobile app with a list."
+  }
+ },
+ "Mobil uygulama yayınlama": {
+  "topics": [
+   {
+    "tr": "Mağaza kuralları",
+    "en": "Store policies"
+   },
+   {
+    "tr": "İmzalama",
+    "en": "Signing"
+   },
+   {
+    "tr": "Sürüm notu",
+    "en": "Release notes"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir uygulama için mağaza açıklaması ve yayın kontrol listesi yaz.",
+   "en": "Write a store description and release checklist for an app."
+  }
+ },
+ "Mobil arayüz tasarımı": {
+  "topics": [
+   {
+    "tr": "Dokunma alanı",
+    "en": "Touch targets"
+   },
+   {
+    "tr": "Platform kalıpları",
+    "en": "Platform patterns"
+   },
+   {
+    "tr": "Tek elle kullanım",
+    "en": "One-handed use"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ödeme ekranını tek elle kullanılacak şekilde çiz.",
+   "en": "Draw a payment screen that works with one hand."
+  }
+ },
+ "MySQL": {
+  "topics": [
+   {
+    "tr": "Tablo tasarımı",
+    "en": "Table design"
+   },
+   {
+    "tr": "Sorgular",
+    "en": "Queries"
+   },
+   {
+    "tr": "Yedekleme",
+    "en": "Backups"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir okul için üç tablo oluştur ve iki JOIN sorgusu yaz.",
+   "en": "Create three tables for a school and write two JOIN queries."
+  }
+ },
+ "MongoDB": {
+  "topics": [
+   {
+    "tr": "Belge modeli",
+    "en": "Document model"
+   },
+   {
+    "tr": "Sorgular",
+    "en": "Queries"
+   },
+   {
+    "tr": "İndeks",
+    "en": "Indexes"
+   }
+  ],
+  "exercise": {
+   "tr": "Ürün ve yorumları tek koleksiyonda modelle ve üç sorgu yaz.",
+   "en": "Model products and reviews in one collection and write three queries."
+  }
+ },
+ "Redis": {
+  "topics": [
+   {
+    "tr": "Veri tipleri",
+    "en": "Data types"
+   },
+   {
+    "tr": "Önbellek",
+    "en": "Caching"
+   },
+   {
+    "tr": "Süre sonu",
+    "en": "Expiry"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sorgu sonucunu 60 saniye önbellekte tutan örnek yaz.",
+   "en": "Write an example that caches a query result for 60 seconds."
+  }
+ },
+ "Veri modelleme": {
+  "topics": [
+   {
+    "tr": "Varlık ve ilişki",
+    "en": "Entities and relations"
+   },
+   {
+    "tr": "Normalizasyon",
+    "en": "Normalisation"
+   },
+   {
+    "tr": "Anahtarlar",
+    "en": "Keys"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir kütüphane için varlık ilişki diyagramı çiz.",
+   "en": "Draw an entity relationship diagram for a library."
+  }
+ },
+ "Sorgu optimizasyonu": {
+  "topics": [
+   {
+    "tr": "Sorgu planı",
+    "en": "Query plans"
+   },
+   {
+    "tr": "İndeks seçimi",
+    "en": "Choosing indexes"
+   },
+   {
+    "tr": "Gereksiz veri",
+    "en": "Unneeded data"
+   }
+  ],
+  "exercise": {
+   "tr": "Yavaş bir sorgunun planına bak, indeks ekle ve süreyi karşılaştır.",
+   "en": "Read a slow query’s plan, add an index and compare the time."
+  }
+ },
+ "Veritabanı yedekleme": {
+  "topics": [
+   {
+    "tr": "Tam ve artımlı yedek",
+    "en": "Full and incremental backups"
+   },
+   {
+    "tr": "Geri yükleme",
+    "en": "Restoring"
+   },
+   {
+    "tr": "Zamanlama",
+    "en": "Scheduling"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir veritabanını yedekle, sil ve geri yükle.",
+   "en": "Back up a small database, delete it and restore it."
+  }
+ },
+ "Kubernetes": {
+  "topics": [
+   {
+    "tr": "Pod ve Deployment",
+    "en": "Pods and Deployments"
+   },
+   {
+    "tr": "Service",
+    "en": "Services"
+   },
+   {
+    "tr": "Yapılandırma",
+    "en": "Configuration"
+   }
+  ],
+  "exercise": {
+   "tr": "Yerel bir kümede iki kopyalı bir uygulama çalıştır.",
+   "en": "Run an app with two replicas on a local cluster."
+  }
+ },
+ "Linux yönetimi": {
+  "topics": [
+   {
+    "tr": "Dosya izinleri",
+    "en": "File permissions"
+   },
+   {
+    "tr": "Servisler",
+    "en": "Services"
+   },
+   {
+    "tr": "Günlükler",
+    "en": "Logs"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sanal makinede servis başlat, durdur ve günlüğünü oku.",
+   "en": "Start and stop a service on a virtual machine and read its logs."
+  }
+ },
+ "Altyapı otomasyonu": {
+  "topics": [
+   {
+    "tr": "Kod olarak altyapı",
+    "en": "Infrastructure as code"
+   },
+   {
+    "tr": "Durum dosyası",
+    "en": "State"
+   },
+   {
+    "tr": "Plan ve uygulama",
+    "en": "Plan and apply"
+   }
+  ],
+  "exercise": {
+   "tr": "Tek bir kaynağı kodla oluşturan küçük bir tanım yaz.",
+   "en": "Write a small definition that creates one resource from code."
+  }
+ },
+ "Sistem izleme": {
+  "topics": [
+   {
+    "tr": "Metrik ve günlük",
+    "en": "Metrics and logs"
+   },
+   {
+    "tr": "Uyarı kuralı",
+    "en": "Alert rules"
+   },
+   {
+    "tr": "Gösterge paneli",
+    "en": "Dashboards"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir servis için izlenecek beş metrik ve uyarı eşiği yaz.",
+   "en": "Write five metrics and alert thresholds for a service."
+  }
+ },
+ "Ağ temelleri": {
+  "topics": [
+   {
+    "tr": "IP ve alt ağ",
+    "en": "IP and subnets"
+   },
+   {
+    "tr": "DNS",
+    "en": "DNS"
+   },
+   {
+    "tr": "Portlar",
+    "en": "Ports"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sitenin adresine yazdıktan sonra olanları sırasıyla anlat.",
+   "en": "Explain in order what happens after you type a web address."
+  }
+ },
+ "Siber güvenlik temelleri": {
+  "topics": [
+   {
+    "tr": "Parola ve iki adımlı doğrulama",
+    "en": "Passwords and two-step login"
+   },
+   {
+    "tr": "Oltalama",
+    "en": "Phishing"
+   },
+   {
+    "tr": "Güncelleme",
+    "en": "Updates"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendi hesaplarında iki adımlı doğrulamayı aç ve kontrol listesi yaz.",
+   "en": "Turn on two-step login for your accounts and write a checklist."
+  }
+ },
+ "AWS": {
+  "topics": [
+   {
+    "tr": "EC2 ve S3",
+    "en": "EC2 and S3"
+   },
+   {
+    "tr": "IAM",
+    "en": "IAM"
+   },
+   {
+    "tr": "Maliyet",
+    "en": "Cost"
+   }
+  ],
+  "exercise": {
+   "tr": "Durağan bir siteyi yayınlamak için gereken hizmetleri çiz.",
+   "en": "Draw the services needed to publish a static site."
+  }
+ },
+ "Microsoft Azure": {
+  "topics": [
+   {
+    "tr": "Kaynak grubu",
+    "en": "Resource groups"
+   },
+   {
+    "tr": "App Service",
+    "en": "App Service"
+   },
+   {
+    "tr": "Kimlik yönetimi",
+    "en": "Identity"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir web uygulaması için gereken kaynakları listele.",
+   "en": "List the resources a small web app needs."
+  }
+ },
+ "İstatistik": {
+  "topics": [
+   {
+    "tr": "Ortalama ve dağılım",
+    "en": "Averages and spread"
+   },
+   {
+    "tr": "Olasılık",
+    "en": "Probability"
+   },
+   {
+    "tr": "Hipotez testi",
+    "en": "Hypothesis tests"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir veri kümesinin ortalama, medyan ve standart sapmasını hesaplayıp yorumla.",
+   "en": "Calculate and interpret the mean, median and standard deviation of a dataset."
+  }
+ },
+ "Veri temizleme": {
+  "topics": [
+   {
+    "tr": "Eksik değer",
+    "en": "Missing values"
+   },
+   {
+    "tr": "Tekrar",
+    "en": "Duplicates"
+   },
+   {
+    "tr": "Biçim birliği",
+    "en": "Consistent formats"
+   }
+  ],
+  "exercise": {
+   "tr": "Karışık bir tabloda tekrarları sil ve tarih biçimlerini eşitle.",
+   "en": "Remove duplicates and unify date formats in a messy table."
+  }
+ },
+ "Derin öğrenme": {
+  "topics": [
+   {
+    "tr": "Sinir ağı",
+    "en": "Neural networks"
+   },
+   {
+    "tr": "Eğitim döngüsü",
+    "en": "Training loop"
+   },
+   {
+    "tr": "Aşırı öğrenme",
+    "en": "Overfitting"
+   }
+  ],
+  "exercise": {
+   "tr": "El yazısı rakamları tanıyan küçük bir ağ eğit.",
+   "en": "Train a small network that recognises handwritten digits."
+  }
+ },
+ "Doğal dil işleme": {
+  "topics": [
+   {
+    "tr": "Metin hazırlama",
+    "en": "Preparing text"
+   },
+   {
+    "tr": "Temsil",
+    "en": "Representation"
+   },
+   {
+    "tr": "Sınıflandırma",
+    "en": "Classification"
+   }
+  ],
+  "exercise": {
+   "tr": "Kısa yorumları olumlu ve olumsuz ayıran basit bir model kur.",
+   "en": "Build a simple model that separates positive and negative comments."
+  }
+ },
+ "Üretken yapay zekâ kullanımı": {
+  "topics": [
+   {
+    "tr": "İyi istek yazma",
+    "en": "Writing good prompts"
+   },
+   {
+    "tr": "Sonucu doğrulama",
+    "en": "Verifying output"
+   },
+   {
+    "tr": "Gizlilik",
+    "en": "Privacy"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı işi iki farklı istekle yaptır, sonuçları karşılaştır ve hataları bul.",
+   "en": "Do the same task with two prompts, compare the results and find mistakes."
+  }
+ },
+ "Veri ambarı tasarımı": {
+  "topics": [
+   {
+    "tr": "Olgu ve boyut tabloları",
+    "en": "Fact and dimension tables"
+   },
+   {
+    "tr": "Yıldız şema",
+    "en": "Star schema"
+   },
+   {
+    "tr": "Tarihçe",
+    "en": "History"
+   }
+  ],
+  "exercise": {
+   "tr": "Satış verisi için bir yıldız şema çiz.",
+   "en": "Draw a star schema for sales data."
+  }
+ },
+ "ETL süreçleri": {
+  "topics": [
+   {
+    "tr": "Veri çekme",
+    "en": "Extract"
+   },
+   {
+    "tr": "Dönüştürme",
+    "en": "Transform"
+   },
+   {
+    "tr": "Yükleme ve kontrol",
+    "en": "Load and check"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir CSV dosyasını temizleyip veritabanına yükleyen akış yaz.",
+   "en": "Write a flow that cleans a CSV file and loads it into a database."
+  }
+ },
+ "A/B testi": {
+  "topics": [
+   {
+    "tr": "Hipotez",
+    "en": "Hypothesis"
+   },
+   {
+    "tr": "Örneklem",
+    "en": "Sample size"
+   },
+   {
+    "tr": "Sonuç yorumu",
+    "en": "Interpreting results"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir düğme metni için hipotez, ölçüt ve süre içeren test planı yaz.",
+   "en": "Write a test plan for a button label with hypothesis, metric and duration."
+  }
+ },
+ "Power BI": {
+  "topics": [
+   {
+    "tr": "Veri bağlama",
+    "en": "Connecting data"
+   },
+   {
+    "tr": "Model ve DAX",
+    "en": "Model and DAX"
+   },
+   {
+    "tr": "Rapor",
+    "en": "Reports"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir satış tablosundan üç görselli rapor sayfası yap.",
+   "en": "Make a report page with three visuals from a sales table."
+  }
+ },
+ "Test senaryosu yazma": {
+  "topics": [
+   {
+    "tr": "Ön koşul",
+    "en": "Preconditions"
+   },
+   {
+    "tr": "Adımlar",
+    "en": "Steps"
+   },
+   {
+    "tr": "Beklenen sonuç",
+    "en": "Expected result"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir giriş ekranı için sekiz test senaryosu yaz.",
+   "en": "Write eight test cases for a login screen."
+  }
+ },
+ "Test otomasyonu": {
+  "topics": [
+   {
+    "tr": "Seçiciler",
+    "en": "Selectors"
+   },
+   {
+    "tr": "Kararlı testler",
+    "en": "Stable tests"
+   },
+   {
+    "tr": "Raporlama",
+    "en": "Reporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sitede arama yapan otomatik tarayıcı testi yaz.",
+   "en": "Write an automated browser test that searches a site."
+  }
+ },
+ "Entegrasyon testi": {
+  "topics": [
+   {
+    "tr": "Bileşen sınırı",
+    "en": "Component boundaries"
+   },
+   {
+    "tr": "Test verisi",
+    "en": "Test data"
+   },
+   {
+    "tr": "Ortam",
+    "en": "Environment"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir API ile veritabanını birlikte deneyen test yaz.",
+   "en": "Write a test that exercises an API together with its database."
+  }
+ },
+ "Performans testi": {
+  "topics": [
+   {
+    "tr": "Yük senaryosu",
+    "en": "Load scenario"
+   },
+   {
+    "tr": "Yanıt süresi",
+    "en": "Response time"
+   },
+   {
+    "tr": "Darboğaz",
+    "en": "Bottlenecks"
+   }
+  ],
+  "exercise": {
+   "tr": "Yerel bir servise yük ver ve yanıt sürelerini tabloya yaz.",
+   "en": "Put load on a local service and record the response times."
+  }
+ },
+ "Hata raporlama": {
+  "topics": [
+   {
+    "tr": "Tekrar adımları",
+    "en": "Steps to reproduce"
+   },
+   {
+    "tr": "Beklenen ve gerçekleşen",
+    "en": "Expected and actual"
+   },
+   {
+    "tr": "Önem",
+    "en": "Severity"
+   }
+  ],
+  "exercise": {
+   "tr": "Kullandığın bir uygulamada bulduğun hatayı eksiksiz raporla.",
+   "en": "Write a complete report for a bug you found in an app."
+  }
+ },
+ "Bilgi mimarisi": {
+  "topics": [
+   {
+    "tr": "Gruplama",
+    "en": "Grouping"
+   },
+   {
+    "tr": "Menü yapısı",
+    "en": "Menu structure"
+   },
+   {
+    "tr": "Adlandırma",
+    "en": "Naming"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sitenin menüsünü yeniden grupla ve gerekçesini yaz.",
+   "en": "Regroup a website’s menu and write your reasons."
+  }
+ },
+ "Kullanılabilirlik testi": {
+  "topics": [
+   {
+    "tr": "Görev yazma",
+    "en": "Writing tasks"
+   },
+   {
+    "tr": "Gözlem",
+    "en": "Observation"
+   },
+   {
+    "tr": "Bulgu önceliği",
+    "en": "Prioritising findings"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç kişiye aynı görevi yaptır ve takıldıkları yerleri yaz.",
+   "en": "Ask three people to do the same task and note where they get stuck."
+  }
+ },
+ "Tasarım sistemi oluşturma": {
+  "topics": [
+   {
+    "tr": "Renk ve yazı ölçeği",
+    "en": "Colour and type scale"
+   },
+   {
+    "tr": "Bileşen durumları",
+    "en": "Component states"
+   },
+   {
+    "tr": "Belge",
+    "en": "Documentation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir düğmenin bütün durumlarını tek sayfada belgele.",
+   "en": "Document every state of a button on one page."
+  }
+ },
+ "Tel kafes çizimi": {
+  "topics": [
+   {
+    "tr": "Yerleşim",
+    "en": "Layout"
+   },
+   {
+    "tr": "İçerik önceliği",
+    "en": "Content priority"
+   },
+   {
+    "tr": "Not ekleme",
+    "en": "Annotations"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün sayfasını kâğıtta üç farklı yerleşimle çiz.",
+   "en": "Sketch a product page on paper in three layouts."
+  }
+ },
+ "Etkileşim tasarımı": {
+  "topics": [
+   {
+    "tr": "Geri bildirim",
+    "en": "Feedback"
+   },
+   {
+    "tr": "Durum geçişi",
+    "en": "State changes"
+   },
+   {
+    "tr": "Hata önleme",
+    "en": "Preventing errors"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir formun boş, yükleniyor, hata ve başarı hâllerini çiz.",
+   "en": "Draw the empty, loading, error and success states of a form."
+  }
+ },
+ "Microsoft Excel": {
+  "topics": [
+   {
+    "tr": "Formüller",
+    "en": "Formulas"
+   },
+   {
+    "tr": "Pivot tablo",
+    "en": "Pivot tables"
+   },
+   {
+    "tr": "Grafik",
+    "en": "Charts"
+   }
+  ],
+  "exercise": {
+   "tr": "Harcama listesinden kategori toplamını gösteren pivot tablo yap.",
+   "en": "Make a pivot table showing totals by category from an expense list."
+  }
+ },
+ "Microsoft PowerPoint": {
+  "topics": [
+   {
+    "tr": "Slayt düzeni",
+    "en": "Slide layout"
+   },
+   {
+    "tr": "Asıl slayt",
+    "en": "Slide master"
+   },
+   {
+    "tr": "Sunucu notları",
+    "en": "Speaker notes"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş slaytlık bir sunumu tek bir asıl slaytla hazırla.",
+   "en": "Prepare five slides using one slide master."
+  }
+ },
+ "Jira": {
+  "topics": [
+   {
+    "tr": "İş kaydı",
+    "en": "Issues"
+   },
+   {
+    "tr": "Pano",
+    "en": "Boards"
+   },
+   {
+    "tr": "Filtre ve rapor",
+    "en": "Filters and reports"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir proje için pano kur ve on iş kaydı ekle.",
+   "en": "Set up a board for a small project and add ten issues."
+  }
+ },
+ "Adobe Photoshop": {
+  "topics": [
+   {
+    "tr": "Katmanlar",
+    "en": "Layers"
+   },
+   {
+    "tr": "Maskeler",
+    "en": "Masks"
+   },
+   {
+    "tr": "Ayarlama katmanı",
+    "en": "Adjustment layers"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir nesnenin arka planını maske kullanarak değiştir.",
+   "en": "Replace the background of an object using a mask."
+  }
+ },
+ "Adobe Illustrator": {
+  "topics": [
+   {
+    "tr": "Kalem aracı",
+    "en": "Pen tool"
+   },
+   {
+    "tr": "Şekil birleştirme",
+    "en": "Combining shapes"
+   },
+   {
+    "tr": "Dışa aktarma",
+    "en": "Exporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir simgeyi kalem aracıyla çiz ve SVG olarak kaydet.",
+   "en": "Draw a simple icon with the pen tool and save it as SVG."
+  }
+ },
+ "Adobe Premiere Pro": {
+  "topics": [
+   {
+    "tr": "Zaman çizelgesi",
+    "en": "Timeline"
+   },
+   {
+    "tr": "Geçiş ve ses",
+    "en": "Transitions and audio"
+   },
+   {
+    "tr": "Dışa aktarma",
+    "en": "Exporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç klipten bir dakikalık altyazılı video kurgula.",
+   "en": "Edit a one-minute captioned video from three clips."
+  }
+ },
+ "SAP": {
+  "topics": [
+   {
+    "tr": "Modüller",
+    "en": "Modules"
+   },
+   {
+    "tr": "Temel kayıtlar",
+    "en": "Master data"
+   },
+   {
+    "tr": "İşlem akışı",
+    "en": "Transaction flow"
+   }
+  ],
+  "exercise": {
+   "tr": "Satın alma talebinden faturaya kadar olan adımları çiz.",
+   "en": "Draw the steps from purchase request to invoice."
+  }
+ },
+ "Google Analytics": {
+  "topics": [
+   {
+    "tr": "Olaylar",
+    "en": "Events"
+   },
+   {
+    "tr": "Trafik kaynakları",
+    "en": "Traffic sources"
+   },
+   {
+    "tr": "Dönüşüm",
+    "en": "Conversions"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir site için ölçülecek üç dönüşümü ve olaylarını yaz.",
+   "en": "Write three conversions and their events for a website."
+  }
+ },
+ "Kanban": {
+  "topics": [
+   {
+    "tr": "Pano",
+    "en": "Board"
+   },
+   {
+    "tr": "Aynı anda yapılan iş sınırı",
+    "en": "Work-in-progress limits"
+   },
+   {
+    "tr": "Akış süresi",
+    "en": "Flow time"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendi işlerin için üç sütunlu pano kur ve bir hafta kullan.",
+   "en": "Set up a three-column board for your tasks and use it for a week."
+  }
+ },
+ "Çevik proje yönetimi": {
+  "topics": [
+   {
+    "tr": "Kısa döngü",
+    "en": "Short cycles"
+   },
+   {
+    "tr": "İş listesi",
+    "en": "Backlog"
+   },
+   {
+    "tr": "Geri bildirim",
+    "en": "Feedback"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir fikri on kullanıcı hikâyesine böl ve ilk üçünü seç.",
+   "en": "Split an idea into ten user stories and choose the first three."
+  }
+ },
+ "Tasarım odaklı düşünme": {
+  "topics": [
+   {
+    "tr": "Empati",
+    "en": "Empathy"
+   },
+   {
+    "tr": "Fikir üretme",
+    "en": "Ideation"
+   },
+   {
+    "tr": "Hızlı prototip",
+    "en": "Quick prototypes"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir yakınının günlük sorununu dinle ve kâğıt prototip yap.",
+   "en": "Listen to someone’s daily problem and make a paper prototype."
+  }
+ },
+ "Altı Sigma": {
+  "topics": [
+   {
+    "tr": "DMAIC",
+    "en": "DMAIC"
+   },
+   {
+    "tr": "Süreç yeterliliği",
+    "en": "Process capability"
+   },
+   {
+    "tr": "Değişkenlik",
+    "en": "Variation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sorunu DMAIC adımlarıyla tek sayfada özetle.",
+   "en": "Summarise a problem on one page using the DMAIC steps."
+  }
+ },
+ "Kod inceleme": {
+  "topics": [
+   {
+    "tr": "Okunabilirlik",
+    "en": "Readability"
+   },
+   {
+    "tr": "Hata arama",
+    "en": "Finding bugs"
+   },
+   {
+    "tr": "Yapıcı yorum",
+    "en": "Constructive comments"
+   }
+  ],
+  "exercise": {
+   "tr": "Açık kaynak bir değişikliği incele ve üç yapıcı yorum yaz.",
+   "en": "Review an open source change and write three constructive comments."
+  }
+ },
+ "Almanca": {
+  "topics": [
+   {
+    "tr": "Tanışma ve günlük dil",
+    "en": "Introductions and everyday language"
+   },
+   {
+    "tr": "Artikeller",
+    "en": "Articles"
+   },
+   {
+    "tr": "İş Almancası",
+    "en": "Business German"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendini tanıtan sekiz cümlelik Almanca metin yaz ve sesli oku.",
+   "en": "Write and read aloud eight German sentences introducing yourself."
+  }
+ },
+ "Fransızca": {
+  "topics": [
+   {
+    "tr": "Tanışma",
+    "en": "Introductions"
+   },
+   {
+    "tr": "Temel fiiller",
+    "en": "Basic verbs"
+   },
+   {
+    "tr": "İş yazışması",
+    "en": "Business writing"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendini tanıtan sekiz cümlelik Fransızca metin yaz ve sesli oku.",
+   "en": "Write and read aloud eight French sentences introducing yourself."
+  }
+ },
+ "İspanyolca": {
+  "topics": [
+   {
+    "tr": "Tanışma",
+    "en": "Introductions"
+   },
+   {
+    "tr": "Temel fiiller",
+    "en": "Basic verbs"
+   },
+   {
+    "tr": "Günlük konuşma",
+    "en": "Everyday conversation"
+   }
+  ],
+  "exercise": {
+   "tr": "Kendini tanıtan sekiz cümlelik İspanyolca metin yaz ve sesli oku.",
+   "en": "Write and read aloud eight Spanish sentences introducing yourself."
+  }
+ },
+ "Arapça": {
+  "topics": [
+   {
+    "tr": "Alfabe",
+    "en": "Alphabet"
+   },
+   {
+    "tr": "Tanışma",
+    "en": "Introductions"
+   },
+   {
+    "tr": "Günlük konuşma",
+    "en": "Everyday conversation"
+   }
+  ],
+  "exercise": {
+   "tr": "Adını ve mesleğini Arapça yazıp sesli söyle.",
+   "en": "Write your name and job in Arabic and say them aloud."
+  }
+ },
+ "Rusça": {
+  "topics": [
+   {
+    "tr": "Alfabe",
+    "en": "Alphabet"
+   },
+   {
+    "tr": "Tanışma",
+    "en": "Introductions"
+   },
+   {
+    "tr": "Günlük konuşma",
+    "en": "Everyday conversation"
+   }
+  ],
+  "exercise": {
+   "tr": "Kiril alfabesini öğren ve kendini beş cümleyle tanıt.",
+   "en": "Learn the Cyrillic alphabet and introduce yourself in five sentences."
+  }
+ },
+ "Teknik İngilizce": {
+  "topics": [
+   {
+    "tr": "Alan terimleri",
+    "en": "Field terms"
+   },
+   {
+    "tr": "Kılavuz okuma",
+    "en": "Reading manuals"
+   },
+   {
+    "tr": "Rapor yazma",
+    "en": "Writing reports"
+   }
+  ],
+  "exercise": {
+   "tr": "Alanındaki bir kılavuzdan yirmi terim çıkar ve anlamlarını yaz.",
+   "en": "Extract twenty terms from a manual in your field and write their meanings."
+  }
+ },
+ "İletişim": {
+  "topics": [
+   {
+    "tr": "Açık anlatım",
+    "en": "Clear speaking"
+   },
+   {
+    "tr": "Dinleme",
+    "en": "Listening"
+   },
+   {
+    "tr": "Yazılı iletişim",
+    "en": "Written communication"
+   }
+  ],
+  "exercise": {
+   "tr": "Karışık bir konuyu bilmeyen birine iki dakikada anlat ve tekrar ettir.",
+   "en": "Explain a complex topic in two minutes and ask the listener to repeat it."
+  }
+ },
+ "Zaman yönetimi": {
+  "topics": [
+   {
+    "tr": "Önceliklendirme",
+    "en": "Prioritising"
+   },
+   {
+    "tr": "Zaman bloklama",
+    "en": "Time blocking"
+   },
+   {
+    "tr": "Ertelemeyle baş etme",
+    "en": "Handling procrastination"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir günü saat bloklarıyla planla ve akşam gerçekleşeni karşılaştır.",
+   "en": "Plan a day in time blocks and compare it with what happened."
+  }
+ },
+ "Eleştirel düşünme": {
+  "topics": [
+   {
+    "tr": "Kanıt sorgulama",
+    "en": "Questioning evidence"
+   },
+   {
+    "tr": "Varsayımlar",
+    "en": "Assumptions"
+   },
+   {
+    "tr": "Karşı görüş",
+    "en": "Opposing views"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir haberin iddiasını, kanıtını ve eksik bilgisini ayrı ayrı yaz.",
+   "en": "Write the claim, evidence and missing information of a news story."
+  }
+ },
+ "Liderlik": {
+  "topics": [
+   {
+    "tr": "Yön gösterme",
+    "en": "Setting direction"
+   },
+   {
+    "tr": "Yetki verme",
+    "en": "Delegating"
+   },
+   {
+    "tr": "Örnek olma",
+    "en": "Leading by example"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir işi birine devret; beklentini ve kontrol zamanını yaz.",
+   "en": "Delegate a task and write your expectation and check-in time."
+  }
+ },
+ "Uyum sağlama": {
+  "topics": [
+   {
+    "tr": "Değişimi kabul",
+    "en": "Accepting change"
+   },
+   {
+    "tr": "Yeni bilgi edinme",
+    "en": "Learning fast"
+   },
+   {
+    "tr": "Stres yönetimi",
+    "en": "Managing stress"
+   }
+  ],
+  "exercise": {
+   "tr": "Zorlandığın bir değişikliği ve işe yarayan üç davranışını yaz.",
+   "en": "Write about a change you found hard and three behaviours that helped."
+  }
+ },
+ "Sunum yapma": {
+  "topics": [
+   {
+    "tr": "Yapı",
+    "en": "Structure"
+   },
+   {
+    "tr": "Ses ve beden dili",
+    "en": "Voice and body language"
+   },
+   {
+    "tr": "Soru yanıtlama",
+    "en": "Answering questions"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç dakikalık bir konuşmayı videoya çek ve iki gelişim noktası bul.",
+   "en": "Record a three-minute talk and find two things to improve."
+  }
+ },
+ "Çatışma çözümü": {
+  "topics": [
+   {
+    "tr": "Tarafları dinleme",
+    "en": "Listening to both sides"
+   },
+   {
+    "tr": "Ortak çıkar",
+    "en": "Common interests"
+   },
+   {
+    "tr": "Anlaşma",
+    "en": "Agreement"
+   }
+  ],
+  "exercise": {
+   "tr": "Yaşadığın bir anlaşmazlığı iki tarafın gözünden ayrı ayrı yaz.",
+   "en": "Write about a disagreement from each side’s point of view."
+  }
+ },
+ "Karar verme": {
+  "topics": [
+   {
+    "tr": "Ölçüt belirleme",
+    "en": "Setting criteria"
+   },
+   {
+    "tr": "Seçenek karşılaştırma",
+    "en": "Comparing options"
+   },
+   {
+    "tr": "Riskler",
+    "en": "Risks"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir kararı ağırlıklı puan tablosuyla değerlendir.",
+   "en": "Evaluate a decision with a weighted scoring table."
+  }
+ },
+ "Algoritmalar ve veri yapıları": {
+  "topics": [
+   {
+    "tr": "Karmaşıklık",
+    "en": "Complexity"
+   },
+   {
+    "tr": "Dizi ve sözlük",
+    "en": "Arrays and maps"
+   },
+   {
+    "tr": "Arama ve sıralama",
+    "en": "Searching and sorting"
+   }
+  ],
+  "exercise": {
+   "tr": "İkili aramayı kendin yaz ve doğrusal aramayla karşılaştır.",
+   "en": "Write binary search yourself and compare it with linear search."
+  }
+ },
+ "Yazılım mimarisi": {
+  "topics": [
+   {
+    "tr": "Katmanlar",
+    "en": "Layers"
+   },
+   {
+    "tr": "Bağımlılıklar",
+    "en": "Dependencies"
+   },
+   {
+    "tr": "Karar kaydı",
+    "en": "Decision records"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir uygulamanın bileşen şemasını çiz ve bir mimari kararı gerekçelendir.",
+   "en": "Draw an app’s component diagram and justify one architecture decision."
+  }
+ },
+ "Teknik dokümantasyon": {
+  "topics": [
+   {
+    "tr": "Hedef okur",
+    "en": "Audience"
+   },
+   {
+    "tr": "Adım adım anlatım",
+    "en": "Step-by-step writing"
+   },
+   {
+    "tr": "Güncel tutma",
+    "en": "Keeping it current"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir aracın kurulumunu ilk kez yapacak biri için yaz.",
+   "en": "Write installation steps for someone using a tool for the first time."
+  }
+ },
+ "Kapsam yönetimi": {
+  "topics": [
+   {
+    "tr": "Kapsam içi ve dışı",
+    "en": "In and out of scope"
+   },
+   {
+    "tr": "Değişiklik talebi",
+    "en": "Change requests"
+   },
+   {
+    "tr": "Onay",
+    "en": "Approval"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir proje için kapsam içi ve dışı listesi hazırla.",
+   "en": "Prepare in-scope and out-of-scope lists for a project."
+  }
+ },
+ "Toplantı yönetimi": {
+  "topics": [
+   {
+    "tr": "Gündem",
+    "en": "Agenda"
+   },
+   {
+    "tr": "Süre",
+    "en": "Timekeeping"
+   },
+   {
+    "tr": "Karar ve takip",
+    "en": "Decisions and follow-up"
+   }
+  ],
+  "exercise": {
+   "tr": "30 dakikalık bir toplantı için gündem ve tutanak şablonu yaz.",
+   "en": "Write an agenda and minutes template for a 30-minute meeting."
+  }
+ },
+ "Önceliklendirme": {
+  "topics": [
+   {
+    "tr": "Etki ve emek",
+    "en": "Impact and effort"
+   },
+   {
+    "tr": "Acil ve önemli",
+    "en": "Urgent and important"
+   },
+   {
+    "tr": "Hayır diyebilme",
+    "en": "Saying no"
+   }
+  ],
+  "exercise": {
+   "tr": "On işini etki ve emek tablosuna yerleştir.",
+   "en": "Place ten of your tasks on an impact and effort grid."
+  }
+ },
+ "Ürün yol haritası hazırlama": {
+  "topics": [
+   {
+    "tr": "Hedef",
+    "en": "Goals"
+   },
+   {
+    "tr": "Tema",
+    "en": "Themes"
+   },
+   {
+    "tr": "Zaman ufku",
+    "en": "Time horizons"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir uygulama için şimdi, sonra ve ileride başlıklı yol haritası yaz.",
+   "en": "Write a now, next and later roadmap for an app."
+  }
+ },
+ "Gereksinim analizi": {
+  "topics": [
+   {
+    "tr": "Görüşme",
+    "en": "Interviews"
+   },
+   {
+    "tr": "Kullanıcı hikâyesi",
+    "en": "User stories"
+   },
+   {
+    "tr": "Kabul ölçütü",
+    "en": "Acceptance criteria"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir özellik için üç kullanıcı hikâyesi ve kabul ölçütü yaz.",
+   "en": "Write three user stories with acceptance criteria for a feature."
+  }
+ },
+ "İş planı yazma": {
+  "topics": [
+   {
+    "tr": "Fikir ve pazar",
+    "en": "Idea and market"
+   },
+   {
+    "tr": "Operasyon",
+    "en": "Operations"
+   },
+   {
+    "tr": "Finansal tahmin",
+    "en": "Financial forecast"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir iş fikri için iki sayfalık plan yaz.",
+   "en": "Write a two-page plan for a small business idea."
+  }
+ },
+ "Fizibilite analizi": {
+  "topics": [
+   {
+    "tr": "Teknik uygunluk",
+    "en": "Technical fit"
+   },
+   {
+    "tr": "Maliyet ve getiri",
+    "en": "Cost and return"
+   },
+   {
+    "tr": "Risk",
+    "en": "Risk"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir yatırım fikrinin geri ödeme süresini hesapla.",
+   "en": "Calculate the payback period of an investment idea."
+  }
+ },
+ "Ürün metrikleri": {
+  "topics": [
+   {
+    "tr": "Etkin kullanıcı",
+    "en": "Active users"
+   },
+   {
+    "tr": "Elde tutma",
+    "en": "Retention"
+   },
+   {
+    "tr": "Dönüşüm",
+    "en": "Conversion"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir uygulama için bir ana metrik ve üç destek metriği seç.",
+   "en": "Choose one main metric and three supporting metrics for an app."
+  }
+ },
+ "Marka yönetimi": {
+  "topics": [
+   {
+    "tr": "Konumlandırma",
+    "en": "Positioning"
+   },
+   {
+    "tr": "Tutarlılık",
+    "en": "Consistency"
+   },
+   {
+    "tr": "Marka algısı",
+    "en": "Brand perception"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir markanın konumunu tek cümleyle yaz ve üç kanaldaki tutarlılığını incele.",
+   "en": "Write a brand’s position in one sentence and check consistency in three channels."
+  }
+ },
+ "Reklam yönetimi": {
+  "topics": [
+   {
+    "tr": "Hedefleme",
+    "en": "Targeting"
+   },
+   {
+    "tr": "Bütçe",
+    "en": "Budget"
+   },
+   {
+    "tr": "Reklam ölçümü",
+    "en": "Measuring ads"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bütçeli bir reklam için hedef kitle, metin ve ölçüt yaz.",
+   "en": "Write the audience, copy and metric for a small-budget ad."
+  }
+ },
+ "Potansiyel müşteri bulma": {
+  "topics": [
+   {
+    "tr": "İdeal müşteri",
+    "en": "Ideal customer"
+   },
+   {
+    "tr": "Kaynaklar",
+    "en": "Sources"
+   },
+   {
+    "tr": "İlk temas",
+    "en": "First contact"
+   }
+  ],
+  "exercise": {
+   "tr": "İdeal müşteri profilini yaz ve uyan on işletme listele.",
+   "en": "Write an ideal customer profile and list ten matching businesses."
+  }
+ },
+ "Satış tahmini": {
+  "topics": [
+   {
+    "tr": "Satış hunisi",
+    "en": "Pipeline"
+   },
+   {
+    "tr": "Olasılık",
+    "en": "Probability"
+   },
+   {
+    "tr": "Gerçekleşme",
+    "en": "Actuals"
+   }
+  ],
+  "exercise": {
+   "tr": "On fırsatı olasılıkla çarparak aylık satış tahmini çıkar.",
+   "en": "Forecast monthly sales by weighting ten opportunities by probability."
+  }
+ },
+ "Pazaryeri yönetimi": {
+  "topics": [
+   {
+    "tr": "Ürün sayfası",
+    "en": "Product pages"
+   },
+   {
+    "tr": "Fiyat ve stok",
+    "en": "Price and stock"
+   },
+   {
+    "tr": "Yorumlar",
+    "en": "Reviews"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için başlık, özellik ve görsel listesi hazırla.",
+   "en": "Prepare a title, features and image list for a product page."
+  }
+ },
+ "Etkinlik yönetimi": {
+  "topics": [
+   {
+    "tr": "Bütçe ve mekân",
+    "en": "Budget and venue"
+   },
+   {
+    "tr": "Akış",
+    "en": "Run sheet"
+   },
+   {
+    "tr": "Yedek plan",
+    "en": "Backup plan"
+   }
+  ],
+  "exercise": {
+   "tr": "50 kişilik bir etkinlik için kontrol listesi ve saat akışı yaz.",
+   "en": "Write a checklist and run sheet for a 50-person event."
+  }
+ },
+ "İkna": {
+  "topics": [
+   {
+    "tr": "Güven",
+    "en": "Trust"
+   },
+   {
+    "tr": "Kanıt",
+    "en": "Evidence"
+   },
+   {
+    "tr": "Karşı tarafın faydası",
+    "en": "Benefit to the other side"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir önerini karşı tarafın faydasıyla başlayan üç cümlede anlat.",
+   "en": "Present an idea in three sentences starting with the other side’s benefit."
+  }
+ },
+ "Genel muhasebe": {
+  "topics": [
+   {
+    "tr": "Hesap planı",
+    "en": "Chart of accounts"
+   },
+   {
+    "tr": "Yevmiye kaydı",
+    "en": "Journal entries"
+   },
+   {
+    "tr": "Mizan",
+    "en": "Trial balance"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş işlemin borç ve alacak kaydını yap ve mizanı kontrol et.",
+   "en": "Record five transactions as debits and credits and check the trial balance."
+  }
+ },
+ "Yatırım analizi": {
+  "topics": [
+   {
+    "tr": "Net bugünkü değer",
+    "en": "Net present value"
+   },
+   {
+    "tr": "Risk ve getiri",
+    "en": "Risk and return"
+   },
+   {
+    "tr": "Çarpanlar",
+    "en": "Multiples"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir yatırımın net bugünkü değerini tabloda hesapla.",
+   "en": "Calculate the net present value of an investment in a sheet."
+  }
+ },
+ "Kredi analizi": {
+  "topics": [
+   {
+    "tr": "Ödeme gücü",
+    "en": "Ability to pay"
+   },
+   {
+    "tr": "Teminat",
+    "en": "Collateral"
+   },
+   {
+    "tr": "Oranlar",
+    "en": "Ratios"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek bir işletmenin borç ödeme gücünü iki oranla değerlendir.",
+   "en": "Assess a sample firm’s ability to repay with two ratios."
+  }
+ },
+ "Beyanname hazırlama": {
+  "topics": [
+   {
+    "tr": "Beyanname türleri",
+    "en": "Types of returns"
+   },
+   {
+    "tr": "Gerekli belgeler",
+    "en": "Required documents"
+   },
+   {
+    "tr": "Kontrol",
+    "en": "Checks"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir KDV beyanı için gereken bilgi ve belge listesini çıkar.",
+   "en": "List the information and documents needed for a VAT return."
+  }
+ },
+ "Hesap mutabakatı": {
+  "topics": [
+   {
+    "tr": "Karşılaştırma",
+    "en": "Comparison"
+   },
+   {
+    "tr": "Fark bulma",
+    "en": "Finding differences"
+   },
+   {
+    "tr": "Düzeltme kaydı",
+    "en": "Adjusting entries"
+   }
+  ],
+  "exercise": {
+   "tr": "Banka ekstresi ile kayıtları karşılaştır ve farkları listele.",
+   "en": "Compare a bank statement with the records and list the differences."
+  }
+ },
+ "Uluslararası finansal raporlama standartları": {
+  "topics": [
+   {
+    "tr": "Kavramsal çerçeve",
+    "en": "Conceptual framework"
+   },
+   {
+    "tr": "Hasılat",
+    "en": "Revenue"
+   },
+   {
+    "tr": "Kiralama",
+    "en": "Leases"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir şirket raporunda hasılat politikası dipnotunu bul ve özetle.",
+   "en": "Find and summarise the revenue policy note in a company report."
+  }
+ },
+ "İşe alıştırma süreci": {
+  "topics": [
+   {
+    "tr": "İlk gün",
+    "en": "First day"
+   },
+   {
+    "tr": "İlk ay hedefleri",
+    "en": "First-month goals"
+   },
+   {
+    "tr": "Rehber atama",
+    "en": "Assigning a buddy"
+   }
+  ],
+  "exercise": {
+   "tr": "Yeni bir çalışan için ilk hafta programı hazırla.",
+   "en": "Prepare a first-week schedule for a new employee."
+  }
+ },
+ "Ücret ve yan haklar yönetimi": {
+  "topics": [
+   {
+    "tr": "Ücret aralığı",
+    "en": "Pay ranges"
+   },
+   {
+    "tr": "Yan haklar",
+    "en": "Benefits"
+   },
+   {
+    "tr": "İç adalet",
+    "en": "Internal equity"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç pozisyon için ücret aralığı ve gerekçe tablosu yap.",
+   "en": "Make a table of pay ranges and reasons for three positions."
+  }
+ },
+ "Yetenek yönetimi": {
+  "topics": [
+   {
+    "tr": "Potansiyel",
+    "en": "Potential"
+   },
+   {
+    "tr": "Gelişim planı",
+    "en": "Development plans"
+   },
+   {
+    "tr": "Yedekleme",
+    "en": "Succession"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir çalışan için altı aylık gelişim planı yaz.",
+   "en": "Write a six-month development plan for an employee."
+  }
+ },
+ "İşveren markası": {
+  "topics": [
+   {
+    "tr": "Çalışan deneyimi",
+    "en": "Employee experience"
+   },
+   {
+    "tr": "Kariyer sayfası",
+    "en": "Careers page"
+   },
+   {
+    "tr": "Mesaj",
+    "en": "Message"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir şirketin kariyer sayfasını incele ve üç öneri yaz.",
+   "en": "Review a company’s careers page and write three suggestions."
+  }
+ },
+ "İK analitiği": {
+  "topics": [
+   {
+    "tr": "İşten ayrılma oranı",
+    "en": "Turnover rate"
+   },
+   {
+    "tr": "İşe alım süresi",
+    "en": "Time to hire"
+   },
+   {
+    "tr": "Görselleştirme",
+    "en": "Visualisation"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek verilerle yıllık işten ayrılma oranını hesapla.",
+   "en": "Calculate the yearly turnover rate from sample data."
+  }
+ },
+ "Yardım masası yazılımı kullanımı": {
+  "topics": [
+   {
+    "tr": "Talep açma",
+    "en": "Creating tickets"
+   },
+   {
+    "tr": "Öncelik ve süre",
+    "en": "Priority and SLA"
+   },
+   {
+    "tr": "Bilgi bankası",
+    "en": "Knowledge base"
+   }
+  ],
+  "exercise": {
+   "tr": "On örnek talebi öncelik ve konuya göre sınıflandır.",
+   "en": "Classify ten sample tickets by priority and topic."
+  }
+ },
+ "Müşteri eğitimi": {
+  "topics": [
+   {
+    "tr": "Başlangıç rehberi",
+    "en": "Getting-started guide"
+   },
+   {
+    "tr": "Canlı anlatım",
+    "en": "Live walkthrough"
+   },
+   {
+    "tr": "Sık sorulanlar",
+    "en": "FAQ"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için beş adımlı başlangıç rehberi yaz.",
+   "en": "Write a five-step getting-started guide for a product."
+  }
+ },
+ "Müşteri tutundurma": {
+  "topics": [
+   {
+    "tr": "Kayıp nedenleri",
+    "en": "Reasons for leaving"
+   },
+   {
+    "tr": "Erken uyarı",
+    "en": "Early warning"
+   },
+   {
+    "tr": "Geri kazanma",
+    "en": "Winning back"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir hizmetten ayrılma nedenlerini ve karşı önlemleri tabloya yaz.",
+   "en": "List reasons customers leave a service and a response to each."
+  }
+ },
+ "Empati kurma": {
+  "topics": [
+   {
+    "tr": "Duyguyu fark etme",
+    "en": "Noticing feelings"
+   },
+   {
+    "tr": "Yargılamadan dinleme",
+    "en": "Listening without judging"
+   },
+   {
+    "tr": "Yansıtma",
+    "en": "Reflecting back"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir konuşmada önce karşındakinin duygusunu adlandır, sonra yanıt ver.",
+   "en": "In a conversation, name the other person’s feeling before you answer."
+  }
+ },
+ "Eğitim teknolojileri": {
+  "topics": [
+   {
+    "tr": "Öğrenme platformu",
+    "en": "Learning platforms"
+   },
+   {
+    "tr": "Etkileşimli araçlar",
+    "en": "Interactive tools"
+   },
+   {
+    "tr": "Erişim",
+    "en": "Access"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ders için ücretsiz bir araçla kısa bir etkileşimli etkinlik hazırla.",
+   "en": "Prepare a short interactive activity for a lesson with a free tool."
+  }
+ },
+ "Özel gereksinimli öğrencilerle çalışma": {
+  "topics": [
+   {
+    "tr": "Bireysel plan",
+    "en": "Individual plans"
+   },
+   {
+    "tr": "Uyarlama",
+    "en": "Adaptations"
+   },
+   {
+    "tr": "Aileyle iş birliği",
+    "en": "Working with families"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir etkinliği iki farklı gereksinime göre uyarla.",
+   "en": "Adapt one activity for two different needs."
+  }
+ },
+ "Veli iletişimi": {
+  "topics": [
+   {
+    "tr": "Düzenli bilgi",
+    "en": "Regular updates"
+   },
+   {
+    "tr": "Zor konuşma",
+    "en": "Difficult talks"
+   },
+   {
+    "tr": "Gizlilik",
+    "en": "Confidentiality"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir gelişim sorununu yapıcı dille anlatan veli notu yaz.",
+   "en": "Write a constructive note to a parent about a learning difficulty."
+  }
+ },
+ "Kapsayıcı eğitim": {
+  "topics": [
+   {
+    "tr": "Farklı öğrenme yolları",
+    "en": "Different ways to learn"
+   },
+   {
+    "tr": "Erişilebilir materyal",
+    "en": "Accessible materials"
+   },
+   {
+    "tr": "Katılım",
+    "en": "Participation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ders materyalini herkesin erişebileceği hâle getir.",
+   "en": "Make one piece of lesson material accessible to everyone."
+  }
+ },
+ "Tipografi": {
+  "topics": [
+   {
+    "tr": "Yazı tipi seçimi",
+    "en": "Choosing typefaces"
+   },
+   {
+    "tr": "Satır aralığı",
+    "en": "Line spacing"
+   },
+   {
+    "tr": "Hiyerarşi",
+    "en": "Hierarchy"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı metni iki yazı tipi düzeniyle hazırla ve okunabilirliği karşılaştır.",
+   "en": "Set the same text in two type layouts and compare readability."
+  }
+ },
+ "Hareketli grafik": {
+  "topics": [
+   {
+    "tr": "Anahtar kare",
+    "en": "Keyframes"
+   },
+   {
+    "tr": "Hız eğrisi",
+    "en": "Easing"
+   },
+   {
+    "tr": "Zamanlama",
+    "en": "Timing"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir logoyu üç saniyede canlandır.",
+   "en": "Animate a logo in three seconds."
+  }
+ },
+ "Fotoğrafçılık": {
+  "topics": [
+   {
+    "tr": "Pozlama",
+    "en": "Exposure"
+   },
+   {
+    "tr": "Kompozisyon",
+    "en": "Composition"
+   },
+   {
+    "tr": "Işık",
+    "en": "Light"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı nesneyi üç farklı ışıkta çek ve karşılaştır.",
+   "en": "Photograph the same object in three kinds of light and compare."
+  }
+ },
+ "Düzelti ve redaksiyon": {
+  "topics": [
+   {
+    "tr": "Yazım kuralları",
+    "en": "Spelling rules"
+   },
+   {
+    "tr": "Anlatım",
+    "en": "Expression"
+   },
+   {
+    "tr": "Tutarlılık",
+    "en": "Consistency"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir sayfalık metni düzelt ve değişiklikleri gerekçelendir.",
+   "en": "Correct a one-page text and justify the changes."
+  }
+ },
+ "Hikâye anlatımı": {
+  "topics": [
+   {
+    "tr": "Karakter ve sorun",
+    "en": "Character and problem"
+   },
+   {
+    "tr": "Akış",
+    "en": "Flow"
+   },
+   {
+    "tr": "Sonuç",
+    "en": "Ending"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir iş deneyimini durum, eylem ve sonuç sırasıyla anlat.",
+   "en": "Tell a work experience as situation, action and result."
+  }
+ },
+ "Renk düzenleme": {
+  "topics": [
+   {
+    "tr": "Beyaz dengesi",
+    "en": "White balance"
+   },
+   {
+    "tr": "Karşıtlık",
+    "en": "Contrast"
+   },
+   {
+    "tr": "Tutarlı ton",
+    "en": "Consistent tone"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç farklı klibi aynı renk tonuna getir.",
+   "en": "Match three different clips to the same colour tone."
+  }
+ },
+ "Rota optimizasyonu": {
+  "topics": [
+   {
+    "tr": "Mesafe ve süre",
+    "en": "Distance and time"
+   },
+   {
+    "tr": "Kısıtlar",
+    "en": "Constraints"
+   },
+   {
+    "tr": "Rota araçları",
+    "en": "Routing tools"
+   }
+  ],
+  "exercise": {
+   "tr": "Sekiz adres için en kısa ziyaret sırasını bul ve mesafeyi karşılaştır.",
+   "en": "Find the shortest order for eight addresses and compare distances."
+  }
+ },
+ "Gümrük işlemleri": {
+  "topics": [
+   {
+    "tr": "GTİP",
+    "en": "Tariff codes"
+   },
+   {
+    "tr": "Beyanname",
+    "en": "Declarations"
+   },
+   {
+    "tr": "Gerekli belgeler",
+    "en": "Required documents"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürünün GTİP kodunu resmî kaynaktan bul ve belge listesini yaz.",
+   "en": "Find a product’s tariff code in the official source and list the documents."
+  }
+ },
+ "Depo yönetim sistemi kullanımı": {
+  "topics": [
+   {
+    "tr": "Barkod",
+    "en": "Barcodes"
+   },
+   {
+    "tr": "Stok hareketi",
+    "en": "Stock movements"
+   },
+   {
+    "tr": "Toplama listesi",
+    "en": "Pick lists"
+   }
+  ],
+  "exercise": {
+   "tr": "Mal kabulden sevke kadar sistemdeki adımları çiz.",
+   "en": "Draw the system steps from goods receipt to shipping."
+  }
+ },
+ "Dış ticaret": {
+  "topics": [
+   {
+    "tr": "Teslim şekilleri",
+    "en": "Incoterms"
+   },
+   {
+    "tr": "Ödeme yöntemleri",
+    "en": "Payment methods"
+   },
+   {
+    "tr": "Belgeler",
+    "en": "Documents"
+   }
+  ],
+  "exercise": {
+   "tr": "FOB ve CIF teslim şekillerini bir örnekle karşılaştır.",
+   "en": "Compare FOB and CIF with one example."
+  }
+ },
+ "Filo yönetimi": {
+  "topics": [
+   {
+    "tr": "Yakıt takibi",
+    "en": "Fuel tracking"
+   },
+   {
+    "tr": "Bakım",
+    "en": "Maintenance"
+   },
+   {
+    "tr": "Sürücü planı",
+    "en": "Driver scheduling"
+   }
+  ],
+  "exercise": {
+   "tr": "Üç aracın yakıt ve bakım giderini tabloda karşılaştır.",
+   "en": "Compare fuel and maintenance costs of three vehicles in a table."
+  }
+ },
+ "ISO 9001 kalite yönetimi": {
+  "topics": [
+   {
+    "tr": "Süreç yaklaşımı",
+    "en": "Process approach"
+   },
+   {
+    "tr": "Risk temelli düşünme",
+    "en": "Risk-based thinking"
+   },
+   {
+    "tr": "İç denetim",
+    "en": "Internal audits"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir süreç için girdi, çıktı, sorumlu ve ölçüt tablosu yap.",
+   "en": "Make a table of inputs, outputs, owner and measure for a process."
+  }
+ },
+ "İstatistiksel süreç kontrolü": {
+  "topics": [
+   {
+    "tr": "Kontrol grafiği",
+    "en": "Control charts"
+   },
+   {
+    "tr": "Özel ve genel neden",
+    "en": "Special and common causes"
+   },
+   {
+    "tr": "Yeterlilik",
+    "en": "Capability"
+   }
+  ],
+  "exercise": {
+   "tr": "Yirmi ölçümden ortalama ve kontrol limitlerini hesapla.",
+   "en": "Calculate the mean and control limits from twenty measurements."
+  }
+ },
+ "5S uygulaması": {
+  "topics": [
+   {
+    "tr": "Ayıkla",
+    "en": "Sort"
+   },
+   {
+    "tr": "Düzenle ve temizle",
+    "en": "Set in order and shine"
+   },
+   {
+    "tr": "Standartlaştır ve sürdür",
+    "en": "Standardise and sustain"
+   }
+  ],
+  "exercise": {
+   "tr": "Çalışma masana 5S uygula; önce ve sonra fotoğrafı çek.",
+   "en": "Apply 5S to your desk and take before and after photos."
+  }
+ },
+ "Zaman ve hareket etüdü": {
+  "topics": [
+   {
+    "tr": "Ölçüm",
+    "en": "Measurement"
+   },
+   {
+    "tr": "Standart zaman",
+    "en": "Standard time"
+   },
+   {
+    "tr": "Gereksiz hareket",
+    "en": "Unneeded motion"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir işi beş kez ölç ve ortalama süresini hesapla.",
+   "en": "Time a simple task five times and calculate the average."
+  }
+ },
+ "Acil durum planlama": {
+  "topics": [
+   {
+    "tr": "Senaryolar",
+    "en": "Scenarios"
+   },
+   {
+    "tr": "Tahliye",
+    "en": "Evacuation"
+   },
+   {
+    "tr": "Görev dağılımı",
+    "en": "Assigning roles"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir bina için tahliye krokisi ve görev listesi hazırla.",
+   "en": "Prepare an evacuation sketch and role list for a building."
+  }
+ },
+ "İş kazası incelemesi": {
+  "topics": [
+   {
+    "tr": "Olay yeri",
+    "en": "Scene"
+   },
+   {
+    "tr": "Tanık bilgisi",
+    "en": "Witness information"
+   },
+   {
+    "tr": "Kök neden",
+    "en": "Root cause"
+   }
+  ],
+  "exercise": {
+   "tr": "Kurgusal bir kaza için olay sırası ve kök neden raporu yaz.",
+   "en": "Write a sequence and root cause report for a fictional accident."
+  }
+ },
+ "Sözleşme hazırlama": {
+  "topics": [
+   {
+    "tr": "Tanımlar",
+    "en": "Definitions"
+   },
+   {
+    "tr": "Yükümlülükler",
+    "en": "Obligations"
+   },
+   {
+    "tr": "Cayma ve ceza",
+    "en": "Withdrawal and penalties"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir hizmet sözleşmesinin ana maddelerini yaz.",
+   "en": "Write the main clauses of a simple service contract."
+  }
+ },
+ "İçtihat araştırması": {
+  "topics": [
+   {
+    "tr": "Karar arama",
+    "en": "Searching decisions"
+   },
+   {
+    "tr": "Emsal seçimi",
+    "en": "Choosing precedents"
+   },
+   {
+    "tr": "Özet çıkarma",
+    "en": "Summarising"
+   }
+  ],
+  "exercise": {
+   "tr": "Yargıtay karar aramasında bir konuda iki karar bul ve özetle.",
+   "en": "Find and summarise two decisions on one topic in the court decision search."
+  }
+ },
+ "Dilekçe yazma": {
+  "topics": [
+   {
+    "tr": "Taraf bilgileri",
+    "en": "Party details"
+   },
+   {
+    "tr": "Açıklama ve talep",
+    "en": "Facts and request"
+   },
+   {
+    "tr": "Ekler",
+    "en": "Attachments"
+   }
+  ],
+  "exercise": {
+   "tr": "Kurgusal bir olay için kısa bir dilekçe taslağı yaz.",
+   "en": "Draft a short petition for a fictional case."
+  }
+ },
+ "Fikri mülkiyet hakları": {
+  "topics": [
+   {
+    "tr": "Marka",
+    "en": "Trademarks"
+   },
+   {
+    "tr": "Patent",
+    "en": "Patents"
+   },
+   {
+    "tr": "Telif hakkı",
+    "en": "Copyright"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir marka adını resmî marka araştırmasında kontrol et.",
+   "en": "Check a brand name in the official trademark search."
+  }
+ },
+ "İç kontrol": {
+  "topics": [
+   {
+    "tr": "Görev ayrılığı",
+    "en": "Separation of duties"
+   },
+   {
+    "tr": "Onay",
+    "en": "Approval"
+   },
+   {
+    "tr": "Kontrol kaydı",
+    "en": "Control records"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ödeme sürecinde hata ve suistimali önleyecek üç kontrol yaz.",
+   "en": "Write three controls that prevent error and fraud in a payment process."
+  }
+ },
+ "Kara para aklamayı önleme": {
+  "topics": [
+   {
+    "tr": "Müşterini tanı",
+    "en": "Know your customer"
+   },
+   {
+    "tr": "Şüpheli işlem",
+    "en": "Suspicious transactions"
+   },
+   {
+    "tr": "Bildirim",
+    "en": "Reporting"
+   }
+  ],
+  "exercise": {
+   "tr": "MASAK kaynaklarından şüpheli işlem örneklerini oku ve özetle.",
+   "en": "Read and summarise suspicious transaction examples from MASAK sources."
+  }
+ },
+ "UYAP kullanımı": {
+  "topics": [
+   {
+    "tr": "Dosya sorgulama",
+    "en": "Searching files"
+   },
+   {
+    "tr": "Evrak gönderme",
+    "en": "Sending documents"
+   },
+   {
+    "tr": "E-imza",
+    "en": "E-signature"
+   }
+  ],
+  "exercise": {
+   "tr": "UYAP portalının resmî kılavuzundan evrak gönderme adımlarını çıkar.",
+   "en": "List the steps for sending a document from UYAP’s official guide."
+  }
+ },
+ "Yaşamsal bulgu takibi": {
+  "topics": [
+   {
+    "tr": "Nabız ve solunum",
+    "en": "Pulse and breathing"
+   },
+   {
+    "tr": "Tansiyon",
+    "en": "Blood pressure"
+   },
+   {
+    "tr": "Kayıt",
+    "en": "Recording"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir gönüllünün nabzını ve solunumunu say, zamanıyla kaydet.",
+   "en": "Count a volunteer’s pulse and breathing and record them with the time."
+  }
+ },
+ "İlaç uygulama güvenliği": {
+  "topics": [
+   {
+    "tr": "Doğru ilaç ilkeleri",
+    "en": "Rights of medication"
+   },
+   {
+    "tr": "Çift kontrol",
+    "en": "Double checking"
+   },
+   {
+    "tr": "Kayıt ve bildirim",
+    "en": "Recording and reporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Doğru ilaç uygulama ilkelerinden bir kontrol listesi hazırla.",
+   "en": "Prepare a checklist from the rights of medication administration."
+  }
+ },
+ "Hasta güvenliği": {
+  "topics": [
+   {
+    "tr": "Kimlik doğrulama",
+    "en": "Patient identification"
+   },
+   {
+    "tr": "Düşme önleme",
+    "en": "Preventing falls"
+   },
+   {
+    "tr": "Olay bildirimi",
+    "en": "Incident reporting"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir servis için hasta güvenliği kontrol listesi yaz.",
+   "en": "Write a patient safety checklist for a ward."
+  }
+ },
+ "Tıbbi terminoloji": {
+  "topics": [
+   {
+    "tr": "Ön ek ve son ek",
+    "en": "Prefixes and suffixes"
+   },
+   {
+    "tr": "Kök",
+    "en": "Roots"
+   },
+   {
+    "tr": "Kısaltmalar",
+    "en": "Abbreviations"
+   }
+  ],
+  "exercise": {
+   "tr": "Yirmi terimi ön ek, kök ve son ekine ayır.",
+   "en": "Split twenty terms into prefix, root and suffix."
+  }
+ },
+ "Yara bakımı": {
+  "topics": [
+   {
+    "tr": "Yara değerlendirme",
+    "en": "Wound assessment"
+   },
+   {
+    "tr": "Temiz teknik",
+    "en": "Clean technique"
+   },
+   {
+    "tr": "Kayıt",
+    "en": "Recording"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir yaranın değerlendirilmesinde bakılacak başlıkları listele.",
+   "en": "List what to look at when assessing a wound."
+  }
+ },
+ "Yaşlı bakımı": {
+  "topics": [
+   {
+    "tr": "Hareket ve düşme",
+    "en": "Mobility and falls"
+   },
+   {
+    "tr": "Beslenme",
+    "en": "Nutrition"
+   },
+   {
+    "tr": "Saygılı iletişim",
+    "en": "Respectful communication"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir yaşlı için güvenli ev kontrol listesi hazırla.",
+   "en": "Prepare a home safety checklist for an older person."
+  }
+ },
+ "Randevu yönetimi": {
+  "topics": [
+   {
+    "tr": "Takvim",
+    "en": "Calendar"
+   },
+   {
+    "tr": "Hatırlatma",
+    "en": "Reminders"
+   },
+   {
+    "tr": "Çakışma",
+    "en": "Conflicts"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir gün için on randevuyu boşluk bırakarak planla.",
+   "en": "Plan ten appointments in a day with buffers."
+  }
+ },
+ "AutoCAD": {
+  "topics": [
+   {
+    "tr": "Çizim araçları",
+    "en": "Drawing tools"
+   },
+   {
+    "tr": "Katman",
+    "en": "Layers"
+   },
+   {
+    "tr": "Ölçülendirme",
+    "en": "Dimensioning"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir odanın ölçülü planını katman kullanarak çiz.",
+   "en": "Draw a dimensioned room plan using layers."
+  }
+ },
+ "SolidWorks": {
+  "topics": [
+   {
+    "tr": "Eskiz",
+    "en": "Sketching"
+   },
+   {
+    "tr": "Katı modelleme",
+    "en": "Solid modelling"
+   },
+   {
+    "tr": "Montaj",
+    "en": "Assemblies"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir kupayı eskizden katı modele çevir.",
+   "en": "Turn a sketch of a mug into a solid model."
+  }
+ },
+ "Teknik resim okuma": {
+  "topics": [
+   {
+    "tr": "Görünüşler",
+    "en": "Views"
+   },
+   {
+    "tr": "Ölçü ve tolerans",
+    "en": "Dimensions and tolerances"
+   },
+   {
+    "tr": "Semboller",
+    "en": "Symbols"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir parça resminde üç görünüşü ve toleransları işaretle.",
+   "en": "Mark the three views and tolerances on a part drawing."
+  }
+ },
+ "Statik analiz": {
+  "topics": [
+   {
+    "tr": "Yükler",
+    "en": "Loads"
+   },
+   {
+    "tr": "Denge",
+    "en": "Equilibrium"
+   },
+   {
+    "tr": "Mesnet tepkileri",
+    "en": "Support reactions"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir kirişin mesnet tepkilerini hesapla.",
+   "en": "Calculate the support reactions of a simple beam."
+  }
+ },
+ "Şantiye yönetimi": {
+  "topics": [
+   {
+    "tr": "İş programı",
+    "en": "Work schedule"
+   },
+   {
+    "tr": "Günlük rapor",
+    "en": "Daily reports"
+   },
+   {
+    "tr": "Güvenlik",
+    "en": "Safety"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir şantiye günü için iş, ekip ve malzeme raporu yaz.",
+   "en": "Write a report of work, crew and materials for one site day."
+  }
+ },
+ "Metraj ve keşif": {
+  "topics": [
+   {
+    "tr": "Ölçüm",
+    "en": "Measurement"
+   },
+   {
+    "tr": "Birim fiyat",
+    "en": "Unit prices"
+   },
+   {
+    "tr": "Keşif özeti",
+    "en": "Cost summary"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir odanın boya ve zemin metrajını çıkar, maliyetini hesapla.",
+   "en": "Measure a room’s paint and flooring quantities and calculate the cost."
+  }
+ },
+ "Yapı bilgi modellemesi": {
+  "topics": [
+   {
+    "tr": "Model ve veri",
+    "en": "Model and data"
+   },
+   {
+    "tr": "Çakışma kontrolü",
+    "en": "Clash detection"
+   },
+   {
+    "tr": "İş birliği",
+    "en": "Collaboration"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir BIM modelinde duvar, kapı ve pencere bilgisini incele.",
+   "en": "Inspect wall, door and window data in a BIM model."
+  }
+ },
+ "Elektrik tesisatı projelendirme": {
+  "topics": [
+   {
+    "tr": "Yük hesabı",
+    "en": "Load calculation"
+   },
+   {
+    "tr": "Kablo ve sigorta",
+    "en": "Cables and breakers"
+   },
+   {
+    "tr": "Tek hat şeması",
+    "en": "Single-line diagram"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir daire için devreleri ve yükleri gösteren tek hat şeması çiz.",
+   "en": "Draw a single-line diagram with circuits and loads for a flat."
+  }
+ },
+ "PLC programlama": {
+  "topics": [
+   {
+    "tr": "Merdiven diyagramı",
+    "en": "Ladder logic"
+   },
+   {
+    "tr": "Zamanlayıcı ve sayıcı",
+    "en": "Timers and counters"
+   },
+   {
+    "tr": "Giriş çıkış",
+    "en": "Inputs and outputs"
+   }
+  ],
+  "exercise": {
+   "tr": "Başlat ve durdur düğmeli bir motor devresinin merdiven diyagramını yaz.",
+   "en": "Write ladder logic for a motor with start and stop buttons."
+  }
+ },
+ "Devre tasarımı": {
+  "topics": [
+   {
+    "tr": "Ohm yasası",
+    "en": "Ohm’s law"
+   },
+   {
+    "tr": "Eleman seçimi",
+    "en": "Choosing components"
+   },
+   {
+    "tr": "Benzetim",
+    "en": "Simulation"
+   }
+  ],
+  "exercise": {
+   "tr": "LED ve dirençli bir devreyi hesapla ve benzetim aracında dene.",
+   "en": "Calculate an LED and resistor circuit and try it in a simulator."
+  }
+ },
+ "Malzeme bilgisi": {
+  "topics": [
+   {
+    "tr": "Mekanik özellikler",
+    "en": "Mechanical properties"
+   },
+   {
+    "tr": "Metal ve polimer",
+    "en": "Metals and polymers"
+   },
+   {
+    "tr": "Seçim",
+    "en": "Selection"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir ürün için iki malzemeyi dayanım, ağırlık ve fiyatla karşılaştır.",
+   "en": "Compare two materials for a product by strength, weight and price."
+  }
+ },
+ "Makine elemanları tasarımı": {
+  "topics": [
+   {
+    "tr": "Cıvata ve kaynak",
+    "en": "Bolts and welds"
+   },
+   {
+    "tr": "Mil ve yatak",
+    "en": "Shafts and bearings"
+   },
+   {
+    "tr": "Güvenlik katsayısı",
+    "en": "Safety factor"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir milin çapını güvenlik katsayısıyla hesapla.",
+   "en": "Calculate a simple shaft diameter with a safety factor."
+  }
+ },
+ "Maden planlama": {
+  "topics": [
+   {
+    "tr": "Rezerv ve tenör",
+    "en": "Reserves and grade"
+   },
+   {
+    "tr": "Ocak sınırı",
+    "en": "Pit limits"
+   },
+   {
+    "tr": "Üretim programı",
+    "en": "Production schedule"
+   }
+  ],
+  "exercise": {
+   "tr": "Küçük bir ocak için üç yıllık üretim ve örtü kazı tablosu hazırla.",
+   "en": "Prepare a three-year ore and waste table for a small pit."
+  }
+ },
+ "Jeolojik haritalama": {
+  "topics": [
+   {
+    "tr": "Kayaç tanıma",
+    "en": "Identifying rocks"
+   },
+   {
+    "tr": "Doğrultu ve eğim",
+    "en": "Strike and dip"
+   },
+   {
+    "tr": "Kesit çizimi",
+    "en": "Drawing sections"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir jeoloji haritasından tek bir kesit çiz.",
+   "en": "Draw one cross-section from a geological map."
+  }
+ },
+ "Cevher zenginleştirme": {
+  "topics": [
+   {
+    "tr": "Kırma ve öğütme",
+    "en": "Crushing and grinding"
+   },
+   {
+    "tr": "Flotasyon",
+    "en": "Flotation"
+   },
+   {
+    "tr": "Metal kazanımı",
+    "en": "Metal recovery"
+   }
+  ],
+  "exercise": {
+   "tr": "Besleme ve konsantre tenöründen metal kazanımını hesapla.",
+   "en": "Calculate metal recovery from feed and concentrate grades."
+  }
+ },
+ "Delme ve patlatma": {
+  "topics": [
+   {
+    "tr": "Kaya özellikleri",
+    "en": "Rock properties"
+   },
+   {
+    "tr": "Delik düzeni",
+    "en": "Hole patterns"
+   },
+   {
+    "tr": "Çevre ve güvenlik",
+    "en": "Environment and safety"
+   }
+  ],
+  "exercise": {
+   "tr": "Delik düzenini etkileyen kaya özelliklerini bir tabloda açıkla.",
+   "en": "Explain in a table which rock properties affect a hole pattern."
+  }
+ },
+ "Maden havalandırması": {
+  "topics": [
+   {
+    "tr": "Hava ihtiyacı",
+    "en": "Air demand"
+   },
+   {
+    "tr": "Direnç ve basınç",
+    "en": "Resistance and pressure"
+   },
+   {
+    "tr": "Gaz takibi",
+    "en": "Gas monitoring"
+   }
+  ],
+  "exercise": {
+   "tr": "Basit bir ocağın temiz ve kirli hava yollarını çiz.",
+   "en": "Draw the intake and return airways of a simple mine."
+  }
+ },
+ "Kaya mekaniği": {
+  "topics": [
+   {
+    "tr": "Gerilme ve dayanım",
+    "en": "Stress and strength"
+   },
+   {
+    "tr": "Süreksizlikler",
+    "en": "Discontinuities"
+   },
+   {
+    "tr": "Kaya sınıflama",
+    "en": "Rock mass rating"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek değerlerle bir kaya kütlesini RMR yöntemine göre sınıfla.",
+   "en": "Classify a rock mass with sample values using the RMR method."
+  }
+ },
+ "Çevresel etki değerlendirmesi": {
+  "topics": [
+   {
+    "tr": "ÇED süreci",
+    "en": "EIA process"
+   },
+   {
+    "tr": "Etki belirleme",
+    "en": "Identifying impacts"
+   },
+   {
+    "tr": "Azaltma önlemleri",
+    "en": "Mitigation"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir proje için beş çevresel etki ve önlem yaz.",
+   "en": "Write five environmental impacts and mitigations for a project."
+  }
+ },
+ "Coğrafi bilgi sistemleri": {
+  "topics": [
+   {
+    "tr": "Katmanlar",
+    "en": "Layers"
+   },
+   {
+    "tr": "Koordinat sistemi",
+    "en": "Coordinate systems"
+   },
+   {
+    "tr": "Mekânsal analiz",
+    "en": "Spatial analysis"
+   }
+  ],
+  "exercise": {
+   "tr": "QGIS’te ilçe sınırlarını ve okulları gösteren harita yap.",
+   "en": "Make a QGIS map showing district boundaries and schools."
+  }
+ },
+ "Arazi ölçümü": {
+  "topics": [
+   {
+    "tr": "Nivelman",
+    "en": "Levelling"
+   },
+   {
+    "tr": "Total station ve GNSS",
+    "en": "Total station and GNSS"
+   },
+   {
+    "tr": "Hata hesabı",
+    "en": "Error calculation"
+   }
+  ],
+  "exercise": {
+   "tr": "Örnek nivelman ölçümlerinden nokta kotlarını hesapla.",
+   "en": "Calculate point elevations from sample levelling data."
+  }
+ },
+ "Enerji verimliliği": {
+  "topics": [
+   {
+    "tr": "Tüketim ölçümü",
+    "en": "Measuring consumption"
+   },
+   {
+    "tr": "Kayıp noktaları",
+    "en": "Loss points"
+   },
+   {
+    "tr": "Geri ödeme",
+    "en": "Payback"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir evin elektrik tüketimini listele ve üç tasarruf öner.",
+   "en": "List a home’s electricity use and suggest three savings."
+  }
+ },
+ "Rezervasyon yönetimi": {
+  "topics": [
+   {
+    "tr": "Doluluk",
+    "en": "Occupancy"
+   },
+   {
+    "tr": "Kanal",
+    "en": "Channels"
+   },
+   {
+    "tr": "İptal kuralları",
+    "en": "Cancellation rules"
+   }
+  ],
+  "exercise": {
+   "tr": "Yirmi odalı bir otelin haftalık doluluk oranını hesapla.",
+   "en": "Calculate the weekly occupancy of a twenty-room hotel."
+  }
+ },
+ "Ön büro işlemleri": {
+  "topics": [
+   {
+    "tr": "Giriş ve çıkış",
+    "en": "Check-in and check-out"
+   },
+   {
+    "tr": "Folyo",
+    "en": "Guest folio"
+   },
+   {
+    "tr": "Misafir talebi",
+    "en": "Guest requests"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir girişi baştan sona canlandır ve adımlarını yaz.",
+   "en": "Act out a check-in from start to finish and write the steps."
+  }
+ },
+ "Gıda güvenliği ve hijyen": {
+  "topics": [
+   {
+    "tr": "Çapraz bulaşma",
+    "en": "Cross-contamination"
+   },
+   {
+    "tr": "Güvenli sıcaklık",
+    "en": "Safe temperatures"
+   },
+   {
+    "tr": "Kişisel hijyen",
+    "en": "Personal hygiene"
+   }
+  ],
+  "exercise": {
+   "tr": "Mutfağın için on maddelik hijyen kontrol listesi hazırla.",
+   "en": "Prepare a ten-item hygiene checklist for your kitchen."
+  }
+ },
+ "Menü planlama": {
+  "topics": [
+   {
+    "tr": "Maliyet",
+    "en": "Cost"
+   },
+   {
+    "tr": "Denge ve mevsim",
+    "en": "Balance and season"
+   },
+   {
+    "tr": "Alerjenler",
+    "en": "Allergens"
+   }
+  ],
+  "exercise": {
+   "tr": "Beş yemeklik bir menünün porsiyon maliyetini hesapla.",
+   "en": "Calculate the portion cost of a five-dish menu."
+  }
+ },
+ "Mutfak yönetimi": {
+  "topics": [
+   {
+    "tr": "İş bölümü",
+    "en": "Division of work"
+   },
+   {
+    "tr": "Stok",
+    "en": "Stock"
+   },
+   {
+    "tr": "Servis zamanı",
+    "en": "Service timing"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir akşam servisi için hazırlık listesi ve görev dağılımı yaz.",
+   "en": "Write a prep list and role plan for one evening service."
+  }
+ },
+ "Yemek pişirme teknikleri": {
+  "topics": [
+   {
+    "tr": "Bıçak kullanımı",
+    "en": "Knife skills"
+   },
+   {
+    "tr": "Isı yöntemleri",
+    "en": "Heat methods"
+   },
+   {
+    "tr": "Lezzet dengesi",
+    "en": "Balancing flavour"
+   }
+  ],
+  "exercise": {
+   "tr": "Aynı sebzeyi üç farklı yöntemle pişir ve karşılaştır.",
+   "en": "Cook the same vegetable three ways and compare."
+  }
+ },
+ "Servis teknikleri": {
+  "topics": [
+   {
+    "tr": "Masa düzeni",
+    "en": "Table setting"
+   },
+   {
+    "tr": "Sipariş alma",
+    "en": "Taking orders"
+   },
+   {
+    "tr": "Servis sırası",
+    "en": "Order of service"
+   }
+  ],
+  "exercise": {
+   "tr": "Dört kişilik bir masayı kurallara göre hazırla ve servisi prova et.",
+   "en": "Set a table for four correctly and rehearse the service."
+  }
+ },
+ "Tur planlama": {
+  "topics": [
+   {
+    "tr": "Güzergâh",
+    "en": "Itinerary"
+   },
+   {
+    "tr": "Zaman ve ulaşım",
+    "en": "Timing and transport"
+   },
+   {
+    "tr": "Bütçe",
+    "en": "Budget"
+   }
+  ],
+  "exercise": {
+   "tr": "İki günlük bir şehir turu için saatli program ve bütçe yaz.",
+   "en": "Write a timed itinerary and budget for a two-day city tour."
+  }
+ },
+ "Misafir ilişkileri": {
+  "topics": [
+   {
+    "tr": "Karşılama",
+    "en": "Welcome"
+   },
+   {
+    "tr": "Beklenti",
+    "en": "Expectations"
+   },
+   {
+    "tr": "Şikâyet yönetimi",
+    "en": "Handling complaints"
+   }
+  ],
+  "exercise": {
+   "tr": "Memnun kalmayan bir misafire çözüm sunan kısa bir konuşma yaz.",
+   "en": "Write a short conversation offering a solution to an unhappy guest."
+  }
+ },
+ "Otel yönetim sistemi kullanımı": {
+  "topics": [
+   {
+    "tr": "Oda durumu",
+    "en": "Room status"
+   },
+   {
+    "tr": "Rezervasyon kaydı",
+    "en": "Reservation records"
+   },
+   {
+    "tr": "Gün sonu",
+    "en": "Night audit"
+   }
+  ],
+  "exercise": {
+   "tr": "Bir rezervasyonun kayıttan gün sonuna kadar adımlarını yaz.",
+   "en": "Write the steps of a reservation from booking to night audit."
+  }
+ }
+}

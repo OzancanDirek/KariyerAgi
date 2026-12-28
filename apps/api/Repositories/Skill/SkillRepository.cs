@@ -15,7 +15,7 @@ public class SkillRepository
 
     public async Task<SkillMapData> GetSkillMapDataAsync(Guid candidateId, string token, CancellationToken cancellationToken)
     {
-        var categoryTask = ReadAsync<CategoryRow>("beceri_kategorileri?select=id,ad,sira&order=sira.asc,ad.asc", token, cancellationToken);
+        var categoryTask = ReadAsync<CategoryRow>("beceri_kategorileri?select=id,kod,ad,sira&order=sira.asc,ad.asc", token, cancellationToken);
         var skillTask = ReadAsync<SkillRow>("beceriler?select=id,kategori_id,ad,ad_en&aktif_mi=eq.true&order=ad.asc", token, cancellationToken);
         var relationTask = ReadAsync<RelationRow>("beceri_iliskileri?select=kaynak_beceri_id,hedef_beceri_id,iliski_tipi", token, cancellationToken);
         var aliasTask = ReadAsync<SkillAliasRow>("beceri_esanlamlilari?select=beceri_id,esanlamli", token, cancellationToken);
@@ -46,10 +46,9 @@ public class SkillRepository
         return await ReadAsync<SelectedSkillRow>($"aday_becerileri?aday_id=eq.{candidateId:D}&select=id,beceri_id,ozel_ad,kategori_id,is_deleted,gizlendi_mi", token, cancellationToken);
     }
 
-    public async Task<bool> SkillExistsAsync(Guid skillId, string token, CancellationToken cancellationToken)
+    public async Task<SkillRow?> GetSkillAsync(Guid skillId, string token, CancellationToken cancellationToken)
     {
-        using var result = await client.SendAsync(HttpMethod.Get, $"beceriler?id=eq.{skillId:D}&aktif_mi=eq.true&select=id", null, token, cancellationToken);
-        return result.RootElement.GetArrayLength() > 0;
+        return (await ReadAsync<SkillRow>($"beceriler?id=eq.{skillId:D}&aktif_mi=eq.true&select=id,kategori_id,ad,ad_en", token, cancellationToken)).FirstOrDefault();
     }
 
     public async Task<bool> CategoryExistsAsync(Guid categoryId, string token, CancellationToken cancellationToken)
@@ -90,6 +89,7 @@ public class SkillRepository
     public class CategoryRow
     {
         [JsonPropertyName("id")] public Guid Id { get; set; }
+        [JsonPropertyName("kod")] public string? Code { get; set; }
         [JsonPropertyName("ad")] public string Name { get; set; } = string.Empty;
         [JsonPropertyName("sira")] public int SortOrder { get; set; }
     }

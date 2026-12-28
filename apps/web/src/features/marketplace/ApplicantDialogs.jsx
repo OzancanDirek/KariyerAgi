@@ -115,7 +115,7 @@ export function CvPreviewDialog({ url, fileName, onDownload, onClose }) {
   return <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/85 p-3 sm:p-6" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { onClose(); } }}>
     <section role="dialog" aria-modal="true" aria-labelledby="cv-preview-title" className="flex h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-md border border-line-strong bg-surface">
       <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line-strong px-5 py-3 sm:px-7"><h2 id="cv-preview-title" className="min-w-0 truncate font-display text-xl font-semibold text-ink">{fileName}</h2><div className="flex shrink-0 items-center gap-2"><button type="button" onClick={onDownload} className={btnSmall}><Download size={16} aria-hidden="true" /> <span className="hidden sm:inline">{i18n.t("İndir")}</span></button><button type="button" aria-label={i18n.t("CV önizlemesini kapat")} onClick={onClose} className="flex size-11 items-center justify-center rounded-md text-muted hover:bg-wash hover:text-ink"><X size={22} aria-hidden="true" /></button></div></header>
-      <iframe title={`${fileName} önizlemesi`} src={url} className="min-h-0 w-full flex-1 bg-wash" />
+      <iframe title={L(`${fileName} önizlemesi`, `Preview of ${fileName}`)} src={url} className="min-h-0 w-full flex-1 bg-wash" />
     </section>
   </div>;
 }

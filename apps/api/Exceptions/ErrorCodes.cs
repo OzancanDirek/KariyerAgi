@@ -147,6 +147,13 @@ public static class ErrorCodes
     public static readonly ErrorDefinition CvOperationFailed = new("CV-005", "CV işlemi tamamlanamadı.", 502);
     public static readonly ErrorDefinition CvDraftNotFound = new("CV-009", "CV taslağı bulunamadı.", 404);
     public static readonly ErrorDefinition CvDraftInvalid = new("CV-010", "CV taslağının adı, şablonu veya içeriği geçersiz.", 400);
+    public static readonly ErrorDefinition CvNotRecognized = new("CV-012", "Bu belge bir özgeçmişe benzemiyor. Deneyim, eğitim, beceri veya iletişim bilgilerini içeren CV dosyanı yükle.", 400);
+    public static readonly ErrorDefinition CvDraftFieldInvalid = new("CV-013", "CV taslağında geçersiz bir tarih veya bağlantı var. Tarihleri ve LinkedIn, GitHub adreslerini kontrol et.", 400);
+    public static readonly ErrorDefinition QuizSkillNotEligible = new("QZT-001", "Test yalnızca hedef mesleğinin becerileri veya kaydettiğin beceriler için hazırlanabilir.", 400);
+    public static readonly ErrorDefinition QuizBeingPrepared = new("QZT-002", "Bu becerinin testi şu anda hazırlanıyor. Bir iki dakika sonra tekrar bak.", 409);
+    public static readonly ErrorDefinition QuizDailyLimit = new("QZT-003", "Bugünkü yeni test hazırlama hakkın doldu. Yarın tekrar dene.", 429);
+    public static readonly ErrorDefinition QuizGenerationFailed = new("QZT-004", "Test hazırlanamadı veya kalite kontrolünden geçemedi. Lütfen daha sonra tekrar dene.", 502);
+    public static readonly ErrorDefinition QuizInReview = new("QZT-005", "Bu becerinin testi yönetici incelemesinde. Onaylanınca burada görünecek.", 409);
     public static readonly ErrorDefinition CvAnalysisConsentRequired = new("CV-011", "CV'yi yapay zekâ ile analiz etmek için işlem bilgilendirmesini onaylayın.", 400);
     public static readonly ErrorDefinition ContentTranslationFailed = new("AI-001", "İçerik çevirisi tamamlanamadı. Orijinal metin gösteriliyor.", 502);
 }

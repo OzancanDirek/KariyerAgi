@@ -4,6 +4,8 @@ import { AlertCircle } from 'lucide-react';
 import { AuthFrame } from '../../../shared/ui/AuthFrame.jsx';
 import { FormInput } from '../../../shared/ui/FormInput.jsx';
 import { Button } from '../../../shared/ui/Button.jsx';
+import { revealFirstInvalid } from '../../../shared/forms/ValidatedForm.jsx';
+import { fieldsForError } from '../../../shared/forms/apiFieldErrors.js';
 import { useTranslation } from 'react-i18next';
 
 export function LoginScreen({ onNavigate, onLogin, notice }) {
@@ -16,6 +18,7 @@ export function LoginScreen({ onNavigate, onLogin, notice }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     const nextErrors = {};
 
     if (!email.trim()) {
@@ -31,6 +34,7 @@ export function LoginScreen({ onNavigate, onLogin, notice }) {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      revealFirstInvalid(formElement);
       return;
     }
 
@@ -39,7 +43,9 @@ export function LoginScreen({ onNavigate, onLogin, notice }) {
     try {
       await onLogin({ email: email.trim(), password }, rememberMe);
     } catch (error) {
-      setErrors({ general: error.message });
+      const name = fieldsForError(error.code).find((field) => field in { email, password });
+      setErrors({ [name ?? 'general']: error.message });
+      if (name) revealFirstInvalid(formElement);
     } finally {
       setIsLoading(false);
     }

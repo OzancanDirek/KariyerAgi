@@ -1,0 +1,118 @@
+# İncelenmiş öğrenme bağlantıları. tools/build_skill_guides.py bu dosyadan sql/migrations/20261229_skill_resources.sql üretir.
+# beceriler (; ile)|başlık|adres|sağlayıcı|tür|dil|seviye|ücretli (0/1)|arama ile görüldü (0/1)
+Maden planlama|Açık Ocak Madencilik Teknolojisi|https://nptel.ac.in/courses/123105007|NPTEL|kurs|en|orta|0|1
+Delme ve patlatma;Kaya mekaniği|Delme ve Patlatma Teknolojisi Dersleri|https://archive.nptel.ac.in/courses/123105003|NPTEL, IIT Kharagpur|kurs|en|orta|0|1
+Maden havalandırması|Yeraltı Maden Ortamı ve Havalandırma|https://nptel.ac.in/courses/123106002|NPTEL|kurs|en|orta|0|1
+İş sağlığı ve güvenliği|Maden İş Güvenliği Eğitim Materyalleri|https://www.msha.gov/training-resources|MSHA|dokumantasyon|en|baslangic|0|1
+İş sağlığı ve güvenliği;Risk değerlendirmesi|Tehlike Belirleme Eğitim Aracı|https://www.osha.gov/hazfinder/manual|OSHA|uygulama|en|baslangic|0|1
+Proje planlama;Kapsam yönetimi|Proje Yönetimine Başlangıç|https://www.open.edu/openlearn/course/view.php?id=526|OpenLearn|kurs|en|baslangic|0|1
+Proje planlama;Zaman çizelgesi yönetimi;İş kırılım yapısı oluşturma|Proje Yönetiminin Temelleri (Google)|https://www.coursera.org/learn/proje-yonetiminin-temelleri|Coursera|kurs|tr|baslangic|1|1
+İşe alım;Aday değerlendirme;Mülakat yürütme|İnsan Kaynakları: İşe Alım ve Seçme|https://www.open.edu/openlearn/money-business/human-resources/human-resources-recruitment-and-selection/content-section-0|OpenLearn|kurs|en|orta|0|1
+Süreç iyileştirme;İş süreçleri analizi;Üretim planlama|Operasyon Yönetimini Anlamak|https://www.open.edu/openlearn/money-business/leadership-management/understanding-operations-management/content-section-0|OpenLearn|kurs|en|orta|0|1
+Microsoft Excel;Power BI|Excel ve Power BI ile Modern Analiz|https://learn.microsoft.com/training/paths/modern-analytics|Microsoft Learn|kurs|en|baslangic|0|1
+İngilizce|A1 Seviye İngilizce|https://www.btkakademi.gov.tr/portal/course/a1-seviye-ingilizce-17583|BTK Akademi|kurs|tr|baslangic|0|1
+İngilizce|A2 Seviye İngilizce|https://www.btkakademi.gov.tr/portal/course/a2-seviye-ingilizce-20003|BTK Akademi|kurs|tr|orta|0|1
+Enfeksiyon kontrolü|Enfeksiyon Önleme ve Kontrolüne Giriş|https://openwho.org/courses/IPC-INTRO-EN|OpenWHO|kurs|en|baslangic|0|1
+Enfeksiyon kontrolü;Hasta güvenliği|Standart Önlemler: El Hijyeni|https://openwho.org/courses/IPC-HH-en|OpenWHO|kurs|en|baslangic|0|1
+Kişisel veri koruma|KVKK Rehberleri|https://www.kvkk.gov.tr/Icerik/2030/rehberler|KVKK|dokumantasyon|tr|baslangic|0|1
+Dijital pazarlama;E-posta pazarlaması;İçerik stratejisi;Sosyal medya yönetimi|Ücretsiz Pazarlama Kursları|https://www.hubspot.com/resources/courses/marketing|HubSpot Academy|kurs|en|baslangic|0|1
+CRM yönetimi;Satış görüşmesi yürütme;Potansiyel müşteri bulma|Ücretsiz Satış ve CRM Kursları|https://www.hubspot.com/resources/courses/education|HubSpot Academy|kurs|en|baslangic|0|1
+AutoCAD|AutoCAD ile Başlangıç|https://www.autodesk.com/learn/ondemand/collection/get-started-with-autocad|Autodesk|kurs|en|baslangic|0|1
+Yapı bilgi modellemesi;AutoCAD|Revit ve AutoCAD Hızlı Başlangıç Rehberleri|https://www.autodesk.com/learn/ondemand/collection/quick-start-guides|Autodesk|kurs|en|baslangic|0|1
+Altı Sigma|DMAIC Süreci|https://asq.org/-/media/public/wqm/ASQ-DMAIC-Process.pdf|ASQ|makale|en|baslangic|0|1
+Devre tasarımı|Devreler ve Elektronik|https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/|MIT OpenCourseWare|kurs|en|orta|0|1
+İstatistik|Olasılık ve İstatistiğe Giriş|https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/|MIT OpenCourseWare|kurs|en|orta|0|1
+Gıda güvenliği ve hijyen;Mutfak yönetimi|Güvenli Gıda İçin Beş Anahtar|https://www.who.int/publications/i/item/9789241594639|Dünya Sağlık Örgütü|dokumantasyon|en|baslangic|0|1
+Go|Go Öğren|https://go.dev/learn/|Go|dokumantasyon|en|baslangic|0|0
+Kotlin|Kotlin ile Başlangıç|https://kotlinlang.org/docs/getting-started.html|Kotlin|dokumantasyon|en|baslangic|0|0
+Swift|Swift Programlama Dili|https://docs.swift.org/swift-book/|Swift|dokumantasyon|en|baslangic|0|0
+PHP|PHP Türkçe Kılavuzu|https://www.php.net/manual/tr/|PHP|dokumantasyon|tr|baslangic|0|0
+C++|C++ Öğren|https://www.learncpp.com/|LearnCpp|kurs|en|baslangic|0|0
+R;Veri görselleştirme|R ile Veri Bilimi|https://r4ds.hadley.nz/|R for Data Science|dokumantasyon|en|baslangic|0|0
+Bash betikleri|Bash Kılavuzu|https://www.gnu.org/software/bash/manual/|GNU|dokumantasyon|en|orta|0|0
+C#|C# Turu|https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/|Microsoft Learn|dokumantasyon|en|baslangic|0|0
+Nesne Yönelimli Programlama|C# ile Nesne Yönelimli Programlama|https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/oop|Microsoft Learn|dokumantasyon|en|baslangic|0|0
+Dart|Dart Diline Giriş|https://dart.dev/language|Dart|dokumantasyon|en|baslangic|0|0
+Flutter|Flutter Belgeleri|https://docs.flutter.dev/|Flutter|dokumantasyon|en|baslangic|0|0
+Next.js|Next.js Öğren|https://nextjs.org/learn|Next.js|kurs|en|baslangic|0|0
+Tailwind CSS|Tailwind CSS Belgeleri|https://tailwindcss.com/docs|Tailwind CSS|dokumantasyon|en|baslangic|0|0
+Node.js|Node.js Öğren|https://nodejs.org/en/learn|Node.js|dokumantasyon|en|baslangic|0|0
+Vue.js|Vue.js Rehberi|https://vuejs.org/guide/introduction.html|Vue.js|dokumantasyon|en|baslangic|0|0
+Angular|Angular Eğitimleri|https://angular.dev/tutorials|Angular|uygulama|en|baslangic|0|0
+Duyarlı web tasarımı|Duyarlı Tasarım Öğren|https://web.dev/learn/design|web.dev|kurs|en|baslangic|0|0
+Web erişilebilirliği|Erişilebilirlik Öğren|https://web.dev/learn/accessibility|web.dev|kurs|en|baslangic|0|0
+Web erişilebilirliği|Erişilebilirliğe Giriş|https://www.w3.org/WAI/fundamentals/accessibility-intro/|W3C|makale|en|baslangic|0|0
+Web performansı|Performans Öğren|https://web.dev/learn/performance|web.dev|kurs|en|orta|0|0
+Durum yönetimi|React ile Durum Yönetimi|https://react.dev/learn/managing-state|React|dokumantasyon|en|orta|0|0
+ASP.NET Core|ASP.NET Core Belgeleri|https://learn.microsoft.com/aspnet/core/|Microsoft Learn|dokumantasyon|en|baslangic|0|0
+Spring Boot|Spring Boot ile Uygulama Geliştirme|https://spring.io/guides/gs/spring-boot|Spring|uygulama|en|baslangic|0|0
+Django|İlk Django Uygulaman|https://docs.djangoproject.com/en/stable/intro/tutorial01/|Django|uygulama|en|baslangic|0|0
+Mikroservis mimarisi|Mikroservis Kalıpları|https://microservices.io/|Microservices.io|makale|en|orta|0|0
+Kimlik doğrulama ve yetkilendirme|Kimlik Doğrulama Kontrol Listesi|https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html|OWASP|dokumantasyon|en|orta|0|0
+Mesaj kuyrukları|RabbitMQ Eğitimleri|https://www.rabbitmq.com/tutorials|RabbitMQ|uygulama|en|orta|0|0
+GraphQL|GraphQL Öğren|https://graphql.org/learn/|GraphQL|dokumantasyon|en|baslangic|0|0
+Android geliştirme|Android Kursları|https://developer.android.com/courses|Android Developers|kurs|en|baslangic|0|0
+iOS geliştirme|SwiftUI Eğitimleri|https://developer.apple.com/tutorials/swiftui|Apple|uygulama|en|baslangic|0|0
+React Native|React Native ile Başlangıç|https://reactnative.dev/docs/getting-started|React Native|dokumantasyon|en|baslangic|0|0
+Mobil uygulama yayınlama|Google Play’de Yayınlama|https://developer.android.com/distribute|Android Developers|dokumantasyon|en|orta|0|0
+Mobil arayüz tasarımı|Arayüz Tasarım Kılavuzu|https://developer.apple.com/design/human-interface-guidelines|Apple|dokumantasyon|en|orta|0|0
+Tasarım sistemi oluşturma;Mobil arayüz tasarımı|Material Design|https://m3.material.io/|Google|dokumantasyon|en|orta|0|0
+MySQL|MySQL Eğitimi|https://dev.mysql.com/doc/refman/8.0/en/tutorial.html|MySQL|dokumantasyon|en|baslangic|0|0
+MongoDB|MongoDB ile Başlangıç|https://www.mongodb.com/docs/manual/tutorial/getting-started/|MongoDB|dokumantasyon|en|baslangic|0|0
+Redis|Redis ile Başlangıç|https://redis.io/docs/latest/get-started/|Redis|dokumantasyon|en|baslangic|0|0
+Sorgu optimizasyonu|EXPLAIN Kullanımı|https://www.postgresql.org/docs/current/using-explain.html|PostgreSQL|dokumantasyon|en|orta|0|0
+Veritabanı yedekleme|Yedekleme ve Geri Yükleme|https://www.postgresql.org/docs/current/backup.html|PostgreSQL|dokumantasyon|en|orta|0|0
+Kubernetes|Kubernetes Temelleri|https://kubernetes.io/docs/tutorials/kubernetes-basics/|Kubernetes|uygulama|en|baslangic|0|0
+Linux yönetimi;Bash betikleri|Yeni Başlayanlar İçin Komut Satırı|https://ubuntu.com/tutorials/command-line-for-beginners|Ubuntu|uygulama|en|baslangic|0|0
+Altyapı otomasyonu|Terraform Eğitimleri|https://developer.hashicorp.com/terraform/tutorials|HashiCorp|uygulama|en|orta|0|0
+Sistem izleme|Prometheus’a Giriş|https://prometheus.io/docs/introduction/overview/|Prometheus|dokumantasyon|en|orta|0|0
+Ağ temelleri|Ağ Kavramları|https://www.cloudflare.com/learning/|Cloudflare|makale|en|baslangic|0|0
+Siber güvenlik temelleri|OWASP İlk On|https://owasp.org/www-project-top-ten/|OWASP|makale|en|orta|0|0
+AWS|AWS ile Başlangıç|https://aws.amazon.com/getting-started/|AWS|dokumantasyon|en|baslangic|0|0
+Microsoft Azure|Azure Eğitimleri|https://learn.microsoft.com/training/azure/|Microsoft Learn|kurs|en|baslangic|0|0
+İstatistik|İstatistik ve Olasılık|https://www.khanacademy.org/math/statistics-probability|Khan Academy|kurs|en|baslangic|0|0
+Veri temizleme|Veri Temizleme|https://www.kaggle.com/learn/data-cleaning|Kaggle|uygulama|en|baslangic|0|0
+Makine Öğrenmesi|scikit-learn ile Başlangıç|https://scikit-learn.org/stable/getting_started.html|scikit-learn|dokumantasyon|en|baslangic|0|0
+Derin öğrenme|TensorFlow Eğitimleri|https://www.tensorflow.org/tutorials|TensorFlow|uygulama|en|orta|0|0
+Doğal dil işleme|Dil Modelleri Kursu|https://huggingface.co/learn/llm-course|Hugging Face|kurs|en|orta|0|0
+Üretken yapay zekâ kullanımı|İstek Yazma Rehberi|https://www.promptingguide.ai/|Prompting Guide|dokumantasyon|en|baslangic|0|0
+Birim Testi;Entegrasyon testi|Pratik Test Piramidi|https://martinfowler.com/articles/practical-test-pyramid.html|Martin Fowler|makale|en|orta|0|0
+Test otomasyonu|Playwright ile Başlangıç|https://playwright.dev/docs/intro|Playwright|dokumantasyon|en|baslangic|0|0
+Performans testi|k6 ile Yük Testi|https://grafana.com/docs/k6/latest/get-started/|Grafana|dokumantasyon|en|baslangic|0|0
+Kod inceleme|Kod İnceleme Rehberi|https://google.github.io/eng-practices/review/|Google|dokumantasyon|en|orta|0|0
+Teknik dokümantasyon|Teknik Yazarlık Kursları|https://developers.google.com/tech-writing|Google|kurs|en|baslangic|0|0
+Algoritmalar ve veri yapıları|Algoritma Görselleştirme|https://visualgo.net/en|VisuAlgo|uygulama|en|baslangic|0|0
+UI/UX Tasarımı;Etkileşim tasarımı|UX Yasaları|https://lawsofux.com/|Laws of UX|makale|en|baslangic|0|0
+Kullanılabilirlik testi|Kullanılabilirlik Testi Temelleri|https://www.nngroup.com/articles/usability-testing-101/|Nielsen Norman Group|makale|en|baslangic|0|0
+Tipografi|Google Fonts Bilgi Bankası|https://fonts.google.com/knowledge|Google|dokumantasyon|en|baslangic|0|0
+Adobe Photoshop;Fotoğraf düzenleme|Photoshop Eğitimleri|https://helpx.adobe.com/photoshop/tutorials.html|Adobe|video|en|baslangic|0|0
+Adobe Illustrator|Illustrator Eğitimleri|https://helpx.adobe.com/illustrator/tutorials.html|Adobe|video|en|baslangic|0|0
+Adobe Premiere Pro;Video kurgu|Premiere Pro Eğitimleri|https://helpx.adobe.com/premiere-pro/tutorials.html|Adobe|video|en|baslangic|0|0
+Microsoft Excel|Excel Yardım ve Öğrenme|https://support.microsoft.com/excel|Microsoft|dokumantasyon|tr|baslangic|0|0
+Microsoft PowerPoint;Sunum tasarımı|PowerPoint Yardım ve Öğrenme|https://support.microsoft.com/powerpoint|Microsoft|dokumantasyon|tr|baslangic|0|0
+Jira|Jira Rehberleri|https://www.atlassian.com/software/jira/guides|Atlassian|dokumantasyon|en|baslangic|0|0
+Kanban|Kanban Nedir|https://www.atlassian.com/agile/kanban|Atlassian|makale|en|baslangic|0|0
+Çevik proje yönetimi|Çevik Proje Yönetimi|https://www.atlassian.com/agile/project-management|Atlassian|makale|en|baslangic|0|0
+Scrum|Scrum Kılavuzu|https://scrumguides.org/scrum-guide.html|Scrum Guides|dokumantasyon|en|baslangic|0|0
+SAP|SAP Öğrenme Sitesi|https://learning.sap.com/|SAP|kurs|en|baslangic|0|0
+Google Analytics;Reklam yönetimi|Google Skillshop|https://skillshop.withgoogle.com/|Google|kurs|en|baslangic|0|0
+SEO|SEO Başlangıç Rehberi|https://developers.google.com/search/docs/fundamentals/seo-starter-guide|Google|dokumantasyon|en|baslangic|0|0
+Almanca|Deutsche Welle ile Almanca|https://learngerman.dw.com/en|DW|kurs|en|baslangic|0|0
+İngilizce|British Council İngilizce|https://learnenglish.britishcouncil.org/|British Council|kurs|en|baslangic|0|0
+Fransızca|TV5MONDE ile Fransızca|https://apprendre.tv5monde.com/en|TV5MONDE|kurs|en|baslangic|0|0
+Genel muhasebe;Ön muhasebe|Muhasebe Konu Anlatımları|https://www.accountingcoach.com/|AccountingCoach|kurs|en|baslangic|0|0
+Uluslararası finansal raporlama standartları|Standartların Listesi|https://www.ifrs.org/issued-standards/list-of-standards/|IFRS|dokumantasyon|en|ileri|0|0
+Vergi mevzuatı takibi;Beyanname hazırlama|Gelir İdaresi Başkanlığı|https://www.gib.gov.tr/|GİB|dokumantasyon|tr|orta|0|0
+Kara para aklamayı önleme|MASAK Yayınları|https://masak.hmb.gov.tr/|MASAK|dokumantasyon|tr|orta|0|0
+Mevzuat araştırması;İş hukuku uygulamaları|Mevzuat Bilgi Sistemi|https://www.mevzuat.gov.tr/|T.C. Cumhurbaşkanlığı|dokumantasyon|tr|orta|0|0
+İçtihat araştırması|Yargıtay Karar Arama|https://karararama.yargitay.gov.tr/|Yargıtay|uygulama|tr|orta|0|0
+Fikri mülkiyet hakları|Türk Patent ve Marka Kurumu|https://www.turkpatent.gov.tr/|TÜRKPATENT|dokumantasyon|tr|baslangic|0|0
+ISO 9001 kalite yönetimi|ISO 9001 Tanıtımı|https://www.iso.org/iso-9001-quality-management.html|ISO|makale|en|baslangic|0|0
+İstatistiksel süreç kontrolü|Süreç İzleme ve Kontrol El Kitabı|https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm|NIST|dokumantasyon|en|orta|0|0
+Dış ticaret|Incoterms Kuralları|https://iccwbo.org/business-solutions/incoterms-rules/|ICC|makale|en|baslangic|0|0
+Acil durum planlama|İş Yeri Acil Durum Planı|https://www.ready.gov/business|Ready.gov|dokumantasyon|en|baslangic|0|0
+Coğrafi bilgi sistemleri|QGIS Eğitim Kılavuzu|https://docs.qgis.org/latest/en/docs/training_manual/|QGIS|uygulama|en|baslangic|0|0
+Müzakere;Çatışma çözümü|Müzakere Programı Yazıları|https://www.pon.harvard.edu/|Harvard Hukuk Fakültesi|makale|en|orta|0|0
+Yalın üretim;5S uygulaması|Yalın Düşünce Kaynakları|https://www.lean.org/|Lean Enterprise Institute|makale|en|baslangic|0|0
+Kapsayıcı eğitim;Özel gereksinimli öğrencilerle çalışma|Evrensel Öğrenme Tasarımı Kılavuzu|https://udlguidelines.cast.org/|CAST|dokumantasyon|en|orta|0|0
+Enerji verimliliği|Enerji Tasarrufu Rehberi|https://www.energy.gov/energysaver/energy-saver|ABD Enerji Bakanlığı|makale|en|baslangic|0|0

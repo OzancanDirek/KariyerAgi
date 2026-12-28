@@ -77,6 +77,10 @@ public class GeminiCvAnalyzer
             using var result = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
             var raw = result.RootElement.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts")[0].GetProperty("text").GetString();
             var content = JsonSerializer.Deserialize<CvAnalysisContent>(raw ?? "", new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (content?.IsCv == false)
+            {
+                throw new ApiException(ErrorCodes.CvNotRecognized);
+            }
             if (content is null || string.IsNullOrWhiteSpace(content.Summary))
             {
                 throw new ApiException(ErrorCodes.CvAnalysisFailed);

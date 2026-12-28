@@ -1,4 +1,5 @@
-import { RoleOptions } from './RoleOptions.jsx';
+import { TargetRolePicker } from './TargetRolePicker.jsx';
+import { catalogName } from '../../shared/i18n/catalogName.js';
 import i18n from '../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -16,14 +17,14 @@ function roleFromUrl() {
   return /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(roleId ?? '') ? roleId : null;
 }
 
-function MissingSkill({ skill, onOpenSkills }) {
-  return <li className="border-b border-line-strong"><button type="button" onClick={onOpenSkills} className="group flex min-h-16 w-full items-center gap-4 py-3 text-left">
-    <span className="min-w-0 flex-1"><span className="block text-lg font-semibold text-ink underline-offset-4 group-hover:underline">{i18n.t(skill.name)}</span><span className="block text-base text-muted">{skill.required ? L('Bu iş için temel', 'Essential for this job') : L('Olursa öne çıkarsın', 'Helps you stand out')}{skill.suggestedFromCv && <span className="font-semibold text-accent-ink"> · {L('CV’nde gördük, ekleyebilirsin', 'Seen in your CV, you can add it')}</span>}</span></span>
+function MissingSkill({ skill, onOpenSkill }) {
+  return <li className="border-b border-line-strong"><button type="button" onClick={() => onOpenSkill({ skillId: skill.catalogSkillId, name: skill.name })} className="group flex min-h-16 w-full items-center gap-4 py-3 text-left">
+    <span className="min-w-0 flex-1"><span className="block text-lg font-semibold text-ink underline-offset-4 group-hover:underline">{catalogName(skill)}</span><span className="block text-base text-muted">{skill.required ? L('Bu iş için temel', 'Essential for this job') : L('Olursa öne çıkarsın', 'Helps you stand out')}{skill.suggestedFromCv && <span className="font-semibold text-accent-ink"> · {L('CV’nde gördük, ekleyebilirsin', 'Seen in your CV, you can add it')}</span>}</span></span>
     <ArrowRight size={19} className="shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink motion-reduce:transition-none" aria-hidden="true" />
   </button></li>;
 }
 
-export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, onOpenSkills, onOpenGoals, onOpenResources, onOpenCustomCareer }) {
+export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, onOpenSkills, onOpenGoals, onOpenSkill, onOpenCustomCareer }) {
   const { t, i18n: liveI18n } = useTranslation();
   const language = liveI18n.language === 'en' ? 'en' : 'tr';
   const [data, setData] = useState(null);
@@ -44,13 +45,10 @@ export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, 
   }, [selectedRoleId]);
 
   function changeRole(nextRoleId) {
-    if (nextRoleId === 'custom') {
-      onOpenCustomCareer();
-      return;
-    }
-    window.history.replaceState(null, '', `/roadmap?roleId=${encodeURIComponent(nextRoleId)}`);
+    window.history.replaceState(null, '', nextRoleId ? `/roadmap?roleId=${encodeURIComponent(nextRoleId)}` : '/roadmap');
     setRoleId(nextRoleId);
     onSelectRole(nextRoleId);
+    setRetry((value) => value + 1);
   }
 
   useEffect(() => {
@@ -119,9 +117,7 @@ export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, 
     document.getElementById('gorevler')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
-  const roleSelect = data && <label className="block w-full max-w-sm text-base font-semibold text-white">{L('Hedefindeki iş', 'The job you want')}
-    <select value={data.roleId ?? ''} onChange={(event) => changeRole(event.target.value)} className="mt-2 min-h-12 w-full rounded-md border border-white/40 bg-surface px-3 text-base font-semibold text-ink focus:outline-2 focus:outline-offset-2 focus:outline-white"><option value="" disabled>{data.targetTitle ? L(`${data.targetTitle} (listede yok)`, `${data.targetTitle} (not in the list)`) : i18n.t('Rol seç')}</option><RoleOptions roles={data.roles} /><option value="custom">{i18n.t('Listede olmayan mesleğim…')}</option></select>
-  </label>;
+  const roleSelect = data && <TargetRolePicker dark roadmap={data} runAuthenticated={runAuthenticated} onChanged={changeRole} label={L('Hedefindeki iş', 'The job you want')} />;
 
   return <main className="mx-auto max-w-7xl px-5 py-6 sm:px-8 md:py-10">
     {error && <div role="alert" className="mb-6 rounded-md border border-danger/40 bg-danger-bg p-4 text-base text-danger">{error} <button type="button" onClick={() => setRetry((value) => value + 1)} className="ml-2 min-h-11 font-semibold underline">{t('Tekrar dene')}</button></div>}
@@ -142,19 +138,20 @@ export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, 
         </div>
       </MapPanel>
 
-      {data.roleId && <RoadmapTaskBoard key={data.roleId} roleId={data.roleId} runAuthenticated={runAuthenticated} tasks={tasks} setTasks={setTasks} loading={plan.loading} loadError={plan.error} week={week} currentWeek={currentWeek} onWeekChange={setChosenWeek} missingCount={missing.length} />}
+      {data.roleId && <RoadmapTaskBoard key={data.roleId} roleId={data.roleId} runAuthenticated={runAuthenticated} tasks={tasks} setTasks={setTasks} loading={plan.loading} loadError={plan.error} week={week} currentWeek={currentWeek} onWeekChange={setChosenWeek} missingCount={missing.length} onOpenSkill={(task) => onOpenSkill({ skillId: data.skills.find((skill) => skill.id === task.skillId)?.catalogSkillId, name: task.skillName })} />}
 
-      {data.skills.length === 0 ? <section className="mt-12 border-y border-line-strong py-10 text-lg text-muted">{data.roleId ? i18n.t('Bu rol için henüz katalog becerisi tanımlanmadı.') : data.targetTitle ? <><p className="max-w-[60ch]">{data.targetTitle} {i18n.t('için becerilerini onaylayıp kişisel haftalık planını oluşturabilirsin.')}</p><button type="button" onClick={onOpenResources} className="mt-4 min-h-12 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{t('Mesleğimin becerilerini belirle')}</button></> : <><p className="max-w-[60ch]">{i18n.t('Yol haritasını görmek için önce bir hedef meslek seç.')}</p><button type="button" onClick={onOpenGoals} className="mt-4 min-h-12 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{L('Kariyer hedefimi belirle', 'Set my career goal')}</button></>}</section>
+      {data.skills.length === 0 ? <section className="mt-12 border-y border-line-strong py-10 text-lg text-muted">{data.roleId ? i18n.t('Bu rol için henüz katalog becerisi tanımlanmadı.') : data.targetTitle ? <><p className="max-w-[60ch]">{data.targetTitle} {i18n.t('için becerilerini onaylayıp kişisel haftalık planını oluşturabilirsin.')}</p><button type="button" onClick={onOpenCustomCareer} className="mt-4 min-h-12 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{t('Mesleğimin becerilerini belirle')}</button></> : <><p className="max-w-[60ch]">{i18n.t('Yol haritasını görmek için önce bir hedef meslek seç.')}</p><button type="button" onClick={onOpenGoals} className="mt-4 min-h-12 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover">{L('Kariyer hedefimi belirle', 'Set my career goal')}</button></>}</section>
         : <section aria-labelledby="skills-title" className="mt-16">
           <h2 id="skills-title" className="font-display text-3xl font-semibold text-ink">{L('Bu iş için neler gerekiyor?', 'What does this job need?')}</h2>
           <p className="mt-2 text-lg leading-8 text-muted">{L(`${data.skills.length} becerinin ${owned.length} tanesi sende var.`, `You have ${owned.length} of the ${data.skills.length} skills.`)}</p>
           <div className="mt-4 flex h-3 gap-1" aria-hidden="true">{[...owned, ...missing].map((skill) => <span key={skill.id} className={`flex-1 rounded-sm ${skill.selected ? 'bg-ok' : 'bg-line'}`} />)}</div>
           <div className="mt-10 grid gap-12 lg:grid-cols-2">
             <div><h3 className="text-xl font-semibold text-ink">{L('Öğrenmen gerekenler', 'Still to learn')}</h3>
-              {missing.length ? <ul className="mt-3 border-t border-line-strong">{missing.map((skill) => <MissingSkill key={skill.id} skill={skill} onOpenSkills={onOpenSkills} />)}</ul> : <p className="mt-3 text-lg text-muted">{L('Hepsi tamam. Bu iş için listelenen her beceri sende var.', 'All done. You have every skill listed for this job.')}</p>}
-              <button type="button" onClick={onOpenResources} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-base font-semibold text-ink hover:bg-wash">{L('Öğrenme kaynaklarını gör', 'See learning resources')}<ArrowRight size={18} aria-hidden="true" /></button></div>
+              {missing.length > 0 && <p className="mt-1 text-base text-muted">{L('Birine dokun; konuları, kaynakları ve testi açılsın.', 'Tap one to open its topics, resources and test.')}</p>}
+              {missing.length ? <ul className="mt-3 border-t border-line-strong">{missing.map((skill) => <MissingSkill key={skill.id} skill={skill} onOpenSkill={onOpenSkill} />)}</ul> : <p className="mt-3 text-lg text-muted">{L('Hepsi tamam. Bu iş için listelenen her beceri sende var.', 'All done. You have every skill listed for this job.')}</p>}
+              <button type="button" onClick={onOpenSkills} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-base font-semibold text-ink hover:bg-wash">{L('İlanlarda en çok istenenleri gör', 'See which ones employers want most')}<ArrowRight size={18} aria-hidden="true" /></button></div>
             <div><h3 className="text-xl font-semibold text-ink">{L('Sende olanlar', 'You already have')}</h3>
-              {owned.length ? <ul className="mt-4 flex flex-wrap gap-2">{owned.map((skill) => <li key={skill.id} className="inline-flex min-h-10 items-center gap-2 rounded-md bg-ok-bg px-3 text-base font-semibold text-ok"><Check size={17} aria-hidden="true" />{i18n.t(skill.name)}</li>)}</ul> : <p className="mt-3 text-lg text-muted">{L('Henüz beceri işaretlemedin.', 'You have not marked any skills yet.')}</p>}
+              {owned.length ? <ul className="mt-4 flex flex-wrap gap-2">{owned.map((skill) => <li key={skill.id}><button type="button" onClick={() => onOpenSkill({ skillId: skill.catalogSkillId, name: skill.name })} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-ok-bg px-3 text-base font-semibold text-ok underline-offset-4 hover:underline"><Check size={17} aria-hidden="true" />{catalogName(skill)}</button></li>)}</ul> : <p className="mt-3 text-lg text-muted">{L('Henüz beceri işaretlemedin.', 'You have not marked any skills yet.')}</p>}
               <p className="mt-6 max-w-[48ch] text-base leading-7 text-muted">{L('Bildiğin bir beceri burada yoksa ekle, planın ona göre kısalsın.', 'If you know something that is not here, add it and your plan gets shorter.')}</p>
               <button type="button" onClick={onOpenSkills} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-base font-semibold text-ink hover:bg-wash">{L('Beceri ekle', 'Add a skill')}<ArrowRight size={18} aria-hidden="true" /></button></div>
           </div>

@@ -14,7 +14,7 @@ function candidateSections() {
   return [
     { id: 'home', icon: House, label: L('Ana Sayfa', 'Home'), hint: L('Bugün ne yapacağın', 'What to do today'), screens: [['dashboard']] },
     { id: 'jobs', icon: BriefcaseBusiness, label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]], also: ['job-prep'] },
-    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Planım', 'My plan')], ['skill-radar', L('Eksiklerim', 'My gaps')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]] },
+    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Planım', 'My plan')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]], also: ['skill'], tabFor: { skill: 'skill-map' } },
     { id: 'cv', icon: FileText, label: L('CV’m', 'My CV'), hint: L('Hazırla ve değerlendir', 'Build and review'), screens: [['cv-builder', L('CV hazırla', 'Build')], ['cv-analysis', L('Değerlendir', 'Review')], ['records-cv', L('Dosyalarım', 'My files')]] },
     { id: 'profile', icon: UserRound, label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Hedefim', 'My goal')], ['skill-card', L('Beceri kartım', 'Skill card')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
   ];
@@ -84,7 +84,7 @@ export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, 
   const sections = role === 'isveren' ? employerSections() : role === 'yonetici' ? adminSections() : candidateSections();
   const section = sections.find((item) => item.screens.some(([id]) => id === screen) || item.also?.includes(screen));
   const tabs = section && section.screens.length > 1 ? section.screens : null;
-  const currentTab = section?.also?.includes(screen) ? section.screens[0][0] : screen;
+  const currentTab = section?.tabFor?.[screen] ?? (section?.also?.includes(screen) ? section.screens[0][0] : screen);
   const title = section?.label ?? (screen === 'legal/privacy' ? L('Gizlilik Politikası', 'Privacy Policy') : L('Hesap Silme', 'Account Deletion'));
 
   useEffect(() => { activeTab.current?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [currentTab]);

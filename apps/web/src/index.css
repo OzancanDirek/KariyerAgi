@@ -98,9 +98,10 @@ aside .nav-btn.is-active::after {
 /* Tek bir açılış anı: sayfa içeriği bir kez belirir */
 @keyframes page-in {
   from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
-.page-in { animation: page-in 320ms ease-out both; }
+/* "backwards": bitince transform kalmaz; kalsaydı içindeki sabit pencereler ekrana değil bu kutuya göre yerleşirdi. */
+.page-in { animation: page-in 320ms ease-out backwards; }
 
 /* Rota haritası: kareli zemin ve yürünen yolun bir kez çizilmesi */
 .route-panel {
@@ -127,6 +128,8 @@ aside .nav-btn.is-active::after {
 .bg-\[\#EBF5F4\] { background-color: var(--color-ok-bg); }
 .bg-\[\#EAF7F3\] { background-color: var(--color-ok-bg); }
 .bg-\[\#F9FAFB\] { background-color: var(--color-paper); }
+/* Hatalı alan: çerçeve kırmızı, mesaj alanın altında (shared/forms). */
+:is(input, select, textarea, button)[aria-invalid="true"] { border-color: var(--color-danger); outline-color: var(--color-danger); box-shadow: 0 0 0 1px var(--color-danger); }
 .bg-\[\#FDF2F2\] { background-color: var(--color-danger-bg); }
 .bg-\[\#FFF5F5\] { background-color: var(--color-danger-bg); }
 .bg-\[\#FFF1F1\] { background-color: var(--color-danger-bg); }

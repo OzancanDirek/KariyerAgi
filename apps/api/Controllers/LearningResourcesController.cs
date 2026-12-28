@@ -21,6 +21,13 @@ public class LearningResourcesController : ControllerBase
         return await resources.ListAsync();
     }
 
+    /// <summary>Tek becerinin öğrenme sayfası: konular, uygulama, incelenmiş kaynaklar ve hazır aramalar.</summary>
+    [HttpGet("skill")]
+    public async Task<ActionResult<SkillLearningResponse>> Skill([FromQuery] Guid? skillId, [FromQuery] string? name)
+    {
+        return await resources.GetSkillAsync(skillId, name);
+    }
+
     [HttpGet("manage")]
     public async Task<ActionResult<List<LearningResourceResponse>>> ListForManagement()
     {

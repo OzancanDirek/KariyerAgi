@@ -2,6 +2,7 @@ using CareerPath.Api.Dtos.CvDraft;
 using CareerPath.Api.Exceptions;
 using CareerPath.Api.Repositories.CvDraft;
 using CareerPath.Api.Security;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Services.CvDraft;
 
@@ -71,5 +72,6 @@ public class CvDraftServiceImpl : ICvDraftService
         {
             throw new ApiException(ErrorCodes.CvDraftInvalid);
         }
+        CvDraftContentValidator.Ensure(request.Content);
     }
 }

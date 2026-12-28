@@ -12,27 +12,32 @@ namespace CareerPath.Api.Controllers;
 [ApiController]
 public sealed class LearningContentController(IWebHostEnvironment environment, QuizBankStore quizStore,
     CurrentUserContextProvider currentUser, LearningResourceRepository resources, SkillRepository skills,
-    SupabaseRestClient client) : ControllerBase
+    SupabaseRestClient client, QuizBankGenerator generator) : ControllerBase
 {
+    public sealed record GenerateQuizRequest(Guid SkillId, Guid? RoleId);
+
     private static readonly HashSet<string> RoadmapIds = ["flutter", "backend", "data-analyst", "product-manager"];
 
     private static bool Published(JsonObject bank) => bank["published"]?.GetValue<bool>() != false;
 
-    private object Summary(string id, JsonObject bank) => new { id, title = bank["title"]?.DeepClone(),
-        skillName = bank["skillName"]?.GetValue<string>(),
-        sections = bank["sections"] is JsonArray sections ? sections.Count : 0,
-        published = Published(bank) };
+    private static object Summary(QuizBankStore.BankInfo bank) => new { id = bank.Id, title = bank.Title?.DeepClone(),
+        skillName = bank.SkillName, sections = bank.Sections, published = bank.Published, practice = bank.Practice };
 
+    /// <summary>practice=true: yönetici onayı bekleyen yapay zekâ testleri de listelenir (yalnız alıştırma).</summary>
     [HttpGet("api/quiz/banks")]
-    public IActionResult QuizBanks() => Ok(quizStore.Ids().Select(id => (id, bank: quizStore.Read(id)))
-        .Where(item => item.bank is not null && Published(item.bank))
-        .Select(item => Summary(item.id, item.bank!)).ToArray());
+    public IActionResult QuizBanks([FromQuery] bool practice = false) =>
+        Ok(quizStore.List().Where(bank => bank.Published || practice && bank.Practice).Select(Summary).ToArray());
+
+    /// <summary>Hazır testi olmayan bir beceri için yapay zekâ ile alıştırma testi hazırlar ve kalıcı olarak saklar.</summary>
+    [HttpPost("api/quiz/generate")]
+    public async Task<IActionResult> Generate([FromBody] GenerateQuizRequest request) =>
+        Ok(Summary(await generator.GenerateAsync(request.SkillId, request.RoleId)));
 
     [HttpGet("api/quiz/banks/{id}")]
     public IActionResult QuizBank(string id)
     {
         var bank = quizStore.Read(id);
-        if (bank is null || !Published(bank)) return NotFound();
+        if (bank is null || !Published(bank) && bank["practice"]?.GetValue<bool>() != true) return NotFound();
         if (bank["sections"] is JsonArray sections)
             foreach (var section in sections.OfType<JsonObject>())
                 if (section["questions"] is JsonArray questions)
@@ -48,8 +53,7 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
     public async Task<IActionResult> Manage()
     {
         if (!await IsAdministrator()) throw new ApiException(ErrorCodes.LearningResourceForbidden);
-        return Ok(quizStore.Ids().Select(id => (id, bank: quizStore.Read(id)))
-            .Where(item => item.bank is not null).Select(item => Summary(item.id, item.bank!)).ToArray());
+        return Ok(quizStore.List().Select(Summary).ToArray());
     }
 
     [HttpGet("api/quiz/manage/{id}")]
@@ -74,10 +78,11 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
         if (quizStore.Read(id) is { } existing &&
             !string.Equals(existing["skillName"]?.GetValue<string>(), skillName, StringComparison.OrdinalIgnoreCase))
             return BadRequest(new { message = "Yayımlanmış dersin bağlı becerisi değiştirilemez; yeni ders oluştur." });
-        if (quizStore.Ids().Any(otherId => otherId != id &&
-            string.Equals(quizStore.Read(otherId)?["skillName"]?.GetValue<string>(), skillName, StringComparison.OrdinalIgnoreCase)))
+        if (quizStore.List().Any(other => other.Id != id && string.Equals(other.SkillName, skillName, StringComparison.OrdinalIgnoreCase)))
             return Conflict(new { message = "Bu beceriye bağlı başka bir ders zaten var." });
-        var validation = Published(bank) ? Validate(bank) : null;
+        if (Published(bank)) bank.Remove("practice");
+        var visible = Published(bank) || bank["practice"]?.GetValue<bool>() == true;
+        var validation = visible ? QuizBankValidator.Validate(bank) : null;
         if (validation is not null) return BadRequest(new { message = validation });
         bank["skillName"] = skillName;
         using (var registry = await client.SendServerRequestAsync(HttpMethod.Get,
@@ -90,49 +95,13 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
                 HttpContext.RequestAborted);
         }
         quizStore.Save(id, bank);
-        return Ok(Summary(id, bank));
+        return Ok(Summary(quizStore.List().First(item => item.Id == id)));
     }
 
     private async Task<bool> IsAdministrator()
     {
         var identity = await currentUser.ResolveAsync();
         return await resources.IsAdministratorAsync(identity.UserId, identity.AccessToken, HttpContext.RequestAborted);
-    }
-
-    private static string? Validate(JsonObject bank)
-    {
-        static bool HasBoth(JsonNode? node, int limit = 2000) => node is JsonObject obj &&
-            new[] { "tr", "en" }.All(lang => obj[lang] is JsonValue value && value.TryGetValue<string>(out var text) &&
-                !string.IsNullOrWhiteSpace(text) && text.Length <= limit);
-        if (!HasBoth(bank["title"], 120)) return "Ders başlığını Türkçe ve İngilizce gir.";
-        if (bank["sections"] is not JsonArray sections || sections.Count == 0 || sections.Count > 20)
-            return "Ders için en az bir bölüm ekle.";
-        var questionIds = new HashSet<string>(StringComparer.Ordinal);
-        var sectionIds = new HashSet<string>(StringComparer.Ordinal);
-        var total = 0;
-        foreach (var sectionNode in sections)
-        {
-            if (sectionNode is not JsonObject section || section["id"]?.GetValue<string>() is not { } sectionId ||
-                !QuizBankStore.ValidId(sectionId) || !sectionIds.Add(sectionId) || !HasBoth(section["title"], 120))
-                return "Bölüm kodları tekil, başlıklar iki dilde olmalı.";
-            if (section["lesson"] is not JsonArray lesson || lesson.Count == 0 ||
-                lesson.Any(item => item is not JsonObject text || !HasBoth(text["text"], 3000)))
-                return "Her bölümde Türkçe ve İngilizce ders metni olmalı.";
-            if (section["questions"] is not JsonArray questions || questions.Count < 5 || questions.Count > 50)
-                return "Her bölümde en az 5 soru bulunmalı.";
-            total += questions.Count;
-            foreach (var questionNode in questions)
-            {
-                if (questionNode is not JsonObject question || question["id"]?.GetValue<string>() is not { } questionId ||
-                    !QuizBankStore.ValidId(questionId) || !questionIds.Add(questionId) ||
-                    !HasBoth(question["prompt"]) || !HasBoth(question["explanation"]) ||
-                    question["options"] is not JsonArray options || options.Count != 4 ||
-                    options.Any(option => !HasBoth(option)) ||
-                    question["answer"] is not JsonValue answer || !answer.TryGetValue<int>(out var value) || value is < 0 or > 3)
-                    return "Soruların kodları tekil; soru, dört seçenek ve açıklama iki dilde olmalı.";
-            }
-        }
-        return total < 8 ? "Beceri testi için toplam en az 8 soru gerekli." : null;
     }
 
     [HttpGet("api/roadmaps/curated")]

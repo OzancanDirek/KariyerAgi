@@ -30,7 +30,8 @@ import { EmployerCandidatesScreen } from './features/marketplace/EmployerCandida
 import { CandidateJobsScreen } from './features/marketplace/CandidateJobsScreen.jsx';
 import { InterviewPracticeScreen } from './features/interview/InterviewPracticeScreen.jsx';
 import { JobPrepScreen } from './features/marketplace/JobPrepScreen.jsx';
-import { SkillRadarScreen } from './features/skills/SkillRadarScreen.jsx';
+import { SkillScreen } from './features/learning/SkillScreen.jsx';
+import { skillFromQuery, skillQuery } from './features/learning/learningModel.js';
 import { SkillCardScreen } from './features/profile/components/SkillCardScreen.jsx';
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
 import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
@@ -38,13 +39,15 @@ import { Logo } from './shared/ui/Logo.jsx';
 
 const signedInScreens = new Set([
   'dashboard', 'profile-overview', 'profile-edit', 'career-goals',
-  'cv-analysis', 'cv-builder', 'skill-map', 'roadmap', 'learning-resources', 'resource-management', 'quiz-management', 'records-experiences',
-  'records-educations', 'records-projects', 'records-cv', 'records-certificates', 'company', 'employer-home', 'employer-jobs', 'employer-candidates', 'admin-home', 'company-review', 'candidate-jobs', 'interview-practice', 'skill-radar', 'job-prep', 'skill-card', 'legal/privacy', 'legal/account-deletion'
+  'cv-analysis', 'cv-builder', 'skill-map', 'skill', 'roadmap', 'learning-resources', 'resource-management', 'quiz-management', 'records-experiences',
+  'records-educations', 'records-projects', 'records-cv', 'records-certificates', 'company', 'employer-home', 'employer-jobs', 'employer-candidates', 'admin-home', 'company-review', 'candidate-jobs', 'interview-practice', 'job-prep', 'skill-card', 'legal/privacy', 'legal/account-deletion'
 ]);
 
 function screenFromUrl() {
   const screen = decodeURIComponent(window.location.pathname.replace(/^\//, ''));
   if (screen === 'privacy' || screen === 'account-deletion') return `legal/${screen}`;
+  // Eski “Eksiklerim” adresi Becerilerim sayfasına taşındı.
+  if (screen === 'skill-radar') return 'skill-map';
   return signedInScreens.has(screen) ? screen : 'dashboard';
 }
 
@@ -96,6 +99,7 @@ export default function App() {
   useEffect(() => {
     function syncScreen() {
       setSignedInScreen(screenFromUrl());
+      setVisit((count) => count + 1);
       if (!session) {
         setScreen(window.location.pathname === '/privacy' ? 'legal/privacy' : window.location.pathname === '/account-deletion' ? 'legal/account-deletion' : 'login');
       }
@@ -124,6 +128,9 @@ export default function App() {
     setVisit((count) => count + 1);
     window.scrollTo(0, 0);
   }
+
+  const openCustomCareer = () => navigateSignedIn('skill-map', '?custom=1');
+  const openSkill = (skill) => navigateSignedIn('skill', skillQuery(skill));
 
   function selectRole(roleId) {
     setSelectedRoleId(roleId);
@@ -227,7 +234,7 @@ export default function App() {
     } else if (signedInScreen === 'profile-edit') {
       page = <PersonalProfileScreen runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'career-goals') {
-      page = <CareerGoalsScreen runAuthenticated={runAuthenticated} onProfile={() => navigateSignedIn('profile-overview')} />;
+      page = <CareerGoalsScreen runAuthenticated={runAuthenticated} onTargetChanged={() => selectRole(null)} onProfile={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen.startsWith('records-')) {
       page = <ProfileRecordsScreen kind={signedInScreen.slice('records-'.length)} runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'cv-analysis') {
@@ -235,19 +242,19 @@ export default function App() {
     } else if (signedInScreen === 'cv-builder') {
       page = <CvBuilderScreen runAuthenticated={runAuthenticated} onBack={() => navigateSignedIn('profile-overview')} />;
     } else if (signedInScreen === 'skill-map') {
-      page = <SkillMapScreen runAuthenticated={runAuthenticated} roleId={selectedRoleId} onSelectRole={selectRole} />;
+      page = <SkillMapScreen key={window.location.search} runAuthenticated={runAuthenticated} roleId={selectedRoleId} onSelectRole={selectRole} onOpenSkill={openSkill} onOpenPlan={() => navigateSignedIn('roadmap', '#gorevler')} startCustom={new URLSearchParams(window.location.search).get('custom') === '1'} />;
+    } else if (signedInScreen === 'skill') {
+      page = <SkillScreen key={window.location.search} target={skillFromQuery(window.location.search)} runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onOpenSkill={openSkill} onOpenSkills={() => navigateSignedIn('skill-map')} onOpenPlan={() => navigateSignedIn('roadmap', '#gorevler')} onPrepare={(jobId) => navigateSignedIn('job-prep', `?job=${encodeURIComponent(jobId)}`)} />;
     } else if (signedInScreen === 'roadmap') {
-      page = <RoadmapScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenSkills={() => navigateSignedIn('skill-map')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenResources={() => navigateSignedIn('learning-resources')} onOpenCustomCareer={() => { window.history.pushState(null, '', '/learning-resources?custom=1'); setSignedInScreen('learning-resources'); }} />;
+      page = <RoadmapScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenSkills={() => navigateSignedIn('skill-map')} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenSkill={openSkill} onOpenCustomCareer={openCustomCareer} />;
     } else if (signedInScreen === 'learning-resources') {
-      page = <LearningResourcesScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onSelectRole={selectRole} onOpenRoadmap={() => navigateSignedIn('roadmap')} />;
+      page = <LearningResourcesScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onOpenSkill={openSkill} onOpenSkills={() => navigateSignedIn('skill-map')} />;
     } else if (signedInScreen === 'candidate-jobs') {
       page = <CandidateJobsScreen runAuthenticated={runAuthenticated} onOpenCvs={() => navigateSignedIn('records-cv')} onOpenRoadmap={() => navigateSignedIn('roadmap')} onOpenResources={() => navigateSignedIn('learning-resources')} onPrepare={(jobId) => navigateSignedIn('job-prep', `?job=${encodeURIComponent(jobId)}`)} />;
     } else if (signedInScreen === 'job-prep') {
-      page = <JobPrepScreen runAuthenticated={runAuthenticated} onOpenJobs={() => navigateSignedIn('candidate-jobs')} onOpenJob={(jobId) => navigateSignedIn('candidate-jobs', `?job=${encodeURIComponent(jobId)}`)} onPractice={(jobId) => navigateSignedIn('interview-practice', `?job=${encodeURIComponent(jobId)}`)} onOpenCvBuilder={() => navigateSignedIn('cv-builder')} onOpenCvAnalysis={() => navigateSignedIn('cv-analysis')} onOpenResources={() => navigateSignedIn('learning-resources')} />;
-    } else if (signedInScreen === 'skill-radar') {
-      page = <SkillRadarScreen runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onOpenGoals={() => navigateSignedIn('career-goals')} onOpenResources={() => navigateSignedIn('learning-resources')} onOpenJobs={() => navigateSignedIn('candidate-jobs')} onPrepare={(jobId) => navigateSignedIn('job-prep', `?job=${encodeURIComponent(jobId)}`)} />;
+      page = <JobPrepScreen runAuthenticated={runAuthenticated} onOpenJobs={() => navigateSignedIn('candidate-jobs')} onOpenJob={(jobId) => navigateSignedIn('candidate-jobs', `?job=${encodeURIComponent(jobId)}`)} onPractice={(jobId) => navigateSignedIn('interview-practice', `?job=${encodeURIComponent(jobId)}`)} onOpenCvBuilder={() => navigateSignedIn('cv-builder')} onOpenCvAnalysis={() => navigateSignedIn('cv-analysis')} onOpenSkill={openSkill} />;
     } else if (signedInScreen === 'skill-card') {
-      page = <SkillCardScreen runAuthenticated={runAuthenticated} onOpenRadar={() => navigateSignedIn('skill-radar')} />;
+      page = <SkillCardScreen runAuthenticated={runAuthenticated} onOpenRadar={() => navigateSignedIn('skill-map')} />;
     } else if (signedInScreen === 'interview-practice') {
       page = <InterviewPracticeScreen runAuthenticated={runAuthenticated} onOpenJobs={() => navigateSignedIn('candidate-jobs')} onOpenPrep={(jobId) => navigateSignedIn('job-prep', `?job=${encodeURIComponent(jobId)}`)} />;
     } else if (signedInScreen === 'profile-overview') {

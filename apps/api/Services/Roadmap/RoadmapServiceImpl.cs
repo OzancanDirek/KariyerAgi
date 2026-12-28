@@ -17,9 +17,13 @@ public class RoadmapServiceImpl : IRoadmapService
     private readonly CustomCareerRepository customCareers;
     private readonly ISkillService skills;
     private readonly CurrentUserContextProvider currentUser;
+    private readonly SkillRepository skillCatalog;
+    private readonly SkillNameCatalog names;
 
-    public RoadmapServiceImpl(RoadmapRepository repository, CareerProfileRepository profiles, CustomCareerRepository customCareers, ISkillService skills, CurrentUserContextProvider currentUser)
+    public RoadmapServiceImpl(RoadmapRepository repository, CareerProfileRepository profiles, CustomCareerRepository customCareers, ISkillService skills, CurrentUserContextProvider currentUser, SkillRepository catalog, SkillNameCatalog names)
     {
+        skillCatalog = catalog;
+        this.names = names;
         this.repository = repository;
         this.profiles = profiles;
         this.customCareers = customCareers;
@@ -40,31 +44,37 @@ public class RoadmapServiceImpl : IRoadmapService
         var customCareersForUser = await customTask;
         var custom = roleId.HasValue
             ? customCareersForUser.FirstOrDefault(item => item.Id == roleId.Value)
-            : customCareersForUser.FirstOrDefault(item => CustomRoadmapSkills.Matches(item, profile?.TargetTitle));
+            : FindRole(roles, profile?.TargetTitle) is null ? customCareersForUser.FirstOrDefault(item => CustomRoadmapSkills.Matches(item, profile?.TargetTitle)) : null;
         var response = new RoadmapResponse
         {
             TargetTitle = profile?.TargetTitle,
             Roles = roles.Select(role => new RoadmapRoleResponse { Id = role.Id, Name = role.Name, NameEn = role.NameEn, SectorCode = role.SectorCode, Description = role.Description }).ToList()
         };
 
-        var listedNames = roles.Select(role => CustomCareerValidator.ComparisonKey(role.Name)).ToHashSet(StringComparer.Ordinal);
+        // Meslek sonradan hazır listeye girdiyse hazır liste açılır; kişinin kendi listesi de seçilebilir kalır.
+        var listedNames = new HashSet<string>(StringComparer.Ordinal);
         foreach (var personalCareer in customCareersForUser)
         {
             var name = personalCareer.Title.Trim();
             if (listedNames.Add(CustomCareerValidator.ComparisonKey(name)))
             {
-                response.Roles.Add(new RoadmapRoleResponse { Id = personalCareer.Id, Name = name, Description = "Onayladığın mesleğe özel beceriler" });
+                response.Roles.Add(new RoadmapRoleResponse { Id = personalCareer.Id, Name = name, Description = "Onayladığın mesleğe özel beceriler", Personal = true });
             }
         }
 
         if (custom is not null)
         {
-            var customSkillMap = await skills.GetSkillMapAsync();
+            var mapForCustomTask = skills.GetSkillMapAsync();
+            var catalogTask = skillCatalog.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
+            var aliasTask = skillCatalog.GetAliasesAsync(identity.AccessToken, currentUser.CancellationToken);
+            await Task.WhenAll(mapForCustomTask, catalogTask, aliasTask);
+            var customSkillMap = await mapForCustomTask;
             response.RoleId = custom.Id;
             response.IsCustomRole = true;
             response.Skills = CustomRoadmapSkills.ToRoadmapSkills(custom,
                 customSkillMap.Skills.Where(skill => skill.Selected).Select(skill => skill.Id).ToHashSet(),
-                customSkillMap.Skills.Where(skill => skill.Selected).Select(skill => skill.Name.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase));
+                customSkillMap.Skills.Where(skill => skill.Selected).Select(skill => skill.Name.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase),
+                names, await catalogTask, await aliasTask);
             return response;
         }
 
@@ -76,13 +86,7 @@ public class RoadmapServiceImpl : IRoadmapService
         var targetTitle = profile?.TargetTitle?.Trim();
         var role = roleId.HasValue
             ? roles.FirstOrDefault(item => item.Id == roleId.Value)
-            : roles.FirstOrDefault(item => string.Equals(item.Name, targetTitle, StringComparison.OrdinalIgnoreCase));
-        if (!roleId.HasValue && role is null && !string.IsNullOrWhiteSpace(targetTitle))
-        {
-            var wanted = NormalizeRoleName(targetTitle);
-            role = roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == wanted)
-                ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == NormalizeRoleName(targetTitle.Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase)));
-        }
+            : FindRole(roles, targetTitle);
         if (roleId.HasValue && role is null)
         {
             throw new ApiException(ErrorCodes.Validation);
@@ -100,7 +104,7 @@ public class RoadmapServiceImpl : IRoadmapService
 
         var map = await mapTask;
         var catalog = map.Skills.ToDictionary(skill => skill.Id);
-        var categories = map.Categories.ToDictionary(category => category.Id, category => category.Name);
+        var categories = map.Categories.ToDictionary(category => category.Id);
         foreach (var requirement in await requirementsTask)
         {
             if (!catalog.TryGetValue(requirement.SkillId, out var skill))
@@ -108,12 +112,15 @@ public class RoadmapServiceImpl : IRoadmapService
                 continue;
             }
 
-            var category = skill.CategoryId.HasValue && categories.TryGetValue(skill.CategoryId.Value, out var name) ? name : "Diğer";
+            var category = skill.CategoryId.HasValue && categories.TryGetValue(skill.CategoryId.Value, out var found) ? found : null;
             response.Skills.Add(new RoadmapSkillResponse
             {
                 Id = skill.Id,
                 Name = skill.Name,
-                Category = category,
+                NameEn = skill.NameEn,
+                Category = category?.Name ?? "Diğer",
+                CategoryEn = category is null ? "Other" : category.NameEn,
+                CatalogSkillId = skill.Id,
                 Required = requirement.Required,
                 Selected = skill.Selected,
                 SuggestedFromCv = skill.SuggestedFromCv
@@ -121,6 +128,16 @@ public class RoadmapServiceImpl : IRoadmapService
         }
 
         return response;
+    }
+
+    private static RoadmapRole? FindRole(IReadOnlyList<RoadmapRole> roles, string? title)
+    {
+        var wanted = NormalizeRoleName(title);
+        if (wanted.Length == 0) return null;
+        return roles.FirstOrDefault(item => string.Equals(item.Name, title!.Trim(), StringComparison.OrdinalIgnoreCase))
+            ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == wanted)
+            ?? roles.FirstOrDefault(item => NormalizeRoleName(item.NameEn) == wanted)
+            ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == NormalizeRoleName(title!.Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase)));
     }
 
     // "Full Stack Developer", "Full-Stack Developer" ve "full_stack developer" aynı rol sayılır.

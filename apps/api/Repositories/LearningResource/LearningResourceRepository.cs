@@ -20,6 +20,12 @@ public class LearningResourceRepository
         return SupabaseResponseReader.ReadList<LearningResourceRow>(result.RootElement);
     }
 
+    public async Task<List<LearningResourceRow>> ListForSkillAsync(Guid skillId, string token, CancellationToken cancellationToken)
+    {
+        using var result = await client.SendAsync(HttpMethod.Get, $"egitim_kaynaklari?beceri_id=eq.{skillId:D}&aktif_mi=eq.true&select=id,beceri_id,baslik,url,saglayici,tur,dil,seviye,ucretli_mi,aktif_mi,son_kontrol_tarihi&order=baslik.asc", null, token, cancellationToken);
+        return SupabaseResponseReader.ReadList<LearningResourceRow>(result.RootElement);
+    }
+
     public async Task<bool> IsAdministratorAsync(Guid userId, string token, CancellationToken cancellationToken)
     {
         using var roles = await client.SendAsync(HttpMethod.Get, "roller?kod=eq.yonetici&select=id", null, token, cancellationToken);

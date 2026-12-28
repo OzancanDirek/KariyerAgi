@@ -2,6 +2,9 @@ import { request } from '../../shared/api/request.js';
 
 export const skillsApi = {
   quizBanks(token) { return request('quiz', 'banks', { token }); },
+  // Yönetici onayı bekleyen yapay zekâ testleri de gelir; yalnız Beceri Merkezi'nde alıştırma olarak kullanılır.
+  practiceBanks(token) { return request('quiz', 'banks?practice=true', { token }); },
+  generateQuiz(token, skillId, roleId) { return request('quiz', 'generate', { method: 'POST', token, body: { skillId, roleId } }); },
   quizBank(token, id) { return request('quiz', `banks/${id}`, { token }); },
   quizAttempts(token) { return request('quiz', 'attempts/me', { token }); },
   submitQuiz(token, body) { return request('quiz', 'attempts', { method: 'POST', token, body }); },

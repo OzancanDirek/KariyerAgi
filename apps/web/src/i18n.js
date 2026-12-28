@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import { en } from './locales/en.js';
 import enGenerated from './locales/en.generated.json';
 import enDynamic from './locales/en.dynamic.json';
+import enCatalog from './locales/en.catalog.json';
 import enRemaining from './locales/en.remaining.json';
 
 const savedLanguage = window.localStorage.getItem('careerpath:language');
@@ -15,7 +16,7 @@ i18n.use(initReactI18next).init({
   supportedLngs: ['tr', 'en'],
   keySeparator: false,
   nsSeparator: false,
-  resources: { tr: { translation: {} }, en: { translation: { ...enGenerated, ...enDynamic, ...enRemaining, ...en } } },
+  resources: { tr: { translation: {} }, en: { translation: { ...enCatalog, ...enGenerated, ...enDynamic, ...enRemaining, ...en } } },
   interpolation: { escapeValue: false },
   returnNull: false,
 });

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using CareerPath.Api.Dtos.Roadmap;
 using CareerPath.Api.Infrastructure.Gemini;
+using CareerPath.Api.Services.Skill;
 
 namespace CareerPath.Api.Services.Roadmap;
 
@@ -14,6 +15,7 @@ public sealed class ReadyRoadmapPlans
 {
     public const int MaxWeeklyHours = 6;
     public const int MaxTasksPerWeek = 2;
+    public const int MaxWeeks = 8;
     private readonly Dictionary<string, ReadyPlanDefinition> plans;
 
     public ReadyRoadmapPlans(IWebHostEnvironment environment) : this(Path.Combine(environment.ContentRootPath, "Content", "readyplans"), true)
@@ -86,6 +88,45 @@ public sealed class ReadyRoadmapPlans
             weekHours += item.Hours;
         }
         return result;
+    }
+
+    /// <summary>
+    /// Bütün mesleklere hazır plan: elle yazılmış görevler önce gelir, görevi olmayan eksik beceriler öğrenme rehberinden tamamlanır.
+    /// Yapay zekâ çağrısı gerekmez; temel beceriler ilk haftalara yerleşir.
+    /// </summary>
+    public static List<GeneratedRoadmapTask> Complete(ReadyPlanDefinition? plan, IReadOnlyList<RoadmapSkillResponse> missing, SkillGuideCatalog guides, string language)
+    {
+        var tasks = (plan?.Tasks ?? []).Where(task => missing.Any(skill => string.Equals(skill.Name, task.Skill, StringComparison.OrdinalIgnoreCase))).ToList();
+        var covered = tasks.Select(task => task.Skill).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        tasks.AddRange(missing.Where(skill => !covered.Contains(skill.Name)).OrderByDescending(skill => skill.Required).Select(skill => FromGuide(skill, guides.For(skill.Name))));
+        return Build(new ReadyPlanDefinition { Role = plan?.Role ?? string.Empty, Tasks = tasks.Take(MaxWeeks * MaxTasksPerWeek).ToList() }, missing, language)
+            .Where(task => task.Week <= MaxWeeks).ToList();
+    }
+
+    private static ReadyPlanTask FromGuide(RoadmapSkillResponse skill, SkillGuide guide)
+    {
+        ReadyPlanText Text(string language, string title, string study, string source, string practise, string test, string why, string output) => new()
+        {
+            Title = title,
+            Description = guide.Exercise.In(language),
+            Steps = [$"{study}: {string.Join(", ", guide.Topics.Select(topic => topic.In(language)))}", source, $"{practise}: {guide.Exercise.In(language)}", test],
+            Why = why,
+            ExpectedOutput = output
+        };
+
+        return new ReadyPlanTask
+        {
+            Skill = skill.Name,
+            Type = "pratik",
+            Priority = skill.Required ? "yuksek" : "orta",
+            Hours = 3,
+            Tr = Text("tr", $"{skill.Name}: temelini öğren ve uygula", "Şu konuları çalış", "Beceri sayfasından bir kaynak seç ve bitir", "Uygula",
+                "Beceri sayfasında kendini test et", skill.Required ? "Bu meslek için temel becerilerden biri." : "Bu beceri seni diğer adaylardan öne çıkarır.",
+                "Tamamladığın küçük çalışma ve öğrendiklerinin kısa özeti."),
+            En = Text("en", $"{skill.NameEn ?? skill.Name}: learn the basics and practise", "Study these topics", "Choose one resource on the skill page and finish it", "Practise",
+                "Test yourself on the skill page", skill.Required ? "One of the essential skills for this job." : "This skill helps you stand out from other candidates.",
+                "Your finished exercise and a short summary of what you learned.")
+        };
     }
 }
 

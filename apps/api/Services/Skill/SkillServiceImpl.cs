@@ -31,7 +31,7 @@ public class SkillServiceImpl : ISkillService
     {
         var identity = await currentUser.ResolveAsync();
         var data = await repository.GetSkillMapDataAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        return SkillMapper.BuildSkillMap(data);
+        return SkillMapper.BuildSkillMap(data, names);
     }
 
     public async Task AddSkillAsync(Guid skillId)
@@ -42,16 +42,17 @@ public class SkillServiceImpl : ISkillService
         }
 
         var identity = await currentUser.ResolveAsync();
-        var selected = await repository.GetSelectionsAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
-        if (selected.Any(item => item.SkillId == skillId && !item.IsDeleted))
+        // Seçimler ve beceri birlikte istenir; bütün katalog okunmaz.
+        var selectedTask = repository.GetSelectionsAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
+        var skillTask = repository.GetSkillAsync(skillId, identity.AccessToken, currentUser.CancellationToken);
+        await Task.WhenAll(selectedTask, skillTask);
+        if ((await selectedTask).Any(item => item.SkillId == skillId && !item.IsDeleted))
         {
             return;
         }
 
-        var catalog = await repository.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
-        var skill = catalog.FirstOrDefault(item => item.Id == skillId);
-        if (skill is null) throw new ApiException(ErrorCodes.SkillNotFound);
-        if (HasBank(skill.Name))
+        var skill = await skillTask ?? throw new ApiException(ErrorCodes.SkillNotFound);
+        if (quizStore.PublishedFor(skill.Name) is not null)
         {
             using var passed = await client.SendAsync(HttpMethod.Get,
                 $"dogrulanmis_quiz_sonuclari?beceri_id=eq.{skillId:D}&sinav_turu=eq.skill_gate&gecti_mi=eq.true&select=id&limit=1",
@@ -59,8 +60,7 @@ public class SkillServiceImpl : ISkillService
             if (passed.RootElement.GetArrayLength() == 0) throw new ApiException(ErrorCodes.SkillQuizRequired);
         }
 
-        if (!await repository.SkillExistsAsync(skillId, identity.AccessToken, currentUser.CancellationToken) ||
-            !await repository.AddSkillAsync(identity.UserId, skillId, identity.AccessToken, currentUser.CancellationToken))
+        if (!await repository.AddSkillAsync(identity.UserId, skillId, identity.AccessToken, currentUser.CancellationToken))
         {
             throw new ApiException(ErrorCodes.SkillNotFound);
         }
@@ -135,17 +135,5 @@ public class SkillServiceImpl : ISkillService
         }
 
         return normalized;
-    }
-
-    private bool HasBank(string? name)
-    {
-        foreach (var id in quizStore.Ids())
-        {
-            if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
-            using var bank = quizStore.ReadDocument(id)!;
-            if (SkillTextMatcher.Same(bank.RootElement.GetProperty("skillName").GetString(), name))
-                return true;
-        }
-        return false;
     }
 }

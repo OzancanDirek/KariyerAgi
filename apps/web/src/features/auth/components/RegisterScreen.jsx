@@ -4,6 +4,8 @@ import { AlertCircle, Check, X } from 'lucide-react';
 import { AuthFrame } from '../../../shared/ui/AuthFrame.jsx';
 import { FormInput } from '../../../shared/ui/FormInput.jsx';
 import { Button } from '../../../shared/ui/Button.jsx';
+import { revealFirstInvalid } from '../../../shared/forms/ValidatedForm.jsx';
+import { fieldsForError } from '../../../shared/forms/apiFieldErrors.js';
 
 export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmployer }) {
   const [form, setForm] = useState({ ad: '', soyad: '', email: '', telefon: '', password: '', confirmPassword: '' });
@@ -18,6 +20,7 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     const nextErrors = {};
 
     if (!form.ad.trim()) {
@@ -50,6 +53,7 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      revealFirstInvalid(formElement);
       return;
     }
 
@@ -65,7 +69,9 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
         rol: isEmployer ? 'isveren' : 'aday',
       });
     } catch (error) {
-      setErrors({ general: error.message });
+      const name = fieldsForError(error.code).find((field) => field in form);
+      setErrors({ [name ?? 'general']: error.message });
+      if (name) revealFirstInvalid(formElement);
     } finally {
       setIsLoading(false);
     }

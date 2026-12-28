@@ -16,7 +16,7 @@ export function CertificateDropzone({ file, existingFileName, onChange, disabled
       return;
     }
     if (!/\.(pdf|jpe?g|png)$/i.test(selected.name) || selected.size > maxBytes || selected.size === 0) {
-      setError('PDF, JPG veya PNG biçiminde, en fazla 10 MB boyutunda bir dosya seçin.');
+      setError(i18n.language === 'en' ? 'Choose a PDF, JPG or PNG file up to 10 MB.' : 'PDF, JPG veya PNG biçiminde, en fazla 10 MB boyutunda bir dosya seç.');
       return;
     }
     setError('');
@@ -54,10 +54,10 @@ export function CertificateDropzone({ file, existingFileName, onChange, disabled
     </div>
     {selectedName && <div className="flex items-center gap-3 rounded-xl border border-line bg-wash px-4 py-3">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-link">{isImage ? <FileImage size={20} /> : <FileText size={20} />}</div>
-      <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-ink" title={selectedName}>{selectedName}</p><p className="text-xs text-link">{file ? `${(file.size / 1024 / 1024).toFixed(2)} MB · Kaydet dediğinde yüklenecek` : i18n.t("Yüklü belge")}</p></div>
+      <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-ink" title={selectedName}>{selectedName}</p><p className="text-xs text-link">{file ? `${(file.size / 1024 / 1024).toFixed(2)} MB · ${i18n.language === 'en' ? 'uploads when you save' : 'Kaydet dediğinde yüklenecek'}` : i18n.t("Yüklü belge")}</p></div>
       {file ? <button type="button" onClick={() => onChange(null)} aria-label={i18n.t("Seçilen dosyayı kaldır")} className="rounded-lg p-1.5 text-muted hover:bg-surface"><X size={18} /></button> : <CheckCircle2 size={19} className="shrink-0 text-ok" />}
     </div>}
-    {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+    {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
     <p className="text-xs text-soft">{i18n.t("Belgene yalnızca kendi hesabından erişebilirsin.")}</p>
   </div>;
 }

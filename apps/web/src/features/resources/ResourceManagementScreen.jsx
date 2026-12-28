@@ -1,5 +1,6 @@
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
+import { FieldError, FormFailure, ValidatedForm } from '../../shared/forms/ValidatedForm.jsx';
 import { ArrowLeft, Check, ExternalLink, Pencil, Plus, Search } from 'lucide-react';
 import { request } from '../../shared/api/request.js';
 import { isStale } from '../admin/adminContent.js';
@@ -21,22 +22,23 @@ function Choice({ name, value, onChange }) {
   return <fieldset><legend className={labelCls}>{legend}</legend><div className="mt-2 flex flex-wrap gap-2">{options.map(([key, text]) => <label key={key} className={`inline-flex min-h-11 cursor-pointer items-center rounded-md border px-4 text-base font-semibold focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${value === key ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}><input type="radio" name={name} checked={value === key} onChange={() => onChange(key)} className="sr-only" />{text}</label>)}</div></fieldset>;
 }
 
-function ResourceForm({ initial, editingId, skills, resources, saving, onSave, onCancel }) {
+function ResourceForm({ initial, editingId, skills, resources, saving, failure, onSave, onCancel }) {
   const [form, setForm] = useState(initial);
   const set = (name, value) => setForm((current) => ({ ...current, [name]: value }));
   const twin = form.url.trim() && resources.find((item) => item.id !== editingId && item.skillId === form.skillId && sameUrl(item.url) === sameUrl(form.url));
-  return <form onSubmit={(event) => { event.preventDefault(); onSave(form); }} className="mx-auto max-w-3xl">
+  return <ValidatedForm onSubmit={() => onSave(form)} failure={failure} className="mx-auto max-w-3xl">
     <button type="button" onClick={onCancel} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{L('Kaynaklara dön', 'Back to resources')}</button>
     <h1 className="mt-1 font-display text-3xl font-semibold text-ink">{editingId ? i18n.t('Kaynağı düzenle') : i18n.t('Yeni kaynak ekle')}</h1>
     <div className="mt-6 space-y-6 rounded-md border border-line-strong bg-surface p-5 sm:p-7">
-      <label className={labelCls}>{L('Hangi beceriyi öğretiyor?', 'Which skill does it teach?')}<select required value={form.skillId} onChange={(event) => set('skillId', event.target.value)} className={field}><option value="">{i18n.t('Beceri seç')}</option>{skills.map((skill) => <option key={skill.id} value={skill.id}>{i18n.t(skill.name)}</option>)}</select></label>
-      <div><label className={labelCls}>{L('Bağlantı (https://)', 'Link (https://)')}<input required type="url" pattern="https://.*" title={L('https:// ile başlamalı', 'Must start with https://')} maxLength={2048} value={form.url} onChange={(event) => set('url', event.target.value)} className={field} /></label>{/^https:\/\/.+\..+/.test(form.url) && <a href={form.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-link hover:underline"><ExternalLink size={16} aria-hidden="true" />{L('Bağlantıyı dene', 'Test the link')}</a>}{twin && <p className={`${warnBox} mt-2`}>{L(`Bu bağlantı zaten kayıtlı: ${twin.title}`, `This link is already saved: ${twin.title}`)}</p>}</div>
-      <div className="grid gap-6 sm:grid-cols-2"><label className={labelCls}>{i18n.t('Kaynak başlığı')}<input required minLength={5} maxLength={160} value={form.title} onChange={(event) => set('title', event.target.value)} className={field} /></label><label className={labelCls}>{L('Hazırlayan', 'Provider')}<input required minLength={2} maxLength={100} placeholder={L('Örneğin: BTK Akademi', 'For example: freeCodeCamp')} value={form.provider} onChange={(event) => set('provider', event.target.value)} className={field} /></label></div>
+      <label className={labelCls}>{L('Hangi beceriyi öğretiyor?', 'Which skill does it teach?')}<select name="skillId" required value={form.skillId} onChange={(event) => set('skillId', event.target.value)} className={field}><option value="">{i18n.t('Beceri seç')}</option>{skills.map((skill) => <option key={skill.id} value={skill.id}>{i18n.t(skill.name)}</option>)}</select><FieldError name="skillId" /></label>
+      <div><label className={labelCls}>{L('Bağlantı (https://)', 'Link (https://)')}<input name="url" required type="url" maxLength={2048} value={form.url} onChange={(event) => set('url', event.target.value)} className={field} /><FieldError name="url" /></label>{/^https:\/\/.+\..+/.test(form.url) && <a href={form.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-link hover:underline"><ExternalLink size={16} aria-hidden="true" />{L('Bağlantıyı dene', 'Test the link')}</a>}{twin && <p className={`${warnBox} mt-2`}>{L(`Bu bağlantı zaten kayıtlı: ${twin.title}`, `This link is already saved: ${twin.title}`)}</p>}</div>
+      <div className="grid gap-6 sm:grid-cols-2"><label className={labelCls}>{i18n.t('Kaynak başlığı')}<input name="title" required minLength={5} maxLength={160} value={form.title} onChange={(event) => set('title', event.target.value)} className={field} /><FieldError name="title" /></label><label className={labelCls}>{L('Hazırlayan', 'Provider')}<input name="provider" required minLength={2} maxLength={100} placeholder={L('Örneğin: BTK Akademi', 'For example: freeCodeCamp')} value={form.provider} onChange={(event) => set('provider', event.target.value)} className={field} /><FieldError name="provider" /></label></div>
       <Choice name="type" value={form.type} onChange={(value) => set('type', value)} /><Choice name="level" value={form.level} onChange={(value) => set('level', value)} /><Choice name="language" value={form.language} onChange={(value) => set('language', value)} />
       <div className="flex flex-wrap gap-x-8 gap-y-1 border-t border-line pt-4"><label className="flex min-h-11 items-center gap-3 text-base text-ink"><input type="checkbox" className="size-5 accent-ink" checked={form.active} onChange={(event) => set('active', event.target.checked)} />{L('Adaylar görsün', 'Visible to candidates')}</label><label className="flex min-h-11 items-center gap-3 text-base text-ink"><input type="checkbox" className="size-5 accent-ink" checked={form.paid} onChange={(event) => set('paid', event.target.checked)} />{L('Ücretli', 'Paid')}</label></div>
     </div>
+    <div className="mt-5"><FormFailure failure={failure} /></div>
     <div className="mt-5 flex flex-wrap gap-3"><button type="submit" disabled={saving} className={`${btnPrimary} min-h-12`}>{saving ? i18n.t('Kaydediliyor...') : i18n.t('Kaydet')}</button><button type="button" onClick={onCancel} className={`${btnOutline} min-h-12`}>{i18n.t('Vazgeç')}</button></div>
-  </form>;
+  </ValidatedForm>;
 }
 
 export function ResourceManagementScreen({ runAuthenticated }) {
@@ -51,6 +53,7 @@ export function ResourceManagementScreen({ runAuthenticated }) {
   const [reloadKey, setReloadKey] = useState(0);
   const [workingId, setWorkingId] = useState(null);
   const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -83,6 +86,7 @@ export function ResourceManagementScreen({ runAuthenticated }) {
   async function save(id, values, text) {
     setWorkingId(id ?? 'new');
     setError('');
+    setFailure(null);
     setMessage('');
     try {
       const saved = await runAuthenticated((token) => request('learning-resources', id ?? '', { method: id ? 'PUT' : 'POST', token, body: values }));
@@ -90,6 +94,7 @@ export function ResourceManagementScreen({ runAuthenticated }) {
       setForm(null);
       setMessage(text);
     } catch (cause) {
+      if (form) { setFailure(cause); return; }
       setError(cause.message);
       window.scrollTo(0, 0);
     } finally {
@@ -101,7 +106,7 @@ export function ResourceManagementScreen({ runAuthenticated }) {
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
     {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p> : failed ? null
-      : form ? <ResourceForm key={form.id ?? 'new'} initial={form.values} editingId={form.id} skills={skills} resources={resources} saving={workingId !== null} onCancel={() => { setForm(null); setError(''); }} onSave={(values) => save(form.id, values, values.active ? L('Kaynak kaydedildi. Adaylar görebilir.', 'Resource saved. Candidates can see it.') : L('Kaynak kaydedildi. Adaylar göremez.', 'Resource saved. Candidates cannot see it.'))} />
+      : form ? <ResourceForm key={form.id ?? 'new'} initial={form.values} editingId={form.id} skills={skills} resources={resources} saving={workingId !== null} failure={failure} onCancel={() => { setForm(null); setError(''); setFailure(null); }} onSave={(values) => save(form.id, values, values.active ? L('Kaynak kaydedildi. Adaylar görebilir.', 'Resource saved. Candidates can see it.') : L('Kaynak kaydedildi. Adaylar göremez.', 'Resource saved. Candidates cannot see it.'))} />
         : <>
           <h1 className="sr-only">{i18n.t('Eğitim kaynakları')}</h1>
           <div className="flex flex-wrap items-center gap-3">

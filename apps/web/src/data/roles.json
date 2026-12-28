@@ -70,6 +70,16 @@
    "id": "isletme",
    "tr": "İşletme ve Strateji",
    "en": "Business & Strategy"
+  },
+  {
+   "id": "muhendislik",
+   "tr": "Mühendislik",
+   "en": "Engineering"
+  },
+  {
+   "id": "turizm",
+   "tr": "Turizm ve Ağırlama",
+   "en": "Tourism & Hospitality"
   }
  ],
  "roles": [
@@ -82,12 +92,17 @@
     "HTML",
     "CSS",
     "JavaScript",
-    "React"
+    "React",
+    "Duyarlı web tasarımı"
    ],
    "rec": [
     "TypeScript",
     "Git",
-    "Tailwind CSS"
+    "Tailwind CSS",
+    "Web erişilebilirliği",
+    "Web performansı",
+    "Durum yönetimi",
+    "Next.js"
    ]
   },
   {
@@ -105,7 +120,11 @@
     "TypeScript",
     "RESTful API",
     "Git",
-    "Docker"
+    "Docker",
+    "Kimlik doğrulama ve yetkilendirme",
+    "Veri modelleme",
+    "Birim Testi",
+    "Yazılım mimarisi"
    ]
   },
   {
@@ -117,12 +136,17 @@
     "RESTful API",
     "SQL",
     "Git",
-    "Nesne Yönelimli Programlama"
+    "Nesne Yönelimli Programlama",
+    "Kimlik doğrulama ve yetkilendirme"
    ],
    "rec": [
     "Docker",
     "PostgreSQL",
-    "Birim Testi"
+    "Birim Testi",
+    "Veri modelleme",
+    "Mikroservis mimarisi",
+    "Redis",
+    "Yazılım mimarisi"
    ]
   },
   {
@@ -134,10 +158,15 @@
     "Docker",
     "CI/CD süreçleri",
     "Git",
-    "Bulut altyapısı"
+    "Bulut altyapısı",
+    "Linux yönetimi"
    ],
    "rec": [
-    "Python"
+    "Python",
+    "Kubernetes",
+    "Altyapı otomasyonu",
+    "Sistem izleme",
+    "Ağ temelleri"
    ]
   },
   {
@@ -151,7 +180,12 @@
     "Kullanıcı araştırması"
    ],
    "rec": [
-    "Prototipleme"
+    "Prototipleme",
+    "Tel kafes çizimi",
+    "Kullanılabilirlik testi",
+    "Bilgi mimarisi",
+    "Etkileşim tasarımı",
+    "Tasarım sistemi oluşturma"
    ]
   },
   {
@@ -163,11 +197,16 @@
     "Pazar araştırması",
     "Scrum",
     "İş süreçleri analizi",
-    "Stratejik planlama"
+    "Stratejik planlama",
+    "Ürün yol haritası hazırlama"
    ],
    "rec": [
     "Veri analizi",
-    "Paydaş yönetimi"
+    "Paydaş yönetimi",
+    "Önceliklendirme",
+    "Ürün metrikleri",
+    "Gereksinim analizi",
+    "A/B testi"
    ]
   },
   {
@@ -179,10 +218,15 @@
     "Veri analizi",
     "SQL",
     "Veri görselleştirme",
-    "Python"
+    "Python",
+    "Microsoft Excel"
    ],
    "rec": [
-    "Performans göstergeleri belirleme"
+    "Performans göstergeleri belirleme",
+    "İstatistik",
+    "Veri temizleme",
+    "Power BI",
+    "A/B testi"
    ]
   },
   {
@@ -198,7 +242,10 @@
    ],
    "rec": [
     "RESTful API",
-    "Birim Testi"
+    "Birim Testi",
+    "Durum yönetimi",
+    "Mobil uygulama yayınlama",
+    "Mobil arayüz tasarımı"
    ]
   },
   {
@@ -210,11 +257,15 @@
     "Java",
     "Nesne Yönelimli Programlama",
     "SQL",
-    "Git"
+    "Git",
+    "Spring Boot"
    ],
    "rec": [
     "RESTful API",
-    "Birim Testi"
+    "Birim Testi",
+    "Mikroservis mimarisi",
+    "Veri modelleme",
+    "Algoritmalar ve veri yapıları"
    ]
   },
   {
@@ -226,11 +277,15 @@
     "C#",
     "Nesne Yönelimli Programlama",
     "SQL",
-    "RESTful API"
+    "RESTful API",
+    "ASP.NET Core"
    ],
    "rec": [
     "Git",
-    "Birim Testi"
+    "Birim Testi",
+    "Veri modelleme",
+    "Kimlik doğrulama ve yetkilendirme",
+    "Microsoft Azure"
    ]
   },
   {
@@ -241,12 +296,17 @@
    "core": [
     "Birim Testi",
     "Problem Çözme",
-    "Git"
+    "Git",
+    "Test senaryosu yazma",
+    "Hata raporlama"
    ],
    "rec": [
     "SQL",
     "Scrum",
-    "Kalite kontrol"
+    "Kalite kontrol",
+    "Test otomasyonu",
+    "Entegrasyon testi",
+    "Performans testi"
    ]
   },
   {
@@ -257,11 +317,15 @@
    "core": [
     "Teknik destek",
     "Problem Çözme",
-    "Müşteri ilişkileri yönetimi"
+    "Müşteri ilişkileri yönetimi",
+    "Ağ temelleri"
    ],
    "rec": [
     "Aktif dinleme",
-    "Hizmet kalitesi takibi"
+    "Hizmet kalitesi takibi",
+    "Yardım masası yazılımı kullanımı",
+    "Linux yönetimi",
+    "Teknik dokümantasyon"
    ]
   },
   {
@@ -272,11 +336,17 @@
    "core": [
     "Bulut altyapısı",
     "Docker",
-    "CI/CD süreçleri"
+    "CI/CD süreçleri",
+    "Linux yönetimi",
+    "Ağ temelleri"
    ],
    "rec": [
     "Python",
-    "Git"
+    "Git",
+    "Kubernetes",
+    "Altyapı otomasyonu",
+    "AWS",
+    "Sistem izleme"
    ]
   },
   {
@@ -287,11 +357,16 @@
    "core": [
     "SQL",
     "PostgreSQL",
-    "Problem Çözme"
+    "Problem Çözme",
+    "Sorgu optimizasyonu",
+    "Veritabanı yedekleme"
    ],
    "rec": [
     "Bütçe takibi",
-    "Kişisel veri koruma"
+    "Kişisel veri koruma",
+    "Veri modelleme",
+    "MySQL",
+    "Linux yönetimi"
    ]
   },
   {
@@ -303,11 +378,16 @@
     "Python",
     "Makine Öğrenmesi",
     "Veri analizi",
-    "SQL"
+    "SQL",
+    "İstatistik"
    ],
    "rec": [
     "Veri görselleştirme",
-    "Git"
+    "Git",
+    "Veri temizleme",
+    "Derin öğrenme",
+    "Doğal dil işleme",
+    "A/B testi"
    ]
   },
   {
@@ -318,11 +398,16 @@
    "core": [
     "Makine Öğrenmesi",
     "Python",
-    "Docker"
+    "Docker",
+    "Derin öğrenme"
    ],
    "rec": [
     "Git",
-    "SQL"
+    "SQL",
+    "İstatistik",
+    "Doğal dil işleme",
+    "Bulut altyapısı",
+    "Veri temizleme"
    ]
   },
   {
@@ -334,10 +419,14 @@
     "Veri analizi",
     "Veri görselleştirme",
     "SQL",
-    "Performans göstergeleri belirleme"
+    "Performans göstergeleri belirleme",
+    "Power BI"
    ],
    "rec": [
-    "Finansal raporlama"
+    "Finansal raporlama",
+    "Microsoft Excel",
+    "Veri ambarı tasarımı",
+    "Veri temizleme"
    ]
   },
   {
@@ -348,11 +437,15 @@
    "core": [
     "SQL",
     "Python",
-    "PostgreSQL"
+    "PostgreSQL",
+    "ETL süreçleri",
+    "Veri ambarı tasarımı"
    ],
    "rec": [
     "Docker",
-    "Bulut altyapısı"
+    "Bulut altyapısı",
+    "Veri modelleme",
+    "Sorgu optimizasyonu"
    ]
   },
   {
@@ -367,7 +460,11 @@
    ],
    "rec": [
     "Veri görselleştirme",
-    "Proje raporlama"
+    "Proje raporlama",
+    "İstatistik",
+    "Microsoft Excel",
+    "Sunum yapma",
+    "Veri temizleme"
    ]
   },
   {
@@ -378,10 +475,15 @@
    "core": [
     "Grafik tasarım",
     "Görsel kimlik tasarımı",
-    "Fotoğraf düzenleme"
+    "Fotoğraf düzenleme",
+    "Adobe Photoshop",
+    "Adobe Illustrator"
    ],
    "rec": [
-    "Sunum tasarımı"
+    "Sunum tasarımı",
+    "Tipografi",
+    "Hareketli grafik",
+    "Marka yönetimi"
    ]
   },
   {
@@ -392,11 +494,14 @@
    "core": [
     "İçerik stratejisi",
     "Metin yazarlığı",
-    "Yayın planlama"
+    "Yayın planlama",
+    "Düzelti ve redaksiyon"
    ],
    "rec": [
     "SEO",
-    "Sosyal medya yönetimi"
+    "Sosyal medya yönetimi",
+    "Hikâye anlatımı",
+    "Google Analytics"
    ]
   },
   {
@@ -406,11 +511,15 @@
    "en": "Copywriter",
    "core": [
     "Metin yazarlığı",
-    "İçerik stratejisi"
+    "İçerik stratejisi",
+    "Hikâye anlatımı"
    ],
    "rec": [
     "SEO",
-    "E-posta pazarlaması"
+    "E-posta pazarlaması",
+    "Düzelti ve redaksiyon",
+    "İkna",
+    "Marka yönetimi"
    ]
   },
   {
@@ -421,10 +530,14 @@
    "core": [
     "Video kurgu",
     "Görsel kimlik tasarımı",
-    "Yayın planlama"
+    "Yayın planlama",
+    "Adobe Premiere Pro"
    ],
    "rec": [
-    "Fotoğraf düzenleme"
+    "Fotoğraf düzenleme",
+    "Renk düzenleme",
+    "Hareketli grafik",
+    "Hikâye anlatımı"
    ]
   },
   {
@@ -439,7 +552,12 @@
    ],
    "rec": [
     "Grafik tasarım",
-    "Metin yazarlığı"
+    "Metin yazarlığı",
+    "Reklam yönetimi",
+    "Fotoğrafçılık",
+    "Video kurgu",
+    "Google Analytics",
+    "Marka yönetimi"
    ]
   },
   {
@@ -451,12 +569,17 @@
     "Proje planlama",
     "Zaman çizelgesi yönetimi",
     "Paydaş yönetimi",
-    "Risk yönetimi"
+    "Risk yönetimi",
+    "Kapsam yönetimi"
    ],
    "rec": [
     "Bütçe takibi",
     "Kaynak planlama",
-    "Proje raporlama"
+    "Proje raporlama",
+    "İletişim",
+    "Liderlik",
+    "Toplantı yönetimi",
+    "Jira"
    ]
   },
   {
@@ -467,11 +590,16 @@
    "core": [
     "Scrum",
     "Takım Çalışması",
-    "Paydaş yönetimi"
+    "Paydaş yönetimi",
+    "Çevik proje yönetimi"
    ],
    "rec": [
     "Proje planlama",
-    "Risk yönetimi"
+    "Risk yönetimi",
+    "Kanban",
+    "Toplantı yönetimi",
+    "Çatışma çözümü",
+    "Jira"
    ]
   },
   {
@@ -482,11 +610,15 @@
    "core": [
     "İş süreçleri analizi",
     "Paydaş yönetimi",
-    "Veri analizi"
+    "Veri analizi",
+    "Gereksinim analizi"
    ],
    "rec": [
     "Süreç iyileştirme",
-    "Proje raporlama"
+    "Proje raporlama",
+    "SQL",
+    "Teknik dokümantasyon",
+    "Microsoft Excel"
    ]
   },
   {
@@ -497,11 +629,15 @@
    "core": [
     "Proje planlama",
     "Zaman çizelgesi yönetimi",
-    "Proje raporlama"
+    "Proje raporlama",
+    "İletişim"
    ],
    "rec": [
     "Kaynak planlama",
-    "Takım Çalışması"
+    "Takım Çalışması",
+    "Zaman yönetimi",
+    "Toplantı yönetimi",
+    "Microsoft Excel"
    ]
   },
   {
@@ -512,11 +648,15 @@
    "core": [
     "Satış görüşmesi yürütme",
     "Müzakere",
-    "Müşteri ihtiyaç analizi"
+    "Müşteri ihtiyaç analizi",
+    "İletişim"
    ],
    "rec": [
     "CRM yönetimi",
-    "Teklif hazırlama"
+    "Teklif hazırlama",
+    "Potansiyel müşteri bulma",
+    "İkna",
+    "Zaman yönetimi"
    ]
   },
   {
@@ -528,11 +668,15 @@
     "Satış görüşmesi yürütme",
     "Müzakere",
     "CRM yönetimi",
-    "Stratejik planlama"
+    "Stratejik planlama",
+    "Liderlik"
    ],
    "rec": [
     "Performans göstergeleri belirleme",
-    "Teklif hazırlama"
+    "Teklif hazırlama",
+    "Satış tahmini",
+    "Potansiyel müşteri bulma",
+    "Karar verme"
    ]
   },
   {
@@ -544,11 +688,15 @@
     "Dijital pazarlama",
     "SEO",
     "Kampanya analizi",
-    "Sosyal medya yönetimi"
+    "Sosyal medya yönetimi",
+    "Reklam yönetimi"
    ],
    "rec": [
     "E-posta pazarlaması",
-    "Veri analizi"
+    "Veri analizi",
+    "Google Analytics",
+    "İçerik stratejisi",
+    "A/B testi"
    ]
   },
   {
@@ -559,11 +707,15 @@
    "core": [
     "Dijital pazarlama",
     "Pazar araştırması",
-    "Kampanya analizi"
+    "Kampanya analizi",
+    "Marka yönetimi"
    ],
    "rec": [
     "E-posta pazarlaması",
-    "Metin yazarlığı"
+    "Metin yazarlığı",
+    "Reklam yönetimi",
+    "Etkinlik yönetimi",
+    "Rekabet analizi"
    ]
   },
   {
@@ -574,11 +726,15 @@
    "core": [
     "Müşteri ilişkileri yönetimi",
     "CRM yönetimi",
-    "Müzakere"
+    "Müzakere",
+    "İletişim"
    ],
    "rec": [
     "Teklif hazırlama",
-    "Müşteri memnuniyeti ölçümü"
+    "Müşteri memnuniyeti ölçümü",
+    "Müşteri tutundurma",
+    "Satış tahmini",
+    "Sunum yapma"
    ]
   },
   {
@@ -589,11 +745,15 @@
    "core": [
     "Dijital pazarlama",
     "SEO",
-    "Stok yönetimi"
+    "Stok yönetimi",
+    "Pazaryeri yönetimi"
    ],
    "rec": [
     "Kampanya analizi",
-    "Müşteri ihtiyaç analizi"
+    "Müşteri ihtiyaç analizi",
+    "Reklam yönetimi",
+    "Google Analytics",
+    "Fotoğraf düzenleme"
    ]
   },
   {
@@ -605,11 +765,15 @@
     "Ön muhasebe",
     "Finansal raporlama",
     "Fatura yönetimi",
-    "Vergi mevzuatı takibi"
+    "Vergi mevzuatı takibi",
+    "Genel muhasebe"
    ],
    "rec": [
     "Bilanço analizi",
-    "Denetim hazırlığı"
+    "Denetim hazırlığı",
+    "Hesap mutabakatı",
+    "Beyanname hazırlama",
+    "Microsoft Excel"
    ]
   },
   {
@@ -620,11 +784,15 @@
    "core": [
     "Finansal modelleme",
     "Bilanço analizi",
-    "Finansal raporlama"
+    "Finansal raporlama",
+    "Microsoft Excel"
    ],
    "rec": [
     "Bütçe hazırlama",
-    "Veri analizi"
+    "Veri analizi",
+    "Yatırım analizi",
+    "Uluslararası finansal raporlama standartları",
+    "Sunum yapma"
    ]
   },
   {
@@ -635,11 +803,15 @@
    "core": [
     "Bütçe hazırlama",
     "Maliyet analizi",
-    "Finansal raporlama"
+    "Finansal raporlama",
+    "Microsoft Excel"
    ],
    "rec": [
     "Nakit akışı yönetimi",
-    "Finansal modelleme"
+    "Finansal modelleme",
+    "Veri analizi",
+    "Satış tahmini",
+    "SAP"
    ]
   },
   {
@@ -650,11 +822,15 @@
    "core": [
     "Denetim hazırlığı",
     "Risk değerlendirmesi",
-    "Uyum denetimi"
+    "Uyum denetimi",
+    "İç kontrol"
    ],
    "rec": [
     "Finansal raporlama",
-    "Süreç denetimi"
+    "Süreç denetimi",
+    "Uluslararası finansal raporlama standartları",
+    "Microsoft Excel",
+    "Eleştirel düşünme"
    ]
   },
   {
@@ -665,11 +841,15 @@
    "core": [
     "Maliyet analizi",
     "Ön muhasebe",
-    "Bütçe takibi"
+    "Bütçe takibi",
+    "Genel muhasebe"
    ],
    "rec": [
     "Finansal raporlama",
-    "Nakit akışı yönetimi"
+    "Nakit akışı yönetimi",
+    "Microsoft Excel",
+    "Stok yönetimi",
+    "SAP"
    ]
   },
   {
@@ -680,11 +860,15 @@
    "core": [
     "İşe alım",
     "Performans değerlendirme",
-    "İş hukuku uygulamaları"
+    "İş hukuku uygulamaları",
+    "İletişim"
    ],
    "rec": [
     "Bordro süreçleri",
-    "Çalışan bağlılığı yönetimi"
+    "Çalışan bağlılığı yönetimi",
+    "İşe alıştırma süreci",
+    "Ücret ve yan haklar yönetimi",
+    "İK analitiği"
    ]
   },
   {
@@ -695,11 +879,15 @@
    "core": [
     "İşe alım",
     "Mülakat yürütme",
-    "Aday değerlendirme"
+    "Aday değerlendirme",
+    "İletişim"
    ],
    "rec": [
     "Aktif dinleme",
-    "Müzakere"
+    "Müzakere",
+    "İşveren markası",
+    "Yetenek yönetimi",
+    "İşe alıştırma süreci"
    ]
   },
   {
@@ -710,10 +898,14 @@
    "core": [
     "Bordro süreçleri",
     "İş hukuku uygulamaları",
-    "Ön muhasebe"
+    "Ön muhasebe",
+    "Microsoft Excel"
    ],
    "rec": [
-    "Vergi mevzuatı takibi"
+    "Vergi mevzuatı takibi",
+    "Beyanname hazırlama",
+    "Ücret ve yan haklar yönetimi",
+    "Kişisel veri koruma"
    ]
   },
   {
@@ -724,11 +916,15 @@
    "core": [
     "Eğitim ihtiyacı analizi",
     "Eğitim programı tasarlama",
-    "Öğretim materyali hazırlama"
+    "Öğretim materyali hazırlama",
+    "Sunum yapma"
    ],
    "rec": [
     "Performans değerlendirme",
-    "Ölçme ve değerlendirme"
+    "Ölçme ve değerlendirme",
+    "Eğitim teknolojileri",
+    "Yetenek yönetimi",
+    "Proje planlama"
    ]
   },
   {
@@ -739,11 +935,15 @@
    "core": [
     "Aktif dinleme",
     "Şikayet çözümü",
-    "Zor müşterilerle iletişim"
+    "Zor müşterilerle iletişim",
+    "İletişim"
    ],
    "rec": [
     "Çağrı yönetimi",
-    "Müşteri memnuniyeti ölçümü"
+    "Müşteri memnuniyeti ölçümü",
+    "Empati kurma",
+    "CRM yönetimi",
+    "Problem Çözme"
    ]
   },
   {
@@ -754,10 +954,14 @@
    "core": [
     "Çağrı yönetimi",
     "Aktif dinleme",
-    "Şikayet çözümü"
+    "Şikayet çözümü",
+    "İletişim"
    ],
    "rec": [
-    "Hizmet kalitesi takibi"
+    "Hizmet kalitesi takibi",
+    "Zor müşterilerle iletişim",
+    "Empati kurma",
+    "CRM yönetimi"
    ]
   },
   {
@@ -768,11 +972,15 @@
    "core": [
     "Müşteri ilişkileri yönetimi",
     "Müşteri memnuniyeti ölçümü",
-    "CRM yönetimi"
+    "CRM yönetimi",
+    "Müşteri tutundurma"
    ],
    "rec": [
     "Veri analizi",
-    "Müzakere"
+    "Müzakere",
+    "Müşteri eğitimi",
+    "İletişim",
+    "Sunum yapma"
    ]
   },
   {
@@ -783,11 +991,15 @@
    "core": [
     "Teknik destek",
     "Problem Çözme",
-    "Şikayet çözümü"
+    "Şikayet çözümü",
+    "Ağ temelleri"
    ],
    "rec": [
     "SQL",
-    "Aktif dinleme"
+    "Aktif dinleme",
+    "Linux yönetimi",
+    "Yardım masası yazılımı kullanımı",
+    "Teknik dokümantasyon"
    ]
   },
   {
@@ -799,10 +1011,14 @@
     "Ders planlama",
     "Sınıf yönetimi",
     "Ölçme ve değerlendirme",
-    "Öğretim materyali hazırlama"
+    "Öğretim materyali hazırlama",
+    "İletişim"
    ],
    "rec": [
-    "Öğrenci geri bildirimi verme"
+    "Öğrenci geri bildirimi verme",
+    "Eğitim teknolojileri",
+    "Veli iletişimi",
+    "Kapsayıcı eğitim"
    ]
   },
   {
@@ -813,11 +1029,15 @@
    "core": [
     "Eğitim programı tasarlama",
     "Çevrim içi eğitim verme",
-    "Öğrenme hedefleri belirleme"
+    "Öğrenme hedefleri belirleme",
+    "Sunum yapma"
    ],
    "rec": [
     "Öğrenci geri bildirimi verme",
-    "Öğretim materyali hazırlama"
+    "Öğretim materyali hazırlama",
+    "İletişim",
+    "Eğitim teknolojileri",
+    "Ölçme ve değerlendirme"
    ]
   },
   {
@@ -828,11 +1048,15 @@
    "core": [
     "Eğitim programı tasarlama",
     "Öğrenme hedefleri belirleme",
-    "Öğretim materyali hazırlama"
+    "Öğretim materyali hazırlama",
+    "Eğitim teknolojileri"
    ],
    "rec": [
     "Ölçme ve değerlendirme",
-    "Sunum tasarımı"
+    "Sunum tasarımı",
+    "Hikâye anlatımı",
+    "Video kurgu",
+    "Proje planlama"
    ]
   },
   {
@@ -843,10 +1067,14 @@
    "core": [
     "Aktif dinleme",
     "Öğrenci geri bildirimi verme",
-    "Sınıf yönetimi"
+    "Sınıf yönetimi",
+    "Empati kurma"
    ],
    "rec": [
-    "Ölçme ve değerlendirme"
+    "Ölçme ve değerlendirme",
+    "Veli iletişimi",
+    "Çatışma çözümü",
+    "Özel gereksinimli öğrencilerle çalışma"
    ]
   },
   {
@@ -858,11 +1086,16 @@
     "Hasta iletişimi",
     "Bakım planı hazırlama",
     "Enfeksiyon kontrolü",
-    "Temel yaşam desteği"
+    "Temel yaşam desteği",
+    "Yaşamsal bulgu takibi",
+    "İlaç uygulama güvenliği"
    ],
    "rec": [
     "Klinik dokümantasyon",
-    "Tıbbi ekipman kullanımı"
+    "Tıbbi ekipman kullanımı",
+    "Hasta güvenliği",
+    "Yara bakımı",
+    "Tıbbi terminoloji"
    ]
   },
   {
@@ -873,10 +1106,14 @@
    "core": [
     "Hasta kayıt yönetimi",
     "Klinik dokümantasyon",
-    "Hasta iletişimi"
+    "Hasta iletişimi",
+    "Randevu yönetimi"
    ],
    "rec": [
-    "Kişisel veri koruma"
+    "Kişisel veri koruma",
+    "Tıbbi terminoloji",
+    "Microsoft Excel",
+    "İletişim"
    ]
   },
   {
@@ -887,10 +1124,14 @@
    "core": [
     "Sağlık eğitimi verme",
     "Hasta iletişimi",
-    "Aktif dinleme"
+    "Aktif dinleme",
+    "Sunum yapma"
    ],
    "rec": [
-    "Eğitim programı tasarlama"
+    "Eğitim programı tasarlama",
+    "Öğretim materyali hazırlama",
+    "Tıbbi terminoloji",
+    "İletişim"
    ]
   },
   {
@@ -901,11 +1142,16 @@
    "core": [
     "Bakım planı hazırlama",
     "Temel yaşam desteği",
-    "Hasta iletişimi"
+    "Hasta iletişimi",
+    "Yaşamsal bulgu takibi"
    ],
    "rec": [
     "Enfeksiyon kontrolü",
-    "Tıbbi ekipman kullanımı"
+    "Tıbbi ekipman kullanımı",
+    "Hasta güvenliği",
+    "Yaşlı bakımı",
+    "Yara bakımı",
+    "Empati kurma"
    ]
   },
   {
@@ -916,11 +1162,15 @@
    "core": [
     "Hasta kayıt yönetimi",
     "Klinik dokümantasyon",
-    "Kişisel veri koruma"
+    "Kişisel veri koruma",
+    "Tıbbi terminoloji"
    ],
    "rec": [
     "SQL",
-    "Veri analizi"
+    "Veri analizi",
+    "Teknik destek",
+    "Veritabanı yedekleme",
+    "Veri görselleştirme"
    ]
   },
   {
@@ -931,11 +1181,16 @@
    "core": [
     "Sözleşme inceleme",
     "Mevzuat araştırması",
-    "Hukuki yazışma"
+    "Hukuki yazışma",
+    "Sözleşme hazırlama",
+    "İçtihat araştırması"
    ],
    "rec": [
     "Dava dosyası yönetimi",
-    "Risk değerlendirmesi"
+    "Risk değerlendirmesi",
+    "Fikri mülkiyet hakları",
+    "Müzakere",
+    "Kişisel veri koruma"
    ]
   },
   {
@@ -946,10 +1201,15 @@
    "core": [
     "Dava dosyası yönetimi",
     "Hukuki yazışma",
-    "Mevzuat araştırması"
+    "Mevzuat araştırması",
+    "UYAP kullanımı",
+    "Dilekçe yazma"
    ],
    "rec": [
-    "Sözleşme inceleme"
+    "Sözleşme inceleme",
+    "İçtihat araştırması",
+    "Zaman yönetimi",
+    "Kişisel veri koruma"
    ]
   },
   {
@@ -960,11 +1220,15 @@
    "core": [
     "Uyum denetimi",
     "Politika hazırlama",
-    "Risk değerlendirmesi"
+    "Risk değerlendirmesi",
+    "İç kontrol"
    ],
    "rec": [
     "Kişisel veri koruma",
-    "Mevzuat araştırması"
+    "Mevzuat araştırması",
+    "Kara para aklamayı önleme",
+    "İletişim",
+    "Eğitim programı tasarlama"
    ]
   },
   {
@@ -975,11 +1239,15 @@
    "core": [
     "Kişisel veri koruma",
     "Politika hazırlama",
-    "Uyum denetimi"
+    "Uyum denetimi",
+    "Siber güvenlik temelleri"
    ],
    "rec": [
     "Risk değerlendirmesi",
-    "Mevzuat araştırması"
+    "Mevzuat araştırması",
+    "Sözleşme inceleme",
+    "İç kontrol",
+    "Eğitim programı tasarlama"
    ]
   },
   {
@@ -990,11 +1258,16 @@
    "core": [
     "Sevkiyat planlama",
     "Depo operasyonları",
-    "Stok yönetimi"
+    "Stok yönetimi",
+    "Rota optimizasyonu"
    ],
    "rec": [
     "Operasyonel raporlama",
-    "Tedarikçi yönetimi"
+    "Tedarikçi yönetimi",
+    "Gümrük işlemleri",
+    "Dış ticaret",
+    "Filo yönetimi",
+    "Microsoft Excel"
    ]
   },
   {
@@ -1005,11 +1278,15 @@
    "core": [
     "Tedarik zinciri planlama",
     "Talep tahmini",
-    "Stok yönetimi"
+    "Stok yönetimi",
+    "Microsoft Excel"
    ],
    "rec": [
     "Veri analizi",
-    "Tedarikçi yönetimi"
+    "Tedarikçi yönetimi",
+    "Üretim planlama",
+    "SAP",
+    "İstatistik"
    ]
   },
   {
@@ -1024,7 +1301,11 @@
    ],
    "rec": [
     "Maliyet analizi",
-    "Sözleşme inceleme"
+    "Sözleşme inceleme",
+    "Rekabet analizi",
+    "Dış ticaret",
+    "SAP",
+    "Microsoft Excel"
    ]
   },
   {
@@ -1035,11 +1316,15 @@
    "core": [
     "Depo operasyonları",
     "Stok yönetimi",
-    "İş sağlığı ve güvenliği"
+    "İş sağlığı ve güvenliği",
+    "Depo yönetim sistemi kullanımı"
    ],
    "rec": [
     "Operasyonel raporlama",
-    "Takım Çalışması"
+    "Takım Çalışması",
+    "5S uygulaması",
+    "Liderlik",
+    "Sevkiyat planlama"
    ]
   },
   {
@@ -1050,11 +1335,15 @@
    "core": [
     "Operasyonel raporlama",
     "Süreç iyileştirme",
-    "Sevkiyat planlama"
+    "Sevkiyat planlama",
+    "İletişim"
    ],
    "rec": [
     "Veri analizi",
-    "Kalite kontrol"
+    "Kalite kontrol",
+    "Microsoft Excel",
+    "Zaman yönetimi",
+    "Problem Çözme"
    ]
   },
   {
@@ -1065,11 +1354,15 @@
    "core": [
     "Kalite kontrol",
     "Kalite dokümantasyonu",
-    "Kök neden analizi"
+    "Kök neden analizi",
+    "ISO 9001 kalite yönetimi"
    ],
    "rec": [
     "Süreç denetimi",
-    "Yalın üretim"
+    "Yalın üretim",
+    "İstatistiksel süreç kontrolü",
+    "5S uygulaması",
+    "Teknik resim okuma"
    ]
   },
   {
@@ -1080,11 +1373,15 @@
    "core": [
     "Üretim planlama",
     "Stok yönetimi",
-    "Talep tahmini"
+    "Talep tahmini",
+    "Microsoft Excel"
    ],
    "rec": [
     "Yalın üretim",
-    "Bakım planlama"
+    "Bakım planlama",
+    "SAP",
+    "Zaman ve hareket etüdü",
+    "Operasyonel raporlama"
    ]
   },
   {
@@ -1095,11 +1392,15 @@
    "core": [
     "İş sağlığı ve güvenliği",
     "Risk değerlendirmesi",
-    "Süreç denetimi"
+    "Süreç denetimi",
+    "Acil durum planlama",
+    "İş kazası incelemesi"
    ],
    "rec": [
     "Kalite dokümantasyonu",
-    "Eğitim programı tasarlama"
+    "Eğitim programı tasarlama",
+    "Mevzuat araştırması",
+    "Sunum yapma"
    ]
   },
   {
@@ -1110,10 +1411,14 @@
    "core": [
     "Bakım planlama",
     "Kök neden analizi",
-    "İş sağlığı ve güvenliği"
+    "İş sağlığı ve güvenliği",
+    "Teknik resim okuma"
    ],
    "rec": [
-    "Üretim planlama"
+    "Üretim planlama",
+    "Stok yönetimi",
+    "SAP",
+    "Teknik dokümantasyon"
    ]
   },
   {
@@ -1124,11 +1429,15 @@
    "core": [
     "Süreç iyileştirme",
     "Yalın üretim",
-    "Kök neden analizi"
+    "Kök neden analizi",
+    "Altı Sigma"
    ],
    "rec": [
     "Kalite kontrol",
-    "Veri analizi"
+    "Veri analizi",
+    "İstatistiksel süreç kontrolü",
+    "Zaman ve hareket etüdü",
+    "5S uygulaması"
    ]
   },
   {
@@ -1139,11 +1448,15 @@
    "core": [
     "İş modeli geliştirme",
     "Pazar araştırması",
-    "Müzakere"
+    "Müzakere",
+    "İletişim"
    ],
    "rec": [
     "Stratejik planlama",
-    "Rekabet analizi"
+    "Rekabet analizi",
+    "Potansiyel müşteri bulma",
+    "Fizibilite analizi",
+    "Sunum yapma"
    ]
   },
   {
@@ -1158,7 +1471,11 @@
    ],
    "rec": [
     "Veri analizi",
-    "Değişim yönetimi"
+    "Değişim yönetimi",
+    "Fizibilite analizi",
+    "Sunum tasarımı",
+    "Finansal modelleme",
+    "Eleştirel düşünme"
    ]
   },
   {
@@ -1169,11 +1486,15 @@
    "core": [
     "Süreç iyileştirme",
     "İş süreçleri analizi",
-    "Performans göstergeleri belirleme"
+    "Performans göstergeleri belirleme",
+    "Liderlik"
    ],
    "rec": [
     "Bütçe takibi",
-    "Kaynak planlama"
+    "Kaynak planlama",
+    "Karar verme",
+    "Yalın üretim",
+    "Risk yönetimi"
    ]
   },
   {
@@ -1184,11 +1505,15 @@
    "core": [
     "İş modeli geliştirme",
     "Pazar araştırması",
-    "Nakit akışı yönetimi"
+    "Nakit akışı yönetimi",
+    "İş planı yazma"
    ],
    "rec": [
     "Satış görüşmesi yürütme",
-    "Stratejik planlama"
+    "Stratejik planlama",
+    "Liderlik",
+    "Fizibilite analizi",
+    "Bütçe hazırlama"
    ]
   },
   {
@@ -1199,11 +1524,282 @@
    "core": [
     "İş süreçleri analizi",
     "Stratejik planlama",
-    "Değişim yönetimi"
+    "Değişim yönetimi",
+    "İletişim"
    ],
    "rec": [
     "Veri analizi",
+    "Sunum tasarımı",
+    "Sunum yapma",
+    "Fizibilite analizi",
+    "Finansal modelleme"
+   ]
+  },
+  {
+   "id": "r076",
+   "group": "muhendislik",
+   "tr": "Maden Mühendisi",
+   "en": "Mining Engineer",
+   "core": [
+    "Maden planlama",
+    "Kaya mekaniği",
+    "Delme ve patlatma",
+    "İş sağlığı ve güvenliği"
+   ],
+   "rec": [
+    "Maden havalandırması",
+    "Cevher zenginleştirme",
+    "Jeolojik haritalama",
+    "Çevresel etki değerlendirmesi",
+    "AutoCAD",
+    "Maliyet analizi"
+   ]
+  },
+  {
+   "id": "r077",
+   "group": "muhendislik",
+   "tr": "İnşaat Mühendisi",
+   "en": "Civil Engineer",
+   "core": [
+    "Statik analiz",
+    "AutoCAD",
+    "Şantiye yönetimi",
+    "Metraj ve keşif"
+   ],
+   "rec": [
+    "Yapı bilgi modellemesi",
+    "Malzeme bilgisi",
+    "İş sağlığı ve güvenliği",
+    "Proje planlama",
+    "Arazi ölçümü"
+   ]
+  },
+  {
+   "id": "r078",
+   "group": "muhendislik",
+   "tr": "Makine Mühendisi",
+   "en": "Mechanical Engineer",
+   "core": [
+    "Teknik resim okuma",
+    "SolidWorks",
+    "Makine elemanları tasarımı",
+    "Malzeme bilgisi"
+   ],
+   "rec": [
+    "AutoCAD",
+    "Bakım planlama",
+    "Kalite kontrol",
+    "Enerji verimliliği"
+   ]
+  },
+  {
+   "id": "r079",
+   "group": "muhendislik",
+   "tr": "Elektrik-Elektronik Mühendisi",
+   "en": "Electrical and Electronics Engineer",
+   "core": [
+    "Devre tasarımı",
+    "Elektrik tesisatı projelendirme",
+    "Teknik resim okuma",
+    "PLC programlama"
+   ],
+   "rec": [
+    "AutoCAD",
+    "İş sağlığı ve güvenliği",
+    "Enerji verimliliği",
+    "Teknik dokümantasyon"
+   ]
+  },
+  {
+   "id": "r080",
+   "group": "muhendislik",
+   "tr": "Endüstri Mühendisi",
+   "en": "Industrial Engineer",
+   "core": [
+    "Üretim planlama",
+    "Süreç iyileştirme",
+    "Veri analizi",
+    "Yalın üretim"
+   ],
+   "rec": [
+    "Zaman ve hareket etüdü",
+    "İstatistik",
+    "Microsoft Excel",
+    "Stok yönetimi",
+    "Altı Sigma"
+   ]
+  },
+  {
+   "id": "r081",
+   "group": "muhendislik",
+   "tr": "Çevre Mühendisi",
+   "en": "Environmental Engineer",
+   "core": [
+    "Çevresel etki değerlendirmesi",
+    "Mevzuat araştırması",
+    "Risk değerlendirmesi"
+   ],
+   "rec": [
+    "Coğrafi bilgi sistemleri",
+    "Enerji verimliliği",
+    "Süreç denetimi",
+    "Teknik dokümantasyon"
+   ]
+  },
+  {
+   "id": "r082",
+   "group": "muhendislik",
+   "tr": "Mimar",
+   "en": "Architect",
+   "core": [
+    "AutoCAD",
+    "Yapı bilgi modellemesi",
+    "Teknik resim okuma",
     "Sunum tasarımı"
+   ],
+   "rec": [
+    "Metraj ve keşif",
+    "Malzeme bilgisi",
+    "Şantiye yönetimi"
+   ]
+  },
+  {
+   "id": "r083",
+   "group": "muhendislik",
+   "tr": "Harita Mühendisi",
+   "en": "Surveying Engineer",
+   "core": [
+    "Arazi ölçümü",
+    "Coğrafi bilgi sistemleri",
+    "AutoCAD"
+   ],
+   "rec": [
+    "Teknik resim okuma",
+    "Veri analizi",
+    "Teknik dokümantasyon"
+   ]
+  },
+  {
+   "id": "r084",
+   "group": "yazilim",
+   "tr": "Siber Güvenlik Uzmanı",
+   "en": "Cybersecurity Specialist",
+   "core": [
+    "Siber güvenlik temelleri",
+    "Ağ temelleri",
+    "Linux yönetimi",
+    "Risk değerlendirmesi"
+   ],
+   "rec": [
+    "Sistem izleme",
+    "Python",
+    "Kimlik doğrulama ve yetkilendirme",
+    "Kişisel veri koruma"
+   ]
+  },
+  {
+   "id": "r085",
+   "group": "yazilim",
+   "tr": "Sistem ve Ağ Yöneticisi",
+   "en": "Systems and Network Administrator",
+   "core": [
+    "Linux yönetimi",
+    "Ağ temelleri",
+    "Sistem izleme",
+    "Teknik destek"
+   ],
+   "rec": [
+    "Siber güvenlik temelleri",
+    "Bash betikleri",
+    "Bulut altyapısı",
+    "Veritabanı yedekleme"
+   ]
+  },
+  {
+   "id": "r086",
+   "group": "saglik",
+   "tr": "Eczacı",
+   "en": "Pharmacist",
+   "core": [
+    "İlaç uygulama güvenliği",
+    "Hasta iletişimi",
+    "Tıbbi terminoloji",
+    "Stok yönetimi"
+   ],
+   "rec": [
+    "Sağlık eğitimi verme",
+    "Mevzuat araştırması",
+    "Kişisel veri koruma"
+   ]
+  },
+  {
+   "id": "r087",
+   "group": "saglik",
+   "tr": "Fizyoterapist",
+   "en": "Physiotherapist",
+   "core": [
+    "Bakım planı hazırlama",
+    "Hasta iletişimi",
+    "Klinik dokümantasyon",
+    "Hasta güvenliği"
+   ],
+   "rec": [
+    "Tıbbi terminoloji",
+    "Tıbbi ekipman kullanımı",
+    "Yaşlı bakımı",
+    "Sağlık eğitimi verme"
+   ]
+  },
+  {
+   "id": "r088",
+   "group": "turizm",
+   "tr": "Otel Resepsiyonisti",
+   "en": "Hotel Receptionist",
+   "core": [
+    "Ön büro işlemleri",
+    "Rezervasyon yönetimi",
+    "Misafir ilişkileri",
+    "İngilizce"
+   ],
+   "rec": [
+    "Otel yönetim sistemi kullanımı",
+    "Şikayet çözümü",
+    "İletişim",
+    "Almanca"
+   ]
+  },
+  {
+   "id": "r089",
+   "group": "turizm",
+   "tr": "Aşçı",
+   "en": "Cook",
+   "core": [
+    "Yemek pişirme teknikleri",
+    "Gıda güvenliği ve hijyen",
+    "Menü planlama"
+   ],
+   "rec": [
+    "Mutfak yönetimi",
+    "Stok yönetimi",
+    "Takım Çalışması",
+    "Maliyet analizi"
+   ]
+  },
+  {
+   "id": "r090",
+   "group": "turizm",
+   "tr": "Tur Rehberi",
+   "en": "Tour Guide",
+   "core": [
+    "Tur planlama",
+    "Misafir ilişkileri",
+    "İngilizce",
+    "Hikâye anlatımı"
+   ],
+   "rec": [
+    "Sunum yapma",
+    "Zaman yönetimi",
+    "Çatışma çözümü"
    ]
   }
  ]

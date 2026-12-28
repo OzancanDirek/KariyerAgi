@@ -1,6 +1,7 @@
 using CareerPath.Api.Dtos.CvAnalysis;
 using CareerPath.Api.Exceptions;
 using CareerPath.Api.Infrastructure.Gemini;
+using CareerPath.Api.Infrastructure.Pdf;
 using CareerPath.Api.Infrastructure.Supabase;
 using CareerPath.Api.Repositories.Cv;
 using CareerPath.Api.Repositories.CvAnalysis;
@@ -101,6 +102,11 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         var identity = await currentUser.ResolveAsync();
         var cv = await GetOwnedCvAsync(identity.UserId, cvFileId, identity.AccessToken, currentUser.CancellationToken);
         var (bytes, _) = await storage.DownloadAsync(Bucket, cv.StoragePath, identity.AccessToken, currentUser.CancellationToken);
+        // Denetim eklenmeden önce yüklenmiş belgeler: hak harcanmadan ve Gemini'ye gönderilmeden durdurulur.
+        if (CvDocumentCheck.Classify(bytes) == CvDocumentKind.NotCv)
+        {
+            throw new ApiException(ErrorCodes.CvNotRecognized);
+        }
         analyzer.EnsureConfigured();
         var quotaRequestId = await analysisRepository.ReserveAnalysisAsync(identity.AccessToken, currentUser.CancellationToken);
         if (quotaRequestId is null)

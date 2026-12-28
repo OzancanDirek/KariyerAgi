@@ -1,0 +1,130 @@
+# Beceri ve meslek kataloğunun 2026-12 genişletmesi. tools/build_catalog_extension.py bu dosyadan
+# SQL geçişini ve İngilizce ad dosyalarını üretir.
+# [kategori]  kod | Türkçe | İngilizce | sıra
+[kategoriler]
+muhendislik|Mühendislik ve Teknik|Engineering and Technical|27
+turizm_agirlama|Turizm ve Ağırlama|Tourism and Hospitality|28
+[sektorler]
+muhendislik|Mühendislik|Engineering
+turizm|Turizm ve Ağırlama|Tourism & Hospitality
+[beceriler]
+programlama_dilleri|Go=Go; Kotlin=Kotlin; Swift=Swift; PHP=PHP; C++=C++; R=R; Bash betikleri=Bash scripting
+frontend|Vue.js=Vue.js; Angular=Angular; Duyarlı web tasarımı=Responsive web design; Web erişilebilirliği=Web accessibility; Web performansı=Web performance; Durum yönetimi=State management
+backend|ASP.NET Core=ASP.NET Core; Spring Boot=Spring Boot; Django=Django; Mikroservis mimarisi=Microservices architecture; Kimlik doğrulama ve yetkilendirme=Authentication and authorization; Mesaj kuyrukları=Message queues; GraphQL=GraphQL
+mobil|Android geliştirme=Android development; iOS geliştirme=iOS development; React Native=React Native; Mobil uygulama yayınlama=Mobile app publishing; Mobil arayüz tasarımı=Mobile UI design
+veritabanlari|MySQL=MySQL; MongoDB=MongoDB; Redis=Redis; Veri modelleme=Data modeling; Sorgu optimizasyonu=Query optimization; Veritabanı yedekleme=Database backup and recovery
+devops_bulut|Kubernetes=Kubernetes; Linux yönetimi=Linux administration; Altyapı otomasyonu=Infrastructure as code; Sistem izleme=System monitoring; Ağ temelleri=Networking fundamentals; Siber güvenlik temelleri=Cybersecurity fundamentals; AWS=AWS; Microsoft Azure=Microsoft Azure
+yapay_zeka_veri|İstatistik=Statistics; Veri temizleme=Data cleaning; Derin öğrenme=Deep learning; Doğal dil işleme=Natural language processing; Üretken yapay zekâ kullanımı=Generative AI usage; Veri ambarı tasarımı=Data warehouse design; ETL süreçleri=ETL processes; A/B testi=A/B testing; Power BI=Power BI
+test|Test senaryosu yazma=Test case writing; Test otomasyonu=Test automation; Entegrasyon testi=Integration testing; Performans testi=Performance testing; Hata raporlama=Bug reporting
+ui_ux|Bilgi mimarisi=Information architecture; Kullanılabilirlik testi=Usability testing; Tasarım sistemi oluşturma=Building design systems; Tel kafes çizimi=Wireframing; Etkileşim tasarımı=Interaction design
+araclar|Microsoft Excel=Microsoft Excel; Microsoft PowerPoint=Microsoft PowerPoint; Jira=Jira; Adobe Photoshop=Adobe Photoshop; Adobe Illustrator=Adobe Illustrator; Adobe Premiere Pro=Adobe Premiere Pro; SAP=SAP; Google Analytics=Google Analytics
+metodolojiler|Kanban=Kanban; Çevik proje yönetimi=Agile project management; Tasarım odaklı düşünme=Design thinking; Altı Sigma=Six Sigma; Kod inceleme=Code review
+yabanci_diller|Almanca=German; Fransızca=French; İspanyolca=Spanish; Arapça=Arabic; Rusça=Russian; Teknik İngilizce=Technical English
+kisisel_beceriler|İletişim=Communication; Zaman yönetimi=Time management; Eleştirel düşünme=Critical thinking; Liderlik=Leadership; Uyum sağlama=Adaptability; Sunum yapma=Public speaking; Çatışma çözümü=Conflict resolution; Karar verme=Decision making
+diger|Algoritmalar ve veri yapıları=Algorithms and data structures; Yazılım mimarisi=Software architecture; Teknik dokümantasyon=Technical documentation
+proje_yonetimi|Kapsam yönetimi=Scope management; Toplantı yönetimi=Meeting facilitation; Önceliklendirme=Prioritization
+isletme_strateji|Ürün yol haritası hazırlama=Product roadmap planning; Gereksinim analizi=Requirements analysis; İş planı yazma=Business plan writing; Fizibilite analizi=Feasibility analysis; Ürün metrikleri=Product metrics
+satis_pazarlama|Marka yönetimi=Brand management; Reklam yönetimi=Advertising management; Potansiyel müşteri bulma=Lead generation; Satış tahmini=Sales forecasting; Pazaryeri yönetimi=Marketplace management; Etkinlik yönetimi=Event management; İkna=Persuasion
+finans_muhasebe|Genel muhasebe=General accounting; Yatırım analizi=Investment analysis; Kredi analizi=Credit analysis; Beyanname hazırlama=Tax return preparation; Hesap mutabakatı=Account reconciliation; Uluslararası finansal raporlama standartları=International financial reporting standards
+insan_kaynaklari|İşe alıştırma süreci=Employee onboarding; Ücret ve yan haklar yönetimi=Compensation and benefits; Yetenek yönetimi=Talent management; İşveren markası=Employer branding; İK analitiği=HR analytics
+musteri_hizmetleri|Yardım masası yazılımı kullanımı=Help desk software; Müşteri eğitimi=Customer training; Müşteri tutundurma=Customer retention; Empati kurma=Empathy
+egitim_ogretim|Eğitim teknolojileri=Educational technology; Özel gereksinimli öğrencilerle çalışma=Working with students with special needs; Veli iletişimi=Parent communication; Kapsayıcı eğitim=Inclusive education
+tasarim_icerik|Tipografi=Typography; Hareketli grafik=Motion graphics; Fotoğrafçılık=Photography; Düzelti ve redaksiyon=Proofreading and editing; Hikâye anlatımı=Storytelling; Renk düzenleme=Color grading
+lojistik_operasyon|Rota optimizasyonu=Route optimization; Gümrük işlemleri=Customs procedures; Depo yönetim sistemi kullanımı=Warehouse management systems; Dış ticaret=Foreign trade; Filo yönetimi=Fleet management
+uretim_kalite|ISO 9001 kalite yönetimi=ISO 9001 quality management; İstatistiksel süreç kontrolü=Statistical process control; 5S uygulaması=5S practices; Zaman ve hareket etüdü=Time and motion study; Acil durum planlama=Emergency planning; İş kazası incelemesi=Workplace incident investigation
+hukuk_uyum|Sözleşme hazırlama=Contract drafting; İçtihat araştırması=Case law research; Dilekçe yazma=Petition drafting; Fikri mülkiyet hakları=Intellectual property rights; İç kontrol=Internal controls; Kara para aklamayı önleme=Anti-money laundering; UYAP kullanımı=UYAP court system usage
+saglik_bakim|Yaşamsal bulgu takibi=Vital signs monitoring; İlaç uygulama güvenliği=Medication safety; Hasta güvenliği=Patient safety; Tıbbi terminoloji=Medical terminology; Yara bakımı=Wound care; Yaşlı bakımı=Elderly care; Randevu yönetimi=Appointment management
+muhendislik|AutoCAD=AutoCAD; SolidWorks=SolidWorks; Teknik resim okuma=Reading technical drawings; Statik analiz=Structural analysis; Şantiye yönetimi=Construction site management; Metraj ve keşif=Quantity surveying; Yapı bilgi modellemesi=Building information modeling; Elektrik tesisatı projelendirme=Electrical installation design; PLC programlama=PLC programming; Devre tasarımı=Circuit design; Malzeme bilgisi=Materials science; Makine elemanları tasarımı=Machine element design; Maden planlama=Mine planning; Jeolojik haritalama=Geological mapping; Cevher zenginleştirme=Mineral processing; Delme ve patlatma=Drilling and blasting; Maden havalandırması=Mine ventilation; Kaya mekaniği=Rock mechanics; Çevresel etki değerlendirmesi=Environmental impact assessment; Coğrafi bilgi sistemleri=Geographic information systems; Arazi ölçümü=Land surveying; Enerji verimliliği=Energy efficiency
+turizm_agirlama|Rezervasyon yönetimi=Reservation management; Ön büro işlemleri=Front office operations; Gıda güvenliği ve hijyen=Food safety and hygiene; Menü planlama=Menu planning; Mutfak yönetimi=Kitchen management; Yemek pişirme teknikleri=Cooking techniques; Servis teknikleri=Table service techniques; Tur planlama=Tour planning; Misafir ilişkileri=Guest relations; Otel yönetim sistemi kullanımı=Property management systems
+[meslekler]
+muhendislik|Maden Mühendisi=Mining Engineer|Maden planlama*, Kaya mekaniği*, Delme ve patlatma*, İş sağlığı ve güvenliği*, Maden havalandırması, Cevher zenginleştirme, Jeolojik haritalama, Çevresel etki değerlendirmesi, AutoCAD, Maliyet analizi
+muhendislik|İnşaat Mühendisi=Civil Engineer|Statik analiz*, AutoCAD*, Şantiye yönetimi*, Metraj ve keşif*, Yapı bilgi modellemesi, Malzeme bilgisi, İş sağlığı ve güvenliği, Proje planlama, Arazi ölçümü
+muhendislik|Makine Mühendisi=Mechanical Engineer|Teknik resim okuma*, SolidWorks*, Makine elemanları tasarımı*, Malzeme bilgisi*, AutoCAD, Bakım planlama, Kalite kontrol, Enerji verimliliği
+muhendislik|Elektrik-Elektronik Mühendisi=Electrical and Electronics Engineer|Devre tasarımı*, Elektrik tesisatı projelendirme*, Teknik resim okuma*, PLC programlama*, AutoCAD, İş sağlığı ve güvenliği, Enerji verimliliği, Teknik dokümantasyon
+muhendislik|Endüstri Mühendisi=Industrial Engineer|Üretim planlama*, Süreç iyileştirme*, Veri analizi*, Yalın üretim*, Zaman ve hareket etüdü, İstatistik, Microsoft Excel, Stok yönetimi, Altı Sigma
+muhendislik|Çevre Mühendisi=Environmental Engineer|Çevresel etki değerlendirmesi*, Mevzuat araştırması*, Risk değerlendirmesi*, Coğrafi bilgi sistemleri, Enerji verimliliği, Süreç denetimi, Teknik dokümantasyon
+muhendislik|Mimar=Architect|AutoCAD*, Yapı bilgi modellemesi*, Teknik resim okuma*, Sunum tasarımı*, Metraj ve keşif, Malzeme bilgisi, Şantiye yönetimi
+muhendislik|Harita Mühendisi=Surveying Engineer|Arazi ölçümü*, Coğrafi bilgi sistemleri*, AutoCAD*, Teknik resim okuma, Veri analizi, Teknik dokümantasyon
+yazilim|Siber Güvenlik Uzmanı=Cybersecurity Specialist|Siber güvenlik temelleri*, Ağ temelleri*, Linux yönetimi*, Risk değerlendirmesi*, Sistem izleme, Python, Kimlik doğrulama ve yetkilendirme, Kişisel veri koruma
+yazilim|Sistem ve Ağ Yöneticisi=Systems and Network Administrator|Linux yönetimi*, Ağ temelleri*, Sistem izleme*, Teknik destek*, Siber güvenlik temelleri, Bash betikleri, Bulut altyapısı, Veritabanı yedekleme
+saglik|Eczacı=Pharmacist|İlaç uygulama güvenliği*, Hasta iletişimi*, Tıbbi terminoloji*, Stok yönetimi*, Sağlık eğitimi verme, Mevzuat araştırması, Kişisel veri koruma
+saglik|Fizyoterapist=Physiotherapist|Bakım planı hazırlama*, Hasta iletişimi*, Klinik dokümantasyon*, Hasta güvenliği*, Tıbbi terminoloji, Tıbbi ekipman kullanımı, Yaşlı bakımı, Sağlık eğitimi verme
+turizm|Otel Resepsiyonisti=Hotel Receptionist|Ön büro işlemleri*, Rezervasyon yönetimi*, Misafir ilişkileri*, İngilizce*, Otel yönetim sistemi kullanımı, Şikayet çözümü, İletişim, Almanca
+turizm|Aşçı=Cook|Yemek pişirme teknikleri*, Gıda güvenliği ve hijyen*, Menü planlama*, Mutfak yönetimi, Stok yönetimi, Takım Çalışması, Maliyet analizi
+turizm|Tur Rehberi=Tour Guide|Tur planlama*, Misafir ilişkileri*, İngilizce*, Hikâye anlatımı*, Sunum yapma, Zaman yönetimi, Çatışma çözümü
+[ek_beceriler]
+Frontend Geliştirici|Duyarlı web tasarımı*, Web erişilebilirliği, Web performansı, Durum yönetimi, Next.js
+Full-Stack Geliştirici|Kimlik doğrulama ve yetkilendirme, Veri modelleme, Birim Testi, Yazılım mimarisi
+Backend Geliştirici|Kimlik doğrulama ve yetkilendirme*, Veri modelleme, Mikroservis mimarisi, Redis, Yazılım mimarisi
+DevOps Mühendisi|Linux yönetimi*, Kubernetes, Altyapı otomasyonu, Sistem izleme, Ağ temelleri
+UI/UX Tasarımcısı|Tel kafes çizimi, Kullanılabilirlik testi, Bilgi mimarisi, Etkileşim tasarımı, Tasarım sistemi oluşturma
+Ürün Yöneticisi|Ürün yol haritası hazırlama*, Önceliklendirme, Ürün metrikleri, Gereksinim analizi, A/B testi
+Veri Analisti|Microsoft Excel*, İstatistik, Veri temizleme, Power BI, A/B testi
+Mobil Uygulama Geliştirici (Flutter)|Durum yönetimi, Mobil uygulama yayınlama, Mobil arayüz tasarımı
+Java Geliştirici|Spring Boot*, Mikroservis mimarisi, Veri modelleme, Algoritmalar ve veri yapıları
+.NET (C#) Geliştirici|ASP.NET Core*, Veri modelleme, Kimlik doğrulama ve yetkilendirme, Microsoft Azure
+Yazılım Test Mühendisi|Test senaryosu yazma*, Hata raporlama*, Test otomasyonu, Entegrasyon testi, Performans testi
+Teknik Destek Uzmanı (BT)|Ağ temelleri*, Yardım masası yazılımı kullanımı, Linux yönetimi, Teknik dokümantasyon
+Bulut Mühendisi|Linux yönetimi*, Ağ temelleri*, Kubernetes, Altyapı otomasyonu, AWS, Sistem izleme
+Veritabanı Yöneticisi|Sorgu optimizasyonu*, Veritabanı yedekleme*, Veri modelleme, MySQL, Linux yönetimi
+Veri Bilimci|İstatistik*, Veri temizleme, Derin öğrenme, Doğal dil işleme, A/B testi
+Makine Öğrenmesi Mühendisi|Derin öğrenme*, İstatistik, Doğal dil işleme, Bulut altyapısı, Veri temizleme
+İş Zekâsı Analisti|Power BI*, Microsoft Excel, Veri ambarı tasarımı, Veri temizleme
+Veri Mühendisi|ETL süreçleri*, Veri ambarı tasarımı*, Veri modelleme, Sorgu optimizasyonu
+Pazar Araştırma Analisti|İstatistik, Microsoft Excel, Sunum yapma, Veri temizleme
+Grafik Tasarımcı|Adobe Photoshop*, Adobe Illustrator*, Tipografi, Hareketli grafik, Marka yönetimi
+İçerik Editörü|Düzelti ve redaksiyon*, Hikâye anlatımı, Google Analytics
+Metin Yazarı|Hikâye anlatımı*, Düzelti ve redaksiyon, İkna, Marka yönetimi
+Video Editörü|Adobe Premiere Pro*, Renk düzenleme, Hareketli grafik, Hikâye anlatımı
+Sosyal Medya Yöneticisi|Reklam yönetimi, Fotoğrafçılık, Video kurgu, Google Analytics, Marka yönetimi
+Proje Yöneticisi|Kapsam yönetimi*, İletişim, Liderlik, Toplantı yönetimi, Jira
+Scrum Master|Çevik proje yönetimi*, Kanban, Toplantı yönetimi, Çatışma çözümü, Jira
+İş Analisti|Gereksinim analizi*, SQL, Teknik dokümantasyon, Microsoft Excel
+Proje Koordinatörü|İletişim*, Zaman yönetimi, Toplantı yönetimi, Microsoft Excel
+Satış Temsilcisi|İletişim*, Potansiyel müşteri bulma, İkna, Zaman yönetimi
+Satış Müdürü|Liderlik*, Satış tahmini, Potansiyel müşteri bulma, Karar verme
+Dijital Pazarlama Uzmanı|Reklam yönetimi*, Google Analytics, İçerik stratejisi, A/B testi
+Pazarlama Uzmanı|Marka yönetimi*, Reklam yönetimi, Etkinlik yönetimi, Rekabet analizi
+Hesap Yöneticisi|İletişim*, Müşteri tutundurma, Satış tahmini, Sunum yapma
+E-ticaret Uzmanı|Pazaryeri yönetimi*, Reklam yönetimi, Google Analytics, Fotoğraf düzenleme
+Muhasebe Uzmanı|Genel muhasebe*, Hesap mutabakatı, Beyanname hazırlama, Microsoft Excel
+Finansal Analist|Microsoft Excel*, Yatırım analizi, Uluslararası finansal raporlama standartları, Sunum yapma
+Bütçe ve Planlama Uzmanı|Microsoft Excel*, Veri analizi, Satış tahmini, SAP
+İç Denetçi|İç kontrol*, Uluslararası finansal raporlama standartları, Microsoft Excel, Eleştirel düşünme
+Maliyet Muhasebecisi|Genel muhasebe*, Microsoft Excel, Stok yönetimi, SAP
+İnsan Kaynakları Uzmanı|İletişim*, İşe alıştırma süreci, Ücret ve yan haklar yönetimi, İK analitiği
+İşe Alım Uzmanı|İletişim*, İşveren markası, Yetenek yönetimi, İşe alıştırma süreci
+Bordro Uzmanı|Microsoft Excel*, Beyanname hazırlama, Ücret ve yan haklar yönetimi, Kişisel veri koruma
+Eğitim ve Gelişim Uzmanı|Sunum yapma*, Eğitim teknolojileri, Yetenek yönetimi, Proje planlama
+Müşteri Temsilcisi|İletişim*, Empati kurma, CRM yönetimi, Problem Çözme
+Çağrı Merkezi Uzmanı|İletişim*, Zor müşterilerle iletişim, Empati kurma, CRM yönetimi
+Müşteri Başarı Yöneticisi|Müşteri tutundurma*, Müşteri eğitimi, İletişim, Sunum yapma
+Teknik Destek Mühendisi|Ağ temelleri*, Linux yönetimi, Yardım masası yazılımı kullanımı, Teknik dokümantasyon
+Öğretmen|İletişim*, Eğitim teknolojileri, Veli iletişimi, Kapsayıcı eğitim
+Eğitmen|Sunum yapma*, İletişim, Eğitim teknolojileri, Ölçme ve değerlendirme
+Eğitim Programı Tasarımcısı|Eğitim teknolojileri*, Hikâye anlatımı, Video kurgu, Proje planlama
+Rehber Öğretmen|Empati kurma*, Veli iletişimi, Çatışma çözümü, Özel gereksinimli öğrencilerle çalışma
+Hemşire|Yaşamsal bulgu takibi*, İlaç uygulama güvenliği*, Hasta güvenliği, Yara bakımı, Tıbbi terminoloji
+Tıbbi Sekreter|Randevu yönetimi*, Tıbbi terminoloji, Microsoft Excel, İletişim
+Sağlık Eğitimcisi|Sunum yapma*, Öğretim materyali hazırlama, Tıbbi terminoloji, İletişim
+Hasta Bakım Uzmanı|Yaşamsal bulgu takibi*, Hasta güvenliği, Yaşlı bakımı, Yara bakımı, Empati kurma
+Sağlık Bilgi Sistemleri Uzmanı|Tıbbi terminoloji*, Teknik destek, Veritabanı yedekleme, Veri görselleştirme
+Hukuk Danışmanı|Sözleşme hazırlama*, İçtihat araştırması*, Fikri mülkiyet hakları, Müzakere, Kişisel veri koruma
+Avukat Asistanı|UYAP kullanımı*, Dilekçe yazma*, İçtihat araştırması, Zaman yönetimi, Kişisel veri koruma
+Uyum Uzmanı|İç kontrol*, Kara para aklamayı önleme, İletişim, Eğitim programı tasarlama
+Kişisel Veri Koruma Uzmanı (KVKK)|Siber güvenlik temelleri*, Sözleşme inceleme, İç kontrol, Eğitim programı tasarlama
+Lojistik Uzmanı|Rota optimizasyonu*, Gümrük işlemleri, Dış ticaret, Filo yönetimi, Microsoft Excel
+Tedarik Zinciri Planlama Uzmanı|Microsoft Excel*, Üretim planlama, SAP, İstatistik
+Satın Alma Uzmanı|Rekabet analizi, Dış ticaret, SAP, Microsoft Excel
+Depo Sorumlusu|Depo yönetim sistemi kullanımı*, 5S uygulaması, Liderlik, Sevkiyat planlama
+Operasyon Uzmanı|İletişim*, Microsoft Excel, Zaman yönetimi, Problem Çözme
+Kalite Kontrol Uzmanı|ISO 9001 kalite yönetimi*, İstatistiksel süreç kontrolü, 5S uygulaması, Teknik resim okuma
+Üretim Planlama Uzmanı|Microsoft Excel*, SAP, Zaman ve hareket etüdü, Operasyonel raporlama
+İş Sağlığı ve Güvenliği Uzmanı|Acil durum planlama*, İş kazası incelemesi*, Mevzuat araştırması, Sunum yapma
+Bakım Planlama Mühendisi|Teknik resim okuma*, Stok yönetimi, SAP, Teknik dokümantasyon
+Süreç Geliştirme Mühendisi|Altı Sigma*, İstatistiksel süreç kontrolü, Zaman ve hareket etüdü, 5S uygulaması
+İş Geliştirme Uzmanı|İletişim*, Potansiyel müşteri bulma, Fizibilite analizi, Sunum yapma
+Strateji Uzmanı|Fizibilite analizi, Sunum tasarımı, Finansal modelleme, Eleştirel düşünme
+Operasyon Yöneticisi|Liderlik*, Karar verme, Yalın üretim, Risk yönetimi
+Girişimci / Kurucu|İş planı yazma*, Liderlik, Fizibilite analizi, Bütçe hazırlama
+Yönetim Danışmanı|İletişim*, Sunum yapma, Fizibilite analizi, Finansal modelleme

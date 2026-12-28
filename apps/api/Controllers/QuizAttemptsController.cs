@@ -79,13 +79,10 @@ public sealed class QuizAttemptsController(
         var selected = request.SkillId is null ? null : catalog.FirstOrDefault(s => s.Id == request.SkillId);
         if (request.SkillId is not null && selected is null) throw new ApiException(ErrorCodes.SkillNotFound);
 
-        var ids = quizStore.Ids().Where(id => quizStore.Read(id)?["published"]?.GetValue<bool>() != false).ToArray();
-        var bankId = selected is null ? request.BankId : ids.FirstOrDefault(id =>
-        {
-            using var item = quizStore.ReadDocument(id)!;
-            return string.Equals(item.RootElement.GetProperty("skillName").GetString(), selected.Name, StringComparison.OrdinalIgnoreCase);
-        });
-        if (bankId is null || !ids.Contains(bankId, StringComparer.Ordinal) ||
+        // Onay bekleyen yapay zekâ testleri yalnız alıştırmadır: beceri şartını veya haftayı açamaz.
+        var ids = quizStore.List().Where(bank => bank.Published || bank.Practice && request.Type == "tutorial").ToList();
+        var bankId = selected is null ? request.BankId : ids.FirstOrDefault(bank => string.Equals(bank.SkillName, selected.Name, StringComparison.OrdinalIgnoreCase))?.Id;
+        if (bankId is null || ids.All(bank => bank.Id != bankId) ||
             request.Type == "skill_gate" && selected is null)
             throw new ApiException(ErrorCodes.Validation);
 
@@ -127,14 +124,5 @@ public sealed class QuizAttemptsController(
             total = request.Answers.Count, passed });
     }
 
-    private string? BankForSkill(string name)
-    {
-        foreach (var id in quizStore.Ids())
-        {
-            if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
-            using var bank = quizStore.ReadDocument(id)!;
-            if (string.Equals(bank.RootElement.GetProperty("skillName").GetString(), name, StringComparison.OrdinalIgnoreCase)) return id;
-        }
-        return null;
-    }
+    private string? BankForSkill(string name) => quizStore.List().FirstOrDefault(bank => bank.Published && string.Equals(bank.SkillName, name, StringComparison.OrdinalIgnoreCase))?.Id;
 }

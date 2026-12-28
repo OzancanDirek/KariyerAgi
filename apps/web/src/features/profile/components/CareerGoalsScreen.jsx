@@ -1,12 +1,13 @@
 import i18n from '../../../i18n.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Building2, CheckCircle2, Home, Laptop, Save } from 'lucide-react';
 import { careerProfileApi } from '../api/careerProfileApi.js';
 import { careerToForm, careerToPayload, initialCareerForm } from './CareerProfileFields.jsx';
+import catalog from '../../../data/roles.json';
 import { fieldClass } from './profileFormStyles.js';
+import { FieldError, FormFailure, ValidatedForm } from '../../../shared/forms/ValidatedForm.jsx';
 import { Button } from '../../../shared/ui/Button.jsx';
 
-const positions = ['Frontend Geliştirici', 'Full-Stack Geliştirici', 'Backend Geliştirici', 'Veri Analisti', 'UI/UX Tasarımcısı', 'Ürün Yöneticisi', 'DevOps Mühendisi'];
 const models = [
   { value: 'uzaktan', label: 'Uzaktan', description: 'İstediğin yerden çalışma esnekliği', icon: Home },
   { value: 'hibrit', label: 'Hibrit', description: 'Ofis ve uzaktan çalışma bir arada', icon: Laptop },
@@ -32,13 +33,15 @@ function Row({ id, title, hint, children }) {
   </div>;
 }
 
-export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
+export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged }) {
   const [form, setForm] = useState(initialCareerForm);
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null);
   const [saved, setSaved] = useState(false);
+  const savedTitle = useRef('');
 
   useEffect(() => {
     let active = true;
@@ -47,6 +50,7 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
         const result = await runAuthenticated(careerProfileApi.getCareerProfile);
         if (active) {
           setForm(careerToForm(result));
+          savedTitle.current = result.targetTitle ?? '';
           setLoaded(true);
         }
       } catch (failure) {
@@ -76,17 +80,27 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
       : [...form.workModels, value]);
   }
 
+  function validate() {
+    const locations = form.preferredLocationsText.split(',').map((item) => item.trim()).filter(Boolean);
+    return locations.length > 10 || locations.some((item) => item.length > 150)
+      ? { preferredLocationsText: i18n.language === 'en' ? 'Enter up to 10 locations, separated by commas.' : 'Virgülle ayırarak en fazla 10 konum yaz.' }
+      : {};
+  }
+
   async function saveGoals(event) {
     event.preventDefault();
     setSaving(true);
-    setError('');
+    setFailure(null);
     setSaved(false);
     try {
       const result = await runAuthenticated((token) => careerProfileApi.updateCareerProfile(token, careerToPayload(form)));
       setForm(careerToForm(result));
+      // Yeni hedef; yol haritası ve beceri ekranında önceden seçilmiş rolün yerine geçer.
+      if ((result.targetTitle ?? '') !== savedTitle.current) onTargetChanged?.();
+      savedTitle.current = result.targetTitle ?? '';
       setSaved(true);
-    } catch (failure) {
-      setError(failure.message);
+    } catch (cause) {
+      setFailure(cause);
     } finally {
       setSaving(false);
     }
@@ -105,14 +119,14 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
         {error && <p role="alert" className="mb-5 rounded-md border border-danger/40 bg-danger-bg p-5 text-sm text-danger">{error}</p>}
         {saved && <p role="status" className="mb-5 flex items-center gap-2 rounded-md border border-ok/40 bg-ok-bg p-4 text-sm text-ok"><CheckCircle2 size={17} />{i18n.t("Kariyer hedeflerin kaydedildi.")}</p>}
         {loaded && <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <form onSubmit={saveGoals}>
+          <ValidatedForm onSubmit={saveGoals} validate={validate} failure={failure}>
             <div className="border-t-2 border-ink pt-4"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Kariyer Hedefi Belirleme")}</h2><p className="mt-2 text-base leading-7 text-muted">{i18n.t("Hedeflediğin rolü ve tercihlerini burada güncelleyebilirsin.")}</p></div>
             <div className="mt-6">
               <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
                 <label htmlFor="goal-title" className="text-base font-semibold text-ink">{i18n.t("Hedeflenen meslek veya pozisyon")}</label>
                 <div className="min-w-0">
-                  <input id="goal-title" className={fieldClass.replace('mt-2 ', '')} list="career-goal-positions" value={form.targetTitle} maxLength={150} placeholder={i18n.t("Örn. Frontend Geliştirici")} onChange={(event) => updateField('targetTitle', event.target.value)} />
-                  <datalist id="career-goal-positions">{positions.map((position) => <option key={position} value={position} />)}</datalist>
+                  <input name="targetTitle" id="goal-title" className={fieldClass.replace('mt-2 ', '')} list="career-goal-positions" value={form.targetTitle} maxLength={150} placeholder={i18n.t("Örn. Frontend Geliştirici")} onChange={(event) => updateField('targetTitle', event.target.value)} /><FieldError name="targetTitle" />
+                  <datalist id="career-goal-positions">{catalog.roles.map((role) => <option key={role.id} value={i18n.language === 'en' ? role.en : role.tr} />)}</datalist>
                 </div>
               </div>
               <Row id="goal-models" title={i18n.t("Tercih edilen çalışma modeli")} hint={i18n.t("Birden fazla model seçebilirsin.")}>
@@ -120,11 +134,11 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
               </Row>
               <div className="grid gap-x-10 gap-y-5 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
                 <label htmlFor="goal-industry" className="text-base font-semibold text-ink">{i18n.t("İlgi duyulan sektör")}</label>
-                <div className="min-w-0"><input id="goal-industry" className={fieldClass.replace('mt-2 ', '')} list="career-goal-sectors" value={form.targetIndustry} maxLength={150} placeholder={i18n.t("Sektör seç veya yaz")} onChange={(event) => updateField('targetIndustry', event.target.value)} /><datalist id="career-goal-sectors">{sectors.map((sector) => <option key={sector} value={sector} />)}</datalist></div>
+                <div className="min-w-0"><input name="targetIndustry" id="goal-industry" className={fieldClass.replace('mt-2 ', '')} list="career-goal-sectors" value={form.targetIndustry} maxLength={150} placeholder={i18n.t("Sektör seç veya yaz")} onChange={(event) => updateField('targetIndustry', event.target.value)} /><FieldError name="targetIndustry" /><datalist id="career-goal-sectors">{sectors.map((sector) => <option key={sector} value={i18n.t(sector)} />)}</datalist></div>
               </div>
               <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
                 <label htmlFor="goal-locations" className="text-base font-semibold text-ink">{i18n.t("Çalışılmak istenen konum")}</label>
-                <div className="min-w-0"><input id="goal-locations" className={fieldClass.replace('mt-2 ', '')} value={form.preferredLocationsText} placeholder={i18n.t("İstanbul, Ankara")} onChange={(event) => updateField('preferredLocationsText', event.target.value)} /><p className="mt-2 text-sm text-muted">{i18n.t("Birden fazla konumu virgülle ayırabilirsin.")}</p></div>
+                <div className="min-w-0"><input name="preferredLocationsText" id="goal-locations" className={fieldClass.replace('mt-2 ', '')} value={form.preferredLocationsText} placeholder={i18n.t("İstanbul, Ankara")} onChange={(event) => updateField('preferredLocationsText', event.target.value)} /><FieldError name="preferredLocationsText" /><p className="mt-2 text-sm text-muted">{i18n.t("Birden fazla konumu virgülle ayırabilirsin.")}</p></div>
               </div>
               <Row id="goal-level" title={i18n.t("Hedef kıdem / deneyim seviyesi")}>
                 <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong sm:grid-cols-5">{levels.map(({ value, label }) => { const selected = form.targetSeniority === value; return <button key={value} type="button" aria-pressed={selected} onClick={() => updateField('targetSeniority', selected ? '' : value)} className={segment(selected, true)}>{i18n.t(label)}</button>; })}</div>
@@ -132,12 +146,13 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile }) {
               </Row>
               <div className="grid gap-x-10 gap-y-3 border-t border-line py-7 md:grid-cols-[210px_minmax(0,1fr)]">
                 <label htmlFor="goal-notes" className="text-base font-semibold text-ink">{i18n.t("Kariyer vizyonu ve beklentiler")}</label>
-                <div className="min-w-0"><textarea id="goal-notes" className={`${fieldClass.replace('mt-2 ', '')} min-h-32 resize-y`} value={form.careerNotes} maxLength={2000} placeholder={i18n.t("Kariyerinde neyi başarmak istiyorsun?")} onChange={(event) => updateField('careerNotes', event.target.value)} /><span className="mt-1 block text-right text-sm text-soft">{form.careerNotes.length}/2000</span></div>
+                <div className="min-w-0"><textarea name="careerNotes" id="goal-notes" className={`${fieldClass.replace('mt-2 ', '')} min-h-32 resize-y`} value={form.careerNotes} maxLength={2000} placeholder={i18n.t("Kariyerinde neyi başarmak istiyorsun?")} onChange={(event) => updateField('careerNotes', event.target.value)} /><FieldError name="careerNotes" /><span className="mt-1 block text-right text-sm text-soft">{form.careerNotes.length}/2000</span></div>
               </div>
             </div>
+            <FormFailure failure={failure} />
             <div className="border-t-2 border-ink pt-6"><Button type="submit" isLoading={saving} size="lg" className="gap-2"><Save size={18} />{i18n.t("Hedeflerimi kaydet")}</Button></div>
-          </form>
-          <aside className="border-t-2 border-ink pt-4 lg:sticky lg:top-6"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Canlı Hedef Özeti")}</h2><dl className="mt-2"><SummaryItem label={i18n.t("Hedef pozisyon")}>{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label="Tercih edilen konum">{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label="Kariyer vizyonu">{form.careerNotes}</SummaryItem></dl><p className="mt-5 text-sm leading-6 text-muted">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
+          </ValidatedForm>
+          <aside className="border-t-2 border-ink pt-4 lg:sticky lg:top-6"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Canlı Hedef Özeti")}</h2><dl className="mt-2"><SummaryItem label={i18n.t("Hedef pozisyon")}>{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label={i18n.t('Tercih edilen konum')}>{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label={i18n.t('Kariyer vizyonu')}>{form.careerNotes}</SummaryItem></dl><p className="mt-5 text-sm leading-6 text-muted">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
         </div>}
         <button type="button" onClick={onProfile} className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} />{i18n.t("Kariyer profiline dön")}</button>
       </main>

@@ -18,9 +18,11 @@ public class CustomCareerServiceImpl : ICustomCareerService
     private readonly ISkillService skillService;
     private readonly GeminiCareerSkillSuggester suggester;
     private readonly CurrentUserContextProvider currentUser;
+    private readonly SkillNameCatalog names;
 
-    public CustomCareerServiceImpl(CustomCareerRepository repository, SkillRepository skills, ISkillService skillService, GeminiCareerSkillSuggester suggester, CurrentUserContextProvider currentUser)
+    public CustomCareerServiceImpl(CustomCareerRepository repository, SkillRepository skills, ISkillService skillService, GeminiCareerSkillSuggester suggester, CurrentUserContextProvider currentUser, SkillNameCatalog names)
     {
+        this.names = names;
         this.repository = repository;
         this.skills = skills;
         this.skillService = skillService;
@@ -58,15 +60,16 @@ public class CustomCareerServiceImpl : ICustomCareerService
             var map = await skillService.GetSkillMapAsync();
             var catalog = await skills.GetCatalogAsync(identity.AccessToken, currentUser.CancellationToken);
             var existing = map.Skills.Where(skill => skill.Selected).Select(skill => skill.Name).Distinct(StringComparer.OrdinalIgnoreCase).Take(30).ToList();
-            var names = catalog.Select(skill => skill.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name!).Take(300).ToList();
+            var names = catalog.Select(skill => skill.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name!).Take(500).ToList();
             var suggestions = await suggester.SuggestAsync(title, existing, names, AiLanguage.Normalize(request.Language), currentUser.CancellationToken);
             CustomCareerValidator.ValidateSuggestions(suggestions);
+            var aliases = await skills.GetAliasesAsync(identity.AccessToken, currentUser.CancellationToken);
             foreach (var suggestion in suggestions)
             {
                 suggestion.Name = suggestion.Name.Trim();
                 suggestion.Reason = suggestion.Reason.Trim();
                 suggestion.Exercise = suggestion.Exercise.Trim();
-                suggestion.CatalogSkillId = catalog.FirstOrDefault(skill => string.Equals(skill.Name, suggestion.Name, StringComparison.OrdinalIgnoreCase) || string.Equals(skill.EnglishName, suggestion.Name, StringComparison.OrdinalIgnoreCase))?.Id;
+                suggestion.CatalogSkillId = this.names.Find(suggestion.Name, catalog, aliases)?.Id;
             }
             var values = new CustomCareerUpdateValues { Status = CustomCareerStatus.Draft.ToDatabaseCode(), SuggestedSkills = suggestions };
             var saved = await repository.UpdateAsync(identity.UserId, row.Id, values, identity.AccessToken, currentUser.CancellationToken);

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '../../shared/ui/Modal.jsx';
+import { catalogName } from '../../shared/i18n/catalogName.js';
 import { skillsApi } from './skillsApi.js';
 
 export function SkillQuizModal({ skill, bankId, runAuthenticated, onClose, onPassed, type = 'skill_gate', roleId, week, sectionId }) {
@@ -45,7 +46,7 @@ export function SkillQuizModal({ skill, bankId, runAuthenticated, onClose, onPas
     finally { setBusy(false); }
   }
 
-  return <Modal isOpen={Boolean(skill || bankId)} onClose={onClose} title={type === 'weekly' ? (language === 'en' ? `Week ${week} mini test` : `${week}. hafta mini testi`) : language === 'en' ? `${skill?.name ?? bank?.title?.en ?? 'Skill'} test` : `${skill?.name ?? bank?.title?.tr ?? 'Beceri'} testi`} subtitle={type === 'weekly' ? (language === 'en' ? 'Answer 5 questions. You need 4 correct answers to open the next week.' : '5 soruyu yanıtla. Sonraki haftayı açmak için 4 doğru gerekiyor.') : type === 'tutorial' ? (language === 'en' ? 'Read the short lesson and answer 5 questions.' : 'Kısa anlatımı oku ve 5 soruyu yanıtla.') : language === 'en' ? 'Read the short lesson, then answer 8 questions. You need 6 correct answers.' : 'Kısa anlatımı oku, sonra 8 soruyu yanıtla. Geçmek için 6 doğru gerekiyor.'} maxWidth="2xl">
+  return <Modal isOpen={Boolean(skill || bankId)} onClose={onClose} title={type === 'weekly' ? (language === 'en' ? `Week ${week} mini test` : `${week}. hafta mini testi`) : language === 'en' ? `${(skill && catalogName(skill)) || bank?.title?.en || 'Skill'} test` : `${(skill && catalogName(skill)) || bank?.title?.tr || 'Beceri'} testi`} subtitle={type === 'weekly' ? (language === 'en' ? 'Answer 5 questions. You need 4 correct answers to open the next week.' : '5 soruyu yanıtla. Sonraki haftayı açmak için 4 doğru gerekiyor.') : type === 'tutorial' ? (language === 'en' ? 'Read the short lesson and answer 5 questions.' : 'Kısa anlatımı oku ve 5 soruyu yanıtla.') : language === 'en' ? 'Read the short lesson, then answer 8 questions. You need 6 correct answers.' : 'Kısa anlatımı oku, sonra 8 soruyu yanıtla. Geçmek için 6 doğru gerekiyor.'} maxWidth="2xl">
     {error && <p role="alert" className="mb-4 rounded-xl bg-danger-bg p-3 text-sm text-danger">{error}</p>}
     {!bank && !error && <p>{language === 'en' ? 'Loading test…' : 'Test yükleniyor…'}</p>}
     {bank && <div className="max-h-[65vh] space-y-5 overflow-y-auto pr-2">

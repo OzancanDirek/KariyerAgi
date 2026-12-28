@@ -1,3 +1,4 @@
+import i18n from '../../../i18n.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { authenticationApi } from '../api/authenticationApi.js';
 import { sessionApi } from '../api/sessionApi.js';
@@ -118,7 +119,7 @@ export function useAuthentication() {
   const runAuthenticated = useCallback(async (action) => {
     const saved = getSavedSession();
     if (!saved) {
-      throw new Error('Oturum bulunamadı. Yeniden giriş yapın.');
+      throw new Error(i18n.t('Oturum bulunamadı. Yeniden giriş yapın.'));
     }
 
     try {

@@ -1,11 +1,12 @@
 using CareerPath.Api.Dtos.Skill;
 using CareerPath.Api.Repositories.Skill;
+using CareerPath.Api.Services.Skill;
 
 namespace CareerPath.Api.Mappers;
 
 public static class SkillMapper
 {
-    public static SkillMapResponse BuildSkillMap(SkillMapData data)
+    public static SkillMapResponse BuildSkillMap(SkillMapData data, SkillNameCatalog? names = null)
     {
         var active = data.Selections.Where(row => !row.IsDeleted).ToList();
         var activeCatalog = active.Where(row => row.SkillId.HasValue).ToDictionary(row => row.SkillId!.Value);
@@ -22,17 +23,19 @@ public static class SkillMapper
             {
                 Id = row.Id,
                 Name = row.Name,
+                NameEn = names?.CategoryEnglish(row.Code),
                 SortOrder = row.SortOrder
             }).ToList(),
             Skills = data.Skills.Where(row => !activeCustomNames.Contains(row.Name ?? row.EnglishName ?? string.Empty)).Select(row =>
                 {
                     activeCatalog.TryGetValue(row.Id, out var selection);
-                    var cvMatch = suggested.Contains(row.Name ?? "") || suggested.Contains(row.EnglishName ?? "") || (aliases.TryGetValue(row.Id, out var names) && names.Overlaps(suggested));
+                    var cvMatch = suggested.Contains(row.Name ?? "") || suggested.Contains(row.EnglishName ?? "") || (aliases.TryGetValue(row.Id, out var otherNames) && otherNames.Overlaps(suggested));
                     return new SkillResponse
                     {
                         Id = row.Id,
                         CategoryId = row.CategoryId,
                         Name = row.Name ?? row.EnglishName ?? string.Empty,
+                        NameEn = names?.English(row.Name, row.EnglishName) ?? row.EnglishName,
                         Selected = selection is not null,
                         SelectionId = selection?.Id,
                         SuggestedFromCv = cvMatch && !dismissedIds.Contains(row.Id)

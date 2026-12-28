@@ -92,6 +92,8 @@ builder.Services.AddScoped<ISkillService, SkillServiceImpl>();
 builder.Services.AddScoped<RoadmapRepository>();
 builder.Services.AddScoped<LearningResourceRepository>();
 builder.Services.AddSingleton<QuizBankStore>();
+builder.Services.AddScoped<QuizBankGenerator>();
+builder.Services.AddHttpClient<GeminiQuizWriter>(client => client.Timeout = TimeSpan.FromSeconds(100));
 builder.Services.AddScoped<CustomCareerRepository>();
 builder.Services.AddScoped<RoleRepository>();
 builder.Services.AddScoped<CompanyRepository>();
@@ -123,6 +125,7 @@ builder.Services.AddScoped<IRoadmapTaskService, RoadmapTaskServiceImpl>();
 builder.Services.AddHttpClient<GeminiCvAnalyzer>();
 builder.Services.AddHttpClient<GeminiRoadmapPlanner>();
 builder.Services.AddSingleton<ReadyRoadmapPlans>();
+builder.Services.AddSingleton<SkillGuideCatalog>();
 builder.Services.AddHttpClient<GeminiTranslator>(client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<CandidateRecordStore<ExperienceEntity>>();
 builder.Services.AddScoped<CandidateRecordStore<EducationEntity>>();
@@ -163,7 +166,7 @@ var candidateOnlyPaths = new[]
 {
     "/api/career-profile", "/api/educations", "/api/experiences", "/api/certificates",
     "/api/projects", "/api/cv", "/api/cv-drafts", "/api/skills",
-    "/api/roadmap", "/api/custom-careers", "/api/quiz/attempts",
+    "/api/roadmap", "/api/custom-careers", "/api/quiz/attempts", "/api/quiz/generate",
     "/api/interview", "/api/cover-letter", "/api/recommendation-feedback", "/api/job-preparations"
 };
 app.Use(async (context, next) =>

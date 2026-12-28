@@ -15,7 +15,7 @@ export function layoutSkillGraph(skills, categories = []) {
   skills.forEach((skill) => {
     const key = skill.unmatched ? 'cv-discoveries' : skill.categoryId || 'other';
     if (!groups.has(key)) {
-      groups.set(key, { id: key, name: key === 'cv-discoveries' ? 'CV keşifleri' : categoryMap.get(key)?.name || 'Diğer beceriler', skills: [] });
+      groups.set(key, { id: key, name: key === 'cv-discoveries' ? 'CV keşifleri' : categoryMap.get(key)?.label || categoryMap.get(key)?.name || 'Diğer beceriler', skills: [] });
     }
     groups.get(key).skills.push(skill);
   });

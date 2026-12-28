@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import i18n from "../../i18n.js";
 import { X } from "lucide-react";
 const Modal = ({
   isOpen,
@@ -58,7 +59,7 @@ const Modal = ({
           <button
     onClick={onClose}
     className="text-muted hover:text-ink p-1 rounded-md hover:bg-wash transition-colors"
-    aria-label="Kapat"
+    aria-label={i18n.t('Kapat')}
   >
             <X className="w-5 h-5" />
           </button>

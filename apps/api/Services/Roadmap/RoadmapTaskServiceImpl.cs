@@ -9,6 +9,7 @@ using CareerPath.Api.Validation;
 using CareerPath.Api.Infrastructure.Supabase;
 using System.Text.Json;
 using CareerPath.Api.Services.Quiz;
+using CareerPath.Api.Services.Skill;
 
 namespace CareerPath.Api.Services.Roadmap;
 
@@ -24,9 +25,11 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
     private readonly QuizBankStore quizStore;
     private readonly GeminiTranslator translator;
     private readonly ReadyRoadmapPlans readyPlans;
+    private readonly SkillGuideCatalog guides;
 
-    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore, GeminiTranslator translator, ReadyRoadmapPlans readyPlans)
+    public RoadmapTaskServiceImpl(RoadmapTaskRepository tasks, CustomRoadmapTaskRepository customTasks, CareerProfileRepository profiles, IRoadmapService roadmap, GeminiRoadmapPlanner planner, CurrentUserContextProvider currentUser, SupabaseRestClient client, QuizBankStore quizStore, GeminiTranslator translator, ReadyRoadmapPlans readyPlans, SkillGuideCatalog guides)
     {
+        this.guides = guides;
         this.tasks = tasks;
         this.customTasks = customTasks;
         this.profiles = profiles;
@@ -78,7 +81,7 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
         if (map.IsCustomRole)
         {
-            await customTasks.ReplacePlanAsync(roleId, generated.Tasks, map.Skills.ToDictionary(skill => skill.Id, skill => skill.Name), firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
+            await customTasks.ReplacePlanAsync(roleId, generated.Tasks, map.Skills.ToDictionary(skill => skill.Id, skill => skill.ApprovedName ?? skill.Name), firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
         }
         else
         {
@@ -116,18 +119,22 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         }
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
-        await tasks.ReplacePlanAsync(roleId, picked, firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
+        if (map.IsCustomRole)
+        {
+            await customTasks.ReplacePlanAsync(roleId, picked, map.Skills.ToDictionary(skill => skill.Id, skill => skill.ApprovedName ?? skill.Name), firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
+        }
+        else
+        {
+            await tasks.ReplacePlanAsync(roleId, picked, firstMonday, language, identity.AccessToken, currentUser.CancellationToken);
+        }
         return await GetTasksAsync(roleId, language);
     }
 
     private List<GeneratedRoadmapTask> PickReadyPlan(RoadmapResponse map, Guid roleId, string language)
     {
-        if (map.IsCustomRole) return [];
         var role = map.Roles.FirstOrDefault(item => item.Id == roleId);
-        var plan = role is null ? null : readyPlans.Find(role.Name);
-        if (plan is null) return [];
         var missing = map.Skills.Where(skill => !skill.Selected).ToList();
-        return ReadyRoadmapPlans.Build(plan, missing, language);
+        return ReadyRoadmapPlans.Complete(role is null ? null : readyPlans.Find(role.Name), missing, guides, language);
     }
 
     public async Task SetCompletedAsync(Guid roleId, Guid taskId, bool completed)
@@ -163,16 +170,8 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         }
     }
 
-    private bool HasQuizBank(string name)
-    {
-        foreach (var id in quizStore.Ids())
-        {
-            if (quizStore.Read(id)?["published"]?.GetValue<bool>() == false) continue;
-            using var bank = quizStore.ReadDocument(id)!;
-            if (string.Equals(bank.RootElement.GetProperty("skillName").GetString(), name, StringComparison.OrdinalIgnoreCase)) return true;
-        }
-        return false;
-    }
+    private bool HasQuizBank(string name) =>
+        quizStore.List().Any(bank => bank.Published && string.Equals(bank.SkillName, name, StringComparison.OrdinalIgnoreCase));
 
     public async Task DeleteTaskAsync(Guid roleId, Guid taskId)
     {

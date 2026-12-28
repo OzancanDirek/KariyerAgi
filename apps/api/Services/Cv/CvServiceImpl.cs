@@ -6,6 +6,7 @@ using CareerPath.Api.Repositories.Cv;
 using CareerPath.Api.Security;
 using CareerPath.Api.Validation;
 using CareerPath.Api.Entities;
+using CareerPath.Api.Infrastructure.Pdf;
 
 namespace CareerPath.Api.Services.Cv;
 
@@ -38,6 +39,10 @@ public class CvServiceImpl : ICvService
         var cancellationToken = currentUser.CancellationToken;
         var identity = await currentUser.ResolveAsync();
         var (bytes, contentType, extension, fileName) = await CvFileValidator.ReadAsync(file, cancellationToken);
+        if (CvDocumentCheck.Classify(bytes) == CvDocumentKind.NotCv)
+        {
+            throw new ApiException(ErrorCodes.CvNotRecognized);
+        }
         var path = $"{identity.UserId:D}/{Guid.NewGuid():N}.{extension}";
         await storage.UploadAsync(Bucket, path, bytes, contentType, identity.AccessToken, cancellationToken);
         try

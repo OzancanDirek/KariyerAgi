@@ -1,4 +1,6 @@
 import i18n from '../../../i18n.js';
+import { fieldMessage } from '../../../shared/forms/validationMessages.js';
+import { dateRangeProblems, isEmail, isHttpsUrl, isProfileUrl, parsePartialDate } from '../../../shared/forms/validationRules.js';
 
 export const sectionDefinitions = [
   { id: 'summary', label: 'Hakkımda' },
@@ -84,57 +86,47 @@ export function normalizeSavedDraft(saved, fallback) {
 
 export const cvLimits = { name: 100, short: 150, summary: 2000, entryTitle: 200, entryText: 2000, link: 300 };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Bitiş tarihinin bugünden en fazla kaç yıl sonra olabileceği (API'deki sınırlarla aynı).
+export const endYearsAhead = { experience: 0, projects: 0, education: 10, certificates: 50 };
 
-function isHttpsUrl(value) {
-  try {
-    return new URL(value).protocol === 'https:';
-  } catch {
-    return false;
-  }
+const personalFields = ['fullName', 'email', 'linkedIn', 'gitHub', 'portfolio'];
+
+/** Hata anahtarının ait olduğu adım. Kayıt hataları "bölüm.kayıt.alan" biçimindedir. */
+export function stepOfError(key) {
+  if (personalFields.includes(key)) return 'personal';
+  const section = key.split('.')[0];
+  return section === 'certificates' || section === 'projects' ? 'extras' : section;
 }
 
+/** CV'deki bütün hatalar: { alan: { code, message } }. Gizlenen bölümler denetlenmez. */
 export function validateCvDraft(draft) {
-  if (!text(draft.fullName)) {
-    return i18n.t('Ad soyad boş bırakılamaz.');
-  }
-  if (draft.email && !emailPattern.test(draft.email.trim())) {
-    return i18n.t('E-posta adresi geçerli değil.');
-  }
-  for (const [label, value] of [['LinkedIn', draft.linkedIn], ['GitHub', draft.gitHub], ['Portfolyo', draft.portfolio]]) {
-    if (text(value) && !isHttpsUrl(text(value))) {
-      return `${label}: ${i18n.t('bağlantı https:// ile başlayan geçerli bir adres olmalı.')}`;
+  const errors = {};
+  const add = (key, code) => { errors[key] = { code, message: fieldMessage(code) }; };
+  if (!text(draft.fullName)) add('fullName', 'required');
+  if (text(draft.email) && !isEmail(draft.email)) add('email', 'email');
+  if (text(draft.linkedIn) && !isProfileUrl(draft.linkedIn, 'linkedin.com')) add('linkedIn', 'linkedIn');
+  if (text(draft.gitHub) && !isProfileUrl(draft.gitHub, 'github.com')) add('gitHub', 'gitHub');
+  if (text(draft.portfolio) && !isHttpsUrl(draft.portfolio)) add('portfolio', 'url');
+  for (const { id } of sectionDefinitions.filter((section) => section.id !== 'summary')) {
+    if (draft.sections.find((section) => section.id === id)?.visible === false) continue;
+    for (const entry of draft[id] || []) {
+      const key = `${id}.${entry.id}`;
+      if (!text(entry.title)) add(`${key}.title`, 'required');
+      const dates = dateRangeProblems(entry.startDate, entry.endDate, { endYearsAhead: endYearsAhead[id] });
+      if (dates.start) add(`${key}.startDate`, id === 'certificates' && dates.start === 'startInFuture' ? 'issueInFuture' : dates.start);
+      if (dates.end) add(`${key}.endDate`, dates.end);
+      if (text(entry.link) && !isHttpsUrl(entry.link)) add(`${key}.link`, 'url');
     }
   }
-  for (const section of sectionDefinitions.filter(({ id }) => id !== 'summary')) {
-    const entries = draft[section.id] || [];
-    for (let index = 0; index < entries.length; index += 1) {
-      const entry = entries[index];
-      const where = `${i18n.t(section.label)} · ${index + 1}`;
-      if (!text(entry.title)) {
-        return `${where}: ${i18n.t('başlık boş bırakılamaz.')}`;
-      }
-      if (entry.startDate && entry.endDate && entry.endDate < entry.startDate) {
-        return `${where}: ${i18n.t('bitiş tarihi başlangıç tarihinden önce olamaz.')}`;
-      }
-      if (text(entry.link) && !isHttpsUrl(text(entry.link))) {
-        return `${where}: ${i18n.t('bağlantı https:// ile başlayan geçerli bir adres olmalı.')}`;
-      }
-    }
-  }
-  return '';
+  return errors;
 }
 
+// Yalnız yıl seçildiyse yıl yazılır; yılı seçilmemiş (eksik) tarih gösterilmez.
 export function formatCvDate(value) {
-  if (!value) {
-    return '';
-  }
-  const raw = String(value);
-  const date = new Date(`${raw.slice(0, 10)}T12:00:00`);
-  if (Number.isNaN(date.getTime())) {
-    return raw;
-  }
-  return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { month: 'long', year: 'numeric' }).format(date);
+  const { year, month } = parsePartialDate(value);
+  if (!year) return '';
+  if (!month) return String(year);
+  return new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { month: 'long', year: 'numeric' }).format(new Date(year, month - 1, 1));
 }
 
 export function formatCvPeriod(entry, sectionId = '') {

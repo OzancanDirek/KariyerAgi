@@ -21,7 +21,7 @@ function CoverageMap({ coverage, onOpen }) {
   ];
   return <div className="grid items-center gap-x-10 gap-y-6 border-t border-white/15 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div><h2 className="text-lg font-semibold">{L(`Katalogdaki ${total} beceri`, `${total} skills in the catalog`)}</h2>
-      <div role="img" aria-label={rows.map(([key, text]) => `${text}: ${count(key)}`).join(', ')} className="mt-4 flex flex-wrap gap-1">{coverage.map((item) => <span key={item.id} title={`${item.name}: ${rows.find(([key]) => key === item.state)[1]}`} className={`size-4 rounded-[3px] sm:size-5 ${cellFill[item.state]}`} />)}</div></div>
+      <div role="img" aria-label={rows.map(([key, text]) => `${text}: ${count(key)}`).join(', ')} className="mt-4 flex flex-wrap gap-1">{coverage.map((item) => <span key={item.id} title={`${i18n.t(item.name)}: ${rows.find(([key]) => key === item.state)[1]}`} className={`size-4 rounded-[3px] sm:size-5 ${cellFill[item.state]}`} />)}</div></div>
     <ul>{rows.map(([key, text, open]) => { const body = <><span aria-hidden="true" className={`size-4 shrink-0 rounded-[3px] ${cellFill[key]}`} /><span className="flex-1">{text}</span><strong className="font-display text-2xl font-semibold tabular-nums">{count(key)}</strong></>; return <li key={key}>{open && count(key) > 0 ? <button type="button" onClick={open} className="flex min-h-12 w-full items-center gap-3 rounded-md text-left text-base underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-white">{body}</button> : <div className="flex min-h-12 items-center gap-3 text-base">{body}</div>}</li>; })}</ul>
   </div>;
 }

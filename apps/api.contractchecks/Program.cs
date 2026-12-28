@@ -54,6 +54,10 @@ InternationalJobChecks.Run();
 SkillMatchChecks.Run();
 CvSuggestionChecks.Run();
 RoadmapSchedulerChecks.Run();
+CvDocumentChecks.Run();
+QuizDraftChecks.Run();
+CatalogChecks.Run();
+SkillGuideChecks.Run();
 
 void Check<TEntity>(string databaseJson, Func<TEntity, object> map, Dictionary<string, string> expected)
 {

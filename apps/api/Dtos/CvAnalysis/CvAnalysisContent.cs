@@ -2,6 +2,8 @@ namespace CareerPath.Api.Dtos.CvAnalysis;
 
 public class CvAnalysisContent
 {
+    /// <summary>Taranmış belgelerde metin denetimi yapılamaz; belgenin CV olup olmadığını model söyler.</summary>
+    public bool? IsCv { get; set; }
     public string Summary { get; set; } = string.Empty;
     public List<string> Skills { get; set; } = [];
     public string EducationSummary { get; set; } = string.Empty;

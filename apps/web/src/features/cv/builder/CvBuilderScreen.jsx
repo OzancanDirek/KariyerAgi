@@ -1,7 +1,7 @@
 import i18n from '../../../i18n.js';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Eye, FileDown, Plus, RotateCcw, Save, Sparkles, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Eye, FileDown, Plus, RotateCcw, Save, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
 import { profileApi } from '../../profile/api/profileApi.js';
 import { careerProfileApi } from '../../profile/api/careerProfileApi.js';
 import { experienceApi } from '../../profile/api/experienceApi.js';
@@ -13,7 +13,10 @@ import { request } from '../../../shared/api/request.js';
 import { CvDocument } from './CvDocument.jsx';
 import { useConfirm } from '../../../shared/ui/ConfirmDialog.jsx';
 import { prepareCvPhoto } from './prepareCvPhoto.js';
-import { createCvDraft, cvLimits, normalizeSavedDraft, sectionDefinitions, templateDefinitions, validateCvDraft } from './cvBuilderData.js';
+import { createCvDraft, cvLimits, endYearsAhead, normalizeSavedDraft, sectionDefinitions, stepOfError, templateDefinitions, validateCvDraft } from './cvBuilderData.js';
+import { parsePartialDate } from '../../../shared/forms/validationRules.js';
+import { fieldMessage } from '../../../shared/forms/validationMessages.js';
+import { revealControl } from '../../../shared/forms/ValidatedForm.jsx';
 import './cvBuilder.css';
 
 // Bu ekran her yaştan kullanıcı için adım adım ilerleyen bir sihirbazdır:
@@ -63,7 +66,8 @@ const entryText = {
     title: ['Sertifika / belge adı', 'Certificate name'], titleEx: ['Örn. İlk yardım sertifikası', 'e.g. First aid certificate'],
     subtitle: ['Veren kurum', 'Issued by'], subtitleEx: ['Örn. Kızılay', 'e.g. Red Cross'],
     start: ['Alındığı tarih', 'Issue date'], end: ['Geçerlilik bitişi (varsa)', 'Expiry date (if any)'],
-    link: ['Doğrulama bağlantısı (isteğe bağlı)', 'Verification link (optional)'],
+    link: ['Sertifika bağlantısı (isteğe bağlı)', 'Certificate link (optional)'],
+    linkHint: ['Sertifikayı gösteren sayfanın adresi. Pathora bu bağlantıyı doğrulamaz, olduğu gibi gösterir.', 'The page that shows your certificate. Pathora does not verify this link; it is shown as you entered it.'],
   },
   projects: {
     one: ['Proje', 'Project'], add: ['Proje ekle', 'Add a project'], empty: ['Henüz proje eklenmedi.', 'No projects added yet.'],
@@ -76,59 +80,74 @@ const entryText = {
 };
 
 const pick = (pair) => L(pair[0], pair[1]);
+const stepOf = (key) => (key === 'draftName' ? 'finish' : stepOfError(key));
 
-function Field({ label, hint, value, onChange, multiline = false, type = 'text', maxLength = cvLimits.short, placeholder }) {
-  return <label className="block text-base font-semibold text-ink">{label}
-    {multiline
-      ? <textarea className={`${inputClass} min-h-36 resize-y font-normal leading-7`} value={value || ''} maxLength={maxLength} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
-      : <input className={`${inputClass} font-normal`} value={value || ''} type={type} maxLength={maxLength} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />}
-    {hint && <span className="mt-1.5 block text-sm font-normal text-muted">{hint}</span>}
-  </label>;
+const errorId = (name) => `cv-error-${name}`;
+
+function ErrorText({ name, error }) {
+  return error ? <p id={errorId(name)} role="alert" className="mt-1.5 text-base font-semibold text-danger">{error.message}</p> : null;
 }
 
-// Gün seçtirmeden yalnızca ay ve yıl soran tarih seçici. Değer "YYYY-MM-01" olarak saklanır.
-function MonthYearField({ label, value, onChange }) {
-  const [month, setMonth] = useState(value ? value.slice(5, 7) : '');
-  const [year, setYear] = useState(value ? value.slice(0, 4) : '');
-  useEffect(() => { setMonth(value ? value.slice(5, 7) : ''); setYear(value ? value.slice(0, 4) : ''); }, [value]);
+function Field({ label, name, error, hint, value, onChange, multiline = false, type = 'text', maxLength = cvLimits.short, placeholder }) {
+  const shared = { value: value || '', maxLength, placeholder, onChange: (event) => onChange(event.target.value), 'data-cv-field': name, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? errorId(name) : undefined };
+  return <div>
+    <label className="block text-base font-semibold text-ink">{label}
+      {multiline
+        ? <textarea className={`${inputClass} min-h-36 resize-y font-normal leading-7`} {...shared} />
+        : <input className={`${inputClass} font-normal`} type={type} {...shared} />}
+      {hint && !error && <span className="mt-1.5 block text-sm font-normal text-muted">{hint}</span>}
+    </label>
+    <ErrorText name={name} error={error} />
+  </div>;
+}
+
+// Gün seçtirmeden ay ve yıl soran tarih seçici. Yalnız yıl da yeterlidir.
+// Değer "YYYY-MM-01", yalnız yıl seçildiyse "YYYY", yalnız ay seçildiyse (eksik) "-MM" olarak saklanır.
+function MonthYearField({ label, name, error, value, onChange, yearsAhead = 0 }) {
+  const parsed = parsePartialDate(value);
+  const month = parsed.month ? String(parsed.month).padStart(2, '0') : '';
+  const year = parsed.year ? String(parsed.year) : '';
+  const now = new Date();
+  const lastYear = now.getFullYear() + Math.min(yearsAhead, 20);
   const monthNames = Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-US' : 'tr-TR', { month: 'long' }).format(new Date(2020, index, 1)));
-  const lastYear = new Date().getFullYear() + 10;
   const years = Array.from({ length: lastYear - 1950 + 1 }, (_, index) => String(lastYear - index));
+  // Eski kayıtlarda sınır dışı bir yıl varsa görünür kalır ki kullanıcı neyi düzelteceğini görsün.
+  if (year && !years.includes(year)) years.unshift(year);
   function change(nextMonth, nextYear) {
-    setMonth(nextMonth); setYear(nextYear);
-    if (nextMonth && nextYear) onChange(`${nextYear}-${nextMonth}-01`);
-    else if (!nextMonth && !nextYear) onChange('');
+    onChange(nextYear ? (nextMonth ? `${nextYear}-${nextMonth}-01` : nextYear) : nextMonth ? `-${nextMonth}` : '');
   }
   const select = `${inputClass} font-normal`;
+  const aria = { 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? errorId(name) : undefined };
   return <fieldset>
     <legend className="text-base font-semibold text-ink">{label}</legend>
     <div className="grid grid-cols-[3fr_2fr] gap-2">
-      <select aria-label={`${label}: ${L('ay', 'month')}`} className={select} value={month} onChange={(event) => change(event.target.value, year)}><option value="">{L('Ay seç', 'Month')}</option>{monthNames.map((name, index) => <option key={name} value={String(index + 1).padStart(2, '0')}>{name}</option>)}</select>
-      <select aria-label={`${label}: ${L('yıl', 'year')}`} className={select} value={year} onChange={(event) => change(month, event.target.value)}><option value="">{L('Yıl seç', 'Year')}</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select>
+      <select aria-label={`${label}: ${L('ay', 'month')}`} className={select} value={month} onChange={(event) => change(event.target.value, year)} {...aria}><option value="">{L('Ay (isteğe bağlı)', 'Month (optional)')}</option>{monthNames.map((monthName, index) => <option key={monthName} value={String(index + 1).padStart(2, '0')} disabled={yearsAhead === 0 && Number(year) === now.getFullYear() && index > now.getMonth()}>{monthName}</option>)}</select>
+      <select aria-label={`${label}: ${L('yıl', 'year')}`} data-cv-field={name} className={select} value={year} onChange={(event) => change(month, event.target.value)} {...aria}><option value="">{L('Yıl seç', 'Year')}</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select>
     </div>
-    {(month && !year) || (!month && year) ? <p className="mt-1.5 text-sm text-accent-ink">{L('Ayı ve yılı birlikte seç.', 'Choose both month and year.')}</p> : null}
+    <ErrorText name={name} error={error} />
   </fieldset>;
 }
 
-function EntryCard({ sectionId, entry, index, updateEntry, removeEntry }) {
+function EntryCard({ sectionId, entry, index, errors, updateEntry, removeEntry }) {
   const text = entryText[sectionId];
   const [ongoing, setOngoing] = useState(Boolean(entry.startDate) && !entry.endDate && Boolean(text.ongoing));
-  const set = (name) => (value) => updateEntry(sectionId, entry.id, name, value);
-  return <li className="rounded-md border border-line-strong bg-surface p-5">
+  const field = (name) => ({ name: `${sectionId}.${entry.id}.${name}`, error: errors[`${sectionId}.${entry.id}.${name}`], value: entry[name], onChange: (value) => updateEntry(sectionId, entry.id, name, value) });
+  const invalid = ['title', 'startDate', 'endDate', 'link'].some((name) => field(name).error);
+  return <li className={`rounded-md border bg-surface p-5 ${invalid ? 'border-danger ring-1 ring-danger' : 'border-line-strong'}`}>
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h4 className="min-w-0 text-lg font-semibold text-ink [overflow-wrap:anywhere]">{index + 1}. {pick(text.one).toLocaleLowerCase(i18n.language === 'en' ? 'en' : 'tr')}{entry.title ? `: ${entry.title}` : ''}</h4>
+      <h4 className={`min-w-0 text-lg font-semibold [overflow-wrap:anywhere] ${invalid ? 'text-danger' : 'text-ink'}`}>{index + 1}. {pick(text.one).toLocaleLowerCase(i18n.language === 'en' ? 'en' : 'tr')}{entry.title ? `: ${entry.title}` : ''}</h4>
       <button type="button" onClick={() => removeEntry(sectionId, entry.id)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 text-base font-semibold text-danger hover:bg-danger-bg"><Trash2 size={18} aria-hidden="true" />{L('Sil', 'Delete')}</button>
     </div>
     <div className="grid gap-5">
-      <Field label={pick(text.title)} placeholder={pick(text.titleEx)} maxLength={cvLimits.entryTitle} value={entry.title} onChange={set('title')} />
-      <Field label={pick(text.subtitle)} placeholder={pick(text.subtitleEx)} maxLength={cvLimits.entryTitle} value={entry.subtitle} onChange={set('subtitle')} />
+      <Field label={pick(text.title)} placeholder={pick(text.titleEx)} maxLength={cvLimits.entryTitle} {...field('title')} />
+      <Field label={pick(text.subtitle)} placeholder={pick(text.subtitleEx)} maxLength={cvLimits.entryTitle} {...field('subtitle')} />
       <div className="grid gap-5">
-        <MonthYearField label={pick(text.start)} value={entry.startDate} onChange={set('startDate')} />
-        {!ongoing && <MonthYearField label={pick(text.end)} value={entry.endDate} onChange={set('endDate')} />}
+        <MonthYearField label={pick(text.start)} {...field('startDate')} />
+        {!ongoing && <MonthYearField label={pick(text.end)} yearsAhead={endYearsAhead[sectionId]} {...field('endDate')} />}
       </div>
-      {text.ongoing && <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink"><input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={ongoing} onChange={(event) => { setOngoing(event.target.checked); if (event.target.checked) set('endDate')(''); }} />{pick(text.ongoing)}</label>}
-      {text.description && <Field label={pick(text.description)} multiline maxLength={cvLimits.entryText} value={entry.description} onChange={set('description')} />}
-      {text.link && <Field label={pick(text.link)} placeholder="https://" hint={L('https:// ile başlamalı.', 'Must start with https://')} maxLength={cvLimits.link} value={entry.link} onChange={set('link')} />}
+      {text.ongoing && <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink"><input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={ongoing} onChange={(event) => { setOngoing(event.target.checked); if (event.target.checked) updateEntry(sectionId, entry.id, 'endDate', ''); }} />{pick(text.ongoing)}</label>}
+      {text.description && <Field label={pick(text.description)} multiline maxLength={cvLimits.entryText} {...field('description')} />}
+      {text.link && <Field label={pick(text.link)} placeholder="https://" hint={text.linkHint ? pick(text.linkHint) : L('https:// ile başlamalı.', 'Must start with https://')} maxLength={cvLimits.link} {...field('link')} />}
     </div>
   </li>;
 }
@@ -140,14 +159,14 @@ function SectionToggle({ visible, onToggle }) {
   </label>;
 }
 
-function EntrySection({ sectionId, draft, updateEntry, removeEntry, addEntry, toggleSection }) {
+function EntrySection({ sectionId, draft, errors, updateEntry, removeEntry, addEntry, toggleSection }) {
   const text = entryText[sectionId];
   const section = draft.sections.find((item) => item.id === sectionId);
   const entries = draft[sectionId] || [];
   return <div className="space-y-5">
     <SectionToggle visible={section?.visible !== false} onToggle={() => toggleSection(sectionId)} />
     {entries.length === 0 && <p className="text-base text-muted">{pick(text.empty)}</p>}
-    <ol className="space-y-5">{entries.map((entry, index) => <EntryCard key={entry.id} sectionId={sectionId} entry={entry} index={index} updateEntry={updateEntry} removeEntry={removeEntry} />)}</ol>
+    <ol className="space-y-5">{entries.map((entry, index) => <EntryCard key={entry.id} sectionId={sectionId} entry={entry} index={index} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} />)}</ol>
     <button type="button" onClick={() => addEntry(sectionId)} className={outlineBtn}><Plus size={18} aria-hidden="true" />{pick(text.add)}</button>
   </div>;
 }
@@ -206,6 +225,31 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   const [photoBusy, setPhotoBusy] = useState(false);
   const [sentenceBusy, setSentenceBusy] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  // "İleri", "Kaydet" veya "PDF" denenen adımların hataları görünür; tarih çelişkileri hemen görünür.
+  const [checkedSteps, setCheckedSteps] = useState([]);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const allErrors = useMemo(() => {
+    if (!draft) return {};
+    const found = validateCvDraft(draft);
+    if (!draftName.trim()) found.draftName = { code: 'required', message: fieldMessage('required') };
+    return found;
+  }, [draft, draftName]);
+  const errors = Object.fromEntries(Object.entries(allErrors).filter(([key, { code }]) => checkedSteps.includes(stepOf(key)) || (/Date$/.test(key) && code !== 'yearMissing')));
+
+  /** Verilen adımlarda hata varsa ilkine gider, alanı odaklar ve false döner. */
+  function ensureValid(stepIds) {
+    setCheckedSteps((current) => [...new Set([...current, ...stepIds])]);
+    const problems = Object.keys(allErrors).filter((key) => stepIds.includes(stepOf(key)));
+    if (problems.length === 0) return true;
+    const target = steps.findIndex((item) => problems.some((key) => stepOf(key) === item.id));
+    setStep(target);
+    setSaveMessage('');
+    setTimeout(() => {
+      const field = [...document.querySelectorAll('[data-cv-field]')].find((item) => problems.includes(item.dataset.cvField));
+      revealControl(field);
+    }, 60);
+    return false;
+  }
 
   async function improveSummary() {
     const text = draft?.summary?.trim();
@@ -223,6 +267,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   }
 
   function printSinglePage() {
+    if (!ensureValid(steps.map((item) => item.id).filter((id) => id !== 'finish'))) return;
     setShowPreview(true);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const page = document.getElementById('cv-print-document');
@@ -265,7 +310,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
     return () => { active = false; };
   }, [runAuthenticated]);
 
-  function touch() { setDirty(true); setSaveMessage(''); }
+  function touch() { setDirty(true); setSaveMessage(''); setSaveFailed(false); }
 
   function updateField(name, value) {
     touch();
@@ -319,13 +364,13 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
     const saved = savedDrafts.find((item) => item.id === id);
     if (!saved) return;
     setDraft(normalizeSavedDraft(saved, createCvDraft(original)));
-    setSelectedId(saved.id); setDraftName(saved.name); setDirty(false); setSaveMessage(''); setStep(0);
+    setSelectedId(saved.id); setDraftName(saved.name); setDirty(false); setSaveMessage(''); setStep(0); setCheckedSteps([]);
   }
 
   async function startNewDraft() {
     if (dirty && !(await confirm(L('Kaydetmediğin değişiklikler kaybolacak. Yeni bir CV başlatılsın mı?', 'Unsaved changes will be lost. Start a new CV?'), { confirmLabel: L('Evet, yeni CV', 'Yes, new CV'), danger: false }))) return;
     setDraft(createCvDraft(original));
-    setSelectedId(null); setDraftName(L('Yeni CV', 'New CV')); setDirty(false); setSaveMessage(''); setStep(0);
+    setSelectedId(null); setDraftName(L('Yeni CV', 'New CV')); setDirty(false); setSaveMessage(''); setStep(0); setCheckedSteps([]);
   }
 
   async function resetFromProfile() {
@@ -334,13 +379,8 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   }
 
   async function saveDraft() {
-    if (!draftName.trim()) {
-      setSaveMessage(L('CV’ne bir ad ver (örneğin “Satış işleri için”).', 'Give your CV a name (for example “Sales jobs”).'));
-      return;
-    }
-    const problem = validateCvDraft(draft);
-    if (problem) { setSaveMessage(problem); return; }
-    setSaving(true); setSaveMessage('');
+    if (!ensureValid(steps.map((item) => item.id))) return;
+    setSaving(true); setSaveMessage(''); setSaveFailed(false);
     try {
       const details = { name: draftName.trim(), template: draft.template, content: draft };
       const saved = await runAuthenticated((token) => selectedId ? cvDraftApi.update(token, selectedId, details) : cvDraftApi.create(token, details));
@@ -348,6 +388,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
       setSelectedId(saved.id); setDraftName(saved.name); setDirty(false);
       setSaveMessage(L('Kaydedildi.', 'Saved.'));
     } catch (failure) {
+      setSaveFailed(true);
       setSaveMessage(failure.message);
     } finally {
       setSaving(false);
@@ -360,7 +401,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
       await runAuthenticated((token) => cvDraftApi.remove(token, selectedId));
       setSavedDrafts((current) => current.filter((item) => item.id !== selectedId));
       setDraft(createCvDraft(original));
-      setSelectedId(null); setDraftName(L('Yeni CV', 'New CV')); setDirty(false); setStep(0);
+      setSelectedId(null); setDraftName(L('Yeni CV', 'New CV')); setDirty(false); setStep(0); setCheckedSteps([]);
       setSaveMessage(L('CV silindi.', 'CV deleted.'));
     } catch (failure) {
       setSaveMessage(failure.message);
@@ -368,6 +409,8 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   }
 
   function goTo(index) {
+    // Geri dönmek serbesttir; ileri gitmek için aradaki adımlar hatasız olmalı.
+    if (index > step && !ensureValid(steps.slice(0, index).map((item) => item.id))) return;
     setStep(index);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -401,17 +444,18 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
         <button type="button" onClick={startNewDraft} className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-base font-semibold text-link hover:bg-wash"><Plus size={18} aria-hidden="true" />{L('Yeni CV başlat', 'Start a new CV')}</button>
         <button type="button" disabled={saving} onClick={saveDraft} className={primaryBtn}><Save size={18} aria-hidden="true" />{saving ? L('Kaydediliyor...', 'Saving...') : L('Kaydet', 'Save')}</button>
       </div>
-      {saveMessage && <p role="status" className="mt-3 rounded-md border border-line bg-wash px-4 py-3 text-base leading-7 text-ink">{saveMessage}</p>}
+      {saveMessage && <p role={saveFailed ? 'alert' : 'status'} className={`mt-3 rounded-md border px-4 py-3 text-base leading-7 ${saveFailed ? 'border-danger/40 bg-danger-bg text-danger' : 'border-line bg-wash text-ink'}`}>{saveMessage}</p>}
 
       <nav aria-label={L('Adımlar', 'Steps')} className="mt-8">
         <p className="text-base font-semibold text-muted md:hidden">{L(`Adım ${step + 1} / ${steps.length}`, `Step ${step + 1} of ${steps.length}`)} · {pick([current.tr, current.en])}</p>
         <div className="mt-2 h-2 overflow-hidden rounded-sm bg-wash md:hidden" aria-hidden="true"><div className="h-full bg-accent transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
         <ol className="hidden gap-2 md:grid md:grid-cols-6">{steps.map((item, index) => {
           const active = index === step;
-          const done = index < step;
-          return <li key={item.id}><button type="button" onClick={() => goTo(index)} aria-current={active ? 'step' : undefined} className={`flex min-h-14 w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-sm font-semibold leading-tight transition-colors ${active ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}>
-            <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm ${active ? 'bg-accent text-ink' : done ? 'bg-ok text-white' : 'bg-wash text-ink'}`}>{done ? <Check size={15} aria-hidden="true" /> : index + 1}</span>
-            {pick([item.tr, item.en])}
+          const wrong = Object.keys(errors).some((key) => stepOf(key) === item.id);
+          const done = index < step && !wrong;
+          return <li key={item.id}><button type="button" onClick={() => goTo(index)} aria-current={active ? 'step' : undefined} className={`flex min-h-14 w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-sm font-semibold leading-tight transition-colors ${active ? 'border-ink bg-ink text-white' : wrong ? 'border-danger bg-danger-bg text-danger' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}>
+            <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm ${wrong ? 'bg-danger text-white' : active ? 'bg-accent text-ink' : done ? 'bg-ok text-white' : 'bg-wash text-ink'}`}>{wrong ? <TriangleAlert size={15} aria-hidden="true" /> : done ? <Check size={15} aria-hidden="true" /> : index + 1}</span>
+            {pick([item.tr, item.en])}{wrong && <span className="sr-only">{L('(düzeltilecek alan var)', '(needs a fix)')}</span>}
           </button></li>;
         })}</ol>
       </nav>
@@ -425,10 +469,10 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
 
           <div className="mt-7">
             {current.id === 'personal' && <div className="space-y-5">
-              <Field label={L('Adın ve soyadın', 'Full name')} value={draft.fullName} onChange={(value) => updateField('fullName', value)} />
+              <Field name="fullName" error={errors.fullName} label={L('Adın ve soyadın', 'Full name')} value={draft.fullName} onChange={(value) => updateField('fullName', value)} />
               <Field label={L('Mesleğin veya aradığın iş', 'Your job or the job you want')} placeholder={L('Örn. Muhasebeci', 'e.g. Accountant')} value={draft.title} onChange={(value) => updateField('title', value)} />
               <Field label={L('Telefon', 'Phone')} type="tel" placeholder="05xx xxx xx xx" value={draft.phone} onChange={(value) => updateField('phone', value)} />
-              <Field label={L('E-posta', 'Email')} type="email" value={draft.email} onChange={(value) => updateField('email', value)} />
+              <Field name="email" error={errors.email} label={L('E-posta', 'Email')} type="email" value={draft.email} onChange={(value) => updateField('email', value)} />
               <Field label={L('Yaşadığın şehir', 'City')} placeholder={L('Örn. İzmir', 'e.g. Manchester')} value={draft.location} onChange={(value) => updateField('location', value)} />
               <div className="border-t border-line pt-5">
                 <p className="text-base font-semibold text-ink">{L('Fotoğraf (isteğe bağlı)', 'Photo (optional)')}</p>
@@ -440,12 +484,12 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
                 {photoBusy && <p role="status" className="mt-2 text-base text-muted">{L('Fotoğraf hazırlanıyor...', 'Preparing photo...')}</p>}
                 <p className="mt-2 text-sm text-muted">{L('JPG veya PNG. Yüzünün net göründüğü bir fotoğraf seç.', 'JPG or PNG. Pick a clear photo of your face.')}</p>
               </div>
-              <details className="group border-t border-line pt-5">
+              <details open={Boolean(errors.linkedIn || errors.gitHub || errors.portfolio) || undefined} className="group border-t border-line pt-5">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-link"><ChevronDown size={18} className="transition-transform group-open:rotate-180" aria-hidden="true" />{L('İnternet bağlantıları ekle (isteğe bağlı)', 'Add web links (optional)')}</summary>
                 <div className="mt-4 space-y-5">
-                  <Field label="LinkedIn" placeholder="https://www.linkedin.com/in/..." value={draft.linkedIn} onChange={(value) => updateField('linkedIn', value)} />
-                  <Field label="GitHub" placeholder="https://github.com/..." value={draft.gitHub} onChange={(value) => updateField('gitHub', value)} />
-                  <Field label={L('Kişisel web siten', 'Personal website')} placeholder="https://" value={draft.portfolio} onChange={(value) => updateField('portfolio', value)} />
+                  <Field name="linkedIn" error={errors.linkedIn} maxLength={cvLimits.link} label="LinkedIn" placeholder="https://www.linkedin.com/in/..." value={draft.linkedIn} onChange={(value) => updateField('linkedIn', value)} />
+                  <Field name="gitHub" error={errors.gitHub} maxLength={cvLimits.link} label="GitHub" placeholder="https://github.com/..." value={draft.gitHub} onChange={(value) => updateField('gitHub', value)} />
+                  <Field name="portfolio" error={errors.portfolio} maxLength={cvLimits.link} label={L('Kişisel web siten', 'Personal website')} placeholder="https://" value={draft.portfolio} onChange={(value) => updateField('portfolio', value)} />
                 </div>
               </details>
             </div>}
@@ -459,11 +503,11 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
               </div>
             </div>}
 
-            {(current.id === 'experience' || current.id === 'education') && <EntrySection sectionId={current.id} draft={draft} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} />}
+            {(current.id === 'experience' || current.id === 'education') && <EntrySection sectionId={current.id} draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} />}
 
             {current.id === 'extras' && <div className="space-y-10">
-              <div><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('certificates')}</h3><EntrySection sectionId="certificates" draft={draft} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
-              <div className="border-t border-line pt-8"><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('projects')}</h3><EntrySection sectionId="projects" draft={draft} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
+              <div><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('certificates')}</h3><EntrySection sectionId="certificates" draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
+              <div className="border-t border-line pt-8"><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('projects')}</h3><EntrySection sectionId="projects" draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
             </div>}
 
             {current.id === 'finish' && <div className="space-y-9">
@@ -490,7 +534,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
 
               <div>
                 <h3 className="text-xl font-semibold text-ink">{L('3. Kaydet', '3. Save')}</h3>
-                <div className="mt-3"><Field label={L('CV’nin adı (yalnızca sen görürsün)', 'Name of this CV (only you see it)')} placeholder={L('Örn. Satış işleri için', 'e.g. For sales jobs')} maxLength={cvLimits.name} value={draftName} onChange={(value) => { setDraftName(value); touch(); }} /></div>
+                <div className="mt-3"><Field name="draftName" error={errors.draftName} label={L('CV’nin adı (yalnızca sen görürsün)', 'Name of this CV (only you see it)')} placeholder={L('Örn. Satış işleri için', 'e.g. For sales jobs')} maxLength={cvLimits.name} value={draftName} onChange={(value) => { setDraftName(value); touch(); }} /></div>
                 <button type="button" disabled={saving} onClick={saveDraft} className={`${primaryBtn} mt-4 w-full`}><Save size={18} aria-hidden="true" />{saving ? L('Kaydediliyor...', 'Saving...') : L('CV’mi kaydet', 'Save my CV')}</button>
               </div>
 

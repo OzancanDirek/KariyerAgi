@@ -131,5 +131,12 @@
   "INT-003": "The AI provider's quota has been reached. Please try again later.",
   "INT-004": "Your daily interview practice limit has been reached. Try again tomorrow.",
   "INT-005": "Another interview request is still running. Please wait for it to finish.",
-  "CER-011": "An issue date is required when an expiration date is entered."
+  "CER-011": "An issue date is required when an expiration date is entered.",
+  "CV-012": "This document does not look like a CV. Upload your CV with your experience, education, skills or contact details.",
+  "CV-013": "The CV draft has an invalid date or link. Check the dates and the LinkedIn and GitHub addresses.",
+  "QZT-001": "A test can only be prepared for the skills of your target profession or the skills you saved.",
+  "QZT-002": "The test for this skill is being prepared right now. Check again in a minute or two.",
+  "QZT-003": "You have used today's limit for new tests. Try again tomorrow.",
+  "QZT-004": "The test could not be prepared or did not pass the quality check. Please try again later.",
+  "QZT-005": "The test for this skill is under admin review. It will appear here once approved."
 }

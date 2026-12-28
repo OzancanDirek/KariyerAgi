@@ -38,6 +38,6 @@ export function CertificateThumbnail({ certificate, runAuthenticated }) {
   }, [certificate]);
 
   return <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-wash text-link">
-    {imageUrl ? <img src={imageUrl} alt={`${certificate.name} sertifika görseli`} className="h-full w-full object-contain bg-surface" /> : <Award size={26} />}
+    {imageUrl ? <img src={imageUrl} alt={i18n.language === 'en' ? `Image of the certificate ${certificate.name}` : `${certificate.name} sertifika görseli`} className="h-full w-full object-contain bg-surface" /> : <Award size={26} />}
   </div>;
 }

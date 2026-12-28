@@ -1,3 +1,4 @@
+import i18n from '../../../i18n.js';
 const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
 const MAX_SIDE = 1600;
@@ -5,11 +6,11 @@ const SUPPORTED_TYPES = new Set(['image/jpeg', 'image/png']);
 
 export function photoSelectionError(file) {
   if (!file || !SUPPORTED_TYPES.has(file.type)) {
-    return 'JPG veya PNG biçiminde bir fotoğraf seçin.';
+    return i18n.t('JPG veya PNG biçiminde bir fotoğraf seçin.');
   }
 
   if (file.size > MAX_SOURCE_BYTES) {
-    return 'Fotoğraf en fazla 20 MB olabilir. Daha küçük bir dosya seçin.';
+    return i18n.t('Fotoğraf en fazla 20 MB olabilir. Daha küçük bir dosya seçin.');
   }
 
   return '';
@@ -40,7 +41,7 @@ export async function prepareProfilePhoto(file) {
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
     const context = canvas.getContext('2d');
     if (!context) {
-      throw new Error('Fotoğraf işlenemedi. Başka bir dosya deneyin.');
+      throw new Error(i18n.t('Fotoğraf işlenemedi. Başka bir dosya deneyin.'));
     }
 
     context.fillStyle = '#fff';
@@ -55,13 +56,13 @@ export async function prepareProfilePhoto(file) {
       }
     }
   } catch (error) {
-    if (error.message === 'Fotoğraf işlenemedi. Başka bir dosya deneyin.') {
+    if (error.message === i18n.t('Fotoğraf işlenemedi. Başka bir dosya deneyin.')) {
       throw error;
     }
-    throw new Error('Fotoğraf işlenemedi. JPG veya PNG dosyası seçin.');
+    throw new Error(i18n.t('Fotoğraf işlenemedi. JPG veya PNG dosyası seçin.'));
   } finally {
     bitmap?.close();
   }
 
-  throw new Error('Fotoğraf otomatik olarak küçültülemedi. Daha küçük bir fotoğraf seçin.');
+  throw new Error(i18n.t('Fotoğraf otomatik olarak küçültülemedi. Daha küçük bir fotoğraf seçin.'));
 }

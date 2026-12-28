@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import i18n from '../../../i18n.js';
 
 export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload, afterSave = null) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null);
   const [editing, setEditing] = useState(null);
   const [form, setFormState] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
@@ -12,7 +13,7 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
   // Alan düzenlenince eski hata mesajı kalkar.
   function setForm(value) {
     setFormState(value);
-    setError('');
+    setFailure(null);
   }
 
   useEffect(() => {
@@ -21,9 +22,9 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
       if (active) {
         setItems(result);
       }
-    }).catch((failure) => {
+    }).catch((cause) => {
       if (active) {
-        setError(failure.message);
+        setFailure(cause);
       }
     }).finally(() => {
       if (active) {
@@ -34,7 +35,7 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
   }, []);
 
   function open(item = null) {
-    setError('');
+    setFailure(null);
     setEditing(item || 'new');
     setForm(item ? { ...emptyForm, ...item, endDate: item.endDate || '' } : { ...emptyForm });
   }
@@ -42,14 +43,14 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
   function close() {
     if (!saving) {
       setEditing(null);
-      setError('');
+      setFailure(null);
     }
   }
 
   async function save(event) {
     event.preventDefault();
     setSaving(true);
-    setError('');
+    setFailure(null);
     let savedRecord = null;
     try {
       const payload = toPayload(form);
@@ -65,12 +66,12 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
         setItems((current) => current.map((item) => item.id === completeRecord.id ? completeRecord : item));
       }
       setEditing(null);
-    } catch (failure) {
+    } catch (cause) {
       if (savedRecord) {
         setEditing(savedRecord);
-        setError(`Bilgiler kaydedildi, belge yüklenemedi: ${failure.message} Yeniden kaydetmeyi deneyin.`);
+        setFailure(new Error(i18n.language === 'en' ? `Your details were saved, but the document could not be uploaded: ${cause.message} Try saving again.` : `Bilgiler kaydedildi, belge yüklenemedi: ${cause.message} Yeniden kaydetmeyi dene.`));
       } else {
-        setError(failure.message);
+        setFailure(cause);
       }
     } finally {
       setSaving(false);
@@ -79,12 +80,12 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
 
   async function remove(id) {
     setDeleting(id);
-    setError('');
+    setFailure(null);
     try {
       await runAuthenticated((token) => api.remove(token, id));
       setItems((current) => current.filter((item) => item.id !== id));
-    } catch (failure) {
-      setError(failure.message);
+    } catch (cause) {
+      setFailure(cause);
     } finally {
       setDeleting(null);
     }
@@ -94,5 +95,5 @@ export function useCandidateRecords(api, runAuthenticated, emptyForm, toPayload,
     setItems((current) => current.map((item) => item.id === updated.id ? updated : item));
   }
 
-  return { items, loading, error, editing, form, setForm, saving, deleting, open, close, save, remove, replaceItem };
+  return { items, loading, error: failure?.message ?? '', failure, editing, form, setForm, saving, deleting, open, close, save, remove, replaceItem };
 }
