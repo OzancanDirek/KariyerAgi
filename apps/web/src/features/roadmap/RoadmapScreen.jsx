@@ -3,7 +3,7 @@ import { TargetRolePicker } from './TargetRolePicker.jsx';
 import { catalogName } from '../../shared/i18n/catalogName.js';
 import i18n from '../../i18n.js';
 import { useTranslation } from 'react-i18next';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { Scene } from '../../design/Scene.jsx';
 import { Go, Ic } from '../../design/icons.jsx';
 import { Empty, More, Segments } from '../../design/ui.jsx';
@@ -124,10 +124,15 @@ export function RoadmapScreen({ runAuthenticated, selectedRoleId, onSelectRole, 
   const selectedRole = data?.roles.find((role) => role.id === data.roleId);
   const roleName = (language === 'en' && selectedRole?.nameEn) || selectedRole?.name || data?.targetTitle || '';
 
+  const scrollTimer = useRef(0);
   const openWeek = useCallback((next) => {
     setChosenWeek(next);
-    document.getElementById('gorevler')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.clearTimeout(scrollTimer.current);
+    // Canlı sahnede sayfa, top seçilen haftaya vardıktan sonra görevlere kayar.
+    scrollTimer.current = window.setTimeout(() => document.getElementById('gorevler')?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }), !still && document.querySelector('.map .scene.live') ? 1100 : 0);
   }, []);
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
 
   const roleSelect = data && <TargetRolePicker roadmap={data} runAuthenticated={runAuthenticated} onChanged={changeRole} label={L('Hedefindeki iş', 'The job you want')} />;
 

@@ -206,13 +206,15 @@ S.road = (M, port, n) => {
   const s = .44, q = [[0, .1], [0, 2], [0, 4.6], [.12, 5.3], [.7, 5.6], [1.7, 5.6], [2.9, 5.1], [3.3, 4], [2.9, 2.9], [1.7, 2.4], [1, 2.4]].map(([x, y]) => V(E.x + (x - 1.2) * s, E.y + .5 + y * s, E.z));
   g.add(wire(q, .2, M.line, { segs: 160 })); const ring = torus(.42, .12, M.teal); ring.rotation.x = PI / 2; ring.position.set(E.x - 1.2 * s, E.y + .45, E.z); g.add(ring);
   g.add(ball(.3, M.amber, E.x + (1 - 1.2) * s, E.y + .5 + 2.4 * s, E.z));
-  const b = bead(.46, M.amber); g.add(b);
-  let st = { at: 0, sel: 0, pegs: [] }, u = null, p = V(), hover = -1;
+  const b = bead(.46, M.amber), tip = ball(.18, M.line, 0, 0, 0); g.add(b, tip);
+  // The bead goes to the week that is open; the dark trail keeps showing the progress.
+  let st = { at: 0, sel: -1, pegs: [], first: true }, picked = false, u = null, way = null, p = V(), hover = -1;
   const base = port ? V(0, -.35, -.5) : V(0, .42, .2), T = base.clone();
   return {
     group: g, floor: port ? -4 : -4.2, dir: port ? V(.0, .95, 1) : V(-.12, .62, 1), pins: P.map((p, i) => () => V(p.x, nodes[i].position.y - (port ? .2 : 1), p.z + (port ? 1.7 : 1.75))), picks: nodes.flatMap(n => [n.top, n.low]),
     view: () => port ? { t: T, w: 7.8, h: 18.8 } : { t: T, w: 25.5, h: 13.4 },
     set(s) {
+      if (!st.first && s.sel !== st.sel) picked = true; if (s.at !== st.at) picked = false;
       st = s; nodes.forEach((n, i) => {
         const full = i < s.at, now = i === s.at; n.top.material = i === s.sel ? M.deep : full ? M.paper : M.base;
         n.pegs.forEach((e, j) => { const l = s.pegs[i] || [], d = l[j]; e.visible = j < l.length; e.position.x = l.length < 2 ? 0 : (j ? .45 : -.45); e.material = d ? M.teal : now ? M.amber : M.base2; e.position.y = d ? .1 : .17; });
@@ -220,11 +222,12 @@ S.road = (M, port, n) => {
     },
     hover(i) { hover = i; },
     update(t, dt) {
-      const goal = clamp(st.at / (N - 1)); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 1.8));
-      rail.curve.getPoint(u, p); b.position.copy(p); b.position.y += .2 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .16);
-      done.reveal(invert(rail.curve, u)); done.visible = u > .004;
+      const goal = clamp(st.at / (N - 1)), open = st.sel < 0 || (st.at >= N - 1 && !picked) ? goal : clamp(st.sel / (N - 1)), k = 1 - Math.exp(-dt * 2.2);
+      u = u === null || still.matches ? goal : lerp(u, goal, k); way = way === null || still.matches ? open : lerp(way, open, k);
+      rail.curve.getPoint(u, tip.position); rail.curve.getPoint(way, p); b.position.copy(p); b.position.y += .2 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .16);
+      done.reveal(invert(rail.curve, u)); done.visible = tip.visible = u > .004;
       nodes.forEach((n, i) => { const y = n.y0 + (i === st.sel ? .16 : i === hover ? .1 : 0) + (still.matches ? 0 : Math.sin(t * .7 + i) * .035); n.position.y = lerp(n.position.y, y, 1 - Math.exp(-dt * 8)); });
-      const want = base.clone(); if (!port) want.x += clamp(P[Math.min(st.sel, N - 1)].x * .1, -1.2, 1.2); T.lerp(want, 1 - Math.exp(-dt * 3));
+      const want = base.clone(); if (!port) want.x += clamp(P[clamp(st.sel, 0, N - 1)].x * .1, -1.2, 1.2); T.lerp(want, 1 - Math.exp(-dt * 3));
     }
   };
 };
@@ -286,21 +289,97 @@ S.cv = M => {
   };
 };
 
-// Interview practice: a gimbal compass whose core turns toward the pointer.
-S.compass = M => {
-  const g = new THREE.Group();
-  const a = new THREE.Group(), b = new THREE.Group(), c = new THREE.Group();
-  a.add(torus(2.55, .3, M.line)); b.add(torus(1.78, .22, M.paper)); c.add(ball(.82, M.amber, 0, 0, 0)); const nb = torus(1.14, .11, M.teal); c.add(nb);
-  for (const x of [-2.16, 2.16]) a.add(mesh(new THREE.CylinderGeometry(.13, .13, .55, 24).rotateZ(PI / 2), M.teal, x, 0, 0));
-  a.add(b); b.add(c); g.add(a); g.add(mesh(slab(2.3, 2.3, .4, .6), M.base, 0, -3.15, 0)); g.add(mesh(new THREE.CylinderGeometry(.2, .3, .5, 32), M.line, 0, -2.95, 0));
-  let st = {}, s = 0, px = 0, py = 0;
+// Interview practice: three rings on one pivot, so no part can touch another; the amber bead is the person.
+function createInterview(THREE, M) {
+  const group = new THREE.Group();
+  const rig = new THREE.Group();
+  group.add(rig);
+  const V = THREE.Vector3, pi = Math.PI;
+  function add(parent, geometry, material, x=0,y=0,z=0) {
+    const part = new THREE.Mesh(geometry,material);
+    part.position.set(x,y,z);
+    part.castShadow=part.receiveShadow=true;
+    parent.add(part);
+    return part;
+  }
+  function outline(w,h,r) {
+    const s=new THREE.Shape(), a=w/2,b=h/2;
+    s.moveTo(-a+r,-b);
+    s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);
+    s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+    s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);
+    s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+    return s;
+  }
+  function ceramic(w,h,r,d,e){
+    const g=new THREE.ExtrudeGeometry(outline(w-2*e,h-2*e,r-e),
+      {depth:d-2*e,bevelThickness:e,bevelSize:e,bevelSegments:8,curveSegments:12,steps:1});
+    // Average normals on the continuous glazed bevel.
+    const pos=g.attributes.position,norm=g.attributes.normal,shared=new Map(),ns=[];
+    for(let i=0;i<pos.count;i++){
+      const key=[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>Math.round(x*10000)).join('/');
+      if(!shared.has(key))shared.set(key,new V());
+      ns.push(shared.get(key).add(new V().fromBufferAttribute(norm,i)));
+    }
+    shared.forEach(n=>n.normalize());
+    ns.forEach((n,i)=>norm.setXYZ(i,n.x,n.y,n.z));
+    return g.translate(0,0,e-d/2);
+  }
+  const base=add(group,ceramic(2.34,1.73,.52,.36,.105),M.base,0,-3.37,0);
+  base.rotation.x=-pi/2;
+  const center=.095, outer=2.55, thick=.305;
+  rig.position.y=center;
+  const stemHeight=center-outer-thick+3.19;
+  add(group,new THREE.CylinderGeometry(.155,.265,stemHeight,48),M.deep,0,-3.19+stemHeight/2,0);
+  // All ring rotations preserve distance to the same pivot.
+  // Radial envelopes: [2.245,2.855], [1.607,2.113], [1.087,1.303].
+  add(rig,new THREE.TorusGeometry(outer,thick,32,128),M.line);
+  const hinge=new THREE.Group();
+  rig.add(hinge);
+  hinge.rotation.z=.063;
+  const middle=add(hinge,new THREE.TorusGeometry(1.86,.253,32,128),M.paper);
+  const inner=add(hinge,new THREE.TorusGeometry(1.195,.108,24,112),M.teal);
+  const hero=add(rig,new THREE.SphereGeometry(.827,64,44),M.amber);
+  // Rounded pivots stay in the annular gap, even at full tilt.
+  for(const side of [-1,1]){
+    const pin=add(hinge,new THREE.CylinderGeometry(.098,.098,.126,32),M.teal,side*2.178,0,0);
+    pin.rotation.z=pi/2;
+  }
+  let target=0,energy=0,phase=0,mx=0,my=0,still=false;
+  function pose(p,k,x,y){
+    const a=Math.sin(p),b=Math.sin(2*p),c=Math.sin(3*p);
+    rig.rotation.y=.235+(.12+.105*k)*a+.095*x;
+    middle.rotation.x= .315+(.19+.135*k)*b+.085*y;
+    inner.rotation.set(-.91+(.245+.185*k)*c+.095*y,
+                       (.26+.14*k)*a-.09*x,0,'YXZ');
+    // A quiet double pulse, stronger during evaluation. Radius always < .90.
+    hero.scale.setScalar(1+(.016+.043*k)*(.68*b+.32*Math.sin(5*p)));
+  }
+  pose(0,0,0,0);
   return {
-    group: g, floor: -3.55, dir: V(-.18, .2, 1), view: () => ({ t: V(0, -.3, 0), w: 7.4, h: 7.2 }), set(o) { st = o; },
-    update(t, dt, ptr) {
-      s += dt * (st.think ? 3.4 : .32); if (still.matches) s = .6; px = lerp(px, ptr.x, .08); py = lerp(py, ptr.y, .08);
-      a.rotation.y = Math.sin(s * .8) * .5 + px * .35; b.rotation.x = .75 + (st.think ? s * 1.2 : Math.sin(s) * .5) - py * .3; c.rotation.set(-1.0 + py * .5, s * 1.3 + px, .3);
+    group,
+    floor:-3.55,
+    dir:new THREE.Vector3(-.18,.2,1),
+    view:()=>({t:new THREE.Vector3(0,-.3,0),w:7.4,h:7.2}),
+    set(state){target=state.think?1:0},
+    update(t,dt,ptr,reduced){
+      if(reduced){
+        if(!still){phase=mx=my=energy=0;pose(0,0,0,0)}
+        still=true;return;
+      }
+      still=false;
+      const d=Math.min(.1,Math.max(0,dt)),smooth=1-Math.exp(-5*d);
+      energy+=(target-energy)*(1-Math.exp(-3.6*d));
+      mx+=((ptr?.x||0)-mx)*smooth;
+      my+=((ptr?.y||0)-my)*smooth;
+      phase=(phase+d*(.57+.67*energy))%(2*pi);
+      pose(phase,energy,mx,my);
     }
   };
+}
+S.compass = M => {
+  const o = createInterview(THREE, M), at = { x: 0, y: 0 };
+  return { ...o, update(t, dt, ptr) { at.x = ptr.x; at.y = -ptr.y; o.update(t, dt, at, still.matches); } };
 };
 
 // The skills the target job asks for: tall = you have it, low = still to learn, teal cap = test passed.

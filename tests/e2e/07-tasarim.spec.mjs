@@ -31,3 +31,13 @@ test('WEB-TAS-006 [aday] P1 Telefonda sayfanın sonundaki içerik alt menünün 
   }
   expect(covered).toEqual([]);
 });
+
+test('WEB-TAS-008 [aday] P2 Beceri kartı testini geçilen beceriyle çizilir, ad gizlenince görsel değişir ve indirilir', async ({ page }) => {
+  await page.route('**/quiz/attempts/me', (route) => route.fulfill({ json: [{ id: 1, sinav_turu: 'skill_gate', gecti_mi: true, beceri_id: 'yok', banka_kodu: 'deneme', olusturma_tarihi: '2026-12-01' }] }));
+  await page.route('**/quiz/banks*', (route) => route.fulfill({ json: [{ id: 'deneme', skillName: 'SQL' }] }));
+  await signIn(page, await richCandidate(), { screen: 'skill-card' });
+  const card = page.getByRole('img', { name: /Beceri kartı.*SQL/ }); const save = page.getByRole('button', { name: 'Görseli indir' }); await expect(save).toBeEnabled();
+  const picture = () => card.evaluate((canvas) => canvas.toDataURL()); const named = await picture();
+  await page.getByRole('checkbox', { name: 'Kartta adım görünsün' }).uncheck(); await expect.poll(async () => (await picture()) !== named).toBe(true);
+  await expect(save).toBeEnabled(); const [file] = await Promise.all([page.waitForEvent('download'), save.click()]); expect(file.suggestedFilename()).toBe('pathora-beceri-kartim.png');
+});

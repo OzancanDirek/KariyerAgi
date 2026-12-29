@@ -11,3 +11,10 @@ test('WEB-TAS-003 [aday] P1 Yol haritası sahnesi canlı çizilir, hafta düğme
 test('WEB-TAS-004 [ziyaretçi] P2 Giriş ekranındaki sahne çizilir, form kullanılabilir kalır', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/'); await expect(page.locator('.scene.live canvas')).toHaveCount(1, { timeout: 40_000 }); await page.getByLabel(/E-posta/).first().fill('a@ornek.com'); await expect(page.getByLabel(/E-posta/).first()).toHaveValue('a@ornek.com');
 });
+
+test('WEB-TAS-007 [aday] P2 Haftaya dokununca top o haftaya gider, ilerleme yolu değişmez', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await signIn(page, await richCandidate(), { screen: 'roadmap' }); await expect(page.locator('.scene.live canvas')).toHaveCount(1, { timeout: 40_000 });
+  // Düğmenin üstündeki platformda topun kehribar rengi aranır.
+  const amber = (index) => page.evaluate((i) => { const canvas = document.querySelector('.scene canvas'); const pin = document.querySelector(`[data-pin="${i}"]`); const k = canvas.width / canvas.getBoundingClientRect().width; const x = parseFloat(pin.style.left) * k, y = parseFloat(pin.style.top) * k; const w = Math.round(70 * k), h = Math.round(170 * k); const data = canvas.getContext('2d').getImageData(Math.round(x - w / 2), Math.max(0, Math.round(y - h)), w, h).data; let count = 0; for (let n = 0; n < data.length; n += 4) if (data[n + 3] > 200 && data[n] > 200 && data[n + 1] > 120 && data[n + 1] < 200 && data[n + 2] < 90) count += 1; return count / k / k; }, index);
+  const before = await amber(3); await pins(page).nth(3).click(); await expect(week(page)).toContainText('4. hafta'); await expect.poll(() => amber(3), { timeout: 20_000 }).toBeGreaterThan(before + 150);
+});
