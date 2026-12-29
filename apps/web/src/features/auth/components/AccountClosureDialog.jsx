@@ -1,7 +1,7 @@
 import i18n from '../../../i18n.js';
 import { useState } from 'react';
 import { request } from '../../../shared/api/request.js';
-import { candidateDesign } from '../../../design/mode.js';
+import { newDesign } from '../../../design/mode.js';
 import { Modal } from '../../../shared/ui/Modal.jsx';
 
 const PHRASE = 'HESABIMI KAPAT';
@@ -26,7 +26,7 @@ export function AccountClosureDialog({ runAuthenticated, onClosed, onClose }) {
     }
   }
 
-  const px = candidateDesign();
+  const px = newDesign();
   const ready = confirmation.trim().toLocaleUpperCase('tr-TR') === PHRASE;
   return <Modal isOpen onClose={() => { if (!busy) onClose(); }} title={i18n.t("Hesabımı kapat")} maxWidth="lg">
     <p className={px ? 'sub' : 'text-base leading-7 text-muted'}>{i18n.t("Hesabın hemen kullanıma kapanır. Başvuruların işveren ekranından kaldırılır. Kişisel verilerin ve dosyaların iki ay sonra kalıcı olarak silinir. Şirket sahibiysen önce şirket sahipliğini devretmen gerekir.")}</p>

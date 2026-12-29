@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Brand } from '../../design/CandidateShell.jsx';
+import { Brand } from '../../design/AppShell.jsx';
 import { Scene } from '../../design/Scene.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 

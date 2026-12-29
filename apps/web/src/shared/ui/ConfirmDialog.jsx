@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import i18n from '../../i18n.js';
-import { candidateDesign } from '../../design/mode.js';
+import { newDesign } from '../../design/mode.js';
 import { Modal } from './Modal.jsx';
 
 // window.confirm yerine uygulama içi onay penceresi.
@@ -21,7 +21,7 @@ export function useConfirm() {
     setState({ message, title, confirmLabel, danger });
   }), []);
 
-  const px = candidateDesign();
+  const px = newDesign();
   const dialog = <Modal isOpen={Boolean(state)} onClose={() => settle(false)} title={state?.title ?? i18n.t('Onay gerekli')} maxWidth="sm">
     <p className={px ? 'sub' : 'text-sm leading-6 text-muted'}>{state?.message}</p>
     <div className={px ? 'row wrap sec1' : 'mt-6 flex justify-end gap-2'}>

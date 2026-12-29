@@ -1,10 +1,10 @@
 import i18n from '../../i18n.js';
-import { BadgeCheck, Building2, ChevronDown, ClipboardList, GraduationCap, House, LibraryBig, LogOut, ShieldCheck, UserRoundX, Users } from 'lucide-react';
+import { BadgeCheck, ChevronDown, GraduationCap, House, LibraryBig, LogOut, ShieldCheck, UserRoundX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AccountClosureDialog } from '../../features/auth/components/AccountClosureDialog.jsx';
 import { Logo } from './Logo.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
-import { CandidateShell } from '../../design/CandidateShell.jsx';
+import { AppShell } from '../../design/AppShell.jsx';
 import { useTranslation } from 'react-i18next';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
@@ -23,10 +23,10 @@ function candidateSections() {
 
 function employerSections() {
   return [
-    { id: 'employer-home', icon: House, label: L('Genel Bakış', 'Overview'), short: L('Bakış', 'Overview'), hint: L('Bugün seni bekleyenler', 'What needs you today'), screens: [['employer-home']] },
-    { id: 'employer-candidates', icon: Users, label: L('Adaylar', 'Candidates'), hint: L('Başvurular ve kararlar', 'Applications and decisions'), screens: [['employer-candidates']] },
-    { id: 'employer-jobs', icon: ClipboardList, label: L('İlanlar', 'Jobs'), hint: L('Oluştur ve yayınla', 'Create and publish'), screens: [['employer-jobs']] },
-    { id: 'company', icon: Building2, label: i18n.t('Şirketim'), hint: L('Bilgiler ve ekip', 'Details and team'), screens: [['company']] },
+    { id: 'employer-home', icon: 'home', label: L('Genel Bakış', 'Overview'), short: L('Bakış', 'Overview'), hint: L('Bugün seni bekleyenler', 'What needs you today'), screens: [['employer-home']] },
+    { id: 'employer-candidates', icon: 'people', label: L('Adaylar', 'Candidates'), hint: L('Başvurular ve kararlar', 'Applications and decisions'), screens: [['employer-candidates']] },
+    { id: 'employer-jobs', icon: 'post', label: L('İlanlar', 'Jobs'), hint: L('Oluştur ve yayınla', 'Create and publish'), screens: [['employer-jobs']] },
+    { id: 'company', icon: 'office', label: i18n.t('Şirketim'), hint: L('Bilgiler ve ekip', 'Details and team'), screens: [['company']] },
   ];
 }
 
@@ -85,7 +85,8 @@ export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, 
   const currentTab = section?.tabFor?.[screen] ?? (section?.also?.includes(screen) ? section.screens[0][0] : screen);
   const title = section?.label ?? (screen === 'legal/privacy' ? L('Gizlilik Politikası', 'Privacy Policy') : L('Hesap Silme', 'Account Deletion'));
 
-  if (role === 'aday') return <CandidateShell sections={sections} section={section} tabs={tabs} currentTab={currentTab} title={title} displayName={displayName} initials={initials} onNavigate={onNavigate} onLogout={onLogout} runAuthenticated={runAuthenticated}>{children}</CandidateShell>;
+  const links = role === 'aday' ? [['me', L('Bilgilerim', 'My details'), 'profile-overview'], ['aim', L('Kariyer hedefim', 'Career goal'), 'career-goals']] : [['office', i18n.t('Şirketim'), 'company']];
+  if (role !== 'yonetici') return <AppShell sections={sections} links={links} section={section} tabs={tabs} currentTab={currentTab} title={title} displayName={displayName} initials={initials} onNavigate={onNavigate} onLogout={onLogout} runAuthenticated={runAuthenticated}>{children}</AppShell>;
 
   return <div className="min-h-screen bg-paper text-ink lg:flex">
     <aside className="hidden w-64 shrink-0 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">

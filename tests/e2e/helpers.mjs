@@ -54,7 +54,8 @@ export async function richCandidate({ english = false, long = false } = {}) {
   must(await user.post('/projects', { name: t('Kariyer uygulaması', 'Career app'), description: t('Uygulama', 'An app'), role: english ? 'Developer' : 'Geliştirici', technologies: ['React', 'C#'], projectUrl: 'https://ornek.com', codeUrl: 'https://github.com/ornek/x', startDate: '2025-10-01', endDate: '2026-02-01' }));
   for (const [name, bytes, type] of [['a.png', PNG, 'image/png'], ['b.pdf', certificatePdf(), 'application/pdf']]) { const made = must(await user.post('/certificates', { name: t('React Temelleri', 'React Basics'), issuer: english ? 'Sample Org' : 'Örnek Kurum', issueDate: '2025-05-01', expiryDate: '2028-05-01', credentialId: 'A-1', verificationUrl: 'https://ornek.com/a' })); must(await user.post(`/certificates/${made.id}/document`, file(bytes, name, type))); }
   user.cv = await withCv(user);
-  must(await user.post(`/cv/${user.cv.id}/analysis`, { acknowledged: true, language: english ? 'en' : 'tr' }));
+  // Başka bir test sahte Gemini'yi o anda hata verdiriyor olabilir; hazırlık bunu bekler.
+  for (let attempt = 1; ; attempt++) { const answer = await user.post(`/cv/${user.cv.id}/analysis`, { acknowledged: true, language: english ? 'en' : 'tr' }); if (answer.status !== 502 || attempt === 6) { must(answer); break; } await new Promise((done) => setTimeout(done, 700)); }
   const skills = (await user.get('/skills')).json.skills; for (const name of ['React', 'HTML']) await user.post('/skills', { skillId: skills.find((item) => item.name === name).id });
   user.role = await roleId(user, 'Full-Stack Geliştirici');
   must(await user.post(`/roadmap/${user.role}/tasks/ready-plan`, { language: english ? 'en' : 'tr' }));

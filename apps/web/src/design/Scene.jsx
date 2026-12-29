@@ -9,7 +9,8 @@ function has3D() {
 const loadStage = () => (stage ??= !has3D() ? Promise.resolve(without3D()) : import('./scenes.js').then((module) => module.Stage).catch(without3D));
 
 /**
- * Tasarım paketindeki 3D sahne: hero, stairs, road, match, cv, compass, skills.
+ * Tasarım paketindeki 3D sahne: hero, stairs, road, match, cv, compass, skills;
+ * şirket tarafında hire, tower, office, team.
  * Önce hazır resim görünür, sonra canlı sahne yerine geçer. `state` sahneye gerçek veriyi verir; sahne veri üretmez.
  * İçine konan `data-pin` öğelerini sahne kendi noktalarına yerleştirir.
  */

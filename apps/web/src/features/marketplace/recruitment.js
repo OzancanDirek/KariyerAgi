@@ -10,7 +10,6 @@ export const stages = ['gonderildi', 'inceleniyor', 'mulakat', 'teklif'];
 export const nextStage = { gonderildi: 'inceleniyor', inceleniyor: 'mulakat', mulakat: 'teklif' };
 export const canReject = (status) => Boolean(nextStage[status]);
 export const isClosed = (status) => status === 'reddedildi' || status === 'geri_cekildi';
-export const stageFill = { gonderildi: 'bg-stage-1', inceleniyor: 'bg-stage-2', mulakat: 'bg-stage-3', teklif: 'bg-stage-4' };
 
 export function stageName(status) {
   return ({

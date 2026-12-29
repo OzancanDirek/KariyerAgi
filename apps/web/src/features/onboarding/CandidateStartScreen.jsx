@@ -1,7 +1,7 @@
 import i18n from '../../i18n.js';
 import { LanguageSwitch } from '../../shared/ui/LanguageSwitch.jsx';
 import { useEffect, useState } from 'react';
-import { Brand } from '../../design/CandidateShell.jsx';
+import { Brand } from '../../design/AppShell.jsx';
 import { Go, Ic } from '../../design/icons.jsx';
 import { careerProfileApi } from '../profile/api/careerProfileApi.js';
 import { cvApi } from '../profile/api/cvApi.js';

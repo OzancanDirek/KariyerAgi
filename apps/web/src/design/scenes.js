@@ -382,6 +382,106 @@ S.compass = M => {
   return { ...o, update(t, dt, ptr) { at.x = ptr.x; at.y = -ptr.y; o.update(t, dt, at, still.matches); } };
 };
 
+/* ---------- employer scenes: the people are the beads ---------- */
+
+// Four stages of hiring on the way up. Every bead is a real candidate: amber waits for an answer, teal has an offer.
+// set({ counts: [3, 2, 1, 0] })  at most nine beads stand on a stage; the page writes the exact number
+S.hire = M => {
+  const g = new THREE.Group(), N = 4, SP = 4.35, rise = 1.25, R = .43, land = [];
+  const spots = [[0, .85], [-1, .85], [1, .85], [0, -.1], [-1, -.1], [1, -.1], [-.5, -1], [.5, -1], [1.35, -1]];
+  const nodes = [...Array(N)].map((_, i) => {
+    const o = new THREE.Group(), y = i * rise; o.position.set(i * SP, y, 0); o.y0 = y;
+    o.top = mesh(slab(3.7, 3.5, .5, .62), M.base); o.low = mesh(slab(3, 2.8, .85, .5), M.base2, 0, -.5, 0); o.add(o.top, o.low);
+    o.top.userData.i = o.low.userData.i = i;
+    o.people = spots.map(([x, z]) => { const e = ball(R, i === 0 ? M.amber : i === N - 1 ? M.teal : M.paper, x, R, z); e.scale.setScalar(.001); o.add(e); return e; });
+    g.add(o); land.push(V(i * SP + (i ? -1.45 : 1.45), y + .12, -1.35)); return o;
+  });
+  // One arc from the back of each stage to the back of the next.
+  const arcs = nodes.slice(1).map((_, i) => { const a = V(i * SP + 1.35, i * rise + .1, -1.3), c = V((i + 1) * SP - 1.35, (i + 1) * rise + .1, -1.3); const w = wire(hops([a, c], () => 1.15), .11, M.line, { segs: 60 }); g.add(w); return w; });
+  const end = V(3 * SP + 3.5, 3 * rise + 1.7, -1.1), last = wire(hops([V(3 * SP + 1.35, 3 * rise + .1, -1.3), end], () => .55), .11, M.line, { segs: 60 }); g.add(last);
+  const ring = torus(.85, .19, M.teal); ring.position.copy(end); ring.rotation.y = 1; g.add(ring);
+  const runner = bead(.2, M.amber); g.add(runner);
+  g.position.set(-1.5 * SP - .9, -2.3, 0);
+  let st = { counts: [0, 0, 0, 0] }, hover = -1, p = V();
+  return {
+    group: g, floor: -5, dir: V(-.26, .46, 1), view: a => a < 1.35 ? { t: V(0, -.1, 0), w: 21, h: 10.5 } : { t: V(0, 0, 0), w: 21.5, h: 11.2 },
+    pins: [...nodes, null].map((n) => () => n ? V(n.position.x, n.y0, 2) : end), picks: nodes.flatMap(n => [n.top, n.low]),
+    set(s) { st = s; nodes.forEach((n, i) => { n.top.material = i === 0 && s.counts[0] ? M.deep : M.base; }); },
+    hover(i) { hover = i; },
+    update(t, dt) {
+      const k = still.matches ? 1 : 1 - Math.exp(-dt * 6);
+      nodes.forEach((n, i) => {
+        n.position.y = lerp(n.position.y, n.y0 + (i === hover ? .16 : 0) + (still.matches ? 0 : Math.sin(t * .8 + i * .6) * .04), still.matches ? 1 : .2);
+        n.people.forEach((e, j) => { const on = j < st.counts[i], v = lerp(e.scale.x, on ? 1 : .001, k); e.scale.setScalar(v); e.visible = v > .02; e.position.y = R + (i === 0 && !still.matches ? Math.pow(Math.abs(Math.sin(t * 1.7 - j * .45)), 1.4) * .3 : 0); });
+      });
+      const all = [...arcs, last], u = still.matches ? .5 : (t / 1.5) % (all.length + 1.2), i = Math.floor(u);
+      runner.visible = i < all.length; if (runner.visible) { all[i].curve.getPoint(ease(u - i), p); runner.position.copy(p); runner.position.y += .16; }
+    }
+  };
+};
+
+// What a CV is scored on: one block per criterion, its height is its points. The ring sits at 100 and turns teal when the blocks fill it exactly.
+// set({ w: [30, 25, 25, 20] })
+S.tower = M => {
+  const g = new THREE.Group(), H = 6, tones = [M.deep, M.teal, M.amber, M.paper, M.line, M.mute, M.mark, M.base2];
+  g.add(mesh(slab(5.4, 5.4, .5, .8), M.base, 0, 0, 0), mesh(slab(4.5, 4.5, .6, .7), M.base2, 0, -.5, 0), mesh(new THREE.CylinderGeometry(.14, .14, H + 1.5, 32), M.mute, 0, (H + 1.5) / 2, 0), ball(.24, M.line, 0, H + 1.5, 0));
+  const blocks = tones.map((m, i) => { const e = mesh(slab(3.3, 3.3, 1, .55, .07), m); e.rotation.y = i * .1; e.h = 0; g.add(e); return e; });
+  const ring = torus(2.75, .15, M.amber); ring.rotation.x = PI / 2; ring.position.y = H; g.add(ring);
+  g.position.y = -3.1; let st = { w: [] };
+  return {
+    group: g, floor: -4.4, dir: V(-.3, .34, 1), view: () => ({ t: V(0, .1, 0), w: 9.8, h: 10.9 }),
+    set(s) { st = s; ring.material = Math.round(s.w.reduce((a, b) => a + b, 0)) === 100 ? M.teal : M.amber; },
+    update(t, dt) {
+      const k = still.matches ? 1 : 1 - Math.exp(-dt * 7), sum = st.w.reduce((a, b) => a + b, 0), fit = sum > 122 ? 122 / sum : 1; let y = 0;
+      blocks.forEach((e, i) => { e.h = lerp(e.h, i < st.w.length ? Math.max(.6, st.w[i]) * fit * H / 100 : 0, k); e.visible = e.h > .03; if (!e.visible) return; y += e.h; e.scale.y = Math.max(.03, e.h - .05); e.position.y = y; });
+      if (!still.matches) { ring.position.y = H + Math.sin(t * 1.1) * .05; g.rotation.y = Math.sin(t * .35) * .16; }
+    }
+  };
+};
+
+// The company as a building: one floor per detail that is filled in, bare posts for what is missing. The roof ring is the approval.
+// set({ done: 4, total: 5, ok: 1 })  ok: 1 approved, 0 in review, -1 not approved
+S.office = M => {
+  const g = new THREE.Group(), F = 1.12, W = 4.6, D = 3.5, T = 5;
+  g.add(mesh(slab(9.4, 6.6, .5, .9), M.base, .3, 0, .4), mesh(slab(8.4, 5.6, .6, .8), M.base2, .3, -.5, .4));
+  const floors = [...Array(T)].map((_, i) => {
+    const o = new THREE.Group(), full = new THREE.Group(), bare = new THREE.Group(); o.position.y = i * F;
+    full.add(mesh(slab(W, D, F - .1, .34, .07), M.paper, 0, F - .05, 0));
+    const glass = (x, z, ry) => { const e = mesh(plate(.62, .5, .08, .1, .02), M.text, x, F * .5, z, { cast: false }); e.rotation.y = ry; full.add(e); return e; };
+    full.lit = [...[-1.5, -.5, .5, 1.5].filter((x) => i || Math.abs(x) > 1).map((x) => glass(x, D / 2 + .02, 0)), ...[-.95, 0, .95].map((z) => glass(-W / 2 - .02, z, -PI / 2))];
+    for (const x of [-W / 2 + .3, W / 2 - .3]) for (const z of [-D / 2 + .3, D / 2 - .3]) bare.add(mesh(new THREE.CylinderGeometry(.07, .07, F, 16), M.mute, x, F / 2, z));
+    bare.add(mesh(slab(W - .3, D - .3, .1, .3, .03), M.mute, 0, F, 0)); o.full = full; o.bare = bare; o.add(full, bare); g.add(o); return o;
+  });
+  g.add(mesh(plate(.95, .82, .1, .12, .03), M.teal, 0, .46, D / 2 + .05));
+  const roof = new THREE.Group(); roof.add(mesh(new THREE.CylinderGeometry(.09, .09, .7, 20), M.mute, 0, .3, 0)); const ring = torus(.72, .17, M.teal); ring.position.y = 1.35; const core = ball(.27, M.amber, 0, 1.35, 0); roof.add(ring, core); g.add(roof);
+  const path = wire([V(4.75, .16, 3), V(3.4, .16, 3.1), V(1.6, .16, 2.95), V(.35, .16, 2.75), V(0, .16, 2.1)], .1, M.line, { segs: 60 }); g.add(path);
+  const guest = bead(.32, M.amber); g.add(guest);
+  g.position.set(-.3, -3.4, 0); g.rotation.y = .34; let st = { done: 5, total: 5, ok: 1 }, p = V();
+  return {
+    group: g, floor: -4.7, dir: V(-.12, .3, 1), view: () => ({ t: V(.2, .05, 0), w: 12, h: 12.6 }),
+    set(s) { st = s; floors.forEach((o, i) => { o.visible = i < s.total; o.full.visible = i < s.done; o.bare.visible = i >= s.done; o.full.lit.forEach((e, j) => { e.material = (i * 3 + j) % 4 === 1 ? M.amber : M.text; }); }); ring.material = s.ok > 0 ? M.teal : s.ok < 0 ? M.mute : M.amber; core.visible = s.ok > 0; roof.position.y = s.total * F; },
+    update(t) {
+      const u = still.matches ? .8 : (t / 5) % 1; path.curve.getPointAt(ease(clamp(u / .8)), p); guest.position.copy(p); guest.position.y += .2; guest.scale.setScalar(still.matches ? 1 : Math.max(.001, u < .06 ? u / .06 : u > .9 ? (1 - u) / .1 : 1));
+      if (!still.matches) ring.rotation.y = st.ok === 0 ? t * 1.3 : Math.sin(t * .7) * .5;
+    }
+  };
+};
+
+// The hiring team around one table. Amber is the owner, navy is active, a small grey bead has not answered the invitation yet.
+// set({ m: ['o', 'a', 'p'] })
+S.team = M => {
+  const g = new THREE.Group(), MAX = 8;
+  g.add(mesh(slab(8.6, 8.6, .4, 4.2), M.base2, 0, -1.25, 0), mesh(new THREE.CylinderGeometry(1.95, 1.95, .28, 72), M.paper, 0, .1, 0), mesh(new THREE.CylinderGeometry(.42, .7, 1.2, 40), M.base, 0, -.62, 0));
+  const hub = torus(.6, .13, M.teal); hub.rotation.x = PI / 2; hub.position.y = .38; g.add(hub);
+  const seats = [...Array(MAX)].map(() => { const o = new THREE.Group(); o.add(mesh(new THREE.CylinderGeometry(.62, .7, .7, 44), M.base, 0, -.9, 0)); o.b = ball(.56, M.line, 0, 0, 0); o.add(o.b); g.add(o); return o; });
+  let st = { m: ['o'] };
+  return {
+    group: g, floor: -1.9, dir: V(-.1, .72, 1), view: () => ({ t: V(0, -1, 0), w: 11, h: 8.2 }),
+    set(s) { st = { m: s.m.slice(0, MAX) }; const n = st.m.length; seats.forEach((o, i) => { o.visible = i < n; if (!o.visible) return; const a = PI / 2 + i / Math.max(n, 3) * PI * 2; o.position.set(Math.cos(a) * 3.05, 0, Math.sin(a) * 3.05); const who = st.m[i]; o.b.material = who === 'o' ? M.amber : who === 'a' ? M.line : M.mark; o.size = who === 'p' ? .7 : 1; o.b.scale.setScalar(o.size); }); },
+    update(t) { seats.forEach((o, i) => { o.b.position.y = -.55 + .56 * (o.size || 1) + (still.matches || st.m[i] === 'p' ? 0 : Math.abs(Math.sin(t * 1.3 + i * 1.1)) * .14); }); if (!still.matches) hub.position.y = .38 + Math.sin(t * 1.2) * .04; }
+  };
+};
+
 // The skills the target job asks for: tall = you have it, low = still to learn, teal cap = test passed.
 // set({ lv: [0, 0, 1, 2] })  0 to learn, 1 yours, 2 yours and tested
 S.skills = (M, port, n) => {
@@ -449,7 +549,8 @@ function draw(v, t, dt) {
 }
 function loop(now) {
   if (document.hidden) { running = false; return; }
-  const raw = now - prev, dt = Math.min(.05, raw / 1000 || .016); prev = now;
+  // The first frame can carry a timestamp older than the wake-up call.
+  const raw = Math.max(0, now - prev), dt = Math.min(.05, raw / 1000 || .016); prev = now;
   if (++frames > 8) { slow = raw > 42 ? slow + (raw > 140 ? 5 : 1) : Math.max(0, slow - .25); if (slow > 14 && level < 3) { level++; slow = 0; frames = 0; until = now + 1500; } } clock += dt; let any = false;
   for (const v of views) { if (!v.el.isConnected) { io.unobserve(v.el); views.delete(v); continue; } if (v.vis) { any = true; draw(v, clock, dt); } }
   running = any && !still.matches && (level < 3 || now < until); if (running) requestAnimationFrame(loop);
@@ -465,7 +566,7 @@ export const Stage = {
       const v = { el, cv, cx: cv.getContext('2d'), name: el.dataset.scene, vis: false, tone: () => el.dataset.tone || 'light' };
       views.add(v); io.observe(el);
       const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { v.vis = true; draw(v, clock, .016); }
-      if (v.name === 'road') bindPick(v);
+      if (v.name === 'road' || v.name === 'hire') bindPick(v);
     }); wake();
   },
   set(name, s) { state[name] = s; for (const k in built) if (built[k].name === name && built[k].set) built[k].set(s); wake(); },

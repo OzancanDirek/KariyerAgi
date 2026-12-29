@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { candidateDesign } from '../../design/mode.js';
+import { newDesign } from '../../design/mode.js';
 import { Ic } from '../../design/icons.jsx';
 import i18n from '../../i18n.js';
 import { hasUnsavedChanges, unsavedText } from '../forms/unsavedChanges.js';
@@ -59,7 +59,7 @@ function ModalWindow({ onClose, title, subtitle, children, maxWidth }) {
     </div>
   </ModalWindow>;
 
-  if (candidateDesign()) return <div className="mveil" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+  if (newDesign()) return <div className="mveil" role="dialog" aria-modal="true" aria-labelledby={titleId}>
     <div className="fixed inset-0" onClick={requestClose} aria-hidden="true" />
     <div ref={panel} tabIndex={-1} className={`mbox ${maxWidth === 'sm' ? 'ask' : maxWidth === '2xl' ? 'sheet wide' : 'sheet'}`}>
       <div className="mhead"><div className="stack tight2"><h3 id={titleId} className="brk">{title}</h3>{subtitle && <p className="sub sm">{subtitle}</p>}</div>

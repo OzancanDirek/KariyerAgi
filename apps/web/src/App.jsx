@@ -37,8 +37,8 @@ import { SkillCardScreen } from './features/profile/components/SkillCardScreen.j
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
 import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
 import { PathoraLoader } from './shared/ui/loader/PathoraLoader.jsx';
-import { setCandidateDesign } from './design/mode.js';
-import { Brand } from './design/CandidateShell.jsx';
+import { setNewDesign } from './design/mode.js';
+import { Brand } from './design/AppShell.jsx';
 import { bootVisible, closeBoot } from './shared/ui/loader/bootScreen.js';
 import { useConfirm } from './shared/ui/ConfirmDialog.jsx';
 import { forgetUnsavedChanges, hasUnsavedChanges, unsavedText } from './shared/forms/unsavedChanges.js';
@@ -215,7 +215,7 @@ export default function App() {
   }
 
   // Giriş ekranları ve aday sayfaları yeni tasarımı kullanır; işveren ve yönetici ekranları aynı kalır.
-  setCandidateDesign(!session || recoveryToken != null || (session.user?.role ?? 'aday') === 'aday');
+  setNewDesign(!session || recoveryToken != null || session.user?.role !== 'yonetici');
 
   if (starting) {
     // İlk açılışta index.html içindeki açılış ekranı zaten görünür; girişten sonra aynı ekran buradan gösterilir.
@@ -249,7 +249,7 @@ export default function App() {
     const legalScreen = signedInScreen === 'legal/privacy' || signedInScreen === 'legal/account-deletion';
     const activeScreen = screenForRole(signedInScreen, role);
     if (legalScreen) {
-      page = <LegalScreen candidate={role === 'aday'} kind={signedInScreen === 'legal/privacy' ? 'privacy' : 'deletion'} onNavigate={navigateSignedIn} />;
+      page = <LegalScreen candidate={role !== 'yonetici'} kind={signedInScreen === 'legal/privacy' ? 'privacy' : 'deletion'} onNavigate={navigateSignedIn} />;
     } else if (role === 'isveren') {
       // Anahtar her gezinmede değişir: menüye yeniden basmak ekranı baştan ve güncel açar.
       page = activeScreen === 'employer-jobs'

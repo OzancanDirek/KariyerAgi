@@ -10,9 +10,12 @@ test('WEB-TAS-001 [aday] P1 3D desteklenmeyen cihazda hafta düğmeleri görün�
   await pins(page).nth(1).click(); await expect(week(page)).toContainText('2. hafta'); await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('WEB-TAS-002 [işveren+yönetici] P0 İşveren ve yönetici ekranlarına yeni aday tasarımı karışmaz', async ({ page }) => {
-  for (const role of ['isveren', 'yonetici']) { const user = await account(role); await signIn(page, user, { screen: SCREENS[role][0] }); for (const screen of SCREENS[role].slice(0, 4)) { await page.goto(`/${screen}`); await settled(page); expect(await page.locator('html').getAttribute('class') ?? '').not.toMatch(/\bpx\b/); } await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await page.context().clearCookies(); }
-});
+for (const [role, look, title] of [['isveren', true, 'İşveren ekranları yeni tasarımla açılır'], ['yonetici', false, 'Yönetici ekranları eski görünümünde kalır']]) {
+  test(`WEB-TAS-002-${role} [${role}] P0 ${title}`, async ({ page }) => {
+    await signIn(page, await account(role), { screen: SCREENS[role][0] });
+    for (const screen of SCREENS[role].slice(0, 4)) { await page.goto(`/${screen}`); await settled(page); expect(/\bpx\b/.test(await page.locator('html').getAttribute('class') ?? '')).toBe(look); }
+  });
+}
 
 test('WEB-TAS-005 [aday] P2 Kapanan ilanın başvurusunda teknik ilan kimliği görünmez, geri çekme bir düğmedir', async ({ page }) => {
   const boss = await employer(await account('yonetici')); const user = await account(); const cv = await withCv(user);
@@ -40,4 +43,20 @@ test('WEB-TAS-008 [aday] P2 Beceri kartı testini geçilen beceriyle çizilir, a
   const picture = () => card.evaluate((canvas) => canvas.toDataURL()); const named = await picture();
   await page.getByRole('checkbox', { name: 'Kartta adım görünsün' }).uncheck(); await expect.poll(async () => (await picture()) !== named).toBe(true);
   await expect(save).toBeEnabled(); const [file] = await Promise.all([page.waitForEvent('download'), save.click()]); expect(file.suggestedFilename()).toBe('pathora-beceri-kartim.png');
+});
+
+test('WEB-TAS-009 [işveren] P1 Pano: aday sürüklenince aşaması değişir, bir aşama atlanamaz; duraklardaki sayılar doğrudur', async ({ page }) => {
+  const boss = await employer(await account('yonetici')); const user = await account('aday', { ad: 'Ece', soyad: 'Yıldız' }); const cv = await withCv(user); const made = must(await user.post(`/jobs/${boss.job.id}/applications`, { cvFileId: cv.id }));
+  const status = async () => (await user.get('/applications/mine')).json.find((item) => item.id === made.id).status;
+  await signIn(page, boss, { screen: 'employer-candidates' }); const card = page.locator('.bcard').filter({ hasText: 'Ece Yıldız' });
+  await card.dragTo(page.getByRole('region', { name: 'Mülakat' })); expect(await status()).toBe('gonderildi');
+  await card.dragTo(page.getByRole('region', { name: 'İnceleniyor' })); await expect.poll(status).toBe('inceleniyor'); await expect(page.getByRole('status')).toContainText('İnceleniyor');
+  await page.goto('/employer-home'); await settled(page); const stops = page.locator('.stops.hs button'); await expect(stops.nth(0)).toContainText('0'); await expect(stops.nth(1)).toContainText('1'); await stops.nth(1).click(); await expect(page).toHaveURL(/employer-candidates\?stage=inceleniyor/);
+});
+
+test('WEB-TAS-010 [işveren] P1 Ölçütler: toplam 100 değilken kaydedilemez, tamamlanınca kaydedilir ve kalır', async ({ page }) => {
+  const boss = await employer(await account('yonetici')); await signIn(page, boss, { screen: `employer-jobs?criteria=${boss.job.id}` }); await page.getByRole('button', { name: 'Ölçüt öner' }).click();
+  const save = page.getByRole('button', { name: 'Ölçütleri kaydet' }); await expect(save).toBeEnabled(); await page.getByLabel('Ölçüt 1 puanı').fill('70'); await expect(save).toBeDisabled(); await expect(page.getByText(/toplamı 100 olmalı/)).toBeVisible();
+  await page.getByRole('button', { name: 'Puanları 100’e tamamla' }).click(); await expect(save).toBeEnabled(); const points = await page.getByLabel('Ölçüt 1 puanı').inputValue(); await save.click(); await expect(page.getByRole('status').filter({ hasText: 'Ölçütler kaydedildi' })).toBeVisible();
+  await page.reload(); await settled(page); await expect(page.getByLabel('Ölçüt 1 puanı')).toHaveValue(points);
 });

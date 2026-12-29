@@ -15,7 +15,7 @@ export function weekList(tasks) {
   return [...new Set(tasks.map((task) => task.week))].sort((a, b) => a - b);
 }
 
-/** RouteMap durakları: her hafta bir durak. Şu anki hafta, bitmemiş görevi olan ilk haftadır. */
+/** Rota durakları: her hafta bir durak. Şu anki hafta, bitmemiş görevi olan ilk haftadır. */
 export function weekStops(tasks, language, onSelect) {
   const current = nextTask(tasks)?.week ?? null;
   return weekList(tasks).map((week) => {
