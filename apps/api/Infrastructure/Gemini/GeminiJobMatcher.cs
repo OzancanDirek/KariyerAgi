@@ -123,5 +123,11 @@ public class MatchVerdict
 {
     public int? Id { get; set; }
     public MatchVerdictStatus? Verdict { get; set; }
+    public string? Basis { get; set; }
     public string? Evidence { get; set; }
+
+    // İlişkili kanıt (ör. C# için ASP.NET Core) model ne derse desin tam puan alamaz.
+    public MatchVerdictStatus? Effective => Verdict == MatchVerdictStatus.Matched && string.Equals(Basis?.Trim(), "related", StringComparison.OrdinalIgnoreCase)
+        ? MatchVerdictStatus.Partial
+        : Verdict;
 }

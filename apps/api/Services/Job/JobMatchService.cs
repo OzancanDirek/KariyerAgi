@@ -110,7 +110,7 @@ public class JobMatchService
             Title = criterion.Title,
             Weight = criterion.Weight,
             Required = criterion.Required,
-            Verdict = HasEvidence(verdicts[index]) ? verdicts[index].Verdict!.Value : MatchVerdictStatus.NotFound,
+            Verdict = HasEvidence(verdicts[index]) ? verdicts[index].Effective!.Value : MatchVerdictStatus.NotFound,
             Evidence = LimitEvidence(verdicts[index].Evidence)
         }).ToList();
         if (evidence.All(item => item.Verdict == MatchVerdictStatus.CannotDetermine))

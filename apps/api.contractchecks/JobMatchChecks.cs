@@ -1,6 +1,7 @@
 using System.Text.Json;
 using CareerPath.Api.Dtos.Recruitment;
 using CareerPath.Api.Enums;
+using CareerPath.Api.Infrastructure.Gemini;
 using CareerPath.Api.Services.Job.Scoring;
 
 public static class JobMatchChecks
@@ -33,6 +34,23 @@ public static class JobMatchChecks
         if (restoredEvidence?.Verdict != MatchVerdictStatus.NotFound)
         {
             throw new Exception("Değerlendirme sonucu veritabanından okunamadı.");
+        }
+
+        Expect("""{"id":1,"verdict":"matched","basis":"related","evidence":"ASP.NET Core"}""", MatchVerdictStatus.Partial);
+        Expect("""{"id":1,"verdict":"matched","basis":" Related ","evidence":"ASP.NET Core"}""", MatchVerdictStatus.Partial);
+        Expect("""{"id":1,"verdict":"partial","basis":"related","evidence":"ASP.NET Core"}""", MatchVerdictStatus.Partial);
+        Expect("""{"id":1,"verdict":"matched","basis":"direct","evidence":"C#"}""", MatchVerdictStatus.Matched);
+        Expect("""{"id":1,"verdict":"matched","evidence":"C#"}""", MatchVerdictStatus.Matched);
+        Expect("""{"id":1,"verdict":"not_found","basis":"related"}""", MatchVerdictStatus.NotFound);
+    }
+
+    // İlişkili kanıt en fazla yarım puan getirir; doğrudan yazan kanıt tam puanını korur.
+    private static void Expect(string json, MatchVerdictStatus expected)
+    {
+        var verdict = JsonSerializer.Deserialize<MatchVerdict>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        if (verdict?.Effective != expected)
+        {
+            throw new Exception($"İlişkili kanıt kuralı hatalı: {json}");
         }
     }
 }

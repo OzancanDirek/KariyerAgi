@@ -50,7 +50,7 @@ export async function answerGemini(body) {
   if (kind === 'questions') return reply({ questions: [1, 2, 3, 4, 5].map((number) => en ? `Question ${number} about the job?` : `İlanla ilgili soru ${number}?`) });
   if (kind === 'review') return reply({ feedback: lastJson(text).answers.map(() => en ? { strength: 'Clear answer.', improvement: 'Add an example.', suggestion: 'Tell one result.' } : { strength: 'Yanıt açık.', improvement: 'Örnek ekle.', suggestion: 'Bir sonuç anlat.' }), summary: en ? 'Good start.' : 'İyi bir başlangıç.' });
   if (kind === 'criteria') return reply({ criteria: [['React', 40, true], ['SQL', 30, true], ['İletişim', 20, false], ['Takım çalışması', 10, false]].map(([title, weight, required]) => ({ title, description: `${title} deneyimi`, weight, required })) });
-  if (kind === 'match') { const list = JSON.parse(text.match(/Ölçütler: (\[.*\])/)[1]); return reply({ results: list.map(({ id }) => id % 2 ? { id, verdict: 'matched', evidence: 'React projesi' } : { id, verdict: 'not_found', evidence: null }) }); }
+  if (kind === 'match') { const list = JSON.parse(text.match(/Ölçütler: (\[.*\])/)[1]); return reply({ results: list.map(({ id, title }) => title === 'C#' ? { id, verdict: 'matched', basis: 'related', evidence: 'ASP.NET Core' } : id % 2 ? { id, verdict: 'matched', evidence: 'React projesi' } : { id, verdict: 'not_found', evidence: null }) }); }
   return reply({ text: en ? 'Improved sample text for the application.' : 'Başvuru için iyileştirilmiş örnek metin.' });
 }
 
