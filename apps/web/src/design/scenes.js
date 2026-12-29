@@ -79,6 +79,15 @@ function wire(pts, r, m, o = {}) {
   g.reveal = u => { body.geometry.setDrawRange(0, Math.round(clamp(u) * segs) * 18 * 6); if (cap[1]) cap[1].visible = u > .995; };
   return g;
 }
+// Arcs from landing to landing, high enough to clear the edge of the next platform. Landing i sits at t = i / (points - 1).
+function hops(land, height, steps = 14) {
+  const pts = [land[0]];
+  for (let i = 1; i < land.length; i++) {
+    const a = land[i - 1], c = land[i], h = height(a, c, i);
+    for (let k = 1; k <= steps; k++) { const q = k / steps; pts.push(V(lerp(a.x, c.x, q), lerp(a.y, c.y, q) + 4 * h * q * (1 - q), lerp(a.z, c.z, q))); }
+  }
+  return pts;
+}
 const tick = (s, m) => wire([V(-.34 * s, 0, 0), V(-.1 * s, -.24 * s, 0), V(.36 * s, .28 * s, 0)], .075 * s, m, { segs: 24 });
 const bead = (r, m) => { const g = new THREE.Group(); g.add(ball(r, m, 0, 0, 0)); return g; };
 
@@ -139,31 +148,33 @@ S.hero = (M, port) => {
   };
 };
 
-// Floating steps, one per stop. The bead stands on the current one.
+// Floating steps, one per stop. The bead hops from step to step and leaves its arcs behind;
+// the last leap goes through the ring. Arcs clear every step edge, whatever the number of steps.
 // set({ at: 2, done: [1, 1, 0, 1, 1, 0] })
 S.stairs = (M, port, n) => {
-  const g = new THREE.Group(), N = n || 6, steps = [], W = 13.4 / N, rise = 5.4 / N, top = i => i * rise;
-  const pts = [V(-1.9, -.15, .85)];
+  const g = new THREE.Group(), N = n || 6, steps = [], W = 13.4 / N, rise = 5.4 / N, top = i => i * rise, R = .15;
+  const land = [], pr = Math.min(.36, W * .17);
   for (let i = 0; i < N; i++) {
     const x = i * W, o = new THREE.Group(); o.position.set(x, top(i), 0);
     o.col = mesh(slab(W - .14, 3, .5, .3, .07), M.base); o.low = mesh(slab(W - .56, 2.4, .74, .24, .06), M.base2, 0, -.5, 0);
-    o.cap = mesh(slab(Math.min(1.5, W - .5), .95, .12, .2, .04), M.base2, 0, .08, -.78); o.k = tick(.74, M.text); o.k.rotation.x = -PI / 2; o.k.position.set(0, .13, -.78);
-    o.add(o.col, o.low, o.cap, o.k); g.add(o); pts.push(V(x, top(i) + .46, .6)); steps.push(o);
+    o.cap = mesh(slab(Math.min(1.5, W - .5), .95, .12, .2, .04), M.base2, 0, .08, .78); o.k = tick(.74, M.text); o.k.rotation.x = -PI / 2; o.k.position.set(0, .15, .78);
+    o.pad = mesh(new THREE.CylinderGeometry(pr, pr, .09, 40), M.mute, 0, .045, -.55); o.add(o.col, o.low, o.cap, o.k, o.pad); g.add(o); land.push(V(x, top(i) + R + .1, -.55)); steps.push(o);
   }
-  const e = V((N - 1) * W + 1.95, top(N - 1) + 1.35, .6); pts.push(e);
-  const rail = wire(pts, .1, M.mute, { segs: 360 }), done = wire(pts, .18, M.line, { segs: 360 }); g.add(rail, done);
-  const ring = torus(.86, .2, M.teal); ring.position.copy(e); ring.rotation.y = .5; g.add(ring);
+  const e = V((N - 1) * W + Math.min(2.2, W * .5 + .75), top(N - 1) + 1.6, -.55); land.push(e);
+  const pts = hops(land, (a, c, i) => i === land.length - 1 ? .5 : (c.y - a.y) / 2 + .62);
+  const rail = wire(pts, .075, M.mute, { segs: 520 }), done = wire(pts, R, M.line, { segs: 520 }); g.add(rail, done);
+  const ring = torus(.9, .19, M.teal); ring.position.copy(e); ring.rotation.y = 1; g.add(ring);
   const b = bead(.6, M.amber); g.add(b);
-  g.position.set(-6.1, -2.6, 0);
-  const at = i => i >= N ? 1 : (1 + i) / (pts.length - 1);
+  g.position.set((W / 2 - e.x - .3) / 2, -.02 - (e.y + .1) / 2, 0);
+  const at = i => clamp(i / N);
   let u = null, st = { at: 0, done: [] }, p = V();
   return {
-    group: g, floor: -4.7, dir: V(-.42, .5, 1), view: a => a < 1.2 ? { t: V(-.1, -.2, 0), w: 16.8, h: 11 } : { t: V(-.1, -.3, 0), w: 16.6, h: 10.4 },
-    set(s) { st = s; steps.forEach((o, i) => { o.k.visible = !!s.done[i]; o.cap.material = s.done[i] ? M.paper : i === s.at ? M.amber : M.base2; o.col.material = i === s.at ? M.deep : M.base; }); },
+    group: g, floor: -4.7, dir: V(-.42, .5, 1), view: a => a < 1.2 ? { t: V(-.1, -.2, 0), w: 17, h: 11.4 } : { t: V(-.1, -.3, 0), w: 17, h: 11.2 },
+    set(s) { st = s; steps.forEach((o, i) => { o.k.visible = !!s.done[i]; o.cap.material = s.done[i] ? M.paper : i === s.at ? M.amber : M.base2; o.col.material = i === s.at ? M.deep : M.base; o.pad.material = i < s.at ? M.line : M.mute; }); },
     update(t, dt) {
       const goal = at(st.at); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 2.4));
-      rail.curve.getPoint(clamp(u), p); b.position.copy(p); b.position.y += .12 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .12);
-      done.reveal(invert(rail.curve, u)); ring.rotation.y = .5 + Math.sin(t * .6) * .25;
+      rail.curve.getPoint(clamp(u), p); b.position.copy(p); b.position.y += (st.at >= N ? 0 : .4) + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .16);
+      done.reveal(invert(rail.curve, u)); done.visible = u > .004; ring.rotation.y = 1 + Math.sin(t * .6) * .12;
       if (!still.matches) steps.forEach((o, i) => { o.position.y = top(i) + Math.sin(t * .8 + i * .55) * .035; });
     }
   };
@@ -188,9 +199,9 @@ S.road = (M, port, n) => {
     n.top.userData.i = n.low.userData.i = i; n.y0 = p.y; g.add(n); return n;
   });
   const end = nodes[N - 1], E = P[N - 1];
-  const pts = [];
-  P.forEach((p, i) => { pts.push(V(p.x - (i === N - 1 ? .53 : 0), p.y + .5, p.z)); if (i < N - 1) { const q = P[i + 1], m = p.clone().lerp(q, .5); pts.push(V(m.x, m.y + (port ? .15 : .1), m.z)); } });
-  const rail = wire(pts, .13, M.mute, { segs: 300 }), done = wire(pts, .23, M.line, { segs: 300 }); g.add(rail, done);
+  const land = P.map((p, i) => V(p.x - (i === N - 1 ? .53 : 0), p.y + .27, p.z - (i === N - 1 ? 0 : .25)));
+  const pts = hops(land, (a, c) => Math.abs(c.y - a.y) / 2 + (port ? .75 : .95));
+  const rail = wire(pts, .1, M.mute, { segs: 520 }), done = wire(pts, .18, M.line, { segs: 520 }); g.add(rail, done);
   // the goal: a small P, the logo
   const s = .44, q = [[0, .1], [0, 2], [0, 4.6], [.12, 5.3], [.7, 5.6], [1.7, 5.6], [2.9, 5.1], [3.3, 4], [2.9, 2.9], [1.7, 2.4], [1, 2.4]].map(([x, y]) => V(E.x + (x - 1.2) * s, E.y + .5 + y * s, E.z));
   g.add(wire(q, .2, M.line, { segs: 160 })); const ring = torus(.42, .12, M.teal); ring.rotation.x = PI / 2; ring.position.set(E.x - 1.2 * s, E.y + .45, E.z); g.add(ring);
@@ -209,8 +220,8 @@ S.road = (M, port, n) => {
     },
     hover(i) { hover = i; },
     update(t, dt) {
-      const goal = st.at * 2 / (pts.length - 1); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 1.8));
-      rail.curve.getPoint(u, p); b.position.copy(p); b.position.y += .1 + Math.abs(Math.sin(t * 1.5)) * .12;
+      const goal = clamp(st.at / (N - 1)); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 1.8));
+      rail.curve.getPoint(u, p); b.position.copy(p); b.position.y += .2 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .16);
       done.reveal(invert(rail.curve, u)); done.visible = u > .004;
       nodes.forEach((n, i) => { const y = n.y0 + (i === st.sel ? .16 : i === hover ? .1 : 0) + (still.matches ? 0 : Math.sin(t * .7 + i) * .035); n.position.y = lerp(n.position.y, y, 1 - Math.exp(-dt * 8)); });
       const want = base.clone(); if (!port) want.x += clamp(P[Math.min(st.sel, N - 1)].x * .1, -1.2, 1.2); T.lerp(want, 1 - Math.exp(-dt * 3));
