@@ -85,7 +85,7 @@ export function QuizManagementScreen({ runAuthenticated }) {
   const free = skills.filter((skill) => !taken.has(skill.name.toLocaleLowerCase('tr-TR')));
   const start = (skillName = '') => show({ id: '', version: 1, skillName, title: pair(), published: false, sections: [newSection(), newSection()] }, null);
   const sorted = [...items].sort((left, right) => Number(Boolean(right.practice)) - Number(Boolean(left.practice)) || Number(left.published) - Number(right.published));
-  return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
+  return <main data-dirty={Boolean(bank) && dirty} className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
     {notice && <p role="status" className={`${noticeBox} mb-5`}>{notice}</p>}
     {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p> : failed ? null

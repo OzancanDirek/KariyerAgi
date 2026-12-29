@@ -1,0 +1,60 @@
+name: Testler
+on:
+  pull_request:
+  push:
+    paths-ignore: ['docs/**', '**/*.md']
+permissions:
+  contents: read
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Bütün servisler yereldir; canlı veri veya üretim anahtarı kullanılmaz.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: yerel
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: yerel
+      POSTGREST_VERSION: v12.2.3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: API derlemesi
+        run: dotnet build apps/api
+      - name: API sözleşme denetimleri
+        run: dotnet run --project apps/api.contractchecks
+      - name: Web derlemesi
+        run: npm --prefix apps/web ci && npm --prefix apps/web run build
+      - name: Test araçları
+        run: |
+          npm --prefix tests ci
+          npx --prefix tests playwright install --with-deps chromium
+          curl -sSL "https://github.com/PostgREST/postgrest/releases/download/$POSTGREST_VERSION/postgrest-$POSTGREST_VERSION-linux-static-x64.tar.xz" | sudo tar xJ -C /usr/local/bin
+      - name: Kaynak ve birim testleri
+        run: npm --prefix tests run lint && npm --prefix tests run unit && node --test apps/web/src/features/marketplace/jobRecommendation.test.js
+      - name: Yerel test ortamı
+        run: bash tests/stack/up.sh
+      - name: API testleri
+        run: npm --prefix tests run api
+      - name: Tarayıcı testleri
+        run: npm --prefix tests run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-ciktilari
+          path: |
+            tests/results
+            /tmp/pathora-stack/*.log

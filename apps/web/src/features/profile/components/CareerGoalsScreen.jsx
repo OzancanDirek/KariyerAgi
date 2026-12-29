@@ -4,6 +4,7 @@ import { ArrowLeft, Building2, CheckCircle2, Home, Laptop, Save } from 'lucide-r
 import { careerProfileApi } from '../api/careerProfileApi.js';
 import { careerToForm, careerToPayload, initialCareerForm } from './CareerProfileFields.jsx';
 import catalog from '../../../data/roles.json';
+import { roleTitle, storedRoleTitle } from '../../../shared/i18n/catalogName.js';
 import { fieldClass } from './profileFormStyles.js';
 import { FieldError, FormFailure, ValidatedForm } from '../../../shared/forms/ValidatedForm.jsx';
 import { Button } from '../../../shared/ui/Button.jsx';
@@ -33,6 +34,8 @@ function Row({ id, title, hint, children }) {
   </div>;
 }
 
+const toForm = (profile) => { const form = careerToForm(profile); return { ...form, targetTitle: roleTitle(form.targetTitle) }; };
+
 export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged }) {
   const [form, setForm] = useState(initialCareerForm);
   const [loading, setLoading] = useState(true);
@@ -49,7 +52,7 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged
       try {
         const result = await runAuthenticated(careerProfileApi.getCareerProfile);
         if (active) {
-          setForm(careerToForm(result));
+          setForm(toForm(result));
           savedTitle.current = result.targetTitle ?? '';
           setLoaded(true);
         }
@@ -68,6 +71,9 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged
       active = false;
     };
   }, []);
+
+  // Dil değişince katalogdaki mesleğin adı da değişir; kişinin kendi yazdığı ad aynı kalır.
+  useEffect(() => { setForm((current) => ({ ...current, targetTitle: roleTitle(current.targetTitle) })); }, [i18n.language]);
 
   function updateField(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -93,8 +99,8 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged
     setFailure(null);
     setSaved(false);
     try {
-      const result = await runAuthenticated((token) => careerProfileApi.updateCareerProfile(token, careerToPayload(form)));
-      setForm(careerToForm(result));
+      const result = await runAuthenticated((token) => careerProfileApi.updateCareerProfile(token, careerToPayload({ ...form, targetTitle: storedRoleTitle(form.targetTitle) })));
+      setForm(toForm(result));
       // Yeni hedef; yol haritası ve beceri ekranında önceden seçilmiş rolün yerine geçer.
       if ((result.targetTitle ?? '') !== savedTitle.current) onTargetChanged?.();
       savedTitle.current = result.targetTitle ?? '';
@@ -118,7 +124,7 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged
         {loading && <p role="status" className="py-4 text-sm text-muted">{i18n.t("Kariyer hedeflerin yükleniyor...")}</p>}
         {error && <p role="alert" className="mb-5 rounded-md border border-danger/40 bg-danger-bg p-5 text-sm text-danger">{error}</p>}
         {saved && <p role="status" className="mb-5 flex items-center gap-2 rounded-md border border-ok/40 bg-ok-bg p-4 text-sm text-ok"><CheckCircle2 size={17} />{i18n.t("Kariyer hedeflerin kaydedildi.")}</p>}
-        {loaded && <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {loaded && <div className="grid items-start gap-12 xl:grid-cols-[minmax(0,1fr)_320px]">
           <ValidatedForm onSubmit={saveGoals} validate={validate} failure={failure}>
             <div className="border-t-2 border-ink pt-4"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Kariyer Hedefi Belirleme")}</h2><p className="mt-2 text-base leading-7 text-muted">{i18n.t("Hedeflediğin rolü ve tercihlerini burada güncelleyebilirsin.")}</p></div>
             <div className="mt-6">
@@ -152,7 +158,7 @@ export function CareerGoalsScreen({ runAuthenticated, onProfile, onTargetChanged
             <FormFailure failure={failure} />
             <div className="border-t-2 border-ink pt-6"><Button type="submit" isLoading={saving} size="lg" className="gap-2"><Save size={18} />{i18n.t("Hedeflerimi kaydet")}</Button></div>
           </ValidatedForm>
-          <aside className="border-t-2 border-ink pt-4 lg:sticky lg:top-6"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Canlı Hedef Özeti")}</h2><dl className="mt-2"><SummaryItem label={i18n.t("Hedef pozisyon")}>{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label={i18n.t('Tercih edilen konum')}>{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label={i18n.t('Kariyer vizyonu')}>{form.careerNotes}</SummaryItem></dl><p className="mt-5 text-sm leading-6 text-muted">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
+          <aside className="border-t-2 border-ink pt-4 xl:sticky xl:top-6"><h2 className="font-display text-xl font-semibold text-ink">{i18n.t("Canlı Hedef Özeti")}</h2><dl className="mt-2"><SummaryItem label={i18n.t("Hedef pozisyon")}>{form.targetTitle}</SummaryItem><SummaryItem label={i18n.t("Sektör")}>{form.targetIndustry}</SummaryItem><SummaryItem label={i18n.t("Çalışma şekli")}>{selectedModels}</SummaryItem><SummaryItem label={i18n.t('Tercih edilen konum')}>{form.preferredLocationsText}</SummaryItem><SummaryItem label={i18n.t("Hedef kıdem")}>{selectedLevel}</SummaryItem><SummaryItem label={i18n.t('Kariyer vizyonu')}>{form.careerNotes}</SummaryItem></dl><p className="mt-5 text-sm leading-6 text-muted">{i18n.t("Özet, formdaki değişiklikleri anında gösterir. Kaydet düğmesiyle hedeflerini güncellersin.")}</p></aside>
         </div>}
         <button type="button" onClick={onProfile} className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-link hover:text-ink"><ArrowLeft size={17} />{i18n.t("Kariyer profiline dön")}</button>
       </main>

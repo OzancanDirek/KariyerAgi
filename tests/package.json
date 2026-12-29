@@ -1,0 +1,24 @@
+{
+  "name": "pathora-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stack": "bash stack/up.sh",
+    "stack:down": "bash stack/down.sh",
+    "unit": "node --test \"unit/*.test.mjs\"",
+    "api": "node --test --test-concurrency=1 \"api/*.test.mjs\"",
+    "e2e": "playwright test",
+    "test": "npm run unit && npm run api && npm run e2e",
+    "lint": "cd .. && eslint --config tests/eslint.config.mjs apps/web/src",
+    "report": "node report.mjs",
+    "perf": "node perf.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "pg": "^8.23.1"
+  }
+}

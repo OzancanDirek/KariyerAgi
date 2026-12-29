@@ -1,3 +1,5 @@
+import i18n from '../../../i18n.js';
+
 const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
 const MAX_DATA_URL_LENGTH = 90000;
 
@@ -28,5 +30,4 @@ export async function prepareCvPhoto(file) {
     bitmap.close();
   }
 }
-import i18n from '../../../i18n.js';
 

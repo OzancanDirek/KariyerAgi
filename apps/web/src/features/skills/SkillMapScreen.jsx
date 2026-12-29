@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, ChevronDown, List, Network, Plus, X } from 'lucide-react';
+import { Modal } from '../../shared/ui/Modal.jsx';
 import { catalogName, searchKey } from '../../shared/i18n/catalogName.js';
 import { fieldMessage } from '../../shared/forms/validationMessages.js';
 import { CustomCareerSetup } from '../learning/CustomCareerSetup.jsx';
@@ -198,6 +199,10 @@ export function SkillMapScreen({ runAuthenticated, roleId, onSelectRole, onOpenS
 
     <SkillCatalogModal isOpen={catalogOpen} onClose={() => setCatalogOpen(false)} categories={map.categories} skills={map.skills} pending={pending} error={error} failure={customFailure} onAdd={(skill) => perform(skill, 'add')} onAddCustom={addNamedSkill} />
     {quizFor && <SkillQuizModal skill={quizFor.skill} bankId={quizFor.bankId} runAuthenticated={runAuthenticated} onClose={() => setQuizFor(null)} onPassed={async () => { await runAuthenticated((token) => skillsApi.add(token, quizFor.skill.id)); changeSkill(quizFor.skill, { selected: true }); refreshSoon(); }} />}
-    {suggestion && <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/65 px-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSuggestion(null); }}><div role="dialog" aria-modal="true" aria-labelledby="skill-category-title" className="w-full max-w-md rounded-md border border-line-strong bg-surface p-6"><h2 id="skill-category-title" className="font-display text-xl font-semibold text-ink">{suggestion.name} {i18n.t('hangi alana ait?')}</h2>{error && <p role="alert" className="mt-4 rounded-md bg-danger-bg p-3 text-base text-danger">{error}</p>}<select autoFocus aria-label={i18n.t('Beceri alanı')} value={suggestionCategoryId} onChange={(event) => setSuggestionCategoryId(event.target.value)} className="mt-5 min-h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"><option value="">{i18n.t('Alan seç')}</option>{map.categories.map((category) => <option key={category.id} value={category.id}>{catalogName(category)}</option>)}</select><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setSuggestion(null)} className={outline}>{t('Vazgeç')}</button><button type="button" onClick={confirmSuggestion} disabled={!suggestionCategoryId || pending.has('custom')} className={primary}>{t('Becerilerime ekle')}</button></div></div></div>}
+    <Modal isOpen={Boolean(suggestion)} onClose={() => setSuggestion(null)} title={`${suggestion?.name ?? ''} ${i18n.t('hangi alana ait?')}`}>
+      {error && <p role="alert" className="mb-4 rounded-md bg-danger-bg p-3 text-base text-danger">{error}</p>}
+      <select autoFocus aria-label={i18n.t('Beceri alanı')} value={suggestionCategoryId} onChange={(event) => setSuggestionCategoryId(event.target.value)} className="min-h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"><option value="">{i18n.t('Alan seç')}</option>{map.categories.map((category) => <option key={category.id} value={category.id}>{catalogName(category)}</option>)}</select>
+      <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setSuggestion(null)} className={outline}>{t('Vazgeç')}</button><button type="button" onClick={confirmSuggestion} disabled={!suggestionCategoryId || pending.has('custom')} className={primary}>{t('Becerilerime ekle')}</button></div>
+    </Modal>
   </main>;
 }

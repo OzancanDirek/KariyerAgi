@@ -46,7 +46,9 @@ public class CustomCareerServiceImpl : ICustomCareerService
         {
             throw new ApiException(ErrorCodes.CustomCareerAlreadyExists);
         }
-        if (await repository.CountTodayAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken) >= 2)
+        // Hazırlanamayan öneri günlük hakkı harcamaz; art arda deneme yine de sınırlıdır.
+        var (ready, failedToday) = await repository.CountTodayAsync(identity.UserId, identity.AccessToken, currentUser.CancellationToken);
+        if (ready >= 2 || failedToday >= 6)
         {
             throw new ApiException(ErrorCodes.CustomCareerDailyLimit);
         }

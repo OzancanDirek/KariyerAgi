@@ -2,6 +2,7 @@ import i18n from '../../i18n.js';
 import { FieldError, FormFailure, ValidatedForm } from '../../shared/forms/ValidatedForm.jsx';
 import { useEffect, useState } from 'react';
 import { Archive, ArrowLeft, ArrowRight, ListChecks, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { fieldMessage } from '../../shared/forms/validationMessages.js';
 import { useConfirm } from '../../shared/ui/ConfirmDialog.jsx';
 import { jobApi } from './jobApi.js';
 import { CompanyMark, Mark, StageBar, alertBox, btnDanger, btnOutline, btnPrimary, btnSmall, field, label as labelCls, markTone, noticeBox, warnBox } from './employerUi.jsx';
@@ -44,7 +45,14 @@ function JobForm({ companies, initialJob, onSave, onCancel, saving, failure }) {
   const set = (name) => (value) => setForm((current) => ({ ...current, [name]: value }));
   const starter = L('Neler yapacaksın?\n- \n- \n\nSende aradıklarımız\n- \n- \n\nSana sunduklarımız\n- ', 'What you will do\n- \n- \n\nWhat we look for\n- \n- \n\nWhat we offer\n- ');
 
-  const validate = () => (form.description.trim() === starter.trim() ? { description: L('Başlıkların altını doldur.', 'Fill in the text under the headings.') } : {});
+  function validate(event) {
+    const problems = {};
+    const publishing = (event.nativeEvent.submitter?.value || form.status) === 'yayinda';
+    if (form.description.trim() === starter.trim()) problems.description = L('Başlıkların altını doldur.', 'Fill in the text under the headings.');
+    // Eski bir taslağın geçmiş tarihi taslak kaldığı sürece sorun değildir; yayımlarken yenilenmelidir.
+    if (form.applicationDeadline && form.applicationDeadline < today() && (publishing || form.applicationDeadline !== (initialJob ? toForm(initialJob).applicationDeadline : ''))) problems.applicationDeadline = fieldMessage('past');
+    return problems;
+  }
 
   function submit(event) {
     event.preventDefault();
@@ -62,7 +70,7 @@ function JobForm({ companies, initialJob, onSave, onCancel, saving, failure }) {
         <Choice legend={L('Çalışma şekli', 'Type of employment')} name="employmentType" options={employmentTypes()} value={form.employmentType} onChange={set('employmentType')} />
         <div className="grid gap-6 sm:grid-cols-2">
           <label className={labelCls}>{L('Şehir', 'City')}<input name="location" maxLength={150} value={form.location} onChange={(event) => set('location')(event.target.value)} placeholder={i18n.t('Örneğin: İstanbul')} className={field} /><FieldError name="location" /></label>
-          <label className={labelCls}>{i18n.t('Son başvuru tarihi')}<input name="applicationDeadline" type="date" min={form.status === 'yayinda' ? today() : undefined} value={form.applicationDeadline} onChange={(event) => set('applicationDeadline')(event.target.value)} className={field} /><FieldError name="applicationDeadline" /></label>
+          <label className={labelCls}>{i18n.t('Son başvuru tarihi')}<input name="applicationDeadline" type="date" value={form.applicationDeadline} onChange={(event) => set('applicationDeadline')(event.target.value)} className={field} /><FieldError name="applicationDeadline" /></label>
         </div>
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2"><label htmlFor="job-description" className={labelCls}>{i18n.t('İlan açıklaması *')}</label>{!form.description.trim() && <button type="button" onClick={() => set('description')(starter)} className={btnSmall}>{L('Hazır başlıkları ekle', 'Insert headings')}</button>}</div>
@@ -133,7 +141,7 @@ function CriteriaPanel({ criteria, onDraft, onSave, busy }) {
   </div>;
 }
 
-export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
+export function EmployerJobsScreen({ runAuthenticated, onOpenCompany, onOpenCandidates }) {
   const { companies, jobs, applications, criteria, loading, error: loadError, reload, saveCriteria } = useRecruitment(runAuthenticated);
   const [route, setRoute] = useState(() => { const query = params(); return query.get('edit') ? { view: 'form', id: query.get('edit') } : query.get('criteria') ? { view: 'criteria', id: query.get('criteria') } : query.get('new') ? { view: 'form' } : { view: 'list' }; });
   const [filter, setFilter] = useState('all');
@@ -200,7 +208,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCandidates }) {
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
     {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
       : !ready ? <div><p className="text-lg text-ink">{L('Bu ilan bulunamadı.', 'This job was not found.')}</p><button type="button" onClick={() => open('list')} className={`${btnOutline} mt-4`}>{i18n.t('İlanlara dön')}</button></div>
-        : companies.length === 0 ? <p className={warnBox}>{i18n.t('İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.')}</p>
+        : companies.length === 0 ? <div><h1 className="font-display text-4xl font-semibold text-ink">{i18n.t('İş ilanlarım')}</h1><p className={`${warnBox} mt-6`}>{i18n.t('İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.')}</p><button type="button" onClick={onOpenCompany} className={`${btnPrimary} mt-5`}>{i18n.t('Şirketini tanıt')}</button></div>
           : route.view === 'form' ? <JobForm key={job?.id ?? 'new'} companies={companies} initialJob={job} onSave={save} onCancel={() => open('list')} saving={busy} failure={failure} />
             : route.view === 'criteria' ? <section>
               <button type="button" onClick={() => open('list')} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link hover:text-ink"><ArrowLeft size={18} aria-hidden="true" />{i18n.t('İlanlara dön')}</button>

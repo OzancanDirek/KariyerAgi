@@ -38,6 +38,7 @@ Projenin ilk adı CareerPath'tir; bazı klasör, ad alanı ve hizmet adlarında 
 | `apps/web` | Web uygulaması |
 | `apps/api` | API |
 | `apps/api.contractchecks` | API ve veri kurallarını denetleyen kontroller |
+| `tests` | Birim, API ve tarayıcı testleri; canlıya bağlanmayan test ortamı |
 | `sql/migrations` | Tarih sırasıyla veritabanı değişiklikleri |
 | `supabase/functions` | Hesap imha işi |
 | `deploy/vps` | Sunucu kurulumu |
@@ -48,7 +49,7 @@ Projenin ilk adı CareerPath'tir; bazı klasör, ad alanı ve hizmet adlarında 
 
 Gerekenler: .NET 8 SDK, Node.js 22 ve bir Supabase projesi.
 
-1. `sql/migrations` içindeki dosyaları tarih sırasıyla Supabase projesine uygulayın.
+1. Önce `sql/00_baslangic_semasi.sql` dosyasını, sonra `sql/migrations` içindeki dosyaları tarih sırasıyla Supabase projesine uygulayın.
 2. `apps/api/appsettings.Development.example.json` dosyasını `appsettings.Development.json` adıyla kopyalayıp Supabase adresinizi ve publishable anahtarınızı yazın. Bu dosya Git'e eklenmez.
 3. API'yi başlatın. Adresi `http://localhost:5088`:
 
@@ -74,6 +75,8 @@ dotnet run --project apps/api.contractchecks/CareerPath.ContractChecks.csproj
 npm run build --prefix apps/web
 ```
 
+Birim, API ve tarayıcı testleri ile yeni özellikte uyulacak kurallar [tests/README.md](tests/README.md) dosyasındadır. GitHub aynı kontrolleri her gönderimde çalıştırır.
+
 ## Belgeler
 
 - [API](apps/api/README.md) ve [web](apps/web/README.md) ayrıntıları
@@ -83,6 +86,7 @@ npm run build --prefix apps/web
 - [Veritabanı envanteri](docs/VERITABANI_ENVANTERI.md)
 - [Silme kuralları](docs/SOFT_DELETE.md) ve [hesap kapatma](docs/HESAP_KAPATMA_VE_IMHA.md)
 - [Sunucu kurulumu](deploy/vps/README.md)
+- [Test listesi](docs/QA_MASTER_CHECKLIST.md), [hata raporu](docs/BUG_REPORT.md), [regresyon testleri](docs/REGRESSION_TESTS.md) ve [denetim durumu](docs/QA_PROGRESS.md)
 
 ## Git akışı
 

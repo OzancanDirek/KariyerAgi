@@ -130,6 +130,16 @@ public class RoadmapServiceImpl : IRoadmapService
         return response;
     }
 
+    // Günlük dilde kullanılan adlar katalogdaki karşılığını açar. Yalnız anlamı birebir aynı olanlar yazılır.
+    private static readonly Dictionary<string, string> CommonNames = new(StringComparer.Ordinal)
+    {
+        ["muhasebeci"] = "Muhasebe Uzmanı", ["on muhasebe elemani"] = "Muhasebe Uzmanı", ["ik uzmani"] = "İnsan Kaynakları Uzmanı",
+        ["insan kaynaklari"] = "İnsan Kaynakları Uzmanı", ["human resources specialist"] = "İnsan Kaynakları Uzmanı", ["pazarlamaci"] = "Pazarlama Uzmanı",
+        ["satis danismani"] = "Satış Temsilcisi", ["grafiker"] = "Grafik Tasarımcı", ["test uzmani"] = "Yazılım Test Mühendisi", ["legal assistant"] = "Avukat Asistanı",
+        ["hukuk asistani"] = "Avukat Asistanı", ["avukat yardimcisi"] = "Avukat Asistanı", ["insaat muhendisligi"] = "İnşaat Mühendisi", ["maden muhendisligi"] = "Maden Mühendisi",
+        ["resepsiyonist"] = "Otel Resepsiyonisti", ["ascilik"] = "Aşçı", ["chef"] = "Aşçı", ["psikolojik danisman"] = "Rehber Öğretmen"
+    };
+
     private static RoadmapRole? FindRole(IReadOnlyList<RoadmapRole> roles, string? title)
     {
         var wanted = NormalizeRoleName(title);
@@ -137,13 +147,11 @@ public class RoadmapServiceImpl : IRoadmapService
         return roles.FirstOrDefault(item => string.Equals(item.Name, title!.Trim(), StringComparison.OrdinalIgnoreCase))
             ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == wanted)
             ?? roles.FirstOrDefault(item => NormalizeRoleName(item.NameEn) == wanted)
-            ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == NormalizeRoleName(title!.Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase)));
+            ?? roles.FirstOrDefault(item => NormalizeRoleName(item.Name) == NormalizeRoleName(title!.Replace("Developer", "Geliştirici", StringComparison.OrdinalIgnoreCase)))
+            ?? (CommonNames.TryGetValue(wanted, out var common) ? roles.FirstOrDefault(item => item.Name == common) : null);
     }
 
-    // "Full Stack Developer", "Full-Stack Developer" ve "full_stack developer" aynı rol sayılır.
-    private static string NormalizeRoleName(string? value)
-    {
-        var separated = (value ?? string.Empty).Trim().ToLowerInvariant().Replace('-', ' ').Replace('_', ' ');
-        return string.Join(' ', separated.Split(' ', StringSplitOptions.RemoveEmptyEntries));
-    }
+    // "Full Stack Developer" ile "full_stack developer", "insan kaynakları uzmanı" ile "İnsan Kaynakları Uzmanı" aynı rol sayılır.
+    private static string NormalizeRoleName(string? value) =>
+        string.Join(' ', SkillTextMatcher.Ascii(value).Replace('-', ' ').Replace('_', ' ').Split(' ', StringSplitOptions.RemoveEmptyEntries));
 }

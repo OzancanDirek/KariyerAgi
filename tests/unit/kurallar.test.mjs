@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { dateRangeProblems, isEmail, isHttpsUrl, isProfileUrl, parsePartialDate } from '../../apps/web/src/shared/forms/validationRules.js';
+const today = new Date(2027, 1, 28); const range = (start, end, options = {}) => dateRangeProblems(start, end, { today, ...options });
+
+test('UNT-DAT-001 [web] P1 Gelecekte başlayan, bitişi gelecekte olan ve ters tarihler bulunur; sınır günleri geçerlidir', () => {
+  assert.deepEqual(range('2027-02-28', '2027-02-28'), {}); assert.equal(range('2027-03-01', '').start, 'startInFuture'); assert.equal(range('2027-01-01', '2027-03-01').end, 'endInFuture'); assert.equal(range('2027-01-02', '2027-01-01').end, 'endBeforeStart'); assert.equal(range('1949-12-31', '').start, 'tooOld');
+});
+test('UNT-DAT-002 [web] P1 Yalnız ay seçilirse yıl istenir; yalnız yıl kabul edilir; aynı yıl içinde aysız bitiş geçerlidir', () => { assert.equal(range('-05', '').start, 'yearMissing'); assert.deepEqual(range('2024', '2024'), {}); assert.deepEqual(range('2024', '2024-03'), {}); assert.equal(range('2024-05', '2023').end, 'endBeforeStart'); assert.deepEqual(parsePartialDate('2024-07'), { year: 2024, month: 7 }); });
+test('UNT-DAT-003 [web] P1 Planlanan mezuniyet 10 yıla kadar kabul edilir; sınır bugüne göre hesaplanır', () => { const options = { endYearsAhead: 10 }; assert.deepEqual(range('2025-09-01', '2037-02-01', options), {}); assert.equal(range('2025-09-01', '2037-03-01', options).end, 'endTooFar'); assert.deepEqual(dateRangeProblems('2030-01-01', '', { today: new Date(2031, 0, 1) }), {}); });
+test('UNT-URL-001 [web] P1 LinkedIn/GitHub alanı yalnız o sitedeki bir sayfayı kabul eder', () => { for (const good of ['https://www.linkedin.com/in/ornek', 'https://tr.linkedin.com/in/ornek/']) assert.ok(isProfileUrl(good, 'linkedin.com'), good); for (const bad of ['https://linkedin.com', 'https://linkedin.com.ornek.com/in/x', 'https://ornek.com/linkedin.com', 'http://linkedin.com/in/x', 'javascript:alert(1)']) assert.ok(!isProfileUrl(bad, 'linkedin.com'), bad); });
+test('UNT-URL-002 [web] P2 Bağlantı ve e-posta biçimi', () => { for (const bad of ['', 'ornek.com', 'http://ornek.com', 'https://ornek', 'https://a:b@ornek.com', 'https://ornek .com']) assert.ok(!isHttpsUrl(bad), bad); assert.ok(isHttpsUrl('https://ornek.com.tr/a?b=c')); for (const bad of ['a', 'a@b', 'a b@c.com', '@c.com']) assert.ok(!isEmail(bad), bad); assert.ok(isEmail('ornek@okul.edu.tr')); });

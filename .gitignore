@@ -16,3 +16,6 @@
 .impeccable/
 skills-lock.json
 CLAUDE.md
+
+# Test çıktıları
+tests/results/

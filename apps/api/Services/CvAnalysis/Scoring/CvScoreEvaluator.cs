@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using CareerPath.Api.Dtos.CvAnalysis;
 using CareerPath.Api.Infrastructure.Pdf;
+using CareerPath.Api.Services.Skill;
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
@@ -49,9 +50,9 @@ public static class CvScoreEvaluator
         var singleColumn = PdfCvInputSelector.Select(pdf, null).Method == "pdf_text";
         var hasDates = Regex.IsMatch(text, @"\b(?:19|20)\d{2}\b");
         var hasContact = Regex.IsMatch(text, @"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}");
-        var hasExperienceHeading = HasHeading(text, "deneyim", "iş deneyimi", "work experience", "experience", "projects", "projeler");
-        var hasEducationHeading = HasHeading(text, "eğitim", "education", "öğrenim");
-        var hasSkillsHeading = HasHeading(text, "beceriler", "yetenekler", "skills", "teknik yetkinlikler");
+        var hasExperienceHeading = HasHeading(text, "deneyim", "deneyimler", "iş deneyimi", "iş deneyimleri", "iş tecrübesi", "staj deneyimi", "work experience", "professional experience", "experience", "projects", "projeler");
+        var hasEducationHeading = HasHeading(text, "eğitim", "eğitim bilgileri", "eğitim geçmişi", "education", "öğrenim", "öğrenim bilgileri");
+        var hasSkillsHeading = HasHeading(text, "beceriler", "becerilerim", "teknik beceriler", "yetenekler", "yetkinlikler", "teknik yetkinlikler", "skills", "technical skills");
         var headingCount = new[] { hasExperienceHeading, hasEducationHeading, hasSkillsHeading }.Count(found => found);
         var hasExperience = !string.IsNullOrWhiteSpace(content.ExperienceSummary);
         var hasEducation = !string.IsNullOrWhiteSpace(content.EducationSummary);
@@ -108,8 +109,10 @@ public static class CvScoreEvaluator
         return checks.Where(check => check.Passed).Sum(check => check.Points);
     }
 
+    // "DENEYİM" ve "Deneyim" aynı başlıktır; .NET büyük/küçük harf eşlemesi İ/ı harflerini tanımaz.
     private static bool HasHeading(string text, params string[] headings)
     {
-        return headings.Any(heading => Regex.IsMatch(text, $@"(?im)^\s*{Regex.Escape(heading)}(?:\s*[:|])?\s*$"));
+        var wanted = headings.Select(SkillTextMatcher.Ascii).ToHashSet(StringComparer.Ordinal);
+        return text.Split('\n').Any(line => wanted.Contains(SkillTextMatcher.Ascii(line).Trim(' ', ':', '|')));
     }
 }

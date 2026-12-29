@@ -1,6 +1,9 @@
 import i18n from '../../../i18n.js';
 import { useState } from 'react';
 import { request } from '../../../shared/api/request.js';
+import { Modal } from '../../../shared/ui/Modal.jsx';
+
+const PHRASE = 'HESABIMI KAPAT';
 
 export function AccountClosureDialog({ runAuthenticated, onClosed, onClose }) {
   const [confirmation, setConfirmation] = useState('');
@@ -13,7 +16,7 @@ export function AccountClosureDialog({ runAuthenticated, onClosed, onClose }) {
     setError('');
     try {
       await runAuthenticated((token) => request('account', 'closure', {
-        method: 'POST', token, body: { confirmation },
+        method: 'POST', token, body: { confirmation: PHRASE },
       }));
       await onClosed();
     } catch (failure) {
@@ -22,16 +25,14 @@ export function AccountClosureDialog({ runAuthenticated, onClosed, onClose }) {
     }
   }
 
-  return <div role="presentation" className="fixed inset-0 z-50 flex items-center justify-center bg-ink/65 p-4">
-    <section role="dialog" aria-modal="true" aria-labelledby="close-account-title" className="w-full max-w-lg rounded-2xl bg-surface p-7 ">
-      <h2 id="close-account-title" className="text-2xl font-bold text-ink">{i18n.t("Hesabımı kapat")}</h2>
-      <p className="mt-4 text-sm leading-6 text-muted">{i18n.t("Hesabın hemen kullanıma kapanır. Başvuruların işveren ekranından kaldırılır. Kişisel verilerin ve dosyaların iki ay sonra kalıcı olarak silinir. Şirket sahibiysen önce şirket sahipliğini devretmen gerekir.")}</p>
-      <form onSubmit={closeAccount} className="mt-6 space-y-4">
-        <label className="block text-sm font-semibold text-ink" htmlFor="close-account-confirmation">{i18n.t("Onaylamak için HESABIMI KAPAT yaz")}</label>
-        <input id="close-account-confirmation" autoComplete="off" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="w-full rounded-lg border border-line px-4 py-3" />
-        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-        <div className="flex justify-end gap-3"><button type="button" onClick={onClose} disabled={busy} className="rounded-lg border border-line px-4 py-2">{i18n.t("Vazgeç")}</button><button type="submit" disabled={busy || confirmation !== 'HESABIMI KAPAT'} className="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white disabled:opacity-50">{busy ? i18n.t("Kapatılıyor...") : i18n.t("Hesabımı kapat")}</button></div>
-      </form>
-    </section>
-  </div>;
+  const ready = confirmation.trim().toLocaleUpperCase('tr-TR') === PHRASE;
+  return <Modal isOpen onClose={() => { if (!busy) onClose(); }} title={i18n.t("Hesabımı kapat")} maxWidth="lg">
+    <p className="text-base leading-7 text-muted">{i18n.t("Hesabın hemen kullanıma kapanır. Başvuruların işveren ekranından kaldırılır. Kişisel verilerin ve dosyaların iki ay sonra kalıcı olarak silinir. Şirket sahibiysen önce şirket sahipliğini devretmen gerekir.")}</p>
+    <form onSubmit={closeAccount} className="mt-6 space-y-4">
+      <label className="block text-base font-semibold text-ink" htmlFor="close-account-confirmation">{i18n.t("Onaylamak için HESABIMI KAPAT yaz")}</label>
+      <input id="close-account-confirmation" autoComplete="off" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="min-h-12 w-full rounded-md border border-line-strong px-4 text-base" />
+      {error && <p role="alert" className="text-base font-semibold text-danger">{error}</p>}
+      <div className="flex flex-wrap justify-end gap-3"><button type="button" onClick={onClose} disabled={busy} className="min-h-11 rounded-md border border-line-strong px-4 font-semibold text-ink hover:bg-wash">{i18n.t("Vazgeç")}</button><button type="submit" disabled={busy || !ready} className="min-h-11 rounded-md bg-danger px-4 font-semibold text-white disabled:opacity-50">{busy ? i18n.t("Kapatılıyor...") : i18n.t("Hesabımı kapat")}</button></div>
+    </form>
+  </Modal>;
 }

@@ -49,7 +49,7 @@ const FormInput = ({
           </button>}
       </div>
 
-      {error ? <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-danger">
+      {error ? <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm font-medium text-danger">
           
           {i18n.t(error)}
         </p> : helperText ? <p id={`${id}-helper`} className="mt-1.5 text-sm text-muted">

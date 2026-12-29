@@ -44,6 +44,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
   const [feedback, setFeedback] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [listing, setListing] = useState('loading');
 
   useEffect(() => {
     let active = true;
@@ -52,6 +53,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
       if (!active) return;
       const list = [abroad.status === 'fulfilled' ? abroad.value : null, ...(published.status === 'fulfilled' ? published.value : [])].filter(Boolean).filter((job) => textOfJob(job).length >= 100);
       const applied = new Set((mine.status === 'fulfilled' ? mine.value : []).filter((item) => item.status !== 'geri_cekildi' && item.status !== 'reddedildi').map((item) => item.jobId));
+      setListing(published.status === 'fulfilled' ? 'ready' : 'failed');
       setJobs(list.map((job) => ({ ...job, applied: applied.has(job.id) })));
       if (list.length === 0) setSource('paste');
       setJobId((current) => (list.some((job) => job.id === current) ? current : list.find((job) => applied.has(job.id))?.id ?? ''));
@@ -120,7 +122,7 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
   }
 
   if (questions.length > 0) {
-    return <main className="mx-auto max-w-3xl px-5 py-8 sm:px-8 md:py-12">
+    return <main data-dirty={answers.some((answer) => answer.trim())} className="mx-auto max-w-3xl px-5 py-8 sm:px-8 md:py-12">
       <p className="text-lg font-semibold text-muted">{L(`Soru ${index + 1} / ${questions.length}`, `Question ${index + 1} of ${questions.length}`)}</p>
       <div className="mt-3 flex gap-1.5" aria-hidden="true">{questions.map((_, position) => <span key={position} className={`h-2 flex-1 rounded-sm ${position < index ? 'bg-ink' : position === index ? 'bg-accent' : 'bg-line'}`} />)}</div>
       <h1 className="mt-8 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">{questions[index]}</h1>
@@ -150,6 +152,8 @@ export function InterviewPracticeScreen({ runAuthenticated, onOpenJobs, onOpenPr
         ].map(([title, text], position) => <li key={title} className="flex items-center gap-4 sm:items-start"><span className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink font-display text-lg font-semibold text-ink" aria-hidden="true">{position + 1}</span><span><span className="block text-lg font-semibold text-ink">{title}</span><span className="hidden text-base leading-7 text-muted sm:block">{text}</span></span></li>)}</ol>
       </div>
       <section aria-label={L('Provaya başla', 'Start practising')} className="self-start rounded-lg border border-line-strong bg-surface p-5 sm:p-8">
+        {listing === 'loading' && <p role="status" className="mb-5 text-base text-muted">{L('İlanlar yükleniyor...', 'Loading listings...')}</p>}
+        {listing === 'failed' && <p role="alert" className="mb-5 rounded-md border border-danger/40 bg-danger-bg p-3 text-base text-danger">{L('Pathora ilanları yüklenemedi. Bir ilan metni yapıştırarak devam edebilirsin.', 'Pathora listings could not be loaded. You can continue by pasting a listing.')}</p>}
         {jobs.length > 0 && <div role="group" aria-label={L('İlan kaynağı', 'Listing source')} className="flex flex-wrap gap-1 rounded-md border border-line-strong p-1"><button type="button" aria-pressed={source === 'listing'} onClick={() => setSource('listing')} className={tab(source === 'listing')}>{L('Pathora’dan seç', 'Pick from Pathora')}</button><button type="button" aria-pressed={source === 'paste'} onClick={() => setSource('paste')} className={tab(source === 'paste')}>{L('Başka bir ilan yapıştır', 'Paste another listing')}</button></div>}
         {source === 'listing' && jobs.length > 0 ? <div className="mt-6">
           <label className="block text-lg font-semibold text-ink">{L('Hangi ilan için hazırlanıyorsun?', 'Which listing are you preparing for?')}<select value={jobId} onChange={(event) => setJobId(event.target.value)} className="mt-2 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-base font-normal text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"><option value="" disabled>{L('İlan seç', 'Choose a listing')}</option>{appliedJobs.length > 0 && <optgroup label={L('Başvurduğun ilanlar', 'Jobs you applied to')}>{appliedJobs.map(option)}</optgroup>}<optgroup label={L('Diğer açık ilanlar', 'Other open jobs')}>{otherJobs.map(option)}</optgroup></select></label>

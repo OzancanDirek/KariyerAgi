@@ -57,7 +57,7 @@ export function SkillCatalogModal({ isOpen, onClose, categories, skills, pending
           })}</div> : <p className="px-2 py-12 text-center text-base text-muted">{i18n.t('Bu aramada beceri bulunamadı. Aşağıdan kendi becerini ekleyebilirsin.')}</p>}
         </section>
       </div>
-      <ValidatedForm onSubmit={submitCustom} failure={failure} className="rounded-md border border-line-strong bg-wash p-4">
+      <ValidatedForm guard={false} onSubmit={submitCustom} failure={failure} className="rounded-md border border-line-strong bg-wash p-4">
         <p className="text-base font-semibold text-ink">{i18n.t('Katalogda yok mu?')}</p>
         <div className="mt-2 grid items-start gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div><input name="skillName" required aria-label={i18n.t('Beceri adını yaz')} value={customName} onChange={(event) => setCustomName(event.target.value)} maxLength={80} placeholder={i18n.t('Beceri adını yaz')} className={control} /><FieldError name="skillName" /></div>

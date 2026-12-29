@@ -115,7 +115,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
   const card = 'rounded-lg border border-line-strong bg-surface p-5 sm:p-6';
   const formFields = <>{fields.map(([name, text, required]) => <label key={name} className={labelCls}>{text}{required && ' *'}<input name={name} type={name === 'website' ? 'url' : 'text'} required={required} maxLength={companyLimits[name]} value={form[name]} onChange={(event) => setForm((current) => ({ ...current, [name]: event.target.value }))} className={field} /><FieldError name={name} /></label>)}
     <label className={`${labelCls} sm:col-span-2`}>{i18n.t("Açıklama")}<textarea name="description" maxLength={companyLimits.description} value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} rows={5} className={`${field} leading-7`} /><FieldError name="description" /></label>{failure && <div className="sm:col-span-2"><FormFailure failure={failure} /></div>}</>;
-  return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 md:py-10">
+  return <main className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 md:py-10">
     {error && <p role="alert" className={`${alertBox} mb-5`}>{error}</p>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
     {loading ? <p className="text-base text-muted">{i18n.t("Yükleniyor...")}</p>
@@ -127,7 +127,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
         <header className="page-in rounded-lg bg-ink p-6 text-white sm:p-8">
           <div className="flex flex-wrap items-start gap-5">
             <span aria-hidden="true" className="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white font-display text-4xl font-semibold text-ink">{company.name.trim().charAt(0).toLocaleUpperCase('tr-TR')}</span>
-            <div className="min-w-0 flex-1"><h1 className="font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{company.name}</h1>
+            <div className="min-w-0 flex-[1_1_13rem]"><h1 className="font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{company.name}</h1>
               <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-base text-white/80">{company.sector && <span className="inline-flex items-center gap-1.5"><Tag size={16} aria-hidden="true" />{company.sector}</span>}{company.location && <span className="inline-flex items-center gap-1.5"><MapPin size={16} aria-hidden="true" />{company.location}</span>}{company.website && <span className="inline-flex items-center gap-1.5"><Globe size={16} aria-hidden="true" /><a href={company.website} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{company.website.replace(/^https?:\/\//, '')}</a></span>}</p></div>
             <span className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold ${status === 'onaylandi' ? 'bg-ok-bg text-ok' : status === 'reddedildi' ? 'bg-danger-bg text-danger' : 'bg-accent text-ink'}`}>{status === 'onaylandi' && <Check size={16} aria-hidden="true" />}{i18n.t(statusText[status] ?? status)}</span>
           </div>
@@ -148,6 +148,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
             <ul className="mt-5 space-y-2">{checklist.map(([text, value]) => { const ok = value && String(value).trim(); return <li key={text} className="flex items-center gap-2 text-base"><span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${ok ? 'bg-ok text-white' : 'border-2 border-line-strong'}`}>{ok && <Check size={13} aria-hidden="true" />}</span><span className={ok ? 'text-ink' : 'text-muted'}>{text}</span></li>; })}</ul></aside>}
         </div>}
       </>}
-    <div hidden={!hasCompany || creating || tab !== 'team'} className="mt-6"><CompanyMembershipPanel companies={companies} activeCompanyId={company?.id} runAuthenticated={runAuthenticated} onMembershipsChange={refreshAfterMembershipChange} /></div>
-  </div>;
+    {/* Şirketi olmayan işveren, kendisine gelen daveti form ekranının üstünde görür. */}
+    <div hidden={hasCompany && (creating || tab !== 'team')} className={hasCompany ? 'mt-6' : 'order-first'}><CompanyMembershipPanel onlyInvites={!hasCompany} companies={companies} activeCompanyId={company?.id} runAuthenticated={runAuthenticated} onMembershipsChange={refreshAfterMembershipChange} /></div>
+  </main>;
 }

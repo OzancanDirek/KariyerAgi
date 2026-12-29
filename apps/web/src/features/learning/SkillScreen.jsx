@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, LoaderCircle, Plus, Search, Sparkles } from 'lucide-react';
-import { catalogName } from '../../shared/i18n/catalogName.js';
+import { catalogName, providerName, resourceTitle } from '../../shared/i18n/catalogName.js';
 import { learningResourceApi } from '../resources/learningResourceApi.js';
 import { customCareerApi } from '../resources/customCareerApi.js';
 import { roadmapTaskApi } from '../roadmap/roadmapApi.js';
@@ -151,7 +151,7 @@ export function SkillScreen({ target, runAuthenticated, selectedRoleId, onOpenSk
       <Step number={1} title={L('Öğren', 'Learn')} lead={L('Önce bu üç konuyu çalış. Konuya dokununca o konunun videoları YouTube’da aranır.', 'Study these three topics first. Tap a topic to search for videos about it on YouTube.')}>
         <ul className="mt-5 divide-y divide-line-strong border-y border-line-strong">{guide.topics.map((topic) => <li key={topic.tr}><ExternalLink href={lang === 'en' ? topic.videoUrlEn : topic.videoUrlTr}>{topic[lang]}</ExternalLink></li>)}</ul>
         {guide.resources.length > 0 && <div className="mt-9"><h3 className="text-xl font-semibold text-ink">{L('Seçtiğimiz kaynaklar', 'Resources we picked')}</h3>
-          <ul className="mt-2 divide-y divide-line border-y border-line">{guide.resources.map((item) => <li key={item.id}><ExternalLink href={item.url} note={[item.provider, i18n.t(types[item.type] ?? item.type), i18n.t(levels[item.level] ?? item.level), item.language === 'tr' ? L('Türkçe', 'Turkish') : L('İngilizce', 'English'), item.paid ? i18n.t('Ücretli') : i18n.t('Ücretsiz')].join(', ')}>{item.title}</ExternalLink></li>)}</ul></div>}
+          <ul className="mt-2 divide-y divide-line border-y border-line">{guide.resources.map((item) => <li key={item.id}><ExternalLink href={item.url} note={[providerName(item), i18n.t(types[item.type] ?? item.type), i18n.t(levels[item.level] ?? item.level), item.language === 'tr' ? L('Türkçe', 'Turkish') : L('İngilizce', 'English'), item.paid ? i18n.t('Ücretli') : i18n.t('Ücretsiz')].join(', ')}>{resourceTitle(item)}</ExternalLink></li>)}</ul></div>}
         {lesson?.sections?.length > 0 && <div className="mt-9"><h3 className="text-xl font-semibold text-ink">{L('Pathora’nın kısa dersi', 'Pathora’s short lesson')}</h3>
           {bank.practice && <p className="mt-1 text-base text-muted">{L('Yapay zekâ hazırladı, yönetici onayı bekliyor.', 'Prepared by AI, waiting for admin approval.')}</p>}
           <div className="mt-2 divide-y divide-line border-y border-line">{lesson.sections.map((section, index) => <details key={section.id} className="group" open={index === 0}><summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-1 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1">{section.title?.[lang] ?? section.id}</span><ChevronDown size={20} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" /></summary>

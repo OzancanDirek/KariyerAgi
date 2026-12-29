@@ -2,7 +2,7 @@ import i18n from '../../../i18n.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { authenticationApi } from '../api/authenticationApi.js';
 import { sessionApi } from '../api/sessionApi.js';
-import { clearSavedSession, getSavedSession, isRemembered, saveSession } from '../storage/sessionStorage.js';
+import { clearSavedSession, getSavedSession, isRemembered, onSessionChangedElsewhere, saveSession } from '../storage/sessionStorage.js';
 import { takeEmailConfirmationSession } from '../authRedirect.js';
 
 let emailConfirmationSession = takeEmailConfirmationSession();
@@ -22,7 +22,16 @@ export function useAuthentication() {
   const refreshSession = useCallback((saved) => {
     if (!refreshInFlight.current) {
       refreshInFlight.current = (async () => {
-        const refreshed = await sessionApi.refresh(saved.refreshToken);
+        let refreshed;
+        try {
+          refreshed = await sessionApi.refresh(saved.refreshToken);
+        } catch (error) {
+          // Aynı anda başka sekme yenilediyse onun kaydettiği oturum kullanılır.
+          const latest = getSavedSession();
+          if (!latest || latest.refreshToken === saved.refreshToken) throw error;
+          setSession(latest);
+          return latest;
+        }
         const user = await sessionApi.currentUser(refreshed.accessToken);
         const next = { ...refreshed, user };
         saveSession(next, isRemembered());
@@ -96,6 +105,17 @@ export function useAuthentication() {
       active = false;
     };
   }, [clearInvalidSession, refreshSession]);
+
+  // Oturum bu cihazdaki bütün sekmelerde ortaktır. Başka sekmede çıkış yapılınca veya başka hesaba geçilince
+  // bu sekme eski hesabın ekranında kalmaz.
+  useEffect(() => onSessionChangedElsewhere((latest) => {
+    setSession((current) => {
+      if (!latest) return null;
+      if (current && latest.user?.id && current.user?.id === latest.user.id) return { ...latest, user: { ...current.user, ...latest.user } };
+      window.location.reload();
+      return current;
+    });
+  }), []);
 
   async function login(credentials, rememberMe) {
     const result = await authenticationApi.login(credentials);

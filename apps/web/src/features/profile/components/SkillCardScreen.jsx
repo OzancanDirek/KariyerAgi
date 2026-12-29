@@ -1,3 +1,4 @@
+import { roleTitle } from '../../../shared/i18n/catalogName.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, Download, Share2 } from 'lucide-react';
@@ -25,7 +26,7 @@ export function SkillCardScreen({ runAuthenticated, onOpenRadar }) {
   const load = useCallback(async () => {
     const [person, map, attempts, banks] = await runAuthenticated((token) => Promise.all([profileApi.getProfile(token), skillsApi.getMap(token), skillsApi.quizAttempts(token), skillsApi.quizBanks(token)]));
     const [career] = await Promise.allSettled([runAuthenticated(careerProfileApi.getCareerProfile)]);
-    return { name: [person.firstName, person.lastName].filter(Boolean).join(' '), role: career.status === 'fulfilled' ? career.value?.targetTitle ?? '' : '', skills: map.skills, banks, verified: verifiedSkills(attempts, map.skills, banks) };
+    return { name: [person.firstName, person.lastName].filter(Boolean).join(' '), role: career.status === 'fulfilled' ? roleTitle(career.value?.targetTitle) : '', skills: map.skills, banks, verified: verifiedSkills(attempts, map.skills, banks) };
   }, [runAuthenticated]);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import i18n from './i18n.js';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LoginScreen } from './features/auth/components/LoginScreen.jsx';
 import { PasswordResetScreen } from './features/auth/components/PasswordResetScreen.jsx';
@@ -37,6 +37,8 @@ import { SkillCardScreen } from './features/profile/components/SkillCardScreen.j
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
 import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
 import { Logo } from './shared/ui/Logo.jsx';
+import { useConfirm } from './shared/ui/ConfirmDialog.jsx';
+import { forgetUnsavedChanges, hasUnsavedChanges, unsavedText } from './shared/forms/unsavedChanges.js';
 
 const signedInScreens = new Set([
   'dashboard', 'profile-overview', 'profile-edit', 'career-goals',
@@ -74,6 +76,23 @@ export default function App() {
   const [visit, setVisit] = useState(0);
   const [selectedRoleId, setSelectedRoleId] = useState(() => window.sessionStorage.getItem('careerpath:selectedRoleId') || null);
   const [setupStatus, setSetupStatus] = useState(null);
+  const [confirm, confirmDialog] = useConfirm();
+  const shownUrl = useRef(window.location.href);
+
+  /** Kaydedilmemiş değişiklik varsa sorar; çıkılabilirse true döner. */
+  const mayLeave = useCallback(async () => {
+    if (!hasUnsavedChanges()) return true;
+    const { title, message, leave } = unsavedText();
+    if (!await confirm(message, { title, confirmLabel: leave })) return false;
+    forgetUnsavedChanges();
+    return true;
+  }, [confirm]);
+
+  useEffect(() => {
+    function warn(event) { if (hasUnsavedChanges()) event.preventDefault(); }
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, []);
 
   useEffect(() => {
     const userId = session?.user?.id;
@@ -99,6 +118,12 @@ export default function App() {
 
   useEffect(() => {
     function syncScreen() {
+      if (hasUnsavedChanges()) {
+        // Tarayıcının geri düğmesi: önce aynı sayfada kalınır, onaylanırsa geri gidilir.
+        window.history.pushState(null, '', shownUrl.current);
+        mayLeave().then((leave) => { if (leave) window.history.back(); });
+        return;
+      }
       setSignedInScreen(screenFromUrl());
       setVisit((count) => count + 1);
       if (!session) {
@@ -108,7 +133,9 @@ export default function App() {
 
     window.addEventListener('popstate', syncScreen);
     return () => window.removeEventListener('popstate', syncScreen);
-  }, [session]);
+  }, [session, mayLeave]);
+
+  useEffect(() => { shownUrl.current = window.location.href; });
 
   useEffect(() => {
     if (!session?.user?.role) return;
@@ -119,8 +146,8 @@ export default function App() {
     }
   }, [session?.user?.role, signedInScreen]);
 
-  function navigateSignedIn(nextScreen, query = '') {
-    if (!signedInScreens.has(nextScreen)) {
+  async function navigateSignedIn(nextScreen, query = '') {
+    if (!signedInScreens.has(nextScreen) || !await mayLeave()) {
       return;
     }
 
@@ -144,6 +171,7 @@ export default function App() {
   }
 
   async function handleLogout() {
+    if (!await mayLeave()) return;
     await logout();
     selectRole(null);
     window.history.replaceState(null, '', '/');
@@ -175,6 +203,8 @@ export default function App() {
       window.history.pushState(null, '', '/');
     }
     setScreen(nextScreen);
+    // Sayfa doğrudan /privacy adresinden açıldıysa ekran adı aynı kalır; adres değişince yine çizilmeli.
+    setVisit((count) => count + 1);
   }
 
   if (!ready) {
@@ -218,7 +248,7 @@ export default function App() {
     } else if (role === 'isveren') {
       // Anahtar her gezinmede değişir: menüye yeniden basmak ekranı baştan ve güncel açar.
       page = activeScreen === 'employer-jobs'
-        ? <EmployerJobsScreen key={visit} runAuthenticated={runAuthenticated} onOpenCandidates={(jobId) => navigateSignedIn('employer-candidates', `?job=${encodeURIComponent(jobId)}`)} />
+        ? <EmployerJobsScreen key={visit} runAuthenticated={runAuthenticated} onOpenCompany={() => navigateSignedIn('company')} onOpenCandidates={(jobId) => navigateSignedIn('employer-candidates', `?job=${encodeURIComponent(jobId)}`)} />
         : activeScreen === 'employer-candidates'
           ? <EmployerCandidatesScreen key={visit} runAuthenticated={runAuthenticated} onOpenCriteria={(jobId) => navigateSignedIn('employer-jobs', `?criteria=${encodeURIComponent(jobId)}`)} />
           : activeScreen === 'company'
@@ -264,7 +294,7 @@ export default function App() {
       page = <WelcomeDashboard user={session.user} runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onNavigate={navigateSignedIn} />;
     }
 
-    return <AuthenticatedLayout screen={activeScreen} role={role} user={session.user} onNavigate={navigateSignedIn} onLogout={handleLogout} runAuthenticated={runAuthenticated}><ErrorBoundary key={activeScreen === 'skill' ? window.location.search : activeScreen}>{page}</ErrorBoundary></AuthenticatedLayout>;
+    return <AuthenticatedLayout screen={activeScreen} role={role} user={session.user} onNavigate={navigateSignedIn} onLogout={handleLogout} runAuthenticated={runAuthenticated}><ErrorBoundary key={activeScreen === 'skill' ? window.location.search : activeScreen}>{page}</ErrorBoundary>{confirmDialog}</AuthenticatedLayout>;
   }
 
   if (screen === 'register') {

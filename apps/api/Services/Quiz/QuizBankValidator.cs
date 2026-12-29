@@ -18,7 +18,7 @@ public static class QuizBankValidator
         var total = 0;
         foreach (var sectionNode in sections)
         {
-            if (sectionNode is not JsonObject section || section["id"]?.GetValue<string>() is not { } sectionId ||
+            if (sectionNode is not JsonObject section || section["id"] is not JsonValue sectionCode || !sectionCode.TryGetValue<string>(out var sectionId) ||
                 !QuizBankStore.ValidId(sectionId) || !sectionIds.Add(sectionId) || !HasBoth(section["title"], 120))
                 return "Bölüm kodları tekil, başlıklar iki dilde olmalı.";
             if (section["lesson"] is not JsonArray lesson || lesson.Count == 0 ||
@@ -29,7 +29,7 @@ public static class QuizBankValidator
             total += questions.Count;
             foreach (var questionNode in questions)
             {
-                if (questionNode is not JsonObject question || question["id"]?.GetValue<string>() is not { } questionId ||
+                if (questionNode is not JsonObject question || question["id"] is not JsonValue questionCode || !questionCode.TryGetValue<string>(out var questionId) ||
                     !QuizBankStore.ValidId(questionId) || !questionIds.Add(questionId) ||
                     !HasBoth(question["prompt"]) || !HasBoth(question["explanation"]) ||
                     question["options"] is not JsonArray options || options.Count != 4 ||

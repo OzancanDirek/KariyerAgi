@@ -17,11 +17,13 @@ public class CustomCareerRepository
         this.client = client;
     }
 
-    public async Task<int> CountTodayAsync(Guid candidateId, string token, CancellationToken cancellationToken)
+    /// <summary>Bugün (Türkiye saatiyle) oluşturulan taslaklar; başarısız olanlar ayrıca döner.</summary>
+    public async Task<(int Ready, int Failed)> CountTodayAsync(Guid candidateId, string token, CancellationToken cancellationToken)
     {
-        var today = DateTimeOffset.UtcNow.Date.ToString("yyyy-MM-dd");
-        using var result = await client.SendAsync(HttpMethod.Get, $"aday_ozel_meslek_taslaklari?aday_id=eq.{candidateId:D}&olusturma_tarihi=gte.{today}T00:00:00Z&select=id", null, token, cancellationToken);
-        return result.RootElement.GetArrayLength();
+        var today = DateTime.SpecifyKind(DateTime.UtcNow.AddHours(3).Date, DateTimeKind.Unspecified).AddHours(-3).ToString("yyyy-MM-ddTHH:mm:ss");
+        using var result = await client.SendAsync(HttpMethod.Get, $"aday_ozel_meslek_taslaklari?aday_id=eq.{candidateId:D}&olusturma_tarihi=gte.{today}Z&select=id,durum", null, token, cancellationToken);
+        var failed = result.RootElement.EnumerateArray().Count(row => row.GetProperty("durum").GetString() == "failed");
+        return (result.RootElement.GetArrayLength() - failed, failed);
     }
 
     public async Task<CustomCareerRow?> GetLatestAsync(Guid candidateId, string token, CancellationToken cancellationToken)

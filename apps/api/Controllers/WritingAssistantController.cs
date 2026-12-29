@@ -56,12 +56,26 @@ public sealed class WritingAssistantController(
         if (!result.RootElement.GetBoolean()) throw new ApiException(ErrorCodes.WritingDailyLimit);
     }
 
+    // Metin üretilemediyse günlük hak geri verilir.
+    private async Task ReleaseAsync()
+    {
+        try
+        {
+            var identity = await currentUser.ResolveAsync();
+            using var result = await client.SendServerRequestAsync(HttpMethod.Post, "rpc/yazi_hakki_birak", new { p_kullanici_id = identity.UserId }, CancellationToken.None);
+        }
+        catch (ApiException) { /* Asıl hata kullanıcıya gösterilir. */ }
+    }
+
     private async Task<string> GenerateAsync(string instruction, object input)
     {
         try { return await assistant.GenerateAsync(instruction, input, HttpContext.RequestAborted); }
         catch (Exception error) when (error is HttpRequestException or System.Text.Json.JsonException or InvalidOperationException or KeyNotFoundException or IndexOutOfRangeException
             || error is OperationCanceledException && !HttpContext.RequestAborted.IsCancellationRequested)
-        { throw new ApiException(ErrorCodes.WritingFailed); }
+        {
+            await ReleaseAsync();
+            throw new ApiException(ErrorCodes.WritingFailed);
+        }
     }
 
     private static bool ValidLanguage(string? language) => language is "tr" or "en";

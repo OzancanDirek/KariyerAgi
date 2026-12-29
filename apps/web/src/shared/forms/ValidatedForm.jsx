@@ -42,9 +42,10 @@ export function revealFirstInvalid(form) {
 
 /**
  * Hatalı alanın altında mesaj gösteren form. Alanların "name" özelliği ve yanlarında <FieldError name="..." /> olmalı.
+ * Değişiklik yapılınca form data-dirty="true" olur; sayfadan çıkarken uyarı verilir. guard={false} bunu kapatır.
  * validate(): { alan: mesaj } döndürür. failure: API'den gelen Error; koduna göre doğru alana bağlanır.
  */
-export function ValidatedForm({ onSubmit, validate, failure, children, ...props }) {
+export function ValidatedForm({ onSubmit, validate, failure, guard = true, children, ...props }) {
   const form = useRef(null);
   const formId = useId();
   const [errors, setErrors] = useState({});
@@ -56,8 +57,11 @@ export function ValidatedForm({ onSubmit, validate, failure, children, ...props 
     requestAnimationFrame(() => revealControl(first));
   }
 
+  const markDirty = (value) => { if (guard && form.current) form.current.dataset.dirty = String(value); };
+
   useEffect(() => {
     if (!failure || !form.current) return;
+    markDirty(true);
     const names = new Set(controlsOf(form.current).map((control) => control.name));
     const name = fieldsForError(failure.code).find((field) => names.has(field));
     if (name) { setBoundFailure(failure); show({ [name]: failure.message }); }
@@ -82,9 +86,10 @@ export function ValidatedForm({ onSubmit, validate, failure, children, ...props 
       const problem = nativeProblem(control);
       if (problem && !next[control.name]) next[control.name] = problem;
     }
-    for (const [name, problem] of Object.entries(validate?.() ?? {})) if (problem && !next[name]) next[name] = problem;
+    for (const [name, problem] of Object.entries(validate?.(event) ?? {})) if (problem && !next[name]) next[name] = problem;
     if (Object.keys(next).length > 0) { show(next); return; }
     setErrors({});
+    markDirty(false);
     onSubmit(event);
   }
 
@@ -95,7 +100,7 @@ export function ValidatedForm({ onSubmit, validate, failure, children, ...props 
   }
 
   return <FormErrors.Provider value={{ errors, formId, boundFailure, clearError }}>
-    <form ref={form} noValidate onSubmit={submit} onChange={(event) => clearError(event.target.name)} {...props}>{children}</form>
+    <form ref={form} noValidate onSubmit={submit} onChange={(event) => { clearError(event.target.name); markDirty(true); }} onClick={(event) => { if (event.target.closest?.('[aria-pressed]')) markDirty(true); }} {...props}>{children}</form>
   </FormErrors.Provider>;
 }
 

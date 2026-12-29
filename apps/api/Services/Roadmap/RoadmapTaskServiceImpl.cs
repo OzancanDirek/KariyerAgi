@@ -77,7 +77,7 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         var known = map.Skills.Where(skill => skill.Selected).Select(skill => skill.Name).ToList();
         var generated = await planner.GenerateAsync(role.Name, role.Description, profile?.ExperienceLevel, known, planned, request.Weeks, request.WeeklyHours, language, currentUser.CancellationToken);
         ValidatePlan(generated, planned, request.Weeks, request.WeeklyHours);
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(3)); // Türkiye saati: Pazartesi gecesi önceki haftaya düşmez
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
         if (map.IsCustomRole)
         {
@@ -117,7 +117,7 @@ public class RoadmapTaskServiceImpl : IRoadmapTaskService
         {
             throw new ApiException(ErrorCodes.Validation);
         }
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(3)); // Türkiye saati: Pazartesi gecesi önceki haftaya düşmez
         var firstMonday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
         if (map.IsCustomRole)
         {

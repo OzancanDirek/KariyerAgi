@@ -1,3 +1,4 @@
+import { roleTitle } from '../../../shared/i18n/catalogName.js';
 import i18n from '../../../i18n.js';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Mail, MapPin, Pencil, Phone } from 'lucide-react';
@@ -127,7 +128,7 @@ export function ProfileOverviewScreen({ runAuthenticated, onEdit, onOpenGoals, o
             <section id="hedefler" aria-labelledby="hedefler-baslik" className="scroll-mt-8">
               <h2 id="hedefler-baslik" className="border-t-2 border-ink pt-4 font-display text-xl font-semibold text-ink">{i18n.t("Kariyer Hedefleri")}</h2>
               <dl className="mt-5 grid gap-6 sm:grid-cols-2">
-                <div><dt className="text-sm text-muted">{i18n.t("Hedef unvan")}</dt><dd className="mt-1 text-lg font-semibold text-ink">{career?.targetTitle || i18n.t("Henüz belirlenmedi")}</dd></div>
+                <div><dt className="text-sm text-muted">{i18n.t("Hedef unvan")}</dt><dd className="mt-1 text-lg font-semibold text-ink">{roleTitle(career?.targetTitle) || i18n.t("Henüz belirlenmedi")}</dd></div>
                 <div><dt className="text-sm text-muted">{i18n.t("Hedef sektör")}</dt><dd className="mt-1 text-lg font-semibold text-ink">{career?.targetIndustry || i18n.t("Henüz belirlenmedi")}</dd></div>
               </dl>
               <button type="button" onClick={onOpenGoals} className={`mt-6 inline-flex items-center gap-1.5 ${linkClass}`}>{i18n.t("Tüm hedeflerimi gör")} <ArrowRight size={15} /></button>

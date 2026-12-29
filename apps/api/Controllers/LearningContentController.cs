@@ -18,7 +18,9 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
 
     private static readonly HashSet<string> RoadmapIds = ["flutter", "backend", "data-analyst", "product-manager"];
 
-    private static bool Published(JsonObject bank) => bank["published"]?.GetValue<bool>() != false;
+    private static bool Published(JsonObject bank) => !(bank["published"] is JsonValue value && value.TryGetValue<bool>(out var published) && !published);
+    private static bool Flag(JsonNode? node) => node is JsonValue value && value.TryGetValue<bool>(out var flag) && flag;
+    private static string? Text(JsonNode? node) => node is JsonValue value && value.TryGetValue<string>(out var text) ? text : null;
 
     private static object Summary(QuizBankStore.BankInfo bank) => new { id = bank.Id, title = bank.Title?.DeepClone(),
         skillName = bank.SkillName, sections = bank.Sections, published = bank.Published, practice = bank.Practice };
@@ -37,7 +39,7 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
     public IActionResult QuizBank(string id)
     {
         var bank = quizStore.Read(id);
-        if (bank is null || !Published(bank) && bank["practice"]?.GetValue<bool>() != true) return NotFound();
+        if (bank is null || !Published(bank) && !Flag(bank["practice"])) return NotFound();
         if (bank["sections"] is JsonArray sections)
             foreach (var section in sections.OfType<JsonObject>())
                 if (section["questions"] is JsonArray questions)
@@ -71,17 +73,17 @@ public sealed class LearningContentController(IWebHostEnvironment environment, Q
         if (bank.ToJsonString().Length > 200_000) return BadRequest(new { message = "Ders içeriği çok büyük." });
         var identity = await currentUser.ResolveAsync();
         var catalog = await skills.GetCatalogAsync(identity.AccessToken, HttpContext.RequestAborted);
-        var skillName = bank["skillName"]?.GetValue<string>()?.Trim();
+        var skillName = Text(bank["skillName"])?.Trim();
         var linkedSkill = catalog.FirstOrDefault(skill => string.Equals(skill.Name, skillName, StringComparison.OrdinalIgnoreCase));
         if (linkedSkill is null)
             return BadRequest(new { message = "Dersi katalogdaki bir beceriye bağla." });
         if (quizStore.Read(id) is { } existing &&
-            !string.Equals(existing["skillName"]?.GetValue<string>(), skillName, StringComparison.OrdinalIgnoreCase))
+            !string.Equals(Text(existing["skillName"]), skillName, StringComparison.OrdinalIgnoreCase))
             return BadRequest(new { message = "Yayımlanmış dersin bağlı becerisi değiştirilemez; yeni ders oluştur." });
         if (quizStore.List().Any(other => other.Id != id && string.Equals(other.SkillName, skillName, StringComparison.OrdinalIgnoreCase)))
             return Conflict(new { message = "Bu beceriye bağlı başka bir ders zaten var." });
         if (Published(bank)) bank.Remove("practice");
-        var visible = Published(bank) || bank["practice"]?.GetValue<bool>() == true;
+        var visible = Published(bank) || Flag(bank["practice"]);
         var validation = visible ? QuizBankValidator.Validate(bank) : null;
         if (validation is not null) return BadRequest(new { message = validation });
         bank["skillName"] = skillName;

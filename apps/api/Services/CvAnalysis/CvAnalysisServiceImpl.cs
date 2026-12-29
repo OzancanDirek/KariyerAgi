@@ -113,7 +113,18 @@ public class CvAnalysisServiceImpl : ICvAnalysisService
         {
             throw new ApiException(ErrorCodes.CvDailyLimitReached);
         }
-        var result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, normalizedLanguage, currentUser.CancellationToken);
+        CvAnalysisResult result;
+        try
+        {
+            result = await analyzer.AnalyzeAsync(bytes, cv.ContentType, normalizedLanguage, currentUser.CancellationToken);
+        }
+        catch (Exception)
+        {
+            // Belge CV çıkmadıysa veya servis yanıt vermediyse günlük hak harcanmış sayılmaz.
+            try { await analysisRepository.ReleaseAnalysisAsync(quotaRequestId.Value, CancellationToken.None); }
+            catch (ApiException) { /* Ayrılan hak on dakika sonra kendiliğinden düşer. */ }
+            throw;
+        }
         var created = await analysisRepository.CreateAsync(identity.UserId, cvFileId, quotaRequestId.Value, GeminiCvAnalyzer.Model, result, acknowledgedAt, normalizedLanguage, identity.AccessToken, currentUser.CancellationToken);
         if (created is null)
         {

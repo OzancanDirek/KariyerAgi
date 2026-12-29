@@ -428,7 +428,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   const sectionLabel = (id) => i18n.t(sectionDefinitions.find((section) => section.id === id)?.label ?? id);
   const summaryVisible = draft.sections.find((section) => section.id === 'summary')?.visible !== false;
 
-  return <main className="cv-builder mx-auto max-w-7xl px-5 py-8 text-ink sm:px-8 md:py-12">
+  return <main data-dirty={dirty} className="cv-builder mx-auto max-w-7xl px-5 py-8 text-ink sm:px-8 md:py-12">
 
     <div className="cv-builder-toolbar page-in mt-3">
       <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{L('CV’ni hazırla', 'Build your CV')}</h1>
@@ -449,7 +449,7 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
       <nav aria-label={L('Adımlar', 'Steps')} className="mt-8">
         <p className="text-base font-semibold text-muted md:hidden">{L(`Adım ${step + 1} / ${steps.length}`, `Step ${step + 1} of ${steps.length}`)} · {pick([current.tr, current.en])}</p>
         <div className="mt-2 h-2 overflow-hidden rounded-sm bg-wash md:hidden" aria-hidden="true"><div className="h-full bg-accent transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
-        <ol className="hidden gap-2 md:grid md:grid-cols-6">{steps.map((item, index) => {
+        <ol className="hidden gap-2 md:grid md:grid-cols-3 xl:grid-cols-6">{steps.map((item, index) => {
           const active = index === step;
           const wrong = Object.keys(errors).some((key) => stepOf(key) === item.id);
           const done = index < step && !wrong;

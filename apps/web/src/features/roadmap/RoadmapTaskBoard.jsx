@@ -1,3 +1,4 @@
+import { resourceTitle } from '../../shared/i18n/catalogName.js';
 import i18n from '../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
@@ -42,7 +43,7 @@ function TaskCard({ task, open, working, onToggle, onRemove, onOpenSkill }) {
             {detail.steps?.length > 0 && <ol className="space-y-2.5">{detail.steps.map((step, index) => <li key={index} className="flex gap-3"><span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-wash text-sm font-semibold" aria-hidden="true">{index + 1}</span><span className="min-w-0 pt-px">{step}</span></li>)}</ol>}
             {detail.expectedOutput && <p><strong>{L('Bitince elinde ne olacak:', 'What you will have at the end:')}</strong> {detail.expectedOutput}</p>}
             {detail.why && <p className="text-muted"><strong className="text-ink">{L('Neden önemli:', 'Why it matters:')}</strong> {detail.why}</p>}
-            {detail.resources?.length > 0 && <p className="flex flex-wrap gap-x-5 gap-y-1"><strong className="w-full">{L('Yardımcı kaynaklar', 'Helpful resources')}</strong>{detail.resources.map((resource) => <a key={resource.url} href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">{resource.title}</a>)}</p>}
+            {detail.resources?.length > 0 && <p className="flex flex-wrap gap-x-5 gap-y-1"><strong className="w-full">{L('Yardımcı kaynaklar', 'Helpful resources')}</strong>{detail.resources.map((resource) => <a key={resource.url} href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">{resourceTitle(resource)}</a>)}</p>}
           </div>
         </details>}
     </div>

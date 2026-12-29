@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import i18n from '../../i18n.js';
+import { companyMemberApi } from './companyMemberApi.js';
 import { ArrowRight, CalendarClock, ListChecks, Plus } from 'lucide-react';
 import { MapPanel, RouteMap } from '../../shared/ui/RouteMap.jsx';
 import { Avatar, StageBar, alertBox, btnOutline, btnSmall, warnBox } from './employerUi.jsx';
@@ -140,6 +142,19 @@ function OpenJobs({ jobs, applications, onOpen }) {
   </section>;
 }
 
+/** Başka bir şirketin ekip daveti; şirketi olmayan işveren de görür. */
+function InviteNotice({ runAuthenticated, onOpen }) {
+  const [invites, setInvites] = useState([]);
+  useEffect(() => {
+    let active = true;
+    runAuthenticated((token) => companyMemberApi.mine(token)).then((list) => { if (active) setInvites(list.filter((item) => item.role === 'ise_alim' && item.status === 'beklemede')); }).catch(() => {});
+    return () => { active = false; };
+  }, [runAuthenticated]);
+  if (invites.length === 0) return null;
+  const names = invites.map((item) => item.companyName).filter(Boolean).join(', ');
+  return <div role="status" className={`${warnBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{L(`${names} seni işe alım ekibine davet etti.`, `${names} invited you to its hiring team.`)}</span><button type="button" onClick={() => onOpen('company')} className={btnOutline}>{L('Daveti gör', 'View invitation')}</button></div>;
+}
+
 export function EmployerHomeScreen({ runAuthenticated, onOpen }) {
   const data = useRecruitment(runAuthenticated);
   const { companies, jobs, applications, loading, error, failedJobs, reload } = data;
@@ -147,6 +162,7 @@ export function EmployerHomeScreen({ runAuthenticated, onOpen }) {
   return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8 md:py-9">
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span><button type="button" onClick={reload} className={btnOutline}>{i18n.t('Yeniden dene')}</button></div>}
     {failedJobs.length > 0 && <div role="alert" className={`${warnBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{L(`${failedJobs.length} ilanın başvuruları yüklenemedi. Sayılar eksik olabilir.`, `Applications for ${failedJobs.length} jobs could not be loaded. Counts may be incomplete.`)}</span><button type="button" onClick={reload} className={btnSmall}>{i18n.t('Yeniden dene')}</button></div>}
+    <InviteNotice runAuthenticated={runAuthenticated} onOpen={onOpen} />
     {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
       : error && !companies.length ? null
         : applications.length === 0 && failedJobs.length === 0 ? <SetupRoute companies={companies} jobs={jobs} onOpen={onOpen} />

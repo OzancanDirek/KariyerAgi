@@ -1,4 +1,5 @@
 import i18n from '../../../i18n.js';
+import { daysUntil } from '../../marketplace/recruitment.js';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Check, Clock, FilePenLine, FileSearch, MapPin, MessageCircleQuestion, Search, Target, Undo2 } from 'lucide-react';
 import { profileApi } from '../../profile/api/profileApi.js';
@@ -35,6 +36,7 @@ async function loadPlan(token, selectedRoleId) {
 
 function useDashboardData(runAuthenticated, selectedRoleId, language) {
   const [data, setData] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     Promise.allSettled([
@@ -52,6 +54,8 @@ function useDashboardData(runAuthenticated, selectedRoleId, language) {
     ]).then(([personal, career, cvs, experiences, educations, projects, skillMap, jobs, matches, applications, plan]) => {
       if (!active) return;
       setData({
+        // Yüklenemeyen bilgi "yok" sayılırsa kişi kayıtlarının silindiğini sanır.
+        failed: [personal, career, cvs, experiences, educations, projects, skillMap, jobs, applications, plan].some((item) => item.status === 'rejected'),
         personal: settled(personal, null),
         career: settled(career, null),
         cvs: settled(cvs, []),
@@ -64,8 +68,8 @@ function useDashboardData(runAuthenticated, selectedRoleId, language) {
       });
     });
     return () => { active = false; };
-  }, [runAuthenticated, selectedRoleId, language]);
-  return [data, setData];
+  }, [runAuthenticated, selectedRoleId, language, attempt]);
+  return [data, setData, () => { setData(null); setAttempt((value) => value + 1); }];
 }
 
 function buildSteps(data, onNavigate) {
@@ -81,13 +85,13 @@ function buildSteps(data, onNavigate) {
 function daysLeft(value) {
   if (!value) return null;
   const end = new Date(value);
-  return Number.isNaN(end.getTime()) ? null : Math.max(0, Math.ceil((end.getTime() - Date.now()) / 86400000));
+  return Number.isNaN(end.getTime()) ? null : Math.max(0, daysUntil(end));
 }
 
 function deadlineText(value) {
   const days = daysLeft(value);
   if (days === null) return null;
-  return days === 0 ? tr('Last day', 'Son gün') : days === 1 ? tr('1 day left', '1 gün kaldı') : tr(`${days} days left`, `${days} gün kaldı`);
+  return days === 0 ? tr('Closes today', 'Bugün son gün') : days === 1 ? tr('1 day left', '1 gün kaldı') : tr(`${days} days left`, `${days} gün kaldı`);
 }
 
 const markTones = ['bg-wash text-ink', 'bg-ok-bg text-ok', 'bg-accent/20 text-accent-ink', 'bg-[#DCE6F2] text-link'];
@@ -152,7 +156,7 @@ function JobCard({ job, match, count, onOpen }) {
 
 export function WelcomeDashboard({ user, runAuthenticated, selectedRoleId, onNavigate }) {
   const language = i18n.language === 'en' ? 'en' : 'tr';
-  const [data, setData] = useDashboardData(runAuthenticated, selectedRoleId, language);
+  const [data, setData, retry] = useDashboardData(runAuthenticated, selectedRoleId, language);
   const [busy, setBusy] = useState(false);
   const [taskError, setTaskError] = useState('');
   const [justDone, setJustDone] = useState(null);
@@ -216,6 +220,7 @@ export function WelcomeDashboard({ user, runAuthenticated, selectedRoleId, onNav
   ];
 
   return <main className="mx-auto max-w-7xl px-5 py-6 text-ink sm:px-8 md:py-10">
+    {data?.failed && <div role="alert" className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-danger/40 bg-danger-bg px-4 py-2 text-base text-danger"><span>{tr('Some of your details could not be loaded, so this page may look incomplete. Nothing was deleted.', 'Bazı bilgilerin yüklenemedi, bu yüzden sayfa eksik görünebilir. Hiçbir kaydın silinmedi.')}</span><button type="button" onClick={retry} className="min-h-11 font-semibold underline underline-offset-4">{i18n.t('Tekrar dene')}</button></div>}
     <MapPanel aria-labelledby="dash-title" aria-busy={loading}>
       {loading ? <div className="min-h-[520px] p-6 sm:p-10"><h1 id="dash-title" className="text-lg text-white/80">{tr('Loading your route...', 'Rotan hazırlanıyor...')}</h1></div> : <div className="page-in p-6 sm:p-10 lg:p-12">
         <div className={`grid grid-cols-1 items-center gap-8 ${hasPlan ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12' : ''}`}>
@@ -258,7 +263,7 @@ export function WelcomeDashboard({ user, runAuthenticated, selectedRoleId, onNav
       <SectionHead id="dash-jobs" title={tr('Jobs for you', 'Sana uygun ilanlar')} action={jobCount > 0 ? tr(`All ${jobCount} jobs`, `Tüm ilanlar (${jobCount})`) : null} onAction={() => onNavigate('candidate-jobs')} />
       {loading ? <div className="mt-5 h-56" aria-busy="true" /> : top.length === 0
         ? <div className="mt-5 rounded-lg border border-dashed border-line-strong p-8 text-center"><p className="text-base leading-7 text-muted">{tr('Open listings will appear here, ordered by how well they fit your skills.', 'Açık ilanlar, becerilerine uyum sırasıyla burada görünecek.')}</p></div>
-        : <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{top.map((item) => <JobCard key={item.job.id} {...item} onOpen={() => onNavigate('candidate-jobs')} />)}</ul>}
+        : <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{top.map((item) => <JobCard key={item.job.id} {...item} onOpen={() => onNavigate('candidate-jobs', `?job=${encodeURIComponent(item.job.id)}`)} />)}</ul>}
       {top.length > 0 && <p className="mt-4 text-sm leading-6 text-muted">{tr('Matches compare your saved skills with listing text; they are not a hiring prediction.', 'Eşleşmeler kayıtlı becerilerinle ilan metnini karşılaştırır; işe alınma tahmini değildir.')}</p>}
     </section>
   </main>;

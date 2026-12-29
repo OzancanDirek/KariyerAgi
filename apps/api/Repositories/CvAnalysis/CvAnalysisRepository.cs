@@ -28,6 +28,12 @@ public class CvAnalysisRepository
         return quota ?? throw new InvalidOperationException("CV analiz kotası okunamadı.");
     }
 
+    /// <summary>Puan üretilemeyen analizin ayrılan hakkını geri verir. Yalnız sunucu çağırabilir.</summary>
+    public async Task ReleaseAnalysisAsync(Guid requestId, CancellationToken cancellationToken)
+    {
+        using var result = await client.SendServerRequestAsync(HttpMethod.Post, "rpc/cv_analizi_hakki_birak", new { p_istek_id = requestId }, cancellationToken);
+    }
+
     public async Task<Guid?> ReserveAnalysisAsync(string token, CancellationToken cancellationToken)
     {
         using var result = await client.SendAsync(HttpMethod.Post, "rpc/cv_analizi_hakki_ayir", new { }, token, cancellationToken);

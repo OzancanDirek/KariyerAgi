@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Search } from 'lucide-react';
-import { catalogName, searchKey } from '../../shared/i18n/catalogName.js';
+import { catalogName, searchKey, providerName, resourceTitle } from '../../shared/i18n/catalogName.js';
 import { skillsToLearn } from '../learning/learningModel.js';
 import { useLearningPath } from '../learning/useLearningPath.js';
 import { CuratedRoadmaps } from './CuratedRoadmaps.jsx';
@@ -12,7 +12,7 @@ function SkillEntry({ skill, L, onOpen }) {
   const links = skill.resources.slice(0, 2);
   return <li className="grid gap-x-10 gap-y-2 border-b border-line-strong py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
     <button type="button" onClick={() => onOpen(skill)} className="group flex min-h-11 min-w-0 items-start gap-3 text-left"><span className="min-w-0 flex-1"><span className="block text-xl font-semibold text-ink underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{skill.selected && <Check size={19} className="mr-1.5 inline text-ok" aria-hidden="true" />}{catalogName(skill)}</span><span className="mt-0.5 inline-flex items-center gap-1.5 text-base font-semibold text-link">{L('Konular, kaynaklar ve test', 'Topics, resources and test')}<ArrowRight size={17} aria-hidden="true" /></span></span></button>
-    {links.length > 0 && <ul className="min-w-0">{links.map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 py-1 text-base text-ink"><span className="min-w-0 flex-1 underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{item.title} <span className="text-muted">({item.provider}{item.paid ? L(', ücretli', ', paid') : ''})</span></span><ArrowUpRight size={18} className="shrink-0 text-muted" aria-hidden="true" /></a></li>)}</ul>}
+    {links.length > 0 && <ul className="min-w-0">{links.map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 py-1 text-base text-ink"><span className="min-w-0 flex-1 underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{resourceTitle(item)} <span className="text-muted">({providerName(item)}{item.paid ? L(', ücretli', ', paid') : ''})</span></span><ArrowUpRight size={18} className="shrink-0 text-muted" aria-hidden="true" /></a></li>)}</ul>}
     {links.length === 0 && <p className="self-center text-base text-muted">{L('Konu videoları, hazır aramalar ve küçük bir çalışma var.', 'Topic videos, ready searches and a small exercise.')}</p>}
   </li>;
 }
