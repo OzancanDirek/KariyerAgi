@@ -21,7 +21,7 @@ export async function answerGemini(body) {
     : all.includes('isCv') ? 'cv' : all.includes('missingSkills') ? 'roadmap' : all.includes('Translate every human-readable') ? 'translate'
     : all.includes('öğretim tasarımcısısın. Girdi') ? 'career' : all.includes('beş açık uçlu soru') ? 'questions' : all.includes('yapıcı bir koçsun') ? 'review'
     : all.includes('değerlendirme ölçütü öner') ? 'criteria' : all.includes('Başvuruya eklenmiş CV') ? 'match' : 'writing';
-  geminiState.calls.push({ kind, english: /language[^\n]{0,40}English|İngilizce yaz|in English/i.test(system) });
+  geminiState.calls.push({ kind, english: /language[^\n]{0,40}English|İngilizce yaz|in English/i.test(system), role: /targetRole|Maden Mühendisi/.test(text) });
   if (geminiState.mode === 'down') return { status: 503, json: { error: 'unavailable' } };
   if (geminiState.mode === 'broken') return reply('{"yarım": ');
   if (geminiState.mode === 'empty') return reply({});
@@ -49,8 +49,9 @@ export async function answerGemini(body) {
   }
   if (kind === 'questions') return reply({ questions: [1, 2, 3, 4, 5].map((number) => en ? `Question ${number} about the job?` : `İlanla ilgili soru ${number}?`) });
   if (kind === 'review') return reply({ feedback: lastJson(text).answers.map(() => en ? { strength: 'Clear answer.', improvement: 'Add an example.', suggestion: 'Tell one result.' } : { strength: 'Yanıt açık.', improvement: 'Örnek ekle.', suggestion: 'Bir sonuç anlat.' }), summary: en ? 'Good start.' : 'İyi bir başlangıç.' });
+  if (kind === 'criteria' && (text.includes('description in English') || text.includes('same language as the job posting') && /We are looking/.test(text))) return reply({ criteria: [['React', 40, true], ['SQL', 30, true], ['Communication', 20, false], ['Teamwork', 10, false]].map(([title, weight, required]) => ({ title, description: `${title} experience`, weight, required })) });
   if (kind === 'criteria') return reply({ criteria: [['React', 40, true], ['SQL', 30, true], ['İletişim', 20, false], ['Takım çalışması', 10, false]].map(([title, weight, required]) => ({ title, description: `${title} deneyimi`, weight, required })) });
-  if (kind === 'match') { const list = JSON.parse(text.match(/Ölçütler: (\[.*\])/)[1]); return reply({ results: list.map(({ id, title }) => title === 'C#' ? { id, verdict: 'matched', basis: 'related', evidence: 'ASP.NET Core' } : id % 2 ? { id, verdict: 'matched', evidence: 'React projesi' } : { id, verdict: 'not_found', evidence: null }) }); }
+  if (kind === 'match') { const list = JSON.parse(text.match(/Ölçütler: (\[.*\])/)[1]); return reply({ results: list.map(({ id, title }) => title.startsWith('Yok ') ? { id, verdict: 'not_found', evidence: null } : title === 'C#' ? { id, verdict: 'matched', basis: 'related', evidence: 'ASP.NET Core' } : id % 2 ? { id, verdict: 'matched', evidence: 'React projesi' } : { id, verdict: 'not_found', evidence: null }) }); }
   return reply({ text: en ? 'Improved sample text for the application.' : 'Başvuru için iyileştirilmiş örnek metin.' });
 }
 

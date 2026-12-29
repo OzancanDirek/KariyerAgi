@@ -70,9 +70,9 @@ public class JobsController : ControllerBase
     }
 
     [HttpPost("{id:guid}/match-criteria/draft")]
-    public async Task<ActionResult<MatchCriteriaResponse>> DraftMatchCriteria(Guid id)
+    public async Task<ActionResult<MatchCriteriaResponse>> DraftMatchCriteria(Guid id, [FromQuery] string? language)
     {
-        return await matches.DraftCriteriaAsync(id);
+        return await matches.DraftCriteriaAsync(id, language);
     }
 
     [HttpPut("{id:guid}/match-criteria")]

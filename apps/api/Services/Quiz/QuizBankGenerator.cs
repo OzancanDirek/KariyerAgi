@@ -30,7 +30,7 @@ public sealed class QuizBankGenerator(QuizBankStore store, GeminiQuizWriter writ
         var token = identity.AccessToken;
         var skill = await skills.GetSkillAsync(skillId, token, currentUser.CancellationToken);
         if (skill?.Name is null) throw new ApiException(ErrorCodes.SkillNotFound);
-        var role = await EnsureRelevantAsync(identity.UserId, skillId, roleId, token);
+        await EnsureRelevantAsync(identity.UserId, skillId, roleId, token);
 
         if (Existing(skill.Name) is { } ready) return ready;
         if (!writer.Configured) throw new ApiException(ErrorCodes.QuizGenerationFailed);
@@ -49,7 +49,7 @@ public sealed class QuizBankGenerator(QuizBankStore store, GeminiQuizWriter writ
         try
         {
             var english = names.English(skill.Name, skill.EnglishName);
-            var sections = await Task.WhenAll(Focuses.Select(focus => PrepareSectionAsync(skill.Name, english, role, focus)));
+            var sections = await Task.WhenAll(Focuses.Select(focus => PrepareSectionAsync(skill.Name, english, focus)));
             var bank = QuizDraftBuilder.Build(skill.Name, english, sections, Random.Shared);
             if (bank is null)
             {
@@ -74,24 +74,23 @@ public sealed class QuizBankGenerator(QuizBankStore store, GeminiQuizWriter writ
         }
     }
 
-    private async Task<(QuizSectionDraft Section, List<QuizQuestionDraft> Questions)> PrepareSectionAsync(string skill, string? english, string? role, string focus)
+    private async Task<(QuizSectionDraft Section, List<QuizQuestionDraft> Questions)> PrepareSectionAsync(string skill, string? english, string focus)
     {
-        var section = await writer.WriteSectionAsync(skill, english, role, focus) ?? new QuizSectionDraft();
+        var section = await writer.WriteSectionAsync(skill, english, focus) ?? new QuizSectionDraft();
         var questions = QuizDraftBuilder.WellFormed(section.Questions);
         return (section, questions.Count == 0 ? questions : QuizDraftBuilder.Agreed(questions, await writer.SolveAsync(skill, questions)));
     }
 
     // Beceri ya seçilen mesleğin gereksinimidir ya da adayın kendi kaydettiği beceridir.
-    private async Task<string?> EnsureRelevantAsync(Guid userId, Guid skillId, Guid? roleId, string token)
+    private async Task EnsureRelevantAsync(Guid userId, Guid skillId, Guid? roleId, string token)
     {
         if (roleId.HasValue)
         {
             var map = await roadmaps.GetRoadmapAsync(roleId);
-            if (map.Skills.Any(item => item.CatalogSkillId == skillId))
-                return map.Roles.FirstOrDefault(item => item.Id == roleId)?.Name;
+            if (map.Skills.Any(item => item.CatalogSkillId == skillId)) return;
         }
         var selected = await skills.GetSelectionsAsync(userId, token, currentUser.CancellationToken);
-        if (selected.Any(item => item.SkillId == skillId && !item.IsDeleted)) return null;
+        if (selected.Any(item => item.SkillId == skillId && !item.IsDeleted)) return;
         throw new ApiException(ErrorCodes.QuizSkillNotEligible);
     }
 

@@ -193,7 +193,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCompany, onOpenCand
     });
   }
 
-  const suggest = () => run(async () => setDraft(await runAuthenticated((token) => jobApi.draftMatchCriteria(token, job.id))));
+  const suggest = () => run(async () => setDraft(await runAuthenticated((token) => jobApi.draftMatchCriteria(token, job.id, i18n.language === 'en' ? 'en' : 'tr'))));
   const storeCriteria = (items) => run(async () => {
     const saved = await runAuthenticated((token) => jobApi.saveMatchCriteria(token, job.id, items));
     saveCriteria(job.id, saved);

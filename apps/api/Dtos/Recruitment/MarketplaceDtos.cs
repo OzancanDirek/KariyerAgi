@@ -80,6 +80,11 @@ public class ApplicationResponse
     public string Status { get; set; } = string.Empty;
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
+    /// <summary>Adayın kendi başvurularında ilan kapalıyken de dolar; işveren listesinde null.</summary>
+    public string? JobTitle { get; set; }
+    public string? CompanyName { get; set; }
+    /// <summary>"yayinda" veya "kapali".</summary>
+    public string? JobStatus { get; set; }
 }
 
 public class ApplicantDetailResponse
@@ -173,4 +178,8 @@ public class ApplicationRow
     [JsonPropertyName("durum")] public string Status { get; set; } = string.Empty;
     [JsonPropertyName("olusturma_tarihi")] public DateTimeOffset CreatedAt { get; set; }
     [JsonPropertyName("guncelleme_tarihi")] public DateTimeOffset UpdatedAt { get; set; }
+    // Yalnız adayın kendi başvuru listesinde dolar.
+    [JsonPropertyName("ilan_basligi")] public string? JobTitle { get; set; }
+    [JsonPropertyName("sirket_adi")] public string? CompanyName { get; set; }
+    [JsonPropertyName("ilan_durumu")] public string? JobStatus { get; set; }
 }

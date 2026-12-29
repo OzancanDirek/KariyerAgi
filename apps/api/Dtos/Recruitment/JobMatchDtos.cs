@@ -31,6 +31,9 @@ public class MatchEvidence
 {
     [JsonPropertyName("title")]
     public string Title { get; set; } = string.Empty;
+    /// <summary>Ölçütün açıklaması ("CV'de ne aranacak?"). CV alıntısı evidence alanındadır ve kanıt yoksa null kalır.</summary>
+    [JsonPropertyName("description")]
+    public string? Description { get; set; }
     [JsonPropertyName("verdict")]
     public MatchVerdictStatus Verdict { get; set; }
     [JsonPropertyName("evidence")]

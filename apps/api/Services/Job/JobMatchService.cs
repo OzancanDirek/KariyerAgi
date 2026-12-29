@@ -8,6 +8,7 @@ using CareerPath.Api.Repositories.JobApplication;
 using CareerPath.Api.Security;
 using CareerPath.Api.Services.HiringAccess;
 using CareerPath.Api.Services.Job.Scoring;
+using CareerPath.Api.Validation;
 
 namespace CareerPath.Api.Services.Job;
 
@@ -39,11 +40,12 @@ public class JobMatchService
         return row is null ? null : ToResponse(row);
     }
 
-    public async Task<MatchCriteriaResponse> DraftCriteriaAsync(Guid jobId)
+    public async Task<MatchCriteriaResponse> DraftCriteriaAsync(Guid jobId, string? language)
     {
+        var output = string.IsNullOrEmpty(language) ? null : AiLanguage.Normalize(language);
         var user = await access.RequireRoleAsync(AccountRole.Isveren);
         var job = await access.GetAccessibleJobAsync(jobId, user);
-        var criteria = await gemini.DraftAsync(job.Title, job.Description, currentUser.CancellationToken);
+        var criteria = await gemini.DraftAsync(job.Title, job.Description, output, currentUser.CancellationToken);
         Validate(criteria);
         return new MatchCriteriaResponse { JobId = jobId, Version = 0, Criteria = criteria };
     }
@@ -66,7 +68,7 @@ public class JobMatchService
             return null;
         }
         var row = await repository.GetMatchAsync(applicationId, user.AccessToken, currentUser.CancellationToken);
-        return row is null || row.CriteriaVersion != criteria.Version ? null : ToResponse(row);
+        return row is null || row.CriteriaVersion != criteria.Version ? null : ToResponse(row, criteria);
     }
 
     public async Task<List<ApplicationMatchResponse>> ListMatchesAsync(Guid jobId)
@@ -79,7 +81,7 @@ public class JobMatchService
             return [];
         }
         var rows = await repository.ListMatchesAsync(jobId, user.AccessToken, currentUser.CancellationToken);
-        return rows.Where(row => row.CriteriaVersion == criteria.Version).Select(ToResponse).ToList();
+        return rows.Where(row => row.CriteriaVersion == criteria.Version).Select(row => ToResponse(row, criteria)).ToList();
     }
 
     public async Task<ApplicationMatchResponse> EvaluateAsync(Guid applicationId)
@@ -97,7 +99,7 @@ public class JobMatchService
         var existing = await repository.GetMatchAsync(applicationId, user.AccessToken, currentUser.CancellationToken);
         if (existing is not null && existing.CriteriaVersion == criteria.Version)
         {
-            return ToResponse(existing);
+            return ToResponse(existing, criteria);
         }
         var cvFile = await storage.DownloadAsync("cv-dosyalari", detail.CvStoragePath, user.AccessToken, currentUser.CancellationToken);
         var verdicts = await gemini.EvaluateAsync(criteria.Criteria, cvFile.Bytes, currentUser.CancellationToken);
@@ -108,6 +110,7 @@ public class JobMatchService
         var evidence = criteria.Criteria.Select((criterion, index) => new MatchEvidence
         {
             Title = criterion.Title,
+            Description = criterion.Description,
             Weight = criterion.Weight,
             Required = criterion.Required,
             Verdict = HasEvidence(verdicts[index]) ? verdicts[index].Effective!.Value : MatchVerdictStatus.NotFound,
@@ -119,7 +122,7 @@ public class JobMatchService
         }
         var score = JobMatchScoreCalculator.Calculate(evidence);
         var saved = await repository.SaveMatchAsync(applicationId, criteria.Version, score, evidence, currentUser.CancellationToken);
-        return saved is null ? throw new ApiException(ErrorCodes.JobMatchFailed) : ToResponse(saved);
+        return saved is null ? throw new ApiException(ErrorCodes.JobMatchFailed) : ToResponse(saved, criteria);
     }
 
     private async Task<(CurrentUserContext User, ApplicantDetailRow Detail)> GetApplicantAsync(Guid id)
@@ -164,8 +167,13 @@ public class JobMatchService
         return new MatchCriteriaResponse { JobId = row.JobId, Version = row.Version, Criteria = row.Criteria };
     }
 
-    private static ApplicationMatchResponse ToResponse(ApplicationMatchRow row)
+    // Eski kayıtlarda açıklama yoktur; sürüm aynı olduğu için sıra ölçütlerle birebir tutar.
+    private static ApplicationMatchResponse ToResponse(ApplicationMatchRow row, MatchCriteriaRow criteria)
     {
+        for (var index = 0; index < row.Evidence.Count && index < criteria.Criteria.Count; index++)
+        {
+            row.Evidence[index].Description ??= criteria.Criteria[index].Description;
+        }
         return new ApplicationMatchResponse { ApplicationId = row.ApplicationId, JobId = row.JobId, CriteriaVersion = row.CriteriaVersion,
             Score = row.Score, Evidence = row.Evidence, CreatedAt = row.CreatedAt };
     }

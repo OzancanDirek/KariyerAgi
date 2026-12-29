@@ -13,9 +13,9 @@ public class JobApplicationRepository
         this.client = client;
     }
 
-public async Task<List<ApplicationRow>> ListCandidateApplicationsAsync(Guid candidateId, string token, CancellationToken cancellationToken)
+public async Task<List<ApplicationRow>> ListCandidateApplicationsAsync(string token, CancellationToken cancellationToken)
     {
-        using var result = await client.SendAsync(HttpMethod.Get, $"is_basvurulari?aday_id=eq.{candidateId:D}&is_deleted=eq.false&select={ApplicationColumns}&order=olusturma_tarihi.desc", null, token, cancellationToken);
+        using var result = await client.SendAsync(HttpMethod.Post, "rpc/aday_basvurulari", new { }, token, cancellationToken);
         return SupabaseResponseReader.ReadList<ApplicationRow>(result.RootElement);
     }
 

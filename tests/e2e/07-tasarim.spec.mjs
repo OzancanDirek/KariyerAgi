@@ -15,11 +15,11 @@ for (const role of ['aday', 'isveren', 'yonetici']) test(`WEB-TAS-002-${role} [$
   for (const screen of SCREENS[role].slice(0, 4)) { await page.goto(`/${screen}`); await settled(page); await expect(page.locator('.side .route [aria-current=page]')).toHaveCount(1); await expect(page.locator('main h1').first()).toBeVisible(); }
 });
 
-test('WEB-TAS-005 [aday] P2 Kapanan ilanın başvurusunda teknik ilan kimliği görünmez, geri çekme bir düğmedir', async ({ page }) => {
+test('WEB-TAS-005 [aday] P2 Kapanan ilanın başvurusunda başlık ve şirket görünür, teknik ilan kimliği görünmez, geri çekme bir düğmedir', async ({ page }) => {
   const boss = await employer(await account('yonetici')); const user = await account(); const cv = await withCv(user);
-  must(await user.post(`/jobs/${boss.job.id}/applications`, { cvFileId: cv.id })); await page.route(/\/api\/jobs\/?(\?.*)?$/, (route) => route.fulfill({ json: [] }));
+  must(await user.post(`/jobs/${boss.job.id}/applications`, { cvFileId: cv.id })); must(await boss.put(`/jobs/${boss.job.id}`, { ...boss.job, status: 'kapali' }));
   await signIn(page, user, { screen: 'candidate-jobs' }); await page.getByRole('tab', { name: /Başvurularım/ }).click();
-  await expect(page.getByText('Arşivlenmiş veya kapanmış ilan')).toBeVisible(); expect(await page.locator('main').innerText()).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/);
+  await expect(page.getByRole('heading', { name: boss.job.title })).toBeVisible(); await expect(page.getByText(`${boss.company.name} · İlan kapandı`)).toBeVisible(); expect(await page.locator('main').innerText()).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/);
   await expect(page.getByRole('button', { name: 'Başvuruyu geri çek' })).toHaveCSS('border-top-width', '1px');
 });
 

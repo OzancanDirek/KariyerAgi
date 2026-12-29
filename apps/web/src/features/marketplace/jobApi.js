@@ -52,8 +52,8 @@ export const jobApi = {
   matchCriteria(token, jobId) {
     return request('jobs', `${jobId}/match-criteria`, { token });
   },
-  draftMatchCriteria(token, jobId) {
-    return request('jobs', `${jobId}/match-criteria/draft`, { method: 'POST', token });
+  draftMatchCriteria(token, jobId, language) {
+    return request('jobs', `${jobId}/match-criteria/draft?language=${language}`, { method: 'POST', token });
   },
   saveMatchCriteria(token, jobId, criteria) {
     return request('jobs', `${jobId}/match-criteria`, { method: 'PUT', token, body: { criteria } });

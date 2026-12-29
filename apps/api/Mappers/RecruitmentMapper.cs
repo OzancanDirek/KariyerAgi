@@ -60,7 +60,10 @@ public static class RecruitmentMapper
             CoverLetter = row.CoverLetter,
             Status = row.Status,
             CreatedAt = row.CreatedAt,
-            UpdatedAt = row.UpdatedAt
+            UpdatedAt = row.UpdatedAt,
+            JobTitle = row.JobTitle,
+            CompanyName = row.CompanyName,
+            JobStatus = row.JobStatus
         };
     }
 

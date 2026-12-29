@@ -35,7 +35,7 @@ public class JobApplicationServiceImpl : IJobApplicationService
     public async Task<List<ApplicationResponse>> GetOwnApplicationsAsync()
     {
         var user = await access.RequireRoleAsync(AccountRole.Aday);
-        var rows = await repository.ListCandidateApplicationsAsync(user.UserId, user.AccessToken, currentUser.CancellationToken);
+        var rows = await repository.ListCandidateApplicationsAsync(user.AccessToken, currentUser.CancellationToken);
         return rows.Select(RecruitmentMapper.ToResponse).ToList();
     }
 
@@ -111,7 +111,14 @@ public class JobApplicationServiceImpl : IJobApplicationService
         }
 
         var created = await repository.CreateApplicationAsync(jobId, user.UserId, request.CvFileId, coverLetter, user.AccessToken, currentUser.CancellationToken);
-        return created is null ? throw new ApiException(ErrorCodes.ApplicationOperationFailed) : RecruitmentMapper.ToResponse(created);
+        if (created is null)
+        {
+            throw new ApiException(ErrorCodes.ApplicationOperationFailed);
+        }
+        created.JobTitle = job.Title;
+        created.CompanyName = job.Company?.Name;
+        created.JobStatus = job.Status;
+        return RecruitmentMapper.ToResponse(created);
     }
 
     public async Task WithdrawAsync(Guid id)

@@ -64,3 +64,4 @@
 20261229_skill_resources.sql
 20261229_skill_resource_link_fixes.sql
 20261230_kota_iadesi_ve_yeniden_davet.sql
+20261231_ilan_duzenleme_ve_aday_basvurulari.sql

@@ -229,8 +229,8 @@ export function WelcomeDashboard({ user, runAuthenticated, selectedRoleId, onNav
         <ul className="card list apps">{recentApplications.map((item) => {
           const job = findJob(item.jobId);
           const stage = pipeline.indexOf(item.status);
-          return <li key={item.id} className="arow"><CompanyLogo name={job?.companyName} />
-            <span><strong className="block brk">{job?.title || tr('Archived or closed listing', 'Arşivlenmiş veya kapanmış ilan')}</strong><span className="sm dim brk">{job?.companyName}</span>{item.status === 'mulakat' && job && <button type="button" onClick={() => onNavigate('interview-practice', `?job=${encodeURIComponent(item.jobId)}`)} className="alink sm">{tr('Practise for it', 'Provasını yap')}</button>}</span>
+          return <li key={item.id} className="arow"><CompanyLogo name={job?.companyName || item.companyName} />
+            <span><strong className="block brk">{job?.title || item.jobTitle || tr('Archived or closed listing', 'Arşivlenmiş veya kapanmış ilan')}</strong><span className="sm dim brk">{job?.companyName || item.companyName}</span>{item.status === 'mulakat' && job && <button type="button" onClick={() => onNavigate('interview-practice', `?job=${encodeURIComponent(item.jobId)}`)} className="alink sm">{tr('Practise for it', 'Provasını yap')}</button>}</span>
             <span className={`stage4 ${item.status === 'teklif' ? 'w' : ''}`} aria-hidden="true">{pipeline.map((step, index) => <i key={step} className={stage >= index ? 'x' : ''} />)}</span>
             <span className={`tag ${statusTagTone(item.status)}`}>{labels[item.status] ?? item.status}</span></li>;
         })}</ul></section>}

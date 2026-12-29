@@ -20,9 +20,9 @@ public class GeminiJobMatcher
         this.configuration = configuration;
     }
 
-    public async Task<List<MatchCriterion>> DraftAsync(string title, string description, CancellationToken cancellationToken)
+    public async Task<List<MatchCriterion>> DraftAsync(string title, string description, string? language, CancellationToken cancellationToken)
     {
-        using var result = await GenerateAsync([new { text = JobMatchPrompts.Draft(title, description) }], cancellationToken);
+        using var result = await GenerateAsync([new { text = JobMatchPrompts.Draft(title, description, language) }], cancellationToken);
         return JsonSerializer.Deserialize<CriteriaDraft>(ReadText(result), JsonOptions)?.Criteria ?? [];
     }
 

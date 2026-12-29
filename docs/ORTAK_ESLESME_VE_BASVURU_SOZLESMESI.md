@@ -42,3 +42,11 @@ Başlangıç `gonderildi`. İşveren geçişleri: `gonderildi → inceleniyor | 
 Ölçüt yoksa `JOB-006` (409), incelenebilir PDF yoksa `JOB-007` (409), geçersiz ölçütlerde `JOB-005` (400), değerlendirme başarısızsa `JOB-008` (502), sunucu gizli anahtarı yapılandırılmamışsa `JOB-009` (503) döner. Adayın CV'si Gemini'ye gönderilir ve sonuç işveren ekranı için saklanır; bu akıştaki veri işleme metinleri canlıya çıkmadan ayrıca tamamlanmalıdır.
 
 **Mobil entegrasyonu:** Eşleşme sonucunu mobilde doğrudan Supabase RPC'sine yazarak üretmeyin; aynı .NET API uçlarını kullanın. Sunucuya özel yazma kuralı canlı veritabanına uygulandı; şirket oturumu artık puan kaydedemez. Kural uygulanmadan önceki puan verisi istemci tarafından değiştirilmiş olabilir; eski sonuçları doğrulanmış saymayın. Sunucu tarafından üretilen puan da otomatik işe alım kararı değil, işverenin incelemesine yardımcı göstergedir.
+
+## 2026-12-31 eklemeleri (eski istemciyi bozmaz)
+
+- `GET /api/applications/mine` yanıtına `jobTitle`, `companyName` ve `jobStatus` (`yayinda` | `kapali`) eklendi. İlan kapalı, süresi dolmuş veya arşivlenmiş olsa da dolar. İşverenin `GET /api/jobs/{id}/applications` yanıtında bu üç alan `null` kalır. `POST /api/jobs/{id}/applications` yanıtında da doludur.
+- Uygunluk sonucundaki her `evidence` öğesine `description` (ölçüt açıklaması) eklendi. `evidence.evidence` CV alıntısıdır; `not_found` sonucunda `null` olması normaldir.
+- `score` her zaman 0–100 arası tam sayıdır; 0 geçerli bir puandır. Değerlendirme yoksa `GET /api/applications/{id}/match` gövdesiz 204 döner, `GET /api/jobs/{id}/matches` listesinde o başvuru yer almaz.
+- `POST /api/jobs/{id}/match-criteria/draft?language=tr|en`. Gönderilmezse taslak ilanın yazıldığı dilde gelir.
+- `POST /api/roadmap/{roleId}/tasks/plan` ve `/ready-plan` gövdesinde `language: "tr"|"en"` gönderilmelidir; gönderilmezse plan Türkçe üretilir.
