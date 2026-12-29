@@ -1,9 +1,10 @@
 import i18n from '../../i18n.js';
-import { BadgeCheck, BriefcaseBusiness, Building2, ChevronDown, ClipboardList, FileText, GraduationCap, House, LibraryBig, LogOut, Route, ShieldCheck, Target, UserRound, UserRoundX, Users } from 'lucide-react';
+import { BadgeCheck, Building2, ChevronDown, ClipboardList, GraduationCap, House, LibraryBig, LogOut, ShieldCheck, UserRoundX, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AccountClosureDialog } from '../../features/auth/components/AccountClosureDialog.jsx';
 import { Logo } from './Logo.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
+import { CandidateShell } from '../../design/CandidateShell.jsx';
 import { useTranslation } from 'react-i18next';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
@@ -12,11 +13,11 @@ const L = (tr, en) => (i18n.language === 'en' ? en : tr);
    sayfanın üstünde sekme olarak durur; telefon ve bilgisayarda düzen aynıdır. */
 function candidateSections() {
   return [
-    { id: 'home', icon: House, label: L('Ana Sayfa', 'Home'), hint: L('Bugün ne yapacağın', 'What to do today'), screens: [['dashboard']] },
-    { id: 'jobs', icon: BriefcaseBusiness, label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]], also: ['job-prep'] },
-    { id: 'path', icon: Route, label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Planım', 'My plan')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]], also: ['skill'], tabFor: { skill: 'skill-map' } },
-    { id: 'cv', icon: FileText, label: L('CV’m', 'My CV'), hint: L('Hazırla ve değerlendir', 'Build and review'), screens: [['cv-builder', L('CV hazırla', 'Build')], ['cv-analysis', L('Değerlendir', 'Review')], ['records-cv', L('Dosyalarım', 'My files')]] },
-    { id: 'profile', icon: UserRound, label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Hedefim', 'My goal')], ['skill-card', L('Beceri kartım', 'Skill card')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
+    { id: 'home', icon: 'home', label: L('Ana Sayfa', 'Home'), hint: L('Bugün ne yapacağın', 'What to do today'), screens: [['dashboard']] },
+    { id: 'jobs', icon: 'jobs', label: L('İş Bul', 'Find a job'), short: L('İş Bul', 'Jobs'), hint: L('İlanlar ve mülakat', 'Jobs and interviews'), screens: [['candidate-jobs', L('İlanlar ve başvurularım', 'Jobs and applications')], ['interview-practice', L('Mülakat provası', 'Interview practice')]], also: ['job-prep'] },
+    { id: 'path', icon: 'road', label: L('Yol Haritam', 'My roadmap'), short: L('Yolum', 'Roadmap'), hint: L('Planın ve becerilerin', 'Your plan and skills'), screens: [['roadmap', L('Planım', 'My plan')], ['skill-map', L('Becerilerim', 'My skills')], ['learning-resources', L('Kaynaklar', 'Resources')]], also: ['skill'], tabFor: { skill: 'skill-map' } },
+    { id: 'cv', icon: 'cv', label: L('CV’m', 'My CV'), hint: L('Hazırla ve değerlendir', 'Build and review'), screens: [['cv-builder', L('CV hazırla', 'Build')], ['cv-analysis', L('Değerlendir', 'Review')], ['records-cv', L('Dosyalarım', 'My files')]] },
+    { id: 'profile', icon: 'me', label: L('Profilim', 'My profile'), short: L('Profil', 'Profile'), hint: L('Bilgilerin ve hedefin', 'Your details and goal'), screens: [['profile-overview', L('Bilgilerim', 'My details')], ['career-goals', L('Hedefim', 'My goal')], ['skill-card', L('Beceri kartım', 'Skill card')]], also: ['profile-edit', 'records-experiences', 'records-educations', 'records-projects', 'records-certificates'] },
   ];
 }
 
@@ -38,7 +39,7 @@ function adminSections() {
   ];
 }
 
-function AccountMenu({ displayName, initials, role, onNavigate, onLogout, onCloseAccount }) {
+function AccountMenu({ displayName, initials, onNavigate, onLogout, onCloseAccount }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null);
   const trigger = useRef(null);
@@ -64,8 +65,6 @@ function AccountMenu({ displayName, initials, role, onNavigate, onLogout, onClos
     {open && <div id="account-menu" className="absolute right-0 top-full z-40 mt-2 w-72 rounded-md border border-line-strong bg-surface p-2 shadow-md">
       <p className="truncate border-b border-line px-3 pb-3 pt-1 text-base font-semibold text-ink">{displayName}</p>
       <div className="pt-2">
-        {role === 'aday' && <><button type="button" onClick={run(() => onNavigate('profile-overview'))} className={item}><UserRound size={18} aria-hidden="true" />{L('Bilgilerim', 'My details')}</button>
-          <button type="button" onClick={run(() => onNavigate('career-goals'))} className={item}><Target size={18} aria-hidden="true" />{L('Kariyer hedefim', 'Career goal')}</button></>}
         <button type="button" onClick={run(() => onNavigate('legal/privacy'))} className={item}><ShieldCheck size={18} aria-hidden="true" />{L('Gizlilik Politikası', 'Privacy Policy')}</button>
         <button type="button" onClick={run(() => onNavigate('legal/account-deletion'))} className={item}><UserRoundX size={18} aria-hidden="true" />{L('Hesap silme bilgisi', 'About account deletion')}</button>
         <button type="button" onClick={run(onLogout)} className={item}><LogOut size={18} aria-hidden="true" />{i18n.t('Çıkış yap')}</button>
@@ -78,7 +77,6 @@ function AccountMenu({ displayName, initials, role, onNavigate, onLogout, onClos
 export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, runAuthenticated, children }) {
   useTranslation();
   const [showClosure, setShowClosure] = useState(false);
-  const activeTab = useRef(null);
   const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim() || user?.email || i18n.t('Hesabım');
   const initials = `${user?.firstName?.[0] ?? displayName[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toLocaleUpperCase('tr-TR');
   const sections = role === 'isveren' ? employerSections() : role === 'yonetici' ? adminSections() : candidateSections();
@@ -87,7 +85,7 @@ export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, 
   const currentTab = section?.tabFor?.[screen] ?? (section?.also?.includes(screen) ? section.screens[0][0] : screen);
   const title = section?.label ?? (screen === 'legal/privacy' ? L('Gizlilik Politikası', 'Privacy Policy') : L('Hesap Silme', 'Account Deletion'));
 
-  useEffect(() => { activeTab.current?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [currentTab]);
+  if (role === 'aday') return <CandidateShell sections={sections} section={section} tabs={tabs} currentTab={currentTab} title={title} displayName={displayName} initials={initials} onNavigate={onNavigate} onLogout={onLogout} runAuthenticated={runAuthenticated}>{children}</CandidateShell>;
 
   return <div className="min-h-screen bg-paper text-ink lg:flex">
     <aside className="hidden w-64 shrink-0 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
@@ -109,14 +107,8 @@ export function AuthenticatedLayout({ screen, role, user, onNavigate, onLogout, 
         <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
           <div className="lg:hidden"><Logo size="sm" /></div>
           <p className="hidden font-display text-xl font-semibold text-ink lg:block">{title}</p>
-          <div className="flex items-center gap-2"><LanguageSwitch /><AccountMenu displayName={displayName} initials={initials} role={role} onNavigate={onNavigate} onLogout={onLogout} onCloseAccount={() => setShowClosure(true)} /></div>
+          <div className="flex items-center gap-2"><LanguageSwitch /><AccountMenu displayName={displayName} initials={initials} onNavigate={onNavigate} onLogout={onLogout} onCloseAccount={() => setShowClosure(true)} /></div>
         </div>
-        {tabs && <nav aria-label={title} className="mx-auto max-w-7xl px-5 sm:px-8"><div className="-mb-px flex gap-4 overflow-x-auto [scrollbar-width:none] sm:gap-8">
-          {tabs.map(([id, label]) => {
-            const active = currentTab === id;
-            return <button key={id} ref={active ? activeTab : undefined} type="button" onClick={() => onNavigate(id)} aria-current={active ? 'page' : undefined} className={`min-h-12 shrink-0 border-b-[3px] text-base font-semibold transition-colors ${active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}>{label}</button>;
-          })}
-        </div></nav>}
       </header>
       {children}
       {showClosure && <AccountClosureDialog runAuthenticated={runAuthenticated} onClosed={onLogout} onClose={() => setShowClosure(false)} />}

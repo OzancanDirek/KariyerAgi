@@ -1,6 +1,6 @@
 import i18n from '../../../i18n.js';
 import { useEffect, useRef, useState } from 'react';
-import { Award } from 'lucide-react';
+import { Ic } from '../../../design/icons.jsx';
 import { certificateApi } from '../api/certificateApi.js';
 
 export function CertificateThumbnail({ certificate, runAuthenticated }) {
@@ -38,7 +38,7 @@ export function CertificateThumbnail({ certificate, runAuthenticated }) {
     };
   }, [certificate]);
 
-  return <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-wash text-link">
-    {imageUrl ? <img src={imageUrl} alt={i18n.language === 'en' ? `Image of the certificate ${certificate.name}` : `${certificate.name} sertifika görseli`} className="h-full w-full object-contain bg-surface" /> : <Award size={26} />}
+  return <div className="thumb">
+    {imageUrl ? <img src={imageUrl} alt={i18n.language === 'en' ? `Image of the certificate ${certificate.name}` : `${certificate.name} sertifika görseli`} /> : <Ic n="card" s={26} />}
   </div>;
 }

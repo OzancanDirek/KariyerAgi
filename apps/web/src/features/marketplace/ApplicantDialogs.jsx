@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect } from 'react';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Mail, MessageCircleQuestion, Phone, X } from 'lucide-react';
@@ -77,7 +78,7 @@ export function CandidateDetail({ application, detail, error, onRetry, notices, 
       {!closed && <div className="mt-6 border-t border-line pt-6"><StageTrack status={application.status} /></div>}
     </header>
     {error && <div role="alert" className={`${alertBox} mt-4 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{!detail && <button type="button" onClick={onRetry} className={btnSmall}>{i18n.t('Yeniden dene')}</button>}</div>}
-    {!detail ? !error && <p className="mt-6 text-base text-muted">{i18n.t('Aday bilgileri yükleniyor...')}</p> : <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+    {!detail ? !error && <PathoraLoader message={i18n.t('Aday bilgileri yükleniyor…')} /> : <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
       <aside className="space-y-4 lg:order-2">
         <section className={card}>
           <h2 className="sr-only">{i18n.t('Başvuru CV’si')}</h2>

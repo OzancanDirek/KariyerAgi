@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import './shared/ui/loader/loader.css';
+@import './design/design.css';
 
 /* Pusula tasarım sistemi
    Yön: teknik harita. Soğuk kâğıt zemin, koyu mürekkep, tek vurgu safran.
@@ -63,7 +65,7 @@ body {
   font-feature-settings: 'ss01' 0;
 }
 
-h1, h2, h3 {
+html:not(.px) :is(h1, h2, h3) {
   font-family: var(--font-display);
   letter-spacing: -0.012em;
   font-optical-sizing: auto;
@@ -72,7 +74,7 @@ h1, h2, h3 {
 /* Boşluksuz çok uzun ad veya kelime sayfayı genişletmez, satır içinde bölünür. */
 :where(p, dd, h1, h2, h3, h4) { overflow-wrap: anywhere; }
 
-:where(button, a, summary, [role='button']):focus-visible {
+html:not(.px) :where(button, a, summary, [role='button']):focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }

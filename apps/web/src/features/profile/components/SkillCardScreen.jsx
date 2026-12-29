@@ -1,7 +1,10 @@
+import { PathoraLoader } from '../../../shared/ui/loader/PathoraLoader.jsx';
 import { roleTitle } from '../../../shared/i18n/catalogName.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Check, Download, Share2 } from 'lucide-react';
+import { Scene } from '../../../design/Scene.jsx';
+import { Go, Ic } from '../../../design/icons.jsx';
+import { More } from '../../../design/ui.jsx';
 import i18n from '../../../i18n.js';
 import { profileApi } from '../api/profileApi.js';
 import { careerProfileApi } from '../api/careerProfileApi.js';
@@ -66,34 +69,34 @@ export function SkillCardScreen({ runAuthenticated, onOpenRadar }) {
     try { await navigator.share({ files: [file] }); } catch (failure) { if (failure.name !== 'AbortError') download(); }
   }
 
-  if (error) return <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8"><p role="alert" className="rounded-md bg-danger-bg p-4 text-base text-danger">{error}</p></main>;
-  if (!data) return <main className="mx-auto max-w-5xl px-5 py-10 text-lg text-muted sm:px-8">{L('Kartın hazırlanıyor...', 'Preparing your card...')}</main>;
+  if (error) return <main><p role="alert" className="msg bad">{error}</p></main>;
+  if (!data) return <main><PathoraLoader message={i18n.t('Kartın hazırlanıyor…')} /></main>;
 
-  const tests = testable.length > 0 && <section aria-labelledby="card-tests" className={hasCard ? 'mt-10' : 'mt-8 max-w-2xl'}>
-    <h2 id="card-tests" className="text-xl font-semibold text-ink">{hasCard ? L('Karta beceri ekle', 'Add a skill to your card') : L('Bir testle başla', 'Start with a test')}</h2>
-    <p className="mt-1 text-base leading-7 text-muted">{L('8 soruda 6 doğru yaparsan beceri kartında görünür.', 'Get 6 of 8 questions right and the skill appears on your card.')}</p>
-    <ul className="mt-3 border-t border-line-strong">{testable.map(({ skill, bank }) => <li key={skill.id} className="border-b border-line-strong"><button type="button" onClick={() => setQuiz({ skill, bankId: bank.id })} className="group flex min-h-14 w-full items-center justify-between gap-4 py-2 text-left text-lg font-semibold text-ink"><span className="underline-offset-4 group-hover:underline">{i18n.t(skill.name)}</span><span className="inline-flex items-center gap-1.5 text-base text-link">{L('Testi çöz', 'Take the test')}<ArrowRight size={18} aria-hidden="true" /></span></button></li>)}</ul>
+  const tests = testable.length > 0 && <section aria-labelledby="card-tests" className={hasCard ? 'card' : 'card sec0'}>
+    <h2 id="card-tests">{hasCard ? L('Karta beceri ekle', 'Add a skill to your card') : L('Bir testle başla', 'Start with a test')}</h2>
+    <p className="sub sm">{L('8 soruda 6 doğru yaparsan beceri kartında görünür.', 'Get 6 of 8 questions right and the skill appears on your card.')}</p>
+    <ul className="list sec1">{testable.map(({ skill, bank }) => <li key={skill.id} className="srow"><button type="button" onClick={() => setQuiz({ skill, bankId: bank.id })}><b className="brk">{i18n.t(skill.name)}</b><span className="sm dim">{L('Testi çöz', 'Take the test')}</span></button><Ic n="next" s={18} /></li>)}</ul>
   </section>;
-  const radar = <button type="button" onClick={onOpenRadar} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-base font-semibold text-ink hover:bg-wash">{L('Hangi beceriyi öğrenmeliyim?', 'Which skill should I learn?')}<ArrowRight size={18} aria-hidden="true" /></button>;
+  const radarText = L('Hangi beceriyi öğrenmeliyim?', 'Which skill should I learn?');
 
-  return <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 md:py-12">
-    {!hasCard ? <div className="page-in">
-      <h1 className="max-w-[18ch] font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">{L('Bildiklerini kanıtla, kartın hazır olsun.', 'Prove what you know and get your card.')}</h1>
-      <p className="mt-4 max-w-[54ch] text-lg leading-8 text-muted">{L('Kartta yalnızca testini geçtiğin beceriler görünür. Henüz geçtiğin bir beceri testi yok.', 'The card only shows skills you passed a test for. You have not passed one yet.')}</p>
-      {tests || <p className="mt-6 max-w-[54ch] text-base leading-7 text-ink">{L('Kayıtlı becerilerin için henüz testimiz yok. Sana uygun dersi bulmak için eksiklerine bak.', 'We do not have tests for your saved skills yet. Look at your gaps to find a lesson.')}</p>}{radar}
-    </div> : <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-16">
-      <canvas ref={canvas} width={CARD.width} height={CARD.height} role="img" aria-label={L(`Beceri kartı. ${showName ? `${data.name}. ` : ''}Hedef: ${data.role || 'belirtilmedi'}. Doğrulanan beceriler: ${verified.map((item) => i18n.t(item.name)).join(', ')}.`, `Skill card. ${showName ? `${data.name}. ` : ''}Goal: ${data.role || 'not set'}. Verified skills: ${verified.map((item) => i18n.t(item.name)).join(', ')}.`)} className="page-in mx-auto h-auto w-full max-w-[420px] rounded-lg" />
-      <div>
-        <h1 className="max-w-[16ch] font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">{L('Becerilerini göster.', 'Show your skills.')}</h1>
-        <p className="mt-4 max-w-[50ch] text-lg leading-8 text-muted">{L('Kartını LinkedIn’de ya da mesajla paylaş.', 'Share your card on LinkedIn or in a message.')}</p>
-        <label className="mt-6 flex min-h-12 cursor-pointer items-center gap-3 text-lg text-ink"><input type="checkbox" checked={showName} onChange={(event) => setShowName(event.target.checked)} className="size-6 accent-[var(--color-ink)]" />{L('Kartta adım görünsün', 'Show my name on the card')}</label>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {canShare && <button type="button" onClick={share} className="inline-flex min-h-14 items-center gap-2 rounded-md bg-ink px-6 text-lg font-semibold text-white hover:bg-ink-hover"><Share2 size={20} aria-hidden="true" />{L('Kartı paylaş', 'Share the card')}</button>}
-          <button type="button" disabled={!image} onClick={download} className={`inline-flex min-h-14 items-center gap-2 rounded-md px-6 text-lg font-semibold disabled:opacity-50 ${canShare ? 'border border-line-strong bg-surface text-ink hover:bg-wash' : 'bg-ink text-white hover:bg-ink-hover'}`}><Download size={20} aria-hidden="true" />{L('Görseli indir', 'Download image')}</button>
-        </div>
-        {message && <p role="status" className="mt-4 flex items-center gap-2 text-base font-semibold text-ok"><Check size={18} className="shrink-0" aria-hidden="true" />{message}</p>}
-        <p className="mt-5 max-w-[54ch] text-base leading-7 text-muted">{L('Yalnızca testini geçtiğin beceriler görünür. Eksiklerin, e-postan ve telefonun karta eklenmez. Kart sen paylaşmadıkça kimseye gösterilmez.', 'Only skills you passed a test for appear. Your gaps, email and phone are never added. Nobody sees the card unless you share it.')}</p>
-        {tests}{radar}
+  return <main className="in">
+    {!hasCard ? <>
+      <section className="card kart0"><Scene name="skills" eager n={10} state={{ lv: Array(10).fill(0) }} />
+        <div className="stack"><h1>{L('Bildiklerini kanıtla, kartın hazır olsun.', 'Prove what you know and get your card.')}</h1>
+          <p className="sub">{L('Kartta yalnızca testini geçtiğin beceriler görünür. Henüz geçtiğin bir beceri testi yok.', 'The card only shows skills you passed a test for. You have not passed one yet.')}</p>
+          {!tests && <p className="sub">{L('Kayıtlı becerilerin için henüz testimiz yok. Sana uygun dersi bulmak için eksiklerine bak.', 'We do not have tests for your saved skills yet. Look at your gaps to find a lesson.')}</p>}
+          <button type="button" onClick={onOpenRadar} className="btn a self">{radarText} <Go /></button></div></section>
+      {tests}
+    </> : <div className="split skcard">
+      <canvas ref={canvas} width={CARD.width} height={CARD.height} role="img" aria-label={L(`Beceri kartı. ${showName ? `${data.name}. ` : ''}Hedef: ${data.role || 'belirtilmedi'}. Doğrulanan beceriler: ${verified.map((item) => i18n.t(item.name)).join(', ')}.`, `Skill card. ${showName ? `${data.name}. ` : ''}Goal: ${data.role || 'not set'}. Verified skills: ${verified.map((item) => i18n.t(item.name)).join(', ')}.`)} />
+      <div className="stack g18">
+        <div className="stack"><h1>{L('Becerilerini göster.', 'Show your skills.')}</h1><p className="sub">{L('Kartını LinkedIn’de ya da mesajla paylaş.', 'Share your card on LinkedIn or in a message.')}</p></div>
+        <label className="ck"><input type="checkbox" checked={showName} onChange={(event) => setShowName(event.target.checked)} /><span>{L('Kartta adım görünsün', 'Show my name on the card')}</span></label>
+        <div className="row wrap">{canShare && <button type="button" onClick={share} className="btn a">{L('Kartı paylaş', 'Share the card')} <Go /></button>}<button type="button" disabled={!image} onClick={download} className={`btn ${canShare ? 'g' : 'a'}`}><Ic n="load" s={20} />{L('Görseli indir', 'Download image')}</button></div>
+        {message && <p role="status" className="msg ok">{message}</p>}
+        <p className="sm dim">{L('Yalnızca testini geçtiğin beceriler görünür. Eksiklerin, e-postan ve telefonun karta eklenmez. Kart sen paylaşmadıkça kimseye gösterilmez.', 'Only skills you passed a test for appear. Your gaps, email and phone are never added. Nobody sees the card unless you share it.')}</p>
+        <p><More onClick={onOpenRadar}>{radarText}</More></p>
+        {tests}
       </div>
     </div>}
     {quiz && <SkillQuizModal skill={quiz.skill} bankId={quiz.bankId} runAuthenticated={runAuthenticated} onClose={() => setQuiz(null)} onPassed={async () => setData(await load())} />}

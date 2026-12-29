@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
@@ -88,7 +89,7 @@ export function QuizManagementScreen({ runAuthenticated }) {
   return <main data-dirty={Boolean(bank) && dirty} className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
     {notice && <p role="status" className={`${noticeBox} mb-5`}>{notice}</p>}
-    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p> : failed ? null
+    {loading ? <PathoraLoader message={i18n.t('Dersler getiriliyor…')} /> : failed ? null
       : bank ? <CourseEditor bank={bank} isNew={bankId === null} skills={bankId === null ? free : skills} dirty={dirty} busy={busy} onChange={change} onSave={save} onBack={leave} />
         : <>
           <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="font-display text-3xl font-semibold text-ink">{L(`${items.length} ders`, `${items.length} courses`)}</h1><button type="button" onClick={() => start()} className={btnPrimary}><Plus size={18} aria-hidden="true" />{L('Yeni ders', 'New course')}</button></div>

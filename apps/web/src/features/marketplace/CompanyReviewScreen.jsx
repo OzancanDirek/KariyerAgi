@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
 import { Check, CircleAlert, ExternalLink, Search } from 'lucide-react';
@@ -60,7 +61,7 @@ export function CompanyReviewScreen({ runAuthenticated }) {
     <h1 className="sr-only">{i18n.t('Şirket incelemeleri')}</h1>
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
-    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
+    {loading ? <PathoraLoader />
       : !company ? !failed && <div className="rounded-md border border-line-strong bg-surface p-8 sm:p-10"><p className="font-display text-2xl font-semibold text-ink">{L('Bekleyen şirket yok', 'No companies are waiting')}</p><p className="mt-2 text-base text-muted">{L('Yeni bir şirket kaydolunca burada göreceksin.', 'New companies will show up here.')}</p></div>
         : <div className={`grid grid-cols-[minmax(0,1fr)] items-start gap-5 ${companies.length > 1 ? 'lg:grid-cols-[300px_minmax(0,1fr)]' : ''}`}>
           {companies.length > 1 && <nav className="min-w-0" aria-label={L('Bekleyen şirketler', 'Waiting companies')}><ul className="flex gap-2 overflow-x-auto lg:block lg:space-y-2">{companies.map((item) => {

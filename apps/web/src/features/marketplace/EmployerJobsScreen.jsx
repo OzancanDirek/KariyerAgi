@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { FieldError, FormFailure, ValidatedForm } from '../../shared/forms/ValidatedForm.jsx';
 import { useEffect, useState } from 'react';
@@ -206,7 +207,7 @@ export function EmployerJobsScreen({ runAuthenticated, onOpenCompany, onOpenCand
   return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
     {((failure && route.view !== 'form') || loadError) && <p role="alert" className={`${alertBox} mb-5`}>{failure?.message || loadError}</p>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
-    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
+    {loading ? <PathoraLoader message={i18n.t('İlanların getiriliyor…')} />
       : !ready ? <div><p className="text-lg text-ink">{L('Bu ilan bulunamadı.', 'This job was not found.')}</p><button type="button" onClick={() => open('list')} className={`${btnOutline} mt-4`}>{i18n.t('İlanlara dön')}</button></div>
         : companies.length === 0 ? <div><h1 className="font-display text-4xl font-semibold text-ink">{i18n.t('İş ilanlarım')}</h1><p className={`${warnBox} mt-6`}>{i18n.t('İlan oluşturmadan önce Şirketim ekranından bir şirket eklemelisin.')}</p><button type="button" onClick={onOpenCompany} className={`${btnPrimary} mt-5`}>{i18n.t('Şirketini tanıt')}</button></div>
           : route.view === 'form' ? <JobForm key={job?.id ?? 'new'} companies={companies} initialJob={job} onSave={save} onCancel={() => open('list')} saving={busy} failure={failure} />

@@ -22,6 +22,25 @@ maddeler: [QA_MASTER_CHECKLIST.md](QA_MASTER_CHECKLIST.md).
 **Performans.** 4 Mbit ve 100 ms gecikmede ana sayfanın ilk açılışı ortanca 2,7 saniye, önbellekli ikinci açılışı 0,4–0,5
 saniye. Yerelde ekran açılışları 0,2–0,4 saniye. Bu denetimde hız iyileştirmesi yapılmadı.
 
+**Aynı gün, ikinci bölüm.** Pathora yükleme göstergesi eklendi (`apps/web/src/shared/ui/loader`): ilk açılışta tam ekran,
+sayfa geçişinde içerik alanında, dar yerlerde satır içi. 14 yeni test (`WEB-YUK-001` – `014`). Tarayıcı testleri artık
+canlıdaki yazı tipleriyle çalışır: 144 / 144. GitHub'daki ilk çalışmada tarayıcı adımı başarısız oldu; sonraki
+çalışmada hangi testin takıldığı özet sayfasında görünür.
+
+**Aynı gün, üçüncü bölüm: yeni aday tasarımı** (dal `feature/yeni-tasarim`, canlıda değil). Giriş, kayıt ve bütün aday
+ekranları yeni tasarıma geçti; işveren ve yönetici ekranları eski görünümünde kaldı. Yalnız `apps/web` ve `tests` değişti.
+Yeni bağımlılık: `three` (3D sahneler, ayrı dosyada, sayfa çizildikten sonra iner). 3D desteklenmeyen cihazda resim görünür.
+
+| Denetim | Sonuç |
+|---|---|
+| Birim ve API testleri | 220 / 220 |
+| Tarayıcı testleri | 148 / 148 (`WEB-TAS-001` – `004` yeni) |
+| İşveren ve yönetici ekranları, 1440 ve 390 | 24 sayfa ve 8 pencere görüntüsü eskisiyle piksel piksel aynı |
+| CV PDF'i | Metin ve sayfa sayısı aynı |
+
+Denenmedi: gerçek telefon, Safari ve Firefox, ekran okuyucu, canlı sunucu. 3D sahneler yalnız yazılımla çizen bir
+tarayıcıda denendi; gerçek cihazdaki akıcılığı ölçülmedi.
+
 ## Yayın bekleyenler
 
 1. `sql/migrations/20261230_kota_iadesi_ve_yeniden_davet.sql` Supabase'de çalıştırılacak. Yalnız işlev ekler ve

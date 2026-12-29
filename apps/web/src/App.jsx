@@ -36,7 +36,10 @@ import { skillFromQuery, skillQuery } from './features/learning/learningModel.js
 import { SkillCardScreen } from './features/profile/components/SkillCardScreen.jsx';
 import { LegalScreen } from './features/legal/LegalScreen.jsx';
 import { LanguageSwitch } from './shared/ui/LanguageSwitch.jsx';
-import { Logo } from './shared/ui/Logo.jsx';
+import { PathoraLoader } from './shared/ui/loader/PathoraLoader.jsx';
+import { setCandidateDesign } from './design/mode.js';
+import { Brand } from './design/CandidateShell.jsx';
+import { bootVisible, closeBoot } from './shared/ui/loader/bootScreen.js';
 import { useConfirm } from './shared/ui/ConfirmDialog.jsx';
 import { forgetUnsavedChanges, hasUnsavedChanges, unsavedText } from './shared/forms/unsavedChanges.js';
 
@@ -185,6 +188,10 @@ export default function App() {
     setSignedInScreen(home);
   }, [ready, session]);
 
+  // Oturum ve adayın başlangıç bilgileri hazır olmadan hiçbir ekran çizilmez.
+  const starting = !ready || (!recoveryToken && session?.user?.role === 'aday' && signedInScreen === 'dashboard' && setupStatus?.userId !== session.user.id);
+  useEffect(() => { if (!starting) closeBoot(); }, [starting]);
+
   async function handleRegister(details) {
     const result = await register(details);
     if (result.emailConfirmationRequired || !result.session) {
@@ -207,8 +214,12 @@ export default function App() {
     setVisit((count) => count + 1);
   }
 
-  if (!ready) {
-    return <p className="p-8">{i18n.t("Oturum kontrol ediliyor...")}</p>;
+  // Giriş ekranları ve aday sayfaları yeni tasarımı kullanır; işveren ve yönetici ekranları aynı kalır.
+  setCandidateDesign(!session || recoveryToken != null || (session.user?.role ?? 'aday') === 'aday');
+
+  if (starting) {
+    // İlk açılışta index.html içindeki açılış ekranı zaten görünür; girişten sonra aynı ekran buradan gösterilir.
+    return bootVisible() ? null : <PathoraLoader variant="fullscreen" />;
   }
 
   if (recoveryToken) {
@@ -218,12 +229,9 @@ export default function App() {
   // The same legal screen serves signed-in and public visitors.
   const publicLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/account-deletion';
   if (!session && publicLegalPage) {
-    return <div className="min-h-screen bg-paper">
-      <header className="flex items-center justify-between border-b border-line bg-surface px-5 py-3 sm:px-8">
-        <button type="button" onClick={() => handleNavigate('login')} aria-label="Pathora" className="rounded-md"><Logo size="sm" /></button>
-        <LanguageSwitch />
-      </header>
-      <LegalScreen kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={handleNavigate} />
+    return <div className="outer">
+      <header className="head"><button type="button" onClick={() => handleNavigate('login')} aria-label="Pathora" className="mr-auto"><Brand /></button><LanguageSwitch /></header>
+      <LegalScreen candidate kind={window.location.pathname === '/privacy' ? 'privacy' : 'deletion'} onNavigate={handleNavigate} />
     </div>;
   }
 
@@ -231,9 +239,6 @@ export default function App() {
     let page;
     const role = session.user?.role;
     if (role === 'aday' && signedInScreen === 'dashboard') {
-      if (setupStatus?.userId !== session.user.id) {
-        return <p className="p-8">{i18n.t("Başlangıç ekranı yükleniyor...")}</p>;
-      }
       if (setupStatus.error) {
         return <main className="p-8"><p>{i18n.t("Başlangıç bilgileri yüklenemedi.")}</p><button type="button" onClick={() => window.location.reload()} className="mt-3 underline">{i18n.t('Tekrar dene')}</button></main>;
       }
@@ -244,7 +249,7 @@ export default function App() {
     const legalScreen = signedInScreen === 'legal/privacy' || signedInScreen === 'legal/account-deletion';
     const activeScreen = screenForRole(signedInScreen, role);
     if (legalScreen) {
-      page = <LegalScreen kind={signedInScreen === 'legal/privacy' ? 'privacy' : 'deletion'} onNavigate={navigateSignedIn} />;
+      page = <LegalScreen candidate={role === 'aday'} kind={signedInScreen === 'legal/privacy' ? 'privacy' : 'deletion'} onNavigate={navigateSignedIn} />;
     } else if (role === 'isveren') {
       // Anahtar her gezinmede değişir: menüye yeniden basmak ekranı baştan ve güncel açar.
       page = activeScreen === 'employer-jobs'

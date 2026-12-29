@@ -1,5 +1,5 @@
 import i18n from '../../../i18n.js';
-import { ArrowLeft } from 'lucide-react';
+import { Back, Head } from '../../../design/ui.jsx';
 import { ExperienceManager } from './ExperienceManager.jsx';
 import { EducationManager } from './EducationManager.jsx';
 import { CertificateManager } from './CertificateManager.jsx';
@@ -21,14 +21,9 @@ export function ProfileRecordsScreen({ kind, runAuthenticated, onBack }) {
   }
   const Manager = page.component;
 
-  return <div className="page-in px-5 py-8 text-ink sm:px-8">
-    <main className="mx-auto max-w-5xl">
-      {kind !== 'cv' && <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-wash"><ArrowLeft size={17} />{i18n.t("Kariyer profilime dön")}</button>}
-      <div className="mt-6">
-        <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{i18n.t(page.title)}</h1>
-        <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t(page.description)}</p>
-      </div>
-      <div className="mt-8"><Manager runAuthenticated={runAuthenticated} /></div>
-    </main>
-  </div>;
+  return <main className="in">
+    {kind !== 'cv' && <Back onClick={onBack}>{i18n.t('Kariyer profilime dön')}</Back>}
+    <Head title={i18n.t(page.title)} text={i18n.t(page.description)} />
+    {kind === 'cv' ? <Manager runAuthenticated={runAuthenticated} /> : <section className="card narrow"><Manager runAuthenticated={runAuthenticated} /></section>}
+  </main>;
 }

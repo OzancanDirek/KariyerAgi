@@ -1,6 +1,9 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Check, ChevronDown, List, Network, Plus, X } from 'lucide-react';
+import { Scene } from '../../design/Scene.jsx';
+import { Go, Ic } from '../../design/icons.jsx';
+import { Segments } from '../../design/ui.jsx';
 import { Modal } from '../../shared/ui/Modal.jsx';
 import { catalogName, searchKey } from '../../shared/i18n/catalogName.js';
 import { fieldMessage } from '../../shared/forms/validationMessages.js';
@@ -13,8 +16,6 @@ import { SkillGraph } from './SkillGraph.jsx';
 import { SkillQuizModal } from './SkillQuizModal.jsx';
 import { skillsApi } from './skillsApi.js';
 
-const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover disabled:opacity-50';
-const outline = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-base font-semibold text-ink hover:bg-wash disabled:opacity-50';
 
 /** Becerilerim: neyin var, neyi öğrenmelisin, sırada ne var. Her beceri kendi öğrenme sayfasına açılır. */
 export function SkillMapScreen({ runAuthenticated, roleId, onSelectRole, onOpenSkill, onOpenPlan, startCustom = false }) {
@@ -127,8 +128,8 @@ export function SkillMapScreen({ runAuthenticated, roleId, onSelectRole, onOpenS
   function openCatalog() { setError(''); setCustomFailure(null); setCatalogOpen(true); }
 
   const catalog = useMemo(() => new Map((map?.skills ?? []).map((skill) => [skill.id, skill])), [map]);
-  if (path.error && !roadmap) return <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8"><p role="alert" className="rounded-md bg-danger-bg p-4 text-base text-danger">{path.error} <button type="button" onClick={path.reload} className="ml-2 min-h-11 font-semibold underline">{t('Tekrar dene')}</button></p></main>;
-  if (!roadmap) return <main className="mx-auto max-w-7xl px-5 py-10 text-lg text-muted sm:px-8" role="status">{L('Becerilerin yükleniyor...', 'Loading your skills...')}</main>;
+  if (path.error && !roadmap) return <main><p role="alert" className="msg bad">{path.error} <button type="button" onClick={path.reload} className="btn t">{t('Tekrar dene')}</button></p></main>;
+  if (!roadmap) return <main><PathoraLoader message={i18n.t('Becerilerin yükleniyor…')} /></main>;
 
   const row = (skill) => catalog.get(skill.skillId) ?? (map.skills.find((item) => searchKey(item.name) === searchKey(skill.name)) ?? { id: skill.key, name: skill.name, nameEn: skill.nameEn, unmatched: true });
   const role = roadmap.roles.find((item) => item.id === roadmap.roleId);
@@ -151,58 +152,56 @@ export function SkillMapScreen({ runAuthenticated, roleId, onSelectRole, onOpenS
     skill.suggestedFromCv && L('CV’nde gördük', 'seen in your CV'),
   ].filter(Boolean).join(', ');
 
-  return <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 md:py-12">
-    <div className="page-in flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-      <div className="max-w-2xl"><h1 className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">{roleSkills.length > 0 ? (learn.length ? L(`${learn.length} beceri kaldı.`, `${learn.length} ${learn.length === 1 ? 'skill' : 'skills'} to go.`) : L('Bütün beceriler tamam.', 'You have every skill.')) : L('Becerilerin', 'Your skills')}</h1>
-        <p className="mt-4 max-w-[56ch] text-lg leading-8 text-muted">{roleSkills.length > 0 ? L(`${roleName} için gereken ${roleSkills.length} becerinin ${roleHave} tanesi sende var. Bir beceriye dokun, kaynakları ve testi aç.`, `You have ${roleHave} of the ${roleSkills.length} skills needed for ${roleName}. Tap a skill to open its resources and test.`) : L('Hedef mesleğini seç, hangi becerilerin eksik olduğunu gösterelim.', 'Choose your target profession and we will show which skills you are missing.')}</p></div>
-      <TargetRolePicker roadmap={roadmap} runAuthenticated={runAuthenticated} onChanged={changeTarget} />
+  const levels = roleSkills.map((skill) => (skill.selected ? (skill.verified ? 2 : 1) : 0)).sort((left, right) => left - right).slice(-14);
+  const banner = error && !catalogOpen && !suggestion;
+
+  return <main className="in">
+    <section className="card skh">
+      <div className="stack tx2"><h1>{roleSkills.length > 0 ? (learn.length ? L(`${learn.length} beceri kaldı.`, `${learn.length} ${learn.length === 1 ? 'skill' : 'skills'} to go.`) : L('Bütün beceriler tamam.', 'You have every skill.')) : L('Becerilerin', 'Your skills')}</h1>
+        <p className="sub">{roleSkills.length > 0 ? L(`${roleName} için gereken ${roleSkills.length} becerinin ${roleHave} tanesi sende var. Bir beceriye dokun, kaynakları ve testi aç.`, `You have ${roleHave} of the ${roleSkills.length} skills needed for ${roleName}. Tap a skill to open its resources and test.`) : L('Hedef mesleğini seç, hangi becerilerin eksik olduğunu gösterelim.', 'Choose your target profession and we will show which skills you are missing.')}</p>
+        <TargetRolePicker roadmap={roadmap} runAuthenticated={runAuthenticated} onChanged={changeTarget} />
+        {roleSkills.length > 0 && <Segments done={roleHave} total={roleSkills.length} tone="te" />}</div>
+      <Scene name="skills" eager n={levels.length || 10} state={{ lv: levels.length ? levels : Array(10).fill(0) }} label={roleSkills.length > 0 ? L(`${roleSkills.length} beceri sütunu, ${roleHave} tanesi yüksek`, `${roleSkills.length} skill columns, ${roleHave} of them tall`) : undefined} />
+    </section>
+    <div className={banner || notice ? 'sec1' : undefined}>
+      {banner && <p role="alert" className="msg bad">{error}</p>}
+      <p role="status" aria-live="polite" className={notice ? 'msg ok' : 'sr'}>{notice}</p>
     </div>
-    {roleSkills.length > 0 && <div className="mt-7 flex h-3 gap-1" aria-hidden="true">{[...roleSkills].sort((a, b) => Number(b.selected) - Number(a.selected)).map((skill) => <span key={skill.key} className={`flex-1 rounded-sm ${skill.selected ? 'bg-ok' : 'bg-line'}`} />)}</div>}
-    {error && !catalogOpen && !suggestion && <p role="alert" className="mt-6 rounded-md bg-danger-bg p-4 text-base text-danger">{error}</p>}
-    <p role="status" aria-live="polite" className={notice ? 'mt-6 flex items-center gap-2 rounded-md bg-ok-bg px-4 py-3 text-base font-semibold text-ok' : 'sr-only'}>{notice && <Check size={19} className="shrink-0" aria-hidden="true" />}{notice}</p>
 
     {showSetup && <CustomCareerSetup key={roadmap.targetTitle ?? ''} roadmap={roadmap} catalog={map.skills} runAuthenticated={runAuthenticated} onReady={changeTarget} onPickRole={(picked) => changeTarget(picked.id)} />}
 
-    {learn.length > 0 && <section aria-labelledby="learn-title" className="mt-12">
-      <button type="button" onClick={() => onOpenSkill(first)} className="group flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-lg bg-ink p-6 text-left text-white hover:bg-ink-hover sm:p-8">
-        <span className="min-w-0"><span className="block text-base text-white/80">{L('Önce bunu öğren', 'Learn this first')}</span><span className="mt-1 block font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{catalogName(first)}</span><span className="mt-2 block text-base text-white/80">{why(first)}</span></span>
-        <span className="inline-flex min-h-14 items-center gap-2 rounded-md bg-white px-5 text-lg font-semibold text-ink">{L('Öğrenmeye başla', 'Start learning')}<ArrowRight size={20} aria-hidden="true" /></span>
-      </button>
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-3"><h2 id="learn-title" className="font-display text-3xl font-semibold text-ink">{L('Öğrenmen gerekenler', 'Still to learn')}</h2><button type="button" onClick={onOpenPlan} className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-link underline underline-offset-4 hover:text-ink">{L('Haftalık plana böl', 'Turn into a weekly plan')}<ArrowRight size={18} aria-hidden="true" /></button></div>
-      <ul className="mt-4 border-t border-line-strong">{learn.map((skill) => {
-        const entry = row(skill);
-        const extras = [skill.resources.length > 0 && L(`${skill.resources.length} seçilmiş kaynak`, `${skill.resources.length} picked ${skill.resources.length === 1 ? 'resource' : 'resources'}`), skill.bank && L('ders ve test hazır', 'lesson and test ready')].filter(Boolean).join(', ');
-        return <li key={skill.key} className="grid items-center gap-x-5 border-b border-line-strong sm:grid-cols-[minmax(0,1fr)_auto]">
-          <button type="button" onClick={() => onOpenSkill(skill)} className="group flex min-h-[4.5rem] min-w-0 items-center gap-4 py-3.5 text-left"><span className="min-w-0 flex-1"><span className="block text-xl font-semibold text-ink underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{catalogName(skill)}</span><span className="block text-base text-muted">{why(skill)}{extras && `. ${extras.charAt(0).toLocaleUpperCase(en ? 'en' : 'tr')}${extras.slice(1)}.`}</span></span><ArrowRight size={20} className="shrink-0 text-muted group-hover:text-ink" aria-hidden="true" /></button>
-          <button type="button" disabled={pending.has(entry.id)} onClick={() => perform(entry, 'add')} aria-label={L(`${catalogName(skill)} bende var`, `I already have ${catalogName(skill)}`)} className={`${outline} mb-4 justify-self-start sm:mb-0`}><Check size={18} aria-hidden="true" />{L('Bende var', 'I have it')}</button>
-        </li>;
-      })}</ul>
-    </section>}
+    {learn.length > 0 && <section className="card on row sp wrap firstup"><div className="stack"><p className="sub">{L('Önce bunu öğren', 'Learn this first')}</p><h2 className="brk">{catalogName(first)}</h2><p className="sub">{why(first)}</p></div><button type="button" onClick={() => onOpenSkill(first)} className="btn a">{L('Öğrenmeye başla', 'Start learning')} <Go /></button></section>}
 
-    {fromCv.length > 0 && <section aria-labelledby="cv-title" className="mt-14 rounded-lg bg-wash p-5 sm:p-7">
-      <h2 id="cv-title" className="font-display text-2xl font-semibold text-ink">{L('CV’nde bunları gördük', 'We saw these in your CV')}</h2><p className="mt-1 text-base text-muted">{L('Doğruysa ekle, değilse gizle.', 'Add the right ones, hide the rest.')}</p>
-      <ul className="mt-4 divide-y divide-line-strong border-y border-line-strong">{fromCv.map((skill) => <li key={skill.id} className="flex flex-wrap items-center gap-3 py-3"><span className="min-w-0 flex-1 basis-40 text-lg font-semibold text-ink [overflow-wrap:anywhere]">{skill.unmatched ? skill.name : catalogName(skill)}</span><button type="button" disabled={pending.has(skill.id)} onClick={() => perform(skill, 'add')} className={outline}><Plus size={18} aria-hidden="true" />{t('Ekle')}</button><button type="button" disabled={pending.has(skill.id)} onClick={() => perform(skill, 'dismiss')} className="min-h-12 px-2 text-base font-semibold text-muted underline underline-offset-4 hover:text-ink">{L('Gizle', 'Hide')}</button></li>)}</ul>
-    </section>}
-
-    <section aria-labelledby="have-title" className="mt-14">
-      <div className="flex flex-wrap items-end justify-between gap-4"><h2 id="have-title" className="font-display text-3xl font-semibold text-ink">{L('Sende olanlar', 'You already have')} <span className="font-sans text-xl font-normal text-muted">({have.length})</span></h2>
-        <div className="flex flex-wrap gap-2.5">{have.length > 0 && <button type="button" onClick={() => setView(view === 'map' ? 'list' : 'map')} className={outline}>{view === 'map' ? <List size={18} aria-hidden="true" /> : <Network size={18} aria-hidden="true" />}{view === 'map' ? L('Liste olarak gör', 'Show as a list') : L('Ağaç olarak gör', 'Show as a tree')}</button>}<button type="button" onClick={openCatalog} className={primary}><Plus size={19} aria-hidden="true" />{t('Beceri ekle')}</button></div></div>
-      {view === 'map' && graphSkills.length > 0 ? <div className="mt-5"><SkillGraph skills={graphSkills} categories={map.categories.map((category) => ({ ...category, label: catalogName(category) }))} onAdd={(skill) => perform(skill, 'add')} onRemove={(skill) => perform(skill, 'remove')} onDismiss={(skill) => perform(skill, 'dismiss')} pending={pending} /></div>
-        : have.length > 0 ? <ul className="mt-5 grid gap-x-10 border-t border-line md:grid-cols-2">{have.map((skill) => {
+    <div className="duo sec">
+      {learn.length > 0 && <section aria-labelledby="learn-title"><h2 id="learn-title">{L('Öğrenmen gerekenler', 'Still to learn')}</h2>
+        <ul className="list sec1">{learn.map((skill) => {
           const entry = row(skill);
-          return <li key={skill.key} className="flex items-center gap-2 border-b border-line"><button type="button" onClick={() => onOpenSkill(skill)} className="group flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 text-left"><span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-ok-bg text-ok" aria-hidden="true"><Check size={18} strokeWidth={2.6} /></span><span className="min-w-0"><span className="block text-lg font-semibold text-ink underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{catalogName(skill)}</span>{skill.verified && <span className="block text-sm font-semibold text-ok">{L('Testle doğrulandı', 'Verified by a test')}</span>}</span></button><button type="button" disabled={pending.has(entry.id)} onClick={() => perform(entry, 'remove')} aria-label={L(`${catalogName(skill)} becerisini çıkar`, `Remove ${catalogName(skill)}`)} title={L('Çıkar', 'Remove')} className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-soft hover:bg-danger-bg hover:text-danger disabled:opacity-40"><X size={20} aria-hidden="true" /></button></li>;
-        })}</ul> : <p className="mt-4 max-w-[54ch] text-lg leading-8 text-muted">{L('Henüz beceri eklemedin. Bildiklerini ekle; ilanlar ve planın ona göre hazırlansın.', 'You have not added any skills yet. Add what you know so jobs and your plan can follow it.')}</p>}
-    </section>
+          const extras = [skill.resources.length > 0 && L(`${skill.resources.length} seçilmiş kaynak`, `${skill.resources.length} picked ${skill.resources.length === 1 ? 'resource' : 'resources'}`), skill.bank && L('ders ve test hazır', 'lesson and test ready')].filter(Boolean).join(', ');
+          return <li key={skill.key} className="srow"><button type="button" onClick={() => onOpenSkill(skill)}><b className="brk">{catalogName(skill)}</b><span className="sm dim">{why(skill)}{extras && `. ${extras.charAt(0).toLocaleUpperCase(en ? 'en' : 'tr')}${extras.slice(1)}.`}</span></button>
+            <button type="button" disabled={pending.has(entry.id)} onClick={() => perform(entry, 'add')} aria-label={L(`${catalogName(skill)} bende var`, `I already have ${catalogName(skill)}`)} className="btn g sm">{L('Bende var', 'I have it')}</button></li>;
+        })}</ul>
+        <p className="sec1"><button type="button" onClick={onOpenPlan} className="btn p">{L('Haftalık plana böl', 'Turn into a weekly plan')} <Go /></button></p></section>}
+      <div className="stack g28">
+        {fromCv.length > 0 && <section aria-labelledby="cv-title" className="card"><h2 id="cv-title">{L('CV’nde bunları gördük', 'We saw these in your CV')}</h2><p className="sub sm">{L('Doğruysa ekle, değilse gizle.', 'Add the right ones, hide the rest.')}</p>
+          <ul className="list sec1">{fromCv.map((skill) => <li key={skill.id} className="row sp"><b className="brk">{skill.unmatched ? skill.name : catalogName(skill)}</b><span className="row tight"><button type="button" disabled={pending.has(skill.id)} onClick={() => perform(skill, 'add')} className="btn g sm">{t('Ekle')}</button><button type="button" disabled={pending.has(skill.id)} onClick={() => perform(skill, 'dismiss')} className="btn t sm">{L('Gizle', 'Hide')}</button></span></li>)}</ul></section>}
+        <section aria-labelledby="have-title">
+          <div className="row sp wrap"><h2 id="have-title">{L('Sende olanlar', 'You already have')} ({have.length})</h2><div className="row tight wrap">{have.length > 0 && <button type="button" onClick={() => setView(view === 'map' ? 'list' : 'map')} className="btn t sm"><Ic n="tree" s={20} />{view === 'map' ? L('Liste olarak gör', 'Show as a list') : L('Ağaç olarak gör', 'Show as a tree')}</button>}<button type="button" onClick={openCatalog} className="btn g sm"><Ic n="plus" s={18} />{t('Beceri ekle')}</button></div></div>
+          {have.length === 0 ? <p className="sub sec1">{L('Henüz beceri eklemedin. Bildiklerini ekle; ilanlar ve planın ona göre hazırlansın.', 'You have not added any skills yet. Add what you know so jobs and your plan can follow it.')}</p>
+            : view === 'list' && <ul className="list sec1">{have.map((skill) => { const entry = row(skill); return <li key={skill.key} className="srow"><button type="button" onClick={() => onOpenSkill(skill)}><b className="brk">{catalogName(skill)}</b>{skill.verified && <span className="sm dim">{L('Testle doğrulandı', 'Verified by a test')}</span>}</button><button type="button" className="ico sm" disabled={pending.has(entry.id)} onClick={() => perform(entry, 'remove')} aria-label={L(`${catalogName(skill)} becerisini çıkar`, `Remove ${catalogName(skill)}`)} title={L('Çıkar', 'Remove')}><Ic n="x" s={18} /></button></li>; })}</ul>}
+        </section>
+      </div>
+    </div>
+    {view === 'map' && graphSkills.length > 0 && <SkillGraph skills={graphSkills} categories={map.categories.map((category) => ({ ...category, label: catalogName(category) }))} onAdd={(skill) => perform(skill, 'add')} onRemove={(skill) => perform(skill, 'remove')} onDismiss={(skill) => perform(skill, 'dismiss')} pending={pending} />}
 
-    {earlier.length > 0 && <details className="group mt-12 border-t border-line-strong pt-3"><summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden"><ChevronDown size={19} className="transition-transform group-open:rotate-180" aria-hidden="true" />{L(`Önceki hedeflerinden kalan test sonuçların (${earlier.length})`, `Test results from your earlier goals (${earlier.length})`)}</summary>
-      <ul className="mt-2 divide-y divide-line border-y border-line">{earlier.map((bank) => <li key={bank.id}><button type="button" onClick={() => onOpenSkill({ skillId: map.skills.find((item) => searchKey(item.name) === searchKey(bank.skillName))?.id, name: bank.skillName })} className="group/row flex min-h-14 w-full items-center gap-4 text-left"><span className="min-w-0 flex-1 text-lg font-semibold text-ink underline-offset-4 group-hover/row:underline">{i18n.t(bank.skillName)}</span><ArrowRight size={19} className="text-muted" aria-hidden="true" /></button></li>)}</ul></details>}
+    {earlier.length > 0 && <details className="card replan sec"><summary><Ic n="next" s={18} />{L(`Önceki hedeflerinden kalan test sonuçların (${earlier.length})`, `Test results from your earlier goals (${earlier.length})`)}</summary>
+      <ul className="list">{earlier.map((bank) => <li key={bank.id} className="srow"><button type="button" onClick={() => onOpenSkill({ skillId: map.skills.find((item) => searchKey(item.name) === searchKey(bank.skillName))?.id, name: bank.skillName })}><b>{i18n.t(bank.skillName)}</b></button><Ic n="next" s={18} /></li>)}</ul></details>}
 
     <SkillCatalogModal isOpen={catalogOpen} onClose={() => setCatalogOpen(false)} categories={map.categories} skills={map.skills} pending={pending} error={error} failure={customFailure} onAdd={(skill) => perform(skill, 'add')} onAddCustom={addNamedSkill} />
     {quizFor && <SkillQuizModal skill={quizFor.skill} bankId={quizFor.bankId} runAuthenticated={runAuthenticated} onClose={() => setQuizFor(null)} onPassed={async () => { await runAuthenticated((token) => skillsApi.add(token, quizFor.skill.id)); changeSkill(quizFor.skill, { selected: true }); refreshSoon(); }} />}
     <Modal isOpen={Boolean(suggestion)} onClose={() => setSuggestion(null)} title={`${suggestion?.name ?? ''} ${i18n.t('hangi alana ait?')}`}>
-      {error && <p role="alert" className="mb-4 rounded-md bg-danger-bg p-3 text-base text-danger">{error}</p>}
-      <select autoFocus aria-label={i18n.t('Beceri alanı')} value={suggestionCategoryId} onChange={(event) => setSuggestionCategoryId(event.target.value)} className="min-h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"><option value="">{i18n.t('Alan seç')}</option>{map.categories.map((category) => <option key={category.id} value={category.id}>{catalogName(category)}</option>)}</select>
-      <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setSuggestion(null)} className={outline}>{t('Vazgeç')}</button><button type="button" onClick={confirmSuggestion} disabled={!suggestionCategoryId || pending.has('custom')} className={primary}>{t('Becerilerime ekle')}</button></div>
+      {error && <p role="alert" className="msg bad mb-4">{error}</p>}
+      <select autoFocus aria-label={i18n.t('Beceri alanı')} value={suggestionCategoryId} onChange={(event) => setSuggestionCategoryId(event.target.value)} className="w-full"><option value="">{i18n.t('Alan seç')}</option>{map.categories.map((category) => <option key={category.id} value={category.id}>{catalogName(category)}</option>)}</select>
+      <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => setSuggestion(null)} className="btn g">{t('Vazgeç')}</button><button type="button" onClick={confirmSuggestion} disabled={!suggestionCategoryId || pending.has('custom')} className="btn p">{t('Becerilerime ekle')}</button></div>
     </Modal>
   </main>;
 }

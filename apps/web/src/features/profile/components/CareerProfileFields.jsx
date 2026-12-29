@@ -1,5 +1,4 @@
 import i18n from '../../../i18n.js';
-import { fieldClass } from './profileFormStyles.js';
 import { FieldError } from '../../../shared/forms/ValidatedForm.jsx';
 import { fieldMessages } from '../../../shared/forms/validationMessages.js';
 import { isProfileUrl } from '../../../shared/forms/validationRules.js';
@@ -60,26 +59,26 @@ export function careerToPayload(form) {
 
 export function CareerProfileFields({ form, updateField }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface p-6 md:p-9 space-y-9">
-        <div>
-          <h2 className="text-lg font-semibold text-ink">{i18n.t("Kendini anlat")}</h2>
-          <p className="mt-1 text-sm text-muted">{i18n.t("Unvanın ve kısa özetin profilinin ilk izlenimini oluşturur.")}</p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm font-medium">{i18n.t("Güncel unvan")}<input name="title" className={fieldClass} value={form.title} maxLength={150} placeholder={i18n.t("Örn. Yazılım geliştirici")} onChange={(event) => updateField('title', event.target.value)} /><FieldError name="title" /></label>
-            <label className="block text-sm font-medium">{i18n.t("Deneyim seviyesi")}<select name="experienceLevel" className={fieldClass} value={form.experienceLevel} onChange={(event) => updateField('experienceLevel', event.target.value)}><option value="">{i18n.t("Seçiniz")}</option>{levelOptions.map(([value, label]) => <option key={value} value={value}>{i18n.t(label)}</option>)}</select><FieldError name="experienceLevel" /></label>
+    <section className="stack g18">
+        <div className="stack g18">
+          <h3>{i18n.t("Kendini anlat")}</h3>
+          <p className="sub sm">{i18n.t("Unvanın ve kısa özetin profilinin ilk izlenimini oluşturur.")}</p>
+          <div className="two">
+            <label className="f">{i18n.t("Güncel unvan")}<input name="title" value={form.title} maxLength={150} placeholder={i18n.t("Örn. Yazılım geliştirici")} onChange={(event) => updateField('title', event.target.value)} /><FieldError name="title" /></label>
+            <label className="f">{i18n.t("Deneyim seviyesi")}<select name="experienceLevel" value={form.experienceLevel} onChange={(event) => updateField('experienceLevel', event.target.value)}><option value="">{i18n.t("Seçiniz")}</option>{levelOptions.map(([value, label]) => <option key={value} value={value}>{i18n.t(label)}</option>)}</select><FieldError name="experienceLevel" /></label>
           </div>
-          <label className="mt-5 block text-sm font-medium">{i18n.t("Hakkımda")}<textarea name="summary" className={`${fieldClass} min-h-32 resize-y`} value={form.summary} maxLength={2000} placeholder={i18n.t("Becerilerini, deneyimlerini ve ilgilendiğin alanları anlat...")} onChange={(event) => updateField('summary', event.target.value)} /><FieldError name="summary" /><span className="mt-1 block text-right text-xs font-normal text-soft">{form.summary.length}/2000</span></label>
+          <label className="f">{i18n.t("Hakkımda")}<textarea name="summary" value={form.summary} maxLength={2000} placeholder={i18n.t("Becerilerini, deneyimlerini ve ilgilendiğin alanları anlat...")} onChange={(event) => updateField('summary', event.target.value)} /><FieldError name="summary" /><span className="hint">{form.summary.length}/2000</span></label>
         </div>
 
-        <div className="border-t border-line pt-8">
-          <h2 className="text-lg font-semibold text-ink">{i18n.t("Bağlantılar ve görünürlük")}</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm font-medium">{i18n.t("LinkedIn")}<input name="linkedInUrl" className={fieldClass} type="text" inputMode="url" value={form.linkedInUrl} maxLength={300} placeholder="https://linkedin.com/in/..." onChange={(event) => updateField('linkedInUrl', event.target.value)} /><FieldError name="linkedInUrl" /></label>
-            <label className="block text-sm font-medium">{i18n.t("GitHub")}<input name="gitHubUrl" className={fieldClass} type="text" inputMode="url" value={form.gitHubUrl} maxLength={300} placeholder="https://github.com/..." onChange={(event) => updateField('gitHubUrl', event.target.value)} /><FieldError name="gitHubUrl" /></label>
-            <label className="block text-sm font-medium">{i18n.t("Portfolyo")}<input name="portfolioUrl" className={fieldClass} type="url" value={form.portfolioUrl} maxLength={300} placeholder="https://..." onChange={(event) => updateField('portfolioUrl', event.target.value)} /><FieldError name="portfolioUrl" /></label>
-            <label className="block text-sm font-medium">{i18n.t("Profil görünürlüğü")}<select name="visibility" className={fieldClass} value={form.visibility} onChange={(event) => updateField('visibility', event.target.value)}><option value="gizli">{i18n.t("Gizli")}</option><option value="basvurulanlar">{i18n.t("Başvurulan ilanlar")}</option><option value="herkese_acik">{i18n.t("Herkese açık")}</option></select><FieldError name="visibility" /></label>
+        <div className="stack g18">
+          <h3>{i18n.t("Bağlantılar ve görünürlük")}</h3>
+          <div className="two">
+            <label className="f">{i18n.t("LinkedIn")}<input name="linkedInUrl" type="text" inputMode="url" value={form.linkedInUrl} maxLength={300} placeholder="https://linkedin.com/in/..." onChange={(event) => updateField('linkedInUrl', event.target.value)} /><FieldError name="linkedInUrl" /></label>
+            <label className="f">{i18n.t("GitHub")}<input name="gitHubUrl" type="text" inputMode="url" value={form.gitHubUrl} maxLength={300} placeholder="https://github.com/..." onChange={(event) => updateField('gitHubUrl', event.target.value)} /><FieldError name="gitHubUrl" /></label>
+            <label className="f">{i18n.t("Portfolyo")}<input name="portfolioUrl" type="url" value={form.portfolioUrl} maxLength={300} placeholder="https://..." onChange={(event) => updateField('portfolioUrl', event.target.value)} /><FieldError name="portfolioUrl" /></label>
+            <label className="f">{i18n.t("Profil görünürlüğü")}<select name="visibility" value={form.visibility} onChange={(event) => updateField('visibility', event.target.value)}><option value="gizli">{i18n.t("Gizli")}</option><option value="basvurulanlar">{i18n.t("Başvurulan ilanlar")}</option><option value="herkese_acik">{i18n.t("Herkese açık")}</option></select><FieldError name="visibility" /></label>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted">{i18n.t("Görünürlük tercihin kaydedilir.")}</p>
+          <p className="hint">{i18n.t("Görünürlük tercihin kaydedilir.")}</p>
         </div>
 
     </section>

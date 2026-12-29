@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock3, Mail, ShieldCheck, UserRoundX } from 'lucide-react';
 
+import { Go, Ic } from '../../design/icons.jsx';
+
 const EMAIL = 'kariyerbeceri@gmail.com';
 
 const content = {
@@ -65,7 +67,7 @@ const content = {
   },
 };
 
-export function LegalScreen({ kind, onNavigate }) {
+export function LegalScreen({ kind, onNavigate, candidate = false }) {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'tr';
   const locale = content[language];
@@ -78,6 +80,17 @@ export function LegalScreen({ kind, onNavigate }) {
     document.title = `${page.title} | Pathora`;
     return () => { document.title = previous; };
   }, [page.title]);
+
+  if (candidate) return <main className="in">
+    <header className="lh"><Ic n={deletion ? 'me' : 'shield'} s={38} /><h1>{page.title}</h1><p className="sub">{page.intro}</p><p className="meta"><span><Ic n="time" />{locale.common.updated}</span></p></header>
+    <div className="lb2">
+      <nav className="toc" aria-label={locale.common.contents}><p className="dim sm">{locale.common.contents}</p>{page.sections.map((section) => <button key={section.id} type="button" onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{section.title}</button>)}</nav>
+      <div className="ls2">
+        {page.sections.map((section) => <section key={section.id} id={section.id}><h2>{section.title}</h2>{section.text?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.steps && <ol className="steps">{section.steps.map((step) => <li key={step}><span>{step}</span></li>)}</ol>}</section>)}
+        <div className="row wrap"><a className="btn g brk" href={`mailto:${EMAIL}`}><Ic n="mail" s={20} />{locale.common.contact}: {EMAIL}</a><button type="button" className="btn g" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')}>{page.related} <Go /></button></div>
+      </div>
+    </div>
+  </main>;
 
   return <main className="min-h-[70vh] bg-wash px-4 py-8 text-ink sm:px-6 sm:py-12">
     <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-surface ">

@@ -1,5 +1,5 @@
 // Telefonda menülerin her rolde çalıştığını ve kullanıcının yazdığı HTML'in kod olarak işlenmediğini denetler.
-import { test, expect, signIn, settled, account, employer, withCv, must } from './helpers.mjs';
+import { test, expect, signIn, settled, account, employer, withCv, must, localFonts } from './helpers.mjs';
 let no = 0;
 for (const role of ['aday', 'isveren', 'yonetici']) test(`WEB-NAV-00${++no} [${role}] P1 Telefon menüsündeki her bölüm ve sekme kendi sayfasını açar; geri düğmesi ve yenileme doğru sayfada kalır`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -26,6 +26,6 @@ test('WEB-SEC-001 [aday+işveren] P1 Profile, ön yazıya ve ilana yazılan HTML
   must(await user.post(`/jobs/${boss.job.id}/applications`, { cvFileId: cv.id, coverLetter: `Merhaba, bu ilana başvurmak istiyorum. ${html}` }));
   const open = async (target, who, screens) => { await signIn(target, who); for (const screen of screens) { await target.goto(`/${screen}`); await settled(target); await expect(target.locator('main').first()).toContainText('onerror'); expect(await target.evaluate(() => window.__calisti)).toBeUndefined(); expect(await target.locator('img[src="x"]').count()).toBe(0); } };
   await open(page, user, ['records-experiences', `candidate-jobs?job=${boss.job.id}`]);
-  const context = await browser.newContext({ baseURL: process.env.WEB_URL ?? 'http://localhost:4173', locale: 'tr-TR' }); const work = await context.newPage(); await signIn(work, boss, { screen: 'employer-candidates' });
+  const context = await browser.newContext({ baseURL: process.env.WEB_URL ?? 'http://localhost:4173', locale: 'tr-TR' }); await localFonts(context); const work = await context.newPage(); await signIn(work, boss, { screen: 'employer-candidates' });
   await work.locator('main').getByText(user.details.ad).first().click(); await settled(work); await expect(work.locator('body')).toContainText('onerror'); expect(await work.evaluate(() => window.__calisti)).toBeUndefined(); expect(await work.locator('img[src="x"]').count()).toBe(0); await context.close();
 });

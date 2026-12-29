@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Building2, Link2, RefreshCw } from 'lucide-react';
@@ -44,7 +45,7 @@ export function AdminHomeScreen({ runAuthenticated, onOpen }) {
     return () => { active = false; };
   }, [runAuthenticated, reloadKey]);
 
-  if (!data) return <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8"><p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p></main>;
+  if (!data) return <main><PathoraLoader /></main>;
   const [companies, resources, skills, courses] = data.values;
   const waiting = companies?.length ?? 0;
   const coverage = skills && resources && courses ? skillCoverage(skills, resources, courses) : null;

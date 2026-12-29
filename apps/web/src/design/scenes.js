@@ -1,0 +1,392 @@
+// Pathora 3D illustration system.
+// One idea in every scene: the route is a wire, the person is the amber bead on it.
+// Tek çizici bütün sahneleri çizer ve sonucu görünen 2B tuvallere kopyalar. Scene.jsx bu dosyayı gerektiğinde yükler.
+import * as THREE from 'three';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const PI = Math.PI;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const lerp = (a, b, k) => a + (b - a) * k;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+
+/* ---------- materials: matte ceramic, one lacquered accent ---------- */
+const PAL = {
+  light: { base: 0xf6f5f0, base2: 0xcfd6cc, line: 0x182644, deep: 0x1c2c4e, paper: 0xffffff, mark: 0xc3cac6, amber: 0xeb9f0c, teal: 0x1f9384, mute: 0xaeb8b2, shadow: .2 },
+  dark: { base: 0x2b3f6b, base2: 0x1f3056, line: 0xf5f2ea, deep: 0x3a5288, paper: 0xf5f2ea, mark: 0xb9c0ca, amber: 0xf3a614, teal: 0x2fae9d, mute: 0x506695, shadow: .42 }
+};
+const matCache = {};
+function mats(tone) {
+  if (matCache[tone]) return matCache[tone];
+  const p = PAL[tone], m = {};
+  for (const k of ['base', 'base2', 'line', 'deep', 'paper', 'mark', 'mute'])
+    m[k] = new THREE.MeshStandardMaterial({ color: p[k], roughness: k === 'line' ? .42 : .66, metalness: 0, envMapIntensity: tone === 'light' ? .56 : .72 });
+  for (const k of ['amber', 'teal'])
+    m[k] = new THREE.MeshPhysicalMaterial({ color: p[k], roughness: .34, clearcoat: .55, clearcoatRoughness: .28, envMapIntensity: .8 });
+  m.text = new THREE.MeshStandardMaterial({ color: 0x182644, roughness: .5, envMapIntensity: .5 });
+  m.paper.emissive.set(0xffffff); m.paper.emissiveIntensity = tone === 'light' ? .13 : .06;
+  m.shadow = new THREE.ShadowMaterial({ opacity: p.shadow, color: tone === 'light' ? 0x14213d : 0x000000 });
+  m.beam = new THREE.MeshBasicMaterial({ color: p.amber, transparent: true, opacity: .2, side: THREE.DoubleSide, depthWrite: false });
+  return matCache[tone] = m;
+}
+
+/* ---------- geometry ---------- */
+function crease(g, limit = .7) {
+  const p = g.attributes.position, n = p.count, map = new Map(), fn = [], cos = Math.cos(limit);
+  const a = V(), b = V(), c = V();
+  const key = i => `${Math.round(p.getX(i) * 1e3)},${Math.round(p.getY(i) * 1e3)},${Math.round(p.getZ(i) * 1e3)}`;
+  for (let i = 0; i < n; i += 3) {
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2);
+    const f = c.clone().sub(b).cross(a.clone().sub(b)), len = f.length();
+    fn.push(f); f.unit = len ? f.clone().divideScalar(len) : V(0, 1, 0);
+    for (let j = 0; j < 3; j++) { const k = key(i + j); map.has(k) ? map.get(k).push(f) : map.set(k, [f]); }
+  }
+  const out = new Float32Array(n * 3), s = V();
+  for (let i = 0; i < n; i++) {
+    const f = fn[(i / 3) | 0]; s.set(0, 0, 0);
+    for (const o of map.get(key(i))) if (o.unit.dot(f.unit) > cos) s.add(o);
+    s.normalize(); out.set([s.x, s.y, s.z], i * 3);
+  }
+  g.setAttribute('normal', new THREE.BufferAttribute(out, 3));
+  return g;
+}
+// standing plate, centred on the origin, facing +z
+function plate(w, h, t, r = .2, b = .05) {
+  b = Math.min(b, t / 2.2); r = Math.min(r, w / 2 - .001, h / 2 - .001);
+  const x = w / 2 - b, y = h / 2 - b, q = Math.max(.02, r - b), n = 9, pts = [];
+  [[x - q, -y + q, -PI / 2], [x - q, y - q, 0], [-x + q, y - q, PI / 2], [-x + q, -y + q, PI]].forEach(([cx, cy, a0]) => { for (let i = 0; i <= n; i++) { const a = a0 + i / n * PI / 2, v = new THREE.Vector2(cx + Math.cos(a) * q, cy + Math.sin(a) * q), l = pts[pts.length - 1]; if (!l || l.distanceTo(v) > 1e-3) pts.push(v); } });
+  const s = new THREE.Shape(pts);
+  const g = new THREE.ExtrudeGeometry(s, { depth: t - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4 });
+  g.translate(0, 0, -(t - 2 * b) / 2);
+  return crease(g);
+}
+// lying slab, its top at y = 0
+const slab = (w, d, h, r = .5, b = .09) => plate(w, d, h, r, b).rotateX(-PI / 2).translate(0, -h / 2, 0);
+
+function mesh(g, m, x = 0, y = 0, z = 0, o = {}) {
+  const e = new THREE.Mesh(g, m); e.position.set(x, y, z);
+  e.castShadow = o.cast !== false; e.receiveShadow = o.receive !== false; return e;
+}
+const ball = (r, m, x, y, z) => mesh(new THREE.SphereGeometry(r, 40, 28), m, x, y, z);
+const torus = (r, t, m, arc = PI * 2) => mesh(new THREE.TorusGeometry(r, t, 24, 96, arc), m);
+function wire(pts, r, m, o = {}) {
+  const c = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); c.arcLengthDivisions = 800;
+  const segs = o.segs || 220, g = new THREE.Group();
+  const body = mesh(new THREE.TubeGeometry(c, segs, r, 18), m); g.add(body);
+  const cap = o.caps === false ? [] : [ball(r, m, ...c.getPoint(0).toArray()), ball(r, m, ...c.getPoint(1).toArray())];
+  g.add(...cap);
+  g.curve = c; g.body = body;
+  g.reveal = u => { body.geometry.setDrawRange(0, Math.round(clamp(u) * segs) * 18 * 6); if (cap[1]) cap[1].visible = u > .995; };
+  return g;
+}
+const tick = (s, m) => wire([V(-.34 * s, 0, 0), V(-.1 * s, -.24 * s, 0), V(.36 * s, .28 * s, 0)], .075 * s, m, { segs: 24 });
+const bead = (r, m) => { const g = new THREE.Group(); g.add(ball(r, m, 0, 0, 0)); return g; };
+
+function doc(w, h, M, o = {}) {
+  const g = new THREE.Group(); g.add(mesh(plate(w, h, .16, .16, .04), M.paper));
+  const f = .1, L = (lw, y, m = M.mark, x0 = -w * .38, lh = h * .026) => { const e = mesh(plate(lw, lh, .05, lh / 2, .012), m, x0 + lw / 2, y, f, { cast: false }); g.add(e); return e; };
+  L(w * .44, h * .38, M.text, -w * .38, h * .05); L(w * .28, h * .31, M.amber);
+  if (!o.lite) g.add(mesh(new THREE.CylinderGeometry(w * .1, w * .1, .06, 40).rotateX(PI / 2), M.teal, w * .27, h * .35, f, { cast: false }));
+  const rows = o.rows || 6;
+  for (let i = 0; i < rows; i++) L(w * [.74, .66, .72, .5, .7, .58][i % 6], h * (.2 - i * .105));
+  return g;
+}
+function jobcard(w, h, M, m = M.paper) {
+  const g = new THREE.Group(); g.add(mesh(plate(w, h, .18, .2, .05), m));
+  const f = .11, dark = m === M.deep || m === M.line;
+  g.add(mesh(plate(h * .32, h * .32, .08, .09, .02), M.amber, -w / 2 + h * .32, h * .2, f, { cast: false }));
+  const L = (lw, x, y, mm) => g.add(mesh(plate(lw, h * .075, .05, h * .037, .012), mm, x + lw / 2, y, f, { cast: false }));
+  L(w * .44, -w / 2 + h * .62, h * .27, dark ? M.paper : M.text); L(w * .28, -w / 2 + h * .62, h * .11, M.mark);
+  L(w * .24, -w / 2 + h * .16, -h * .28, M.teal); L(w * .2, -w / 2 + h * .16 + w * .28, -h * .28, M.mark);
+  return g;
+}
+
+/* ---------- the scenes ---------- */
+const S = {};
+
+// The route climbs three platforms and becomes the P of the logo.
+S.hero = (M, port) => {
+  const g = new THREE.Group(), X = 3.1, Y = .9;
+  const plats = [[-8.6, -2.35, 3.1, 5, 3.9], [-2.9, -.95, 2.6, 5, 3.9], [3.7, .45, .5, 5.6, 4.4]];
+  plats.forEach(([x, y, z, w, d], i) => {
+    g.add(mesh(slab(w, d, .62, .7), M.base, x, y, z));
+    g.add(mesh(slab(w - .9, d - .9, 1.1, .6), M.base2, x, y - .62, z));
+  });
+  const pts = [V(-10.3, -1.9, 4), V(-9, -1.92, 4.1), V(-7.4, -1.9, 3.5), V(-6, -1.5, 3), V(-4.8, -.62, 3.3), V(-3.2, -.5, 3.7), V(-1.4, -.45, 3.1), V(0, 0, 2.2), V(1.3, .75, 1.5), V(2.3, .92, .9), V(2.95, 1.05, .35), V(X, 1.65, .04), V(X, 2.6, 0), V(X, 4, 0), V(X, 5.5, 0), V(X, 6.7, 0), V(X + .16, 7.3, 0), V(X + .75, 7.52, 0), V(X + 1.6, 7.52, 0)];
+  for (let i = 1; i < 9; i++) { const a = PI / 2 - i * PI / 9; pts.push(V(X + 1.75 + Math.cos(a) * 1.62, 5.9 + Math.sin(a) * 1.62, 0)); }
+  pts.push(V(X + 1.6, 4.28, 0), V(X + .95, 4.28, 0));
+  const w = wire(pts, .37, M.line, { segs: 420 }); g.add(w);
+  const b = bead(.68, M.amber); g.add(b);
+  const ring = torus(.92, .24, M.teal); ring.rotation.x = PI / 2; ring.position.set(X, .78, 0); g.add(ring);
+  const cv = doc(1.9, 2.5, M, { lite: true, rows: 5 }); cv.position.set(-9.1, -1.05, 1.9); cv.rotation.set(-.12, .32, 0); g.add(cv);
+  const bars = [.8, 1.35, 2].map((h, i) => { const e = mesh(plate(.62, h, .62, .2, .08), [M.mute, M.paper, M.teal][i], -3.9 + i * .92, -.95 + h / 2, 1.6); g.add(e); return e; });
+  const jc = jobcard(2.7, 1.6, M); jc.position.set(8.35, 3.1, 1.2); jc.rotation.set(-.05, -.42, .02); g.add(jc);
+  const jb = jobcard(2.1, 1.25, M); jb.position.set(8.9, 5.35, -.9); jb.rotation.set(0, -.5, -.03); g.add(jb);
+  const ok = new THREE.Group(); ok.add(mesh(new THREE.CylinderGeometry(.42, .42, .18, 40).rotateX(PI / 2), M.teal)); const tk = tick(.62, M.paper); tk.position.z = .14; ok.add(tk); ok.position.set(1.35, .8, .14); jc.add(ok);
+  let t0 = null;
+  return {
+    group: g, floor: -4.6, dir: V(-.2, .27, 1), pins: [() => V(-8.2, -3.3, 5), () => V(-2.6, -1.95, 4.6), () => V(4.2, -.6, 2.8), () => V(8.35, 2.0, 1.4), () => V(8.9, 6.35, -.7), () => V(1.9, 7.9, 0)],
+    view: a => port || a < 1.25 ? { t: V(-.5, 2, 1), w: 23, h: 14 } : { t: V(-2.7, 2.3, 1), w: 26, h: 13.6 },
+    update(t) {
+      if (t0 === null) t0 = t;
+      const T = 11, H = 6, c = still.matches ? 99 : (t - t0) % (T + H), u = clamp(c / T);
+      w.curve.getPointAt(ease(u), b.position);
+      const s = c < .5 ? c / .5 : c > T + H - .4 ? (T + H - c) / .4 : 1; b.scale.setScalar(still.matches ? 1 : Math.max(.001, s));
+      jc.position.y = 3.1 + Math.sin(t * .9) * .1; jb.position.y = 5.35 + Math.sin(t * .75 + 2) * .12;
+      cv.position.y = -1.02 + Math.sin(t * .8 + 1) * .05;
+      ring.scale.setScalar(1 + .05 * Math.sin(t * 1.6));
+    }, rest(t) { w.curve.getPointAt(1, b.position); b.scale.setScalar(1); t0 = null; }
+  };
+};
+
+// Floating steps, one per stop. The bead stands on the current one.
+// set({ at: 2, done: [1, 1, 0, 1, 1, 0] })
+S.stairs = (M, port, n) => {
+  const g = new THREE.Group(), N = n || 6, steps = [], W = 13.4 / N, rise = 5.4 / N, top = i => i * rise;
+  const pts = [V(-1.9, -.15, .85)];
+  for (let i = 0; i < N; i++) {
+    const x = i * W, o = new THREE.Group(); o.position.set(x, top(i), 0);
+    o.col = mesh(slab(W - .14, 3, .5, .3, .07), M.base); o.low = mesh(slab(W - .56, 2.4, .74, .24, .06), M.base2, 0, -.5, 0);
+    o.cap = mesh(slab(Math.min(1.5, W - .5), .95, .12, .2, .04), M.base2, 0, .08, -.78); o.k = tick(.74, M.text); o.k.rotation.x = -PI / 2; o.k.position.set(0, .13, -.78);
+    o.add(o.col, o.low, o.cap, o.k); g.add(o); pts.push(V(x, top(i) + .46, .6)); steps.push(o);
+  }
+  const e = V((N - 1) * W + 1.95, top(N - 1) + 1.35, .6); pts.push(e);
+  const rail = wire(pts, .1, M.mute, { segs: 360 }), done = wire(pts, .18, M.line, { segs: 360 }); g.add(rail, done);
+  const ring = torus(.86, .2, M.teal); ring.position.copy(e); ring.rotation.y = .5; g.add(ring);
+  const b = bead(.6, M.amber); g.add(b);
+  g.position.set(-6.1, -2.6, 0);
+  const at = i => i >= N ? 1 : (1 + i) / (pts.length - 1);
+  let u = null, st = { at: 0, done: [] }, p = V();
+  return {
+    group: g, floor: -4.7, dir: V(-.42, .5, 1), view: a => a < 1.2 ? { t: V(-.1, -.2, 0), w: 16.8, h: 11 } : { t: V(-.1, -.3, 0), w: 16.6, h: 10.4 },
+    set(s) { st = s; steps.forEach((o, i) => { o.k.visible = !!s.done[i]; o.cap.material = s.done[i] ? M.paper : i === s.at ? M.amber : M.base2; o.col.material = i === s.at ? M.deep : M.base; }); },
+    update(t, dt) {
+      const goal = at(st.at); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 2.4));
+      rail.curve.getPoint(clamp(u), p); b.position.copy(p); b.position.y += .12 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .12);
+      done.reveal(invert(rail.curve, u)); ring.rotation.y = .5 + Math.sin(t * .6) * .25;
+      if (!still.matches) steps.forEach((o, i) => { o.position.y = top(i) + Math.sin(t * .8 + i * .55) * .035; });
+    }
+  };
+};
+// t parameter -> arc length share (TubeGeometry is laid out by arc length)
+function invert(c, t) {
+  const L = c.getLengths(), n = L.length - 1, i = clamp(t) * n, a = Math.floor(i), b = Math.min(n, a + 1);
+  return lerp(L[a], L[b], i - a) / L[n];
+}
+
+// 5 to 8 weeks and the goal. Platforms are pickable; the page puts real buttons on them.
+// set({ n: 5, at: 1, sel: 1, pegs: [[1, 1], [1, 0], ...] })
+S.road = (M, port, n) => {
+  const g = new THREE.Group(), N = (n || 5) + 1, SP = 19 / (N - 1);
+  const P = port
+    ? [...Array(N)].map((_, i) => V(i % 2 ? 1.75 : -1.75, (i * .72 - 1.6) * 5 / (N - 1), (6.2 - i * 2.75 * 5 / (N - 1))))
+    : [...Array(N)].map((_, i) => V(-9.6 + i * SP, -1.7 + 4.2 * Math.pow(i / (N - 1), 1.15), i === N - 1 ? -.7 : i % 2 ? -1.2 : 1.7));
+  const nodes = P.map((p, i) => {
+    const n = new THREE.Group(), last = i === N - 1, w = last ? 3.3 : port ? Math.min(2.75, 13.75 / (N - 1)) : Math.min(2.75, SP * .76); n.position.copy(p);
+    n.top = mesh(slab(w, w, .5, .62), M.base); n.low = mesh(slab(w - .7, w - .7, .8, .5), M.base2, 0, -.5, 0); n.add(n.top, n.low);
+    n.pegs = last ? [] : [-.45, .45].map(x => { const e = mesh(new THREE.CylinderGeometry(.25, .25, .3, 32), M.base2, x, .15, w * .3); n.add(e); return e; });
+    n.top.userData.i = n.low.userData.i = i; n.y0 = p.y; g.add(n); return n;
+  });
+  const end = nodes[N - 1], E = P[N - 1];
+  const pts = [];
+  P.forEach((p, i) => { pts.push(V(p.x - (i === N - 1 ? .53 : 0), p.y + .5, p.z)); if (i < N - 1) { const q = P[i + 1], m = p.clone().lerp(q, .5); pts.push(V(m.x, m.y + (port ? .15 : .1), m.z)); } });
+  const rail = wire(pts, .13, M.mute, { segs: 300 }), done = wire(pts, .23, M.line, { segs: 300 }); g.add(rail, done);
+  // the goal: a small P, the logo
+  const s = .44, q = [[0, .1], [0, 2], [0, 4.6], [.12, 5.3], [.7, 5.6], [1.7, 5.6], [2.9, 5.1], [3.3, 4], [2.9, 2.9], [1.7, 2.4], [1, 2.4]].map(([x, y]) => V(E.x + (x - 1.2) * s, E.y + .5 + y * s, E.z));
+  g.add(wire(q, .2, M.line, { segs: 160 })); const ring = torus(.42, .12, M.teal); ring.rotation.x = PI / 2; ring.position.set(E.x - 1.2 * s, E.y + .45, E.z); g.add(ring);
+  g.add(ball(.3, M.amber, E.x + (1 - 1.2) * s, E.y + .5 + 2.4 * s, E.z));
+  const b = bead(.46, M.amber); g.add(b);
+  let st = { at: 0, sel: 0, pegs: [] }, u = null, p = V(), hover = -1;
+  const base = port ? V(0, -.35, -.5) : V(0, .42, .2), T = base.clone();
+  return {
+    group: g, floor: port ? -4 : -4.2, dir: port ? V(.0, .95, 1) : V(-.12, .62, 1), pins: P.map((p, i) => () => V(p.x, nodes[i].position.y - (port ? .2 : 1), p.z + (port ? 1.7 : 1.75))), picks: nodes.flatMap(n => [n.top, n.low]),
+    view: () => port ? { t: T, w: 7.8, h: 18.8 } : { t: T, w: 25.5, h: 13.4 },
+    set(s) {
+      st = s; nodes.forEach((n, i) => {
+        const full = i < s.at, now = i === s.at; n.top.material = i === s.sel ? M.deep : full ? M.paper : M.base;
+        n.pegs.forEach((e, j) => { const l = s.pegs[i] || [], d = l[j]; e.visible = j < l.length; e.position.x = l.length < 2 ? 0 : (j ? .45 : -.45); e.material = d ? M.teal : now ? M.amber : M.base2; e.position.y = d ? .1 : .17; });
+      });
+    },
+    hover(i) { hover = i; },
+    update(t, dt) {
+      const goal = st.at * 2 / (pts.length - 1); u = u === null || still.matches ? goal : lerp(u, goal, 1 - Math.exp(-dt * 1.8));
+      rail.curve.getPoint(u, p); b.position.copy(p); b.position.y += .1 + Math.abs(Math.sin(t * 1.5)) * .12;
+      done.reveal(invert(rail.curve, u)); done.visible = u > .004;
+      nodes.forEach((n, i) => { const y = n.y0 + (i === st.sel ? .16 : i === hover ? .1 : 0) + (still.matches ? 0 : Math.sin(t * .7 + i) * .035); n.position.y = lerp(n.position.y, y, 1 - Math.exp(-dt * 8)); });
+      const want = base.clone(); if (!port) want.x += clamp(P[Math.min(st.sel, N - 1)].x * .1, -1.2, 1.2); T.lerp(want, 1 - Math.exp(-dt * 3));
+    }
+  };
+};
+
+// Profile on the left, openings on the right, one wire per shared skill. Teal = matched, amber = still missing.
+// set({ links: [1, 1, 1, 0] })  one entry per skill the opening lists, at most four; there is no score in this scene
+S.match = M => {
+  const g = new THREE.Group(), R = [1.35, .45, -.45, -1.35];
+  const me = new THREE.Group(); me.add(mesh(plate(3.3, 4.5, .3, .36, .08), M.deep));
+  me.add(mesh(new THREE.SphereGeometry(.5, 40, 24).scale(1, 1, .4), M.amber, -.72, 1.25, .2), mesh(plate(1.3, .22, .06, .11, .015), M.paper, .55, 1.42, .18), mesh(plate(.85, .16, .06, .08, .015), M.mark, .33, 1.08, .18));
+  for (let i = 0; i < 4; i++) me.add(mesh(plate(2.1 - i % 2 * .5, .18, .06, .09, .015), M.mark, -.2 - i % 2 * .25, .3 - i * .55, .18));
+  me.position.set(-4.7, 0, 0); me.rotation.y = .3; g.add(me);
+  const back = [[4.9, 2.1, -2.6, -.34], [6, -1.35, -1.9, -.44]].map(([x, y, z, r]) => { const c = jobcard(3.4, 2, M); c.position.set(x, y, z); c.rotation.y = r; g.add(c); return c; });
+  const c = new THREE.Group(); c.add(mesh(plate(4, 4.1, .28, .32, .08), M.paper)); const hd = jobcard(3.3, 1.45, M); hd.children[0].visible = false; hd.position.set(.1, 1, .06); c.add(hd);
+  c.position.set(3, -.25, 1.1); c.rotation.y = -.3; g.add(c);
+  const chips = R.map((_, i) => { const e = mesh(plate(1.5, .4, .1, .16, .03), M.mark, i % 2 ? .86 : -.86, i < 2 ? -.42 : -1.12, .2, { cast: false }); c.add(e); return e; });
+  const links = R.map((y, i) => {
+    const a = V(-3.15, y, .42), z = V(1.14, y * .78 - .25, 1.62), m = V(-1, y * 1.12 + .1, 1.5 - i * .16);
+    const on = wire([a, V(-2.2, y * 1.05, .9), m, V(.2, y * .85 - .2, 1.8), z], .1, M.teal, { segs: 90 }), off = wire([a, V(-2.75, y, .62)], .1, M.mute, { segs: 12 });
+    const p0 = ball(.2, M.teal, ...a.toArray()), p1 = ball(.2, M.teal, ...z.toArray()); g.add(on, off, p0, p1); return { on, off, p0, p1, u: 0 };
+  });
+  const b = bead(.27, M.amber); g.add(b);
+  let st = { links: [1, 1, 1, 0] }, p = V();
+  return {
+    group: g, floor: -3.6, dir: V(-.05, .24, 1), view: () => ({ t: V(.6, -.05, 0), w: 15.4, h: 8.2 }),
+    set(s) { st = s; links.forEach((l, i) => { const o = s.links[i]; l.has = o !== undefined; l.yes = !!o; l.p1.material = o ? M.teal : M.amber; l.p1.visible = l.has; l.p0.material = o ? M.teal : M.mute; chips[i].visible = l.has; chips[i].material = o ? M.teal : M.amber; }); },
+    update(t, dt) {
+      const k = still.matches ? 1 : 1 - Math.exp(-dt * 3.2);
+      links.forEach(l => { l.u = lerp(l.u, l.yes ? 1 : 0, k); l.on.reveal(l.u); l.on.visible = l.u > .02; l.off.visible = l.u < .3; });
+      const live = links.filter(l => l.u > .9); b.visible = live.length > 0;
+      if (live.length) { const n = still.matches ? .5 : t / 2.6, l = live[Math.floor(n) % live.length]; l.on.curve.getPointAt(ease(still.matches ? .5 : n % 1), p); b.position.copy(p); }
+      if (!still.matches) { c.position.y = -.25 + Math.sin(t * .8) * .05; back.forEach((e, i) => e.position.y = [2.1, -1.35][i] + Math.sin(t * .7 + i * 2) * .1); }
+    }
+  };
+};
+
+// The CV as an object: read section by section, with findings pinned beside it.
+S.cv = M => {
+  const g = new THREE.Group(), W = 5.2, H = 7;
+  for (let i = 2; i > 0; i--) { const e = mesh(plate(W, H, .16, .24, .04), i === 2 ? M.base2 : M.base, i * .22, -i * .16, -i * .42); e.rotation.z = -i * .025; g.add(e); }
+  g.add(mesh(plate(W, H, .22, .24, .05), M.paper));
+  const f = .14, bar = (w, h, x, y, m) => { const e = mesh(plate(w, h, .07, h / 2, .018), m, x + w / 2 - W * .4, y, f, { cast: false }); g.add(e); return e; };
+  bar(2.3, .36, 0, 2.75, M.text); bar(1.4, .2, 0, 2.28, M.amber); g.add(mesh(new THREE.CylinderGeometry(.48, .48, .1, 48).rotateX(PI / 2), M.teal, 1.55, 2.55, f, { cast: false }));
+  const sec = [1.35, -.35, -2.05].map((y, i) => { const pad = mesh(plate(W - .56, 1.46, .05, .18, .015), M.paper, 0, y - .1, .12, { cast: false }); g.add(pad); bar(1.2, .2, 0, y + .35, M.text); [3.9, 3.4, 2.6].forEach((w, j) => bar(w - i * .2, .13, 0, y + .02 - j * .28, M.mark)); return { pad, y }; });
+  const pts = [V(3.7, 2.9, .5), V(3.7, 1.2, .55), V(3.7, -.4, .5), V(3.7, -2.1, .55), V(3.7, -3.1, .5)]; g.add(wire(pts, .1, M.line, { segs: 60 }));
+  const pins = [[1.2, 'teal'], [-.4, 'amber'], [-2.1, 'amber']].map(([y, m]) => { const e = ball(.33, M[m], 3.7, y, .52); g.add(e); const l = wire([V(2.45, y, .16), V(3.4, y, .5)], .055, M.mute, { segs: 12 }); g.add(l); return e; });
+  const beam = new THREE.Group(); beam.add(mesh(plate(W + .9, .11, .11, .05, .03), M.amber, 0, 0, 0)); const sheet = mesh(new THREE.PlaneGeometry(W - .1, .9), M.beam, 0, .5, -.06, { cast: false, receive: false }); beam.add(sheet); beam.position.z = .42; g.add(beam);
+  g.rotation.set(-.06, -.34, .01);
+  let st = {}, k = 0;
+  return {
+    group: g, floor: -4.3, dir: V(.06, .13, 1), view: () => ({ t: V(.5, -.15, 0), w: 9.8, h: 8.9 }),
+    set(s) { st = s; },
+    update(t, dt) {
+      const sp = st.scan ? 2.6 : .62, y = still.matches ? .2 : Math.cos(t * sp) * 3.1; beam.position.y = y; const up = Math.sin(t * sp) > 0 ? 1 : -1; sheet.position.y = up * .5; sheet.visible = Math.abs(y + up * .95) < 3.5;
+      sec.forEach((s, i) => { const on = st.hot === i || Math.abs(s.y - y) < .75; s.pad.position.z = lerp(s.pad.position.z, on ? .155 : .1, 1 - Math.exp(-dt * 8)); });
+      pins.forEach((p, i) => { const s = st.hot === i ? 1.35 : 1 + .05 * Math.sin(t * 1.6 + i); p.scale.setScalar(lerp(p.scale.x, s, .2)); });
+      if (!still.matches) g.position.y = Math.sin(t * .8) * .06;
+    }
+  };
+};
+
+// Interview practice: a gimbal compass whose core turns toward the pointer.
+S.compass = M => {
+  const g = new THREE.Group();
+  const a = new THREE.Group(), b = new THREE.Group(), c = new THREE.Group();
+  a.add(torus(2.55, .3, M.line)); b.add(torus(1.78, .22, M.paper)); c.add(ball(.82, M.amber, 0, 0, 0)); const nb = torus(1.14, .11, M.teal); c.add(nb);
+  for (const x of [-2.16, 2.16]) a.add(mesh(new THREE.CylinderGeometry(.13, .13, .55, 24).rotateZ(PI / 2), M.teal, x, 0, 0));
+  a.add(b); b.add(c); g.add(a); g.add(mesh(slab(2.3, 2.3, .4, .6), M.base, 0, -3.15, 0)); g.add(mesh(new THREE.CylinderGeometry(.2, .3, .5, 32), M.line, 0, -2.95, 0));
+  let st = {}, s = 0, px = 0, py = 0;
+  return {
+    group: g, floor: -3.55, dir: V(-.18, .2, 1), view: () => ({ t: V(0, -.3, 0), w: 7.4, h: 7.2 }), set(o) { st = o; },
+    update(t, dt, ptr) {
+      s += dt * (st.think ? 3.4 : .32); if (still.matches) s = .6; px = lerp(px, ptr.x, .08); py = lerp(py, ptr.y, .08);
+      a.rotation.y = Math.sin(s * .8) * .5 + px * .35; b.rotation.x = .75 + (st.think ? s * 1.2 : Math.sin(s) * .5) - py * .3; c.rotation.set(-1.0 + py * .5, s * 1.3 + px, .3);
+    }
+  };
+};
+
+// The skills the target job asks for: tall = you have it, low = still to learn, teal cap = test passed.
+// set({ lv: [0, 0, 1, 2] })  0 to learn, 1 yours, 2 yours and tested
+S.skills = (M, port, n) => {
+  const g = new THREE.Group(), N = n || 10, SP = 14.2 / N, CW = Math.min(1.02, SP * .72), cols = [];
+  g.add(mesh(slab(15.4, 4.6, .5, .7), M.base2, 0, 0, 0));
+  for (let i = 0; i < N; i++) { const o = new THREE.Group(); o.body = mesh(plate(CW, 1, 1.02, .24, .08).translate(0, .5, 0), M.base); o.cap = mesh(slab(CW, 1.02, .22, .24, .07), M.paper); o.add(o.body, o.cap); o.position.set((i - (N - 1) / 2) * SP, 0, -.5); o.h = .3; g.add(o); cols.push(o); }
+  const ring = torus(.72, .17, M.teal), b = bead(.42, M.amber); g.add(ring, b); let line = null, sum = '';
+  g.position.y = -2; let st = { lv: Array(N).fill(0) };
+  const HT = [.5, 2.7, 2.7];
+  return {
+    group: g, floor: -2.62, dir: V(-.32, .4, 1), view: () => ({ t: V(.2, -.1, 0), w: 18.4, h: 9.4 }),
+    set(s) { st = s; cols.forEach((o, i) => o.cap.material = [M.base2, M.paper, M.teal][s.lv[i] || 0]); },
+    update(t, dt) {
+      const k = still.matches ? 1 : 1 - Math.exp(-dt * 4); cols.forEach((o, i) => { o.h = lerp(o.h, HT[st.lv[i] || 0], k); o.body.scale.y = o.h - .1; o.cap.position.y = o.h; });
+      const key = cols.map(o => o.h.toFixed(2)).join(); if (key !== sum) { sum = key; if (line) { g.remove(line); line.body.geometry.dispose(); } const pts = cols.map(o => V(o.position.x, o.h + .75, -.5)); pts.push(V(8.2, cols[N - 1].h + 1.5, -.5)); line = wire(pts, .1, M.line, { segs: 160 }); g.add(line); ring.position.copy(pts[N]); }
+      const best = st.lv.reduce((a, v, i) => v ? i : a, -1); b.position.copy(line.curve.getPoint(clamp((best < 0 ? 0 : best) / N))); ring.rotation.y = .5 + Math.sin(t * .6) * .3;
+    }
+  };
+};
+
+/* ---------- stage ---------- */
+const views = new Set(), built = {}, ptr = { x: 0, y: 0 }, state = {};
+let gl, env, running = false, prev = 0, clock = 0;
+// Slow device: lower the resolution in two steps, then draw only for a moment after something changes.
+let level = 0, slow = 0, frames = 0, until = 0; const SCALE = [1, .72, .5, .5];
+
+function init() {
+  gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  gl.setClearColor(0, 0); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
+  gl.toneMapping = THREE.NoToneMapping; gl.setPixelRatio(1); gl.setSize(64, 64, false); gl.setScissorTest(true);
+  const e = new THREE.Scene(), box = new THREE.BoxGeometry(1, 1, 1);
+  const add = (c, i, s, p) => { const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.scale.set(...s); m.position.set(...p); e.add(m); };
+  add(0xb9c2d2, .62, [30, 30, 30], [0, 0, 0]); add(0xffffff, 5, [12, .2, 9], [-4, 13, 3]); add(0xfff3dc, 3, [.2, 9, 9], [-14, 4, 4]); add(0xd7e4ff, 1.6, [.2, 7, 10], [14, 2, 2]);
+  const pm = new THREE.PMREMGenerator(gl); env = pm.fromScene(e, .035).texture; pm.dispose();
+}
+function build(name, tone, port, n) {
+  const key = name + tone + (port ? 'p' : '') + (n || ''); if (built[key]) return built[key];
+  const M = mats(tone), o = S[name](M, port, n), sc = new THREE.Scene(); sc.environment = env; sc.add(o.group);
+  const key1 = new THREE.DirectionalLight(0xfff6e8, tone === 'light' ? 1.32 : 1.75); key1.position.set(-9, 17, 12); key1.castShadow = true;
+  const c = key1.shadow.camera; c.left = c.bottom = -15; c.right = c.top = 15; c.near = 1; c.far = 50; key1.shadow.mapSize.set(2048, 2048); key1.shadow.radius = 7; key1.shadow.bias = -.0004; key1.shadow.normalBias = .035; sc.add(key1);
+  const rim = new THREE.DirectionalLight(tone === 'light' ? 0xdfe9ff : 0x9db8ff, .5); rim.position.set(10, 6, -8); sc.add(rim);
+  sc.add(new THREE.HemisphereLight(0xffffff, tone === 'light' ? 0xd5dcd2 : 0x22335a, tone === 'light' ? .42 : .5));
+  const fl = mesh(new THREE.PlaneGeometry(90, 90).rotateX(-PI / 2), M.shadow, 0, o.floor, 0, { cast: false }); sc.add(fl);
+  o.scene = sc; o.cam = new THREE.PerspectiveCamera(24, 1, 1, 200); o.dirN = o.dir.clone().normalize(); o.name = name; o.ax = 0; o.ay = 0;
+  if (o.set && state[name]) o.set(state[name]); return built[key] = o;
+}
+function frame(o, w, h, t, dt) {
+  o.update(t, dt, ptr); const v = o.view(w / h), cam = o.cam, tan = Math.tan(cam.fov * PI / 360), a = w / h;
+  const d = Math.max(v.h / 2 / tan, v.w / 2 / tan / a);
+  o.ax = lerp(o.ax, still.matches ? 0 : ptr.x * .1, .06); o.ay = lerp(o.ay, still.matches ? 0 : ptr.y * .045, .06);
+  const dir = o.dirN.clone().applyAxisAngle(V(0, 1, 0), o.ax); dir.y += o.ay; dir.normalize();
+  cam.aspect = a; cam.position.copy(v.t).addScaledVector(dir, d); cam.lookAt(v.t); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const c = gl.domElement; if (c.width < w || c.height < h) gl.setSize(Math.max(c.width, w), Math.max(c.height, h), false);
+  gl.setViewport(0, 0, w, h); gl.setScissor(0, 0, w, h); gl.render(o.scene, cam);
+}
+function draw(v, t, dt) {
+  const r = v.el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
+  const dpr = Math.min(Math.max(devicePixelRatio || 1, 1.5), r.width > 900 ? 1.5 : 2) * SCALE[level], w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  const o = v.o = build(v.name, v.tone(), v.name === 'road' && r.height > r.width * 1.05 || v.name === 'hero' && r.width < r.height * 1.25, +v.el.dataset.n || 0);
+  frame(o, w, h, t, dt);
+  if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; }
+  v.cx.clearRect(0, 0, w, h); v.cx.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
+  if (!v.ok) { v.ok = true; v.el.classList.add('live'); }
+  if (o.pins) v.el.querySelectorAll('[data-pin]').forEach(b => { const p = o.pins[+b.dataset.pin]().project(o.cam); b.style.left = ((p.x + 1) / 2 * r.width).toFixed(1) + 'px'; b.style.top = ((1 - p.y) / 2 * r.height).toFixed(1) + 'px'; });
+}
+function loop(now) {
+  if (document.hidden) { running = false; return; }
+  const raw = now - prev, dt = Math.min(.05, raw / 1000 || .016); prev = now;
+  if (++frames > 8) { slow = raw > 42 ? slow + (raw > 140 ? 5 : 1) : Math.max(0, slow - .25); if (slow > 14 && level < 3) { level++; slow = 0; frames = 0; until = now + 1500; } } clock += dt; let any = false;
+  for (const v of views) { if (!v.el.isConnected) { io.unobserve(v.el); views.delete(v); continue; } if (v.vis) { any = true; draw(v, clock, dt); } }
+  running = any && !still.matches && (level < 3 || now < until); if (running) requestAnimationFrame(loop);
+}
+const wake = () => { until = performance.now() + 1500; if (!running && gl) { running = true; prev = performance.now(); requestAnimationFrame(loop); } };
+const io = new IntersectionObserver(es => { for (const e of es) for (const v of views) if (v.el === e.target) v.vis = e.isIntersecting; wake(); }, { rootMargin: '80px' });
+
+export const Stage = {
+  mount(root = document) {
+    root.querySelectorAll('[data-scene]').forEach(el => {
+      if ([...views].some(v => v.el === el)) return;
+      const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.prepend(cv);
+      const v = { el, cv, cx: cv.getContext('2d'), name: el.dataset.scene, vis: false, tone: () => el.dataset.tone || 'light' };
+      views.add(v); io.observe(el);
+      const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { v.vis = true; draw(v, clock, .016); }
+      if (v.name === 'road') bindPick(v);
+    }); wake();
+  },
+  set(name, s) { state[name] = s; for (const k in built) if (built[k].name === name && built[k].set) built[k].set(s); wake(); },
+  refresh: () => wake(),
+};
+function bindPick(v) {
+  const ray = new THREE.Raycaster(), hit = e => { if (!v.o) return -1; const r = v.el.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, v.o.cam); const q = ray.intersectObjects(v.o.picks)[0]; return q ? q.object.userData.i : -1; };
+  v.cv.addEventListener('pointermove', e => { const i = hit(e); v.o && v.o.hover(i); v.cv.style.cursor = i >= 0 && i < v.o.pins.length - 1 ? 'pointer' : ''; });
+  v.cv.addEventListener('pointerleave', () => v.o && v.o.hover(-1));
+  v.cv.addEventListener('click', e => { const i = hit(e); if (i >= 0) v.el.dispatchEvent(new CustomEvent('pick', { detail: i, bubbles: true })); });
+}
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+addEventListener('resize', wake); document.addEventListener('visibilitychange', wake); still.addEventListener('change', wake);
+init();

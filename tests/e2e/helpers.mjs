@@ -6,8 +6,17 @@ import { certificatePdf, PNG } from '../lib/pdf.mjs';
 import { file } from '../lib/api.mjs';
 export { expect, account, employer, withCv, gemini, control };
 
+// Google yazı tipleri yerel paketten verilir: genişlikler canlıdakiyle aynı olur, test internete çıkmaz.
+const FONTS = [['Bricolage Grotesque', 'bricolage-grotesque', 'opsz'], ['Instrument Sans', 'instrument-sans', 'wght']];
+const LATIN_EXT = 'U+0100-02BA,U+1E00-1E9F,U+20A0-20C0';
+export async function localFonts(context) {
+  await context.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ contentType: 'text/css', headers: { 'access-control-allow-origin': '*' }, body: FONTS.flatMap(([family, name, axis]) => ['latin-ext', 'latin'].map((subset) => `@font-face{font-family:'${family}';font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/${name}/${name}-${subset}-${axis}-normal.woff2) format('woff2');${subset === 'latin-ext' ? `unicode-range:${LATIN_EXT};` : 'unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-2193,U+2212;'}}`)).join('\n') }));
+  await context.route('https://fonts.gstatic.com/**', (route) => { const [, name, file] = new URL(route.request().url()).pathname.split('/'); return route.fulfill({ path: `node_modules/@fontsource-variable/${name}/files/${file}`, contentType: 'font/woff2', headers: { 'access-control-allow-origin': '*' } }); });
+}
+
 /** Tarayıcı hatası, beyaz ekran veya beklenmeyen API 5xx yanıtı olan test başarısız sayılır. */
 export const test = base.extend({
+  context: async ({ context }, use) => { await localFonts(context); await use(context); },
   problems: [async ({ page }, use) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(`sayfa hatası: ${error.message}`));

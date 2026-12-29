@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import { useEffect, useState } from 'react';
 import i18n from '../../i18n.js';
 import { companyMemberApi } from './companyMemberApi.js';
@@ -163,7 +164,7 @@ export function EmployerHomeScreen({ runAuthenticated, onOpen }) {
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span><button type="button" onClick={reload} className={btnOutline}>{i18n.t('Yeniden dene')}</button></div>}
     {failedJobs.length > 0 && <div role="alert" className={`${warnBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{L(`${failedJobs.length} ilanın başvuruları yüklenemedi. Sayılar eksik olabilir.`, `Applications for ${failedJobs.length} jobs could not be loaded. Counts may be incomplete.`)}</span><button type="button" onClick={reload} className={btnSmall}>{i18n.t('Yeniden dene')}</button></div>}
     <InviteNotice runAuthenticated={runAuthenticated} onOpen={onOpen} />
-    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p>
+    {loading ? <PathoraLoader />
       : error && !companies.length ? null
         : applications.length === 0 && failedJobs.length === 0 ? <SetupRoute companies={companies} jobs={jobs} onOpen={onOpen} />
           : <div className="space-y-9">

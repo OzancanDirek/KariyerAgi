@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Columns3, List, Search, Scale, X } from 'lucide-react';
@@ -202,7 +203,7 @@ export function EmployerCandidatesScreen({ runAuthenticated, onOpenCriteria }) {
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
   </>;
 
-  if (loading) return <main className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8"><p className="text-base text-muted">{i18n.t('Başvurular yükleniyor...')}</p></main>;
+  if (loading) return <main><PathoraLoader message={i18n.t('Başvurular getiriliyor…')} /></main>;
 
   if (openId) {
     return <main className="mx-auto max-w-6xl px-5 py-6 sm:px-8">

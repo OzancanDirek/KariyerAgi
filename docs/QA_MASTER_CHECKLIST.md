@@ -5,11 +5,11 @@ izole kopyasında çalışır (bkz. `tests/README.md`). Otomatikleştirilemeyen 
 
 | Durum | Sayı |
 |---|---|
-| PASS | 350 |
+| PASS | 368 |
 | FAIL | 0 |
 | BLOCKED | 7 |
 | NOT TESTED | 4 |
-| **Toplam** | **361** |
+| **Toplam** | **379** |
 
 ## Otomatik testler
 
@@ -365,6 +365,24 @@ izole kopyasında çalışır (bkz. `tests/README.md`). Otomatikleştirilemeyen 
 | WEB-NAV-002 | Gezinme | isveren | Telefon menüsündeki her bölüm ve sekme kendi sayfasını açar; geri düğmesi ve yenileme doğru sayfada kalır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/05-gezinme.spec.mjs` | — | — |
 | WEB-NAV-003 | Gezinme | yonetici | Telefon menüsündeki her bölüm ve sekme kendi sayfasını açar; geri düğmesi ve yenileme doğru sayfada kalır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/05-gezinme.spec.mjs` | — | — |
 | WEB-SEC-001 | Yetki ve veri yalıtımı | aday+işveren | Profile, ön yazıya ve ilana yazılan HTML düz metin görünür, kod çalışmaz | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/05-gezinme.spec.mjs` | — | — |
+| WEB-YUK-001 | Yükleme göstergesi | ziyaretçi | İlk açılış ekranı uygulama kodu inmeden görünür, hazır olunca kapanır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-002 | Yükleme göstergesi | ziyaretçi | Uygulama kodu inemezse açılış ekranı sonsuza kadar dönmez, yeniden deneme çıkar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-003 | Yükleme göstergesi | aday | Yenilemede başlangıç bilgileri gelene kadar açılış ekranı durur; bilgi gelmezse hata ve yeniden deneme çıkar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-004 | Yükleme göstergesi | aday | Girişten sonra tam ekran animasyon görünür, sonra ana sayfa açılır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P2 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-005 | Yükleme göstergesi | aday | Yavaş bağlantıda sayfa geçişi (tr): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-006 | Yükleme göstergesi | aday | Yavaş bağlantıda sayfa geçişi (en): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-007 | Yükleme göstergesi | isveren | Yavaş bağlantıda sayfa geçişi (tr): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-008 | Yükleme göstergesi | isveren | Yavaş bağlantıda sayfa geçişi (en): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-009 | Yükleme göstergesi | yonetici | Yavaş bağlantıda sayfa geçişi (tr): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-010 | Yükleme göstergesi | yonetici | Yavaş bağlantıda sayfa geçişi (en): menü sabit, animasyon içeriğin ortasında, mesaj işleme uygun | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-011 | Yükleme göstergesi | aday | 250 ms’den kısa işlemlerde animasyon görünmez | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-012 | Yükleme göstergesi | aday | CV analizi ve plan hazırlanırken işleme özel mesaj görünür; Gemini hatasında animasyon kapanır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-013 | Yükleme göstergesi | aday | Bağlantı kesilince animasyon kapanır ve hata yazar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-YUK-014 | Yükleme göstergesi | aday | Hareketi azaltma açıkken logo sabit durur; telefonda taşma olmaz | Senaryoda yazılan davranış | Beklenen gibi | PASS | P2 | `e2e/06-yukleme.spec.mjs` | — | — |
+| WEB-TAS-001 | Tasarım | aday | 3D desteklenmeyen cihazda hafta düğmeleri görünür ve haftayı açar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/07-tasarim.spec.mjs` | — | — |
+| WEB-TAS-002 | Tasarım | işveren+yönetici | İşveren ve yönetici ekranlarına yeni aday tasarımı karışmaz | Senaryoda yazılan davranış | Beklenen gibi | PASS | P0 | `e2e/07-tasarim.spec.mjs` | — | — |
+| WEB-TAS-003 | Tasarım | aday | Yol haritası sahnesi canlı çizilir, hafta düğmeleri platformlara oturur ve haftayı açar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/08-uc-boyut.spec.mjs` | — | — |
+| WEB-TAS-004 | Tasarım | ziyaretçi | Giriş ekranındaki sahne çizilir, form kullanılabilir kalır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P2 | `e2e/08-uc-boyut.spec.mjs` | — | — |
 
 ## Otomatik çalışmayan maddeler
 

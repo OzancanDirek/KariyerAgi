@@ -1,0 +1,37 @@
+/* Pathora yükleme göstergesi. Renkler ve ölçüler onaylanan animasyon dosyasındandır. */
+.pathora-loader { --loader-teal: #258e80; --loader-bg: var(--color-paper, #f8faf8); color: #15213e; }
+.pathora-loader svg { display: block; overflow: visible; flex-shrink: 0; }
+.pathora-loader p { margin: 0; color: #52627a; }
+.pathora-loader p span { display: block; margin-top: 6px; font-size: 14px; }
+.pathora-loader-body { animation: pathora-in .2s ease-out; }
+@keyframes pathora-in { from { opacity: 0; } }
+
+.pathora-loader-section { display: grid; place-items: center; min-height: min(52vh, 460px); padding: 48px 20px; overflow: hidden; }
+.pathora-loader-section .pathora-loader-body { text-align: center; }
+.pathora-loader-section svg { width: 84px; margin: auto; }
+.pathora-loader-section p { margin-top: 14px; font-size: 16px; line-height: 1.5; letter-spacing: .15px; }
+
+.pathora-loader-inline { min-height: 36px; }
+.pathora-loader-inline .pathora-loader-body { display: flex; align-items: center; gap: 12px; }
+.pathora-loader-inline svg { width: 32px; }
+.pathora-loader-inline p { font-size: 16px; line-height: 1.5; }
+
+.pathora-loader-fullscreen, #pathora-boot {
+  --loader-teal: #36b7a5; --loader-bg: #15213e;
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center;
+  background: radial-gradient(ellipse at 50% 44%, #329e9011, transparent 53%), #15213e;
+  font: 15px -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+.pathora-loader-fullscreen .pathora-loader-body, #pathora-boot section { padding: 0 20px; transform: translateY(-2vh); }
+.pathora-loader-fullscreen svg, #pathora-boot svg { display: block; width: 146px; margin: auto; overflow: visible; }
+.pathora-loader-fullscreen strong, #pathora-boot strong { display: block; margin: 9px 0 12px; font-size: 36px; font-weight: 650; line-height: normal; letter-spacing: -1.6px; }
+.pathora-loader-fullscreen p, #pathora-boot p { margin: 0; color: #b5c3d6; font-size: 15px; letter-spacing: .15px; }
+#pathora-boot { transition: opacity .35s; }
+#pathora-boot[data-closing] { opacity: 0; pointer-events: none; }
+#pathora-boot button { min-height: 44px; margin-top: 18px; padding: 0 20px; border: 1px solid #ffffff55; border-radius: 6px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#pathora-boot button:focus-visible { outline: 2px solid #e8a23b; outline-offset: 2px; }
+
+.pathora-spinner { --loader-teal: #36b7a5; --loader-bg: transparent; display: inline-block; overflow: visible; }
+.pathora-spinner [data-part="orbit"] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .pathora-loader-body { animation: none; } #pathora-boot { transition: none; } }

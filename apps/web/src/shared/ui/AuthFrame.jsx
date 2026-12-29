@@ -1,42 +1,65 @@
-import i18n from '../../i18n.js';
-import { Building2, User } from 'lucide-react';
-import { BrandPanel } from './BrandPanel.jsx';
-import { Logo } from './Logo.jsx';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Brand } from '../../design/CandidateShell.jsx';
+import { Scene } from '../../design/Scene.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 
+// Sol panelde sırayla görünen hedef roller. Beceri adları alanlar arası ortak araçlardır.
+const careers = [
+  { tr: 'Pazarlama Uzmanı', en: 'Marketing Specialist', skills: ['Google Ads', 'Excel', 'SEO'] },
+  { tr: 'İnşaat Mühendisi', en: 'Civil Engineer', skills: ['Primavera', 'AutoCAD', 'Revit'] },
+  { tr: 'Grafik Tasarımcı', en: 'Graphic Designer', skills: ['InDesign', 'Photoshop', 'Figma'] },
+  { tr: 'Finans Analisti', en: 'Financial Analyst', skills: ['SQL', 'Excel', 'Power BI'] },
+  { tr: 'Yazılım Geliştirici', en: 'Software Developer', skills: ['Docker', 'Git', 'REST API'] },
+];
+
+function RouteScene() {
+  const { t, i18n } = useTranslation();
+  const [index, setIndex] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let swap = 0;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setLeaving(true);
+      swap = window.setTimeout(() => { setIndex((current) => (current + 1) % careers.length); setLeaving(false); }, 260);
+    }, 3600);
+    return () => { window.clearInterval(timer); window.clearTimeout(swap); };
+  }, []);
+  const career = careers[index];
+  const goal = i18n.language === 'en' ? career.en : career.tr;
+  const hide = leaving ? ' sw1' : '';
+  return <>
+    <Scene name="hero" tone="dark" eager label={`${t('Hedef rol')}: ${goal}`}>
+      <span className={`lb cvx${hide}`} data-pin="0">{career.skills[0]}</span>
+      <span className={`lb own${hide}`} data-pin="1">{career.skills[1]}</span>
+      <span className={`lb own${hide}`} data-pin="2">{career.skills[2]}</span>
+      <span className={`lb gl${hide}`} data-pin="5">{goal}</span>
+    </Scene>
+    <ul className="legend"><li className="own">{t('Kayıtlı')}</li><li className="cvx">{t('CV keşfi')}</li><li className="gl">{t('Hedef rol')}</li></ul>
+  </>;
+}
+
+/** Giriş, kayıt ve şifre ekranlarının ortak düzeni: solda 3D rota, sağda form. */
 export function AuthFrame({ isEmployer, onToggleEmployer, switchLabel, heading, supportingText, brandHeading, brandText, footer, children }) {
   const { t } = useTranslation();
-  return (
-    <main className="auth-page grid min-h-screen lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
-      <div className="hidden lg:sticky lg:top-0 lg:block lg:h-screen">
-        <BrandPanel heading={brandHeading} supportingText={brandText} />
+  return <main className="auth">
+    <section className="on"><div className="stick">
+      <Brand />
+      <div className="say"><p className="authsay">{t(brandHeading)}</p><p className="sub">{t(brandText)}</p></div>
+      <RouteScene />
+    </div></section>
+    <section className="side2">
+      <div className="topbar">
+        {onToggleEmployer && <button type="button" onClick={onToggleEmployer} className="btn g sm" data-employer={isEmployer || undefined}>{t(switchLabel)}</button>}
+        <LanguageSwitch />
       </div>
-
-      <div className="flex min-h-screen flex-col bg-surface">
-        <div className="bg-ink px-6 py-5 lg:hidden"><Logo size="sm" variant="light" /></div>
-        <section className="page-in flex flex-1 flex-col justify-between px-6 py-8 sm:px-12 lg:px-16 lg:py-12">
-          <div className="mx-auto w-full max-w-md">
-            <div className="mb-12 flex items-center justify-end gap-2">
-              <LanguageSwitch />
-              {onToggleEmployer && <button type="button" onClick={onToggleEmployer} className="auth-switch inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:bg-wash">
-                {isEmployer ? <User size={16} aria-hidden="true" /> : <Building2 size={16} aria-hidden="true" />}
-                <span>{t(switchLabel)}</span>
-              </button>}
-            </div>
-
-            <div className="mb-9">
-              <span className="mb-5 block h-1 w-10 bg-accent" aria-hidden="true" />
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">{t(heading)}</h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-7 text-muted">{t(supportingText)}</p>
-            </div>
-
-            {children}
-          </div>
-
-          <div className="mx-auto mt-12 w-full max-w-md border-t border-line pt-5 text-base text-muted">{footer}</div>
-        </section>
+      <div className="authform">
+        <div className="stack hd"><h1>{t(heading)}</h1><p className="sub">{t(supportingText)}</p></div>
+        {children}
+        {footer}
       </div>
-    </main>
-  );
+    </section>
+  </main>;
 }

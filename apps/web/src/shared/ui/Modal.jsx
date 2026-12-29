@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { candidateDesign } from '../../design/mode.js';
+import { Ic } from '../../design/icons.jsx';
 import i18n from '../../i18n.js';
 import { hasUnsavedChanges, unsavedText } from '../forms/unsavedChanges.js';
 
@@ -49,6 +51,24 @@ function ModalWindow({ onClose, title, subtitle, children, maxWidth }) {
     };
   }, []);
 
+  const discard = asking && <ModalWindow onClose={() => setAsking(false)} title={unsavedText().title} maxWidth="sm">
+    <p className="text-base leading-7 text-muted">{unsavedText().message}</p>
+    <div className="mt-6 flex flex-wrap justify-end gap-2">
+      <button type="button" autoFocus onClick={() => setAsking(false)} className="min-h-11 rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-ink-hover">{unsavedText().stay}</button>
+      <button type="button" onClick={() => { setAsking(false); onClose(); }} className="min-h-11 rounded-md border border-line-strong px-4 text-sm font-semibold text-danger hover:bg-danger-bg">{unsavedText().leave}</button>
+    </div>
+  </ModalWindow>;
+
+  if (candidateDesign()) return <div className="mveil" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+    <div className="fixed inset-0" onClick={requestClose} aria-hidden="true" />
+    <div ref={panel} tabIndex={-1} className={`mbox ${maxWidth === 'sm' ? 'ask' : maxWidth === '2xl' ? 'sheet wide' : 'sheet'}`}>
+      <div className="mhead"><div className="stack tight2"><h3 id={titleId} className="brk">{title}</h3>{subtitle && <p className="sub sm">{subtitle}</p>}</div>
+        <button type="button" onClick={requestClose} className="ico" aria-label={i18n.t('Kapat')}><Ic n="x" /></button></div>
+      <div data-modal-body="" className="mbody">{children}</div>
+    </div>
+    {discard}
+  </div>;
+
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby={titleId}>
     <div className="fixed inset-0" onClick={requestClose} aria-hidden="true" />
     <div ref={panel} tabIndex={-1} className={`relative z-10 w-full ${widths[maxWidth]} overflow-hidden rounded-md border border-line-strong bg-surface focus:outline-none`}>
@@ -58,13 +78,7 @@ function ModalWindow({ onClose, title, subtitle, children, maxWidth }) {
       </div>
       <div data-modal-body="" className="max-h-[75vh] overflow-y-auto p-6">{children}</div>
     </div>
-    {asking && <ModalWindow onClose={() => setAsking(false)} title={unsavedText().title} maxWidth="sm">
-      <p className="text-base leading-7 text-muted">{unsavedText().message}</p>
-      <div className="mt-6 flex flex-wrap justify-end gap-2">
-        <button type="button" autoFocus onClick={() => setAsking(false)} className="min-h-11 rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-ink-hover">{unsavedText().stay}</button>
-        <button type="button" onClick={() => { setAsking(false); onClose(); }} className="min-h-11 rounded-md border border-line-strong px-4 text-sm font-semibold text-danger hover:bg-danger-bg">{unsavedText().leave}</button>
-      </div>
-    </ModalWindow>}
+    {discard}
   </div>;
 }
 

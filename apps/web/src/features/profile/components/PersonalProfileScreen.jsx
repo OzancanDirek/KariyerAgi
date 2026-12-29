@@ -1,10 +1,11 @@
+import { PathoraLoader } from '../../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../../i18n.js';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Trash2, Upload, UserRound } from 'lucide-react';
+import { Ic } from '../../../design/icons.jsx';
+import { Back, Head } from '../../../design/ui.jsx';
 import { profileApi } from '../api/profileApi.js';
 import { careerProfileApi } from '../api/careerProfileApi.js';
 import { CareerProfileFields, careerLinkProblems, careerToForm, careerToPayload, initialCareerForm } from './CareerProfileFields.jsx';
-import { fieldClass } from './profileFormStyles.js';
 import { FieldError, FormFailure, ValidatedForm } from '../../../shared/forms/ValidatedForm.jsx';
 import { fieldsForError } from '../../../shared/forms/apiFieldErrors.js';
 import { Button } from '../../../shared/ui/Button.jsx';
@@ -25,36 +26,28 @@ function toForm(profile) {
 
 function PersonalFields({ profile, form, updateField, photoSource, selectedPhoto, selectPhoto, photoInput, uploadPhoto, deletePhoto, uploadingPhoto, photoNotice, photoError }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface p-6 md:p-9 space-y-7">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-medium">{i18n.t("Ad")} <span className="text-danger">*</span><input name="firstName" className={fieldClass} value={form.firstName} maxLength={100} required autoComplete="given-name" onChange={(event) => updateField('firstName', event.target.value)} /><FieldError name="firstName" /></label>
-          <label className="block text-sm font-medium">{i18n.t("Soyad")} <span className="text-danger">*</span><input name="lastName" className={fieldClass} value={form.lastName} maxLength={100} required autoComplete="family-name" onChange={(event) => updateField('lastName', event.target.value)} /><FieldError name="lastName" /></label>
+    <>
+        <div className="two">
+          <label className="f"><span>{i18n.t("Ad")} <span className="req" aria-hidden="true">*</span></span><input name="firstName" value={form.firstName} maxLength={100} required autoComplete="given-name" onChange={(event) => updateField('firstName', event.target.value)} /><FieldError name="firstName" /></label>
+          <label className="f"><span>{i18n.t("Soyad")} <span className="req" aria-hidden="true">*</span></span><input name="lastName" value={form.lastName} maxLength={100} required autoComplete="family-name" onChange={(event) => updateField('lastName', event.target.value)} /><FieldError name="lastName" /></label>
         </div>
-        <label className="block text-sm font-medium">{i18n.t('E-posta adresi')}<input className={`${fieldClass} bg-wash text-muted`} value={profile.email || ''} readOnly aria-readonly="true" /><span className="mt-2 block text-xs font-normal text-soft">{i18n.t("E-posta adresin giriş hesabına bağlıdır.")}</span></label>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-medium">{i18n.t("Telefon")}<input name="phone" className={fieldClass} value={form.phone} maxLength={30} autoComplete="tel" placeholder="+90 5xx xxx xx xx" onChange={(event) => updateField('phone', event.target.value)} /><FieldError name="phone" /></label>
-          <label className="block text-sm font-medium">{i18n.t("Konum")}<input name="location" className={fieldClass} value={form.location} maxLength={150} autoComplete="address-level2" placeholder={i18n.t("İstanbul, Türkiye")} onChange={(event) => updateField('location', event.target.value)} /><FieldError name="location" /></label>
+        <label className="f">{i18n.t('E-posta adresi')}<input value={profile.email || ''} readOnly aria-readonly="true" /><span className="hint">{i18n.t("E-posta adresin giriş hesabına bağlıdır.")}</span></label>
+        <div className="two">
+          <label className="f">{i18n.t("Telefon")}<input name="phone" value={form.phone} maxLength={30} autoComplete="tel" placeholder="+90 5xx xxx xx xx" onChange={(event) => updateField('phone', event.target.value)} /><FieldError name="phone" /></label>
+          <label className="f">{i18n.t("Konum")}<input name="location" value={form.location} maxLength={150} autoComplete="address-level2" placeholder={i18n.t("İstanbul, Türkiye")} onChange={(event) => updateField('location', event.target.value)} /><FieldError name="location" /></label>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-5">
-          <h3 className="text-sm font-semibold text-ink">{i18n.t("Profil fotoğrafı")}</h3>
-          <div className="mt-4 flex flex-wrap items-center gap-5">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-ink text-white">
-              {photoSource ? <img src={photoSource} alt={i18n.t("Profil fotoğrafı önizlemesi")} className="h-full w-full object-cover" /> : <UserRound size={30} />}
-            </div>
-            <div className="min-w-0 flex-1">
-              <input ref={photoInput} aria-label={i18n.t("Profil fotoğrafı seç")} type="file" accept="image/jpeg,image/png" onChange={(event) => selectPhoto(event.target.files?.[0] || null)} className="block w-full max-w-sm text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-wash file:px-3 file:py-2 file:font-semibold file:text-ink" />
-              <p className="mt-2 text-xs text-soft">{i18n.t("JPG veya PNG · büyük fotoğraflar otomatik küçültülür")}</p>
-              {selectedPhoto && <p className="mt-1 truncate text-sm font-medium text-ink">{i18n.t("Seçilen:")} {selectedPhoto.name}</p>}
-              {photoError && <p role="alert" className="mt-2 text-sm font-semibold text-danger">{photoError}</p>}
-              {photoNotice && <p role="status" className="mt-2 text-xs font-medium text-ok">{photoNotice}</p>}
-            </div>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Button type="button" onClick={uploadPhoto} disabled={!selectedPhoto || uploadingPhoto}><Upload size={16} />{uploadingPhoto ? i18n.t("Yükleniyor...") : i18n.t("Fotoğrafı yükle")}</Button>
-            {(profile.hasUploadedPhoto || profile.photoUrl) && <Button type="button" variant="secondary" onClick={deletePhoto} disabled={uploadingPhoto}><Trash2 size={16} />{i18n.t("Fotoğrafı kaldır")}</Button>}
-          </div>
+        <div className="sub-card row wrap">
+          <span className="av lg photo">{photoSource ? <img src={photoSource} alt={i18n.t('Profil fotoğrafı önizlemesi')} /> : <Ic n="me" s={30} />}</span>
+          <div className="stack tight2 grow"><h3>{i18n.t('Profil fotoğrafı')}</h3><p className="hint">{i18n.t('JPG veya PNG · büyük fotoğraflar otomatik küçültülür')}</p>
+            {selectedPhoto && <p className="sm brk"><b>{i18n.t('Seçilen:')} {selectedPhoto.name}</b></p>}
+            {photoError && <p role="alert" className="err">{photoError}</p>}
+            {photoNotice && <p role="status" className="tag ok self">{photoNotice}</p>}</div>
+          <input ref={photoInput} aria-label={i18n.t('Profil fotoğrafı seç')} type="file" accept="image/jpeg,image/png" onChange={(event) => selectPhoto(event.target.files?.[0] || null)} className="sr-only" tabIndex={-1} />
+          <button type="button" className="btn g sm" onClick={() => photoInput.current?.click()}>{i18n.t('Profil fotoğrafı seç')}</button>
+          <button type="button" className="btn p sm" onClick={uploadPhoto} disabled={!selectedPhoto || uploadingPhoto}>{uploadingPhoto ? i18n.t('Yükleniyor...') : i18n.t('Fotoğrafı yükle')}</button>
+          {(profile.hasUploadedPhoto || profile.photoUrl) && <button type="button" className="btn t sm danger" onClick={deletePhoto} disabled={uploadingPhoto}>{i18n.t('Fotoğrafı kaldır')}</button>}
         </div>
-    </section>
+    </>
   );
 }
 
@@ -200,29 +193,18 @@ export function PersonalProfileScreen({ runAuthenticated, onBack }) {
       setSaving(false);
     }
   }
-  return (
-    <div className="text-ink">
-      <main className="mx-auto max-w-4xl px-6 py-10 md:py-16">
-        <button type="button" onClick={onBack} className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-link hover:text-ink"><ArrowLeft size={17} />{i18n.t("Geri dön")}</button>
-        <div className="mb-9 flex items-start gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ok-bg text-ok"><UserRound size={26} /></div>
-          <div>
-            
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-ink">{i18n.t('Profilim')}</h1>
-            <p className="mt-2 text-sm leading-6 text-muted">{i18n.t("Kişisel ve genel kariyer bilgilerini buradan güncelleyebilirsin. Hedeflerin için Kariyer Hedeflerim ekranını kullan.")}</p>
-          </div>
-        </div>
-        {loading && <p role="status" className="rounded-2xl bg-surface p-6 text-sm text-muted">{i18n.t("Profil bilgilerin yükleniyor...")}</p>}
-        {error && <p role="alert" className="mb-6 rounded-xl border border-danger bg-danger-bg px-4 py-3 text-sm text-danger">{error}</p>}
-        {saved && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl border border-line-strong bg-ok-bg px-4 py-3 text-sm text-ok"><CheckCircle2 size={17} />{i18n.t("Profilin kaydedildi.")}</p>}
-        {personal && career && <ValidatedForm onSubmit={save} validate={() => careerLinkProblems(careerForm)} failure={failure} className="space-y-8">
-          <div><h2 className="mb-4 text-lg font-semibold text-ink">{i18n.t("Kişisel bilgiler")}</h2><PersonalFields profile={personal} form={personalForm} updateField={updatePersonal} photoSource={photoSource} selectedPhoto={selectedPhoto} selectPhoto={selectPhoto} photoInput={photoInput} uploadPhoto={uploadPhoto} deletePhoto={deletePhoto} uploadingPhoto={uploadingPhoto} photoNotice={photoNotice} photoError={photoError} /></div>
-          <div><h2 className="mb-4 text-lg font-semibold text-ink">{i18n.t("Kariyer bilgileri")}</h2><CareerProfileFields form={careerForm} updateField={updateCareer} /></div>
-          {selectedPhoto && <p className="text-right text-sm text-muted">{i18n.t("Profili kaydetmeden önce seçtiğin fotoğrafı yükle.")}</p>}
-          <FormFailure failure={failure} />
-          <div className="flex flex-wrap justify-end gap-3"><Button type="button" variant="secondary" onClick={onBack}>{i18n.t("Vazgeç")}</Button><Button type="submit" isLoading={saving} disabled={Boolean(selectedPhoto) || uploadingPhoto}>{i18n.t("Profili kaydet")}</Button></div>
-        </ValidatedForm>}
-      </main>
-    </div>
-  );
+  return <main className="in">
+    <Back onClick={onBack}>{i18n.t('Geri dön')}</Back>
+    <Head title={i18n.t('Profilim')} text={i18n.t('Kişisel ve genel kariyer bilgilerini buradan güncelleyebilirsin. Hedeflerin için Kariyer Hedeflerim ekranını kullan.')} />
+    {loading && <PathoraLoader message={i18n.t('Profilin yükleniyor…')} />}
+    {error && <p role="alert" className="msg bad mb-4">{error}</p>}
+    {saved && <p role="status" className="msg ok mb-4">{i18n.t('Profilin kaydedildi.')}</p>}
+    {personal && career && <ValidatedForm onSubmit={save} validate={() => careerLinkProblems(careerForm)} failure={failure} className="stack g28 narrow">
+      <section className="card stack g18"><h2>{i18n.t('Kişisel bilgiler')}</h2><PersonalFields profile={personal} form={personalForm} updateField={updatePersonal} photoSource={photoSource} selectedPhoto={selectedPhoto} selectPhoto={selectPhoto} photoInput={photoInput} uploadPhoto={uploadPhoto} deletePhoto={deletePhoto} uploadingPhoto={uploadingPhoto} photoNotice={photoNotice} photoError={photoError} /></section>
+      <section className="card stack g18"><h2>{i18n.t('Kariyer bilgileri')}</h2><CareerProfileFields form={careerForm} updateField={updateCareer} /></section>
+      {selectedPhoto && <p className="sub sm">{i18n.t('Profili kaydetmeden önce seçtiğin fotoğrafı yükle.')}</p>}
+      <FormFailure failure={failure} />
+      <div className="row wrap"><Button type="button" variant="secondary" onClick={onBack}>{i18n.t('Vazgeç')}</Button><Button type="submit" variant="accent" isLoading={saving} disabled={Boolean(selectedPhoto) || uploadingPhoto}>{i18n.t('Profili kaydet')}</Button></div>
+    </ValidatedForm>}
+  </main>;
 }

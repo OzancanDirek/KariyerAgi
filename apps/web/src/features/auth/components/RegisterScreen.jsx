@@ -1,6 +1,6 @@
+import { Go, Ic } from '../../../design/icons.jsx';
 import i18n from '../../../i18n.js';
 import { useState } from 'react';
-import { AlertCircle, Check, X } from 'lucide-react';
 import { AuthFrame } from '../../../shared/ui/AuthFrame.jsx';
 import { FormInput } from '../../../shared/ui/FormInput.jsx';
 import { Button } from '../../../shared/ui/Button.jsx';
@@ -86,12 +86,12 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
       supportingText={isEmployer ? i18n.t("Kurumsal hesabını oluşturarak adayları keşfet.") : i18n.t("Kariyer profilini oluştur ve fırsatları takip etmeye başla.")}
       brandHeading={isEmployer ? i18n.t("Kurumsal yetenek havuzunuzu yapay zeka ile güçlendirin.") : i18n.t("Geleceğin kariyerini bugünden şekillendir.")}
       brandText={isEmployer ? i18n.t("İlanlarınız için en uygun adaylarla eşleşin.") : i18n.t("Becerilerini haritalandır, gelişim alanlarını gör ve kariyer yolunu belirle.")}
-      footer={<>{i18n.t("Zaten hesabın var mı?")}{' '}<button type="button" onClick={() => onNavigate('login')} className="min-h-11 font-semibold text-ink underline underline-offset-4 decoration-2 hover:decoration-accent">{i18n.t("Giriş yap")}</button></>}
+      footer={<p className="center">{i18n.t("Zaten hesabın var mı?")}{' '}<button type="button" onClick={() => onNavigate('login')} className="alink">{i18n.t("Giriş yap")}</button></p>}
     >
-            {errors.general && <p role="alert" className="mb-4 flex items-center gap-2 rounded-md border border-danger/40 bg-danger-bg p-3 text-base text-danger"><AlertCircle size={16} />{errors.general}</p>}
+            {errors.general && <p role="alert" className="msg bad">{errors.general}</p>}
 
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="two">
                 <FormInput label="Ad" id="register-ad" required autoComplete="given-name" value={form.ad} onChange={(event) => updateField('ad', event.target.value)} error={errors.ad} placeholder="Ahmet" />
                 <FormInput label="Soyad" id="register-soyad" required autoComplete="family-name" value={form.soyad} onChange={(event) => updateField('soyad', event.target.value)} error={errors.soyad} placeholder={i18n.t("Yılmaz")} />
               </div>
@@ -99,13 +99,13 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
               <FormInput label="Cep telefonu" id="register-phone" type="tel" required autoComplete="tel" value={form.telefon} onChange={(event) => updateField('telefon', event.target.value)} error={errors.telefon} placeholder="05xx xxx xx xx" />
               <FormInput label={i18n.t("Şifre")} id="register-password" isPassword required autoComplete="new-password" value={form.password} onChange={(event) => updateField('password', event.target.value)} error={errors.password} placeholder="••••••••" />
 
-              {form.password && <div className="space-y-1 rounded-md border border-line bg-wash p-3 text-sm text-muted">
-                <p className="font-medium text-ink">{i18n.t("Şifre gereksinimleri")}</p>
-                {[[hasMinLength, 'En az 6 karakter']].map(([valid, label]) => <p key={label} className="flex items-center gap-1.5">{valid ? <Check size={15} className="text-ok" /> : <X size={15} />}{i18n.t(label)}</p>)}
+              {form.password && <div className="msg sm">
+                <p><b>{i18n.t("Şifre gereksinimleri")}</b></p>
+                {[[hasMinLength, 'En az 6 karakter']].map(([valid, label]) => <p key={label} className="row tight"><Ic n={valid ? 'ok' : 'x'} s={16} />{i18n.t(label)}</p>)}
               </div>}
 
               <FormInput label={i18n.t("Şifreyi tekrar gir")} id="register-confirm" isPassword required autoComplete="new-password" value={form.confirmPassword} onChange={(event) => updateField('confirmPassword', event.target.value)} error={errors.confirmPassword} placeholder="••••••••" />
-              <Button type="submit" variant="primary" size="lg" isLoading={isLoading} className="auth-submit mt-2 w-full">{isEmployer ? i18n.t("Kurumsal Hesap Oluştur") : i18n.t("Hesap Oluştur")}</Button>
+              <Button type="submit" variant="accent" isLoading={isLoading} className="wide">{isEmployer ? i18n.t("Kurumsal Hesap Oluştur") : i18n.t("Hesap Oluştur")} <Go /></Button>
             </form>
     </AuthFrame>
   );

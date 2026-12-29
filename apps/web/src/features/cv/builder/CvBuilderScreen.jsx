@@ -1,7 +1,8 @@
+import { PathoraLoader } from '../../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../../i18n.js';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Eye, FileDown, Plus, RotateCcw, Save, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
+import { Go, Ic } from '../../../design/icons.jsx';
 import { profileApi } from '../../profile/api/profileApi.js';
 import { careerProfileApi } from '../../profile/api/careerProfileApi.js';
 import { experienceApi } from '../../profile/api/experienceApi.js';
@@ -24,9 +25,6 @@ import './cvBuilder.css';
 
 const L = (tr, en) => (i18n.language === 'en' ? en : tr);
 
-const inputClass = 'mt-2 min-h-12 w-full rounded-md border border-line-strong bg-surface px-4 py-2.5 text-lg text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/30';
-const primaryBtn = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-5 text-base font-semibold text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50';
-const outlineBtn = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-base font-semibold text-ink hover:bg-wash disabled:opacity-50';
 
 const steps = [
   { id: 'personal', tr: 'Kişisel bilgiler', en: 'Your details' },
@@ -85,18 +83,13 @@ const stepOf = (key) => (key === 'draftName' ? 'finish' : stepOfError(key));
 const errorId = (name) => `cv-error-${name}`;
 
 function ErrorText({ name, error }) {
-  return error ? <p id={errorId(name)} role="alert" className="mt-1.5 text-base font-semibold text-danger">{error.message}</p> : null;
+  return error ? <p id={errorId(name)} role="alert" className="err">{error.message}</p> : null;
 }
 
 function Field({ label, name, error, hint, value, onChange, multiline = false, type = 'text', maxLength = cvLimits.short, placeholder }) {
   const shared = { value: value || '', maxLength, placeholder, onChange: (event) => onChange(event.target.value), 'data-cv-field': name, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? errorId(name) : undefined };
-  return <div>
-    <label className="block text-base font-semibold text-ink">{label}
-      {multiline
-        ? <textarea className={`${inputClass} min-h-36 resize-y font-normal leading-7`} {...shared} />
-        : <input className={`${inputClass} font-normal`} type={type} {...shared} />}
-      {hint && !error && <span className="mt-1.5 block text-sm font-normal text-muted">{hint}</span>}
-    </label>
+  return <div className={`f ${error ? 'bad' : ''}`}>
+    <label className="f">{label}{multiline ? <textarea {...shared} /> : <input type={type} {...shared} />}{hint && !error && <span className="hint">{hint}</span>}</label>
     <ErrorText name={name} error={error} />
   </div>;
 }
@@ -116,13 +109,12 @@ function MonthYearField({ label, name, error, value, onChange, yearsAhead = 0 })
   function change(nextMonth, nextYear) {
     onChange(nextYear ? (nextMonth ? `${nextYear}-${nextMonth}-01` : nextYear) : nextMonth ? `-${nextMonth}` : '');
   }
-  const select = `${inputClass} font-normal`;
   const aria = { 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? errorId(name) : undefined };
-  return <fieldset>
-    <legend className="text-base font-semibold text-ink">{label}</legend>
-    <div className="grid grid-cols-[3fr_2fr] gap-2">
-      <select aria-label={`${label}: ${L('ay', 'month')}`} className={select} value={month} onChange={(event) => change(event.target.value, year)} {...aria}><option value="">{L('Ay (isteğe bağlı)', 'Month (optional)')}</option>{monthNames.map((monthName, index) => <option key={monthName} value={String(index + 1).padStart(2, '0')} disabled={yearsAhead === 0 && Number(year) === now.getFullYear() && index > now.getMonth()}>{monthName}</option>)}</select>
-      <select aria-label={`${label}: ${L('yıl', 'year')}`} data-cv-field={name} className={select} value={year} onChange={(event) => change(month, event.target.value)} {...aria}><option value="">{L('Yıl seç', 'Year')}</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select>
+  return <fieldset className="f">
+    <legend>{label}</legend>
+    <div className="monthyear">
+      <select aria-label={`${label}: ${L('ay', 'month')}`} value={month} onChange={(event) => change(event.target.value, year)} {...aria}><option value="">{L('Ay (isteğe bağlı)', 'Month (optional)')}</option>{monthNames.map((monthName, index) => <option key={monthName} value={String(index + 1).padStart(2, '0')} disabled={yearsAhead === 0 && Number(year) === now.getFullYear() && index > now.getMonth()}>{monthName}</option>)}</select>
+      <select aria-label={`${label}: ${L('yıl', 'year')}`} data-cv-field={name} value={year} onChange={(event) => change(month, event.target.value)} {...aria}><option value="">{L('Yıl seç', 'Year')}</option>{years.map((item) => <option key={item} value={item}>{item}</option>)}</select>
     </div>
     <ErrorText name={name} error={error} />
   </fieldset>;
@@ -133,41 +125,31 @@ function EntryCard({ sectionId, entry, index, errors, updateEntry, removeEntry }
   const [ongoing, setOngoing] = useState(Boolean(entry.startDate) && !entry.endDate && Boolean(text.ongoing));
   const field = (name) => ({ name: `${sectionId}.${entry.id}.${name}`, error: errors[`${sectionId}.${entry.id}.${name}`], value: entry[name], onChange: (value) => updateEntry(sectionId, entry.id, name, value) });
   const invalid = ['title', 'startDate', 'endDate', 'link'].some((name) => field(name).error);
-  return <li className={`rounded-md border bg-surface p-5 ${invalid ? 'border-danger ring-1 ring-danger' : 'border-line-strong'}`}>
-    <div className="mb-4 flex items-center justify-between gap-3">
-      <h4 className={`min-w-0 text-lg font-semibold [overflow-wrap:anywhere] ${invalid ? 'text-danger' : 'text-ink'}`}>{index + 1}. {pick(text.one).toLocaleLowerCase(i18n.language === 'en' ? 'en' : 'tr')}{entry.title ? `: ${entry.title}` : ''}</h4>
-      <button type="button" onClick={() => removeEntry(sectionId, entry.id)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 text-base font-semibold text-danger hover:bg-danger-bg"><Trash2 size={18} aria-hidden="true" />{L('Sil', 'Delete')}</button>
+  return <li className={`sub-card stack ${invalid ? 'invalid' : ''}`}>
+    <div className="row sp"><h4 className="h3 brk">{index + 1}. {pick(text.one).toLocaleLowerCase(i18n.language === 'en' ? 'en' : 'tr')}{entry.title ? `: ${entry.title}` : ''}</h4><button type="button" onClick={() => removeEntry(sectionId, entry.id)} className="btn t sm danger">{L('Sil', 'Delete')}</button></div>
+    <Field label={pick(text.title)} placeholder={pick(text.titleEx)} maxLength={cvLimits.entryTitle} {...field('title')} />
+    <Field label={pick(text.subtitle)} placeholder={pick(text.subtitleEx)} maxLength={cvLimits.entryTitle} {...field('subtitle')} />
+    <div className="two">
+      <MonthYearField label={pick(text.start)} {...field('startDate')} />
+      {!ongoing && <MonthYearField label={pick(text.end)} yearsAhead={endYearsAhead[sectionId]} {...field('endDate')} />}
     </div>
-    <div className="grid gap-5">
-      <Field label={pick(text.title)} placeholder={pick(text.titleEx)} maxLength={cvLimits.entryTitle} {...field('title')} />
-      <Field label={pick(text.subtitle)} placeholder={pick(text.subtitleEx)} maxLength={cvLimits.entryTitle} {...field('subtitle')} />
-      <div className="grid gap-5">
-        <MonthYearField label={pick(text.start)} {...field('startDate')} />
-        {!ongoing && <MonthYearField label={pick(text.end)} yearsAhead={endYearsAhead[sectionId]} {...field('endDate')} />}
-      </div>
-      {text.ongoing && <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink"><input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={ongoing} onChange={(event) => { setOngoing(event.target.checked); if (event.target.checked) updateEntry(sectionId, entry.id, 'endDate', ''); }} />{pick(text.ongoing)}</label>}
-      {text.description && <Field label={pick(text.description)} multiline maxLength={cvLimits.entryText} {...field('description')} />}
-      {text.link && <Field label={pick(text.link)} placeholder="https://" hint={text.linkHint ? pick(text.linkHint) : L('https:// ile başlamalı.', 'Must start with https://')} maxLength={cvLimits.link} {...field('link')} />}
-    </div>
+    {text.ongoing && <label className="ck"><input type="checkbox" checked={ongoing} onChange={(event) => { setOngoing(event.target.checked); if (event.target.checked) updateEntry(sectionId, entry.id, 'endDate', ''); }} /><span>{pick(text.ongoing)}</span></label>}
+    {text.description && <Field label={pick(text.description)} multiline maxLength={cvLimits.entryText} {...field('description')} />}
+    {text.link && <Field label={pick(text.link)} placeholder="https://" hint={text.linkHint ? pick(text.linkHint) : L('https:// ile başlamalı.', 'Must start with https://')} maxLength={cvLimits.link} {...field('link')} />}
   </li>;
 }
 
-function SectionToggle({ visible, onToggle }) {
-  return <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-line bg-wash px-4 text-base font-semibold text-ink">
-    <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={visible} onChange={onToggle} />
-    {L('Bu bölüm CV’mde görünsün', 'Show this section on my CV')}
-  </label>;
-}
+const SectionToggle = ({ visible, onToggle }) => <label className="ck"><input type="checkbox" checked={visible} onChange={onToggle} /><span>{L('Bu bölüm CV’mde görünsün', 'Show this section on my CV')}</span></label>;
 
 function EntrySection({ sectionId, draft, errors, updateEntry, removeEntry, addEntry, toggleSection }) {
   const text = entryText[sectionId];
   const section = draft.sections.find((item) => item.id === sectionId);
   const entries = draft[sectionId] || [];
-  return <div className="space-y-5">
+  return <div className="stack g18">
     <SectionToggle visible={section?.visible !== false} onToggle={() => toggleSection(sectionId)} />
-    {entries.length === 0 && <p className="text-base text-muted">{pick(text.empty)}</p>}
-    <ol className="space-y-5">{entries.map((entry, index) => <EntryCard key={entry.id} sectionId={sectionId} entry={entry} index={index} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} />)}</ol>
-    <button type="button" onClick={() => addEntry(sectionId)} className={outlineBtn}><Plus size={18} aria-hidden="true" />{pick(text.add)}</button>
+    {entries.length === 0 && <p className="sub">{pick(text.empty)}</p>}
+    <ol className="stack g18">{entries.map((entry, index) => <EntryCard key={entry.id} sectionId={sectionId} entry={entry} index={index} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} />)}</ol>
+    <button type="button" onClick={() => addEntry(sectionId)} className="btn g self"><Ic n="plus" s={18} />{pick(text.add)}</button>
   </div>;
 }
 
@@ -194,18 +176,6 @@ function PreviewFrame({ children }) {
   return <div ref={frame} className="cv-paper-outer" style={{ height: height || undefined }}>
     <div ref={page} className="cv-paper-scale" style={{ width: '210mm', transform: `scale(${scale})`, transformOrigin: 'top left' }}>{children}</div>
   </div>;
-}
-
-function TemplateThumb({ id }) {
-  const accent = id === 'modern' ? 'bg-link' : 'bg-ink';
-  return <span className="block w-24 shrink-0 rounded-sm border border-line bg-white p-2" aria-hidden="true">
-    <span className={`block h-2 w-14 ${accent}`} />
-    <span className="mt-1 block h-1 w-10 bg-line-strong" />
-    {[0, 1].map((row) => <span key={row} className="mt-2 block">
-      <span className={`block h-1.5 w-12 ${id === 'modern' ? 'bg-link/70' : 'bg-ink/80'}`} />
-      <span className="mt-1 block h-1 w-full bg-line" /><span className="mt-0.5 block h-1 w-4/5 bg-line" />
-    </span>)}
-  </span>;
 }
 
 export function CvBuilderScreen({ runAuthenticated, onBack }) {
@@ -416,10 +386,10 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   }
 
   if (loading) {
-    return <main className="mx-auto max-w-7xl p-8 text-lg text-muted">{L('CV’n hazırlanıyor...', 'Preparing your CV...')}</main>;
+    return <main><PathoraLoader message={i18n.t('CV’n hazırlanıyor…')} /></main>;
   }
   if (error) {
-    return <main className="mx-auto max-w-7xl p-8"><p role="alert" className="rounded-md border border-danger/40 bg-danger-bg p-4 text-base text-danger">{error}</p><button type="button" onClick={onBack} className="mt-4 text-base font-semibold text-link">{i18n.t('Profilime dön')}</button></main>;
+    return <main><p role="alert" className="msg bad">{error}</p><button type="button" onClick={onBack} className="btn g sec1">{i18n.t('Profilime dön')}</button></main>;
   }
   if (!draft) return null;
 
@@ -428,144 +398,89 @@ export function CvBuilderScreen({ runAuthenticated, onBack }) {
   const sectionLabel = (id) => i18n.t(sectionDefinitions.find((section) => section.id === id)?.label ?? id);
   const summaryVisible = draft.sections.find((section) => section.id === 'summary')?.visible !== false;
 
-  return <main data-dirty={dirty} className="cv-builder mx-auto max-w-7xl px-5 py-8 text-ink sm:px-8 md:py-12">
-
-    <div className="cv-builder-toolbar page-in mt-3">
-      <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{L('CV’ni hazırla', 'Build your CV')}</h1>
-      <p className="mt-3 max-w-[60ch] text-lg leading-8 text-muted">{L('6 kolay adımda CV’ni hazırla. Bilgilerin profilinden geldi; burada yaptığın değişiklik profilini değiştirmez.', 'Build your CV in 6 easy steps. Your details came from your profile; changes here do not change your profile.')}</p>
-
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md border border-line-strong bg-surface px-4 py-3">
-        <span className="text-base text-muted">{L('Açık CV:', 'Open CV:')}</span>
-        {savedDrafts.length > 1
-          ? <select aria-label={L('Kayıtlı CV’lerim', 'My saved CVs')} value={selectedId || ''} onChange={(event) => selectDraft(event.target.value)} className="min-h-11 max-w-full rounded-md border border-line-strong bg-surface px-3 text-base font-semibold text-ink">{!selectedId && <option value="">{draftName}</option>}{savedDrafts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-          : <strong className="text-base font-semibold text-ink [overflow-wrap:anywhere]">{draftName}</strong>}
-        <span className={`inline-flex items-center gap-2 text-base ${dirty ? 'text-accent-ink' : 'text-ok'}`}>{dirty ? <><span className="size-2.5 rounded-full bg-accent" aria-hidden="true" />{L('Kaydedilmedi', 'Not saved')}</> : selectedId ? <><Check size={18} aria-hidden="true" />{L('Kaydedildi', 'Saved')}</> : null}</span>
-        <span className="flex-1" />
-        <button type="button" onClick={startNewDraft} className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-base font-semibold text-link hover:bg-wash"><Plus size={18} aria-hidden="true" />{L('Yeni CV başlat', 'Start a new CV')}</button>
-        <button type="button" disabled={saving} onClick={saveDraft} className={primaryBtn}><Save size={18} aria-hidden="true" />{saving ? L('Kaydediliyor...', 'Saving...') : L('Kaydet', 'Save')}</button>
+  return <main data-dirty={dirty} className="cv-builder in">
+    <div className="cv-builder-toolbar">
+      <h1 className="sr">{L('CV’ni hazırla', 'Build your CV')}</h1>
+      <div className="row sp wrap cvbar">
+        <div className="row wrap"><b>{L('Açık CV:', 'Open CV:')}</b>
+          {savedDrafts.length > 1
+            ? <select aria-label={L('Kayıtlı CV’lerim', 'My saved CVs')} value={selectedId || ''} onChange={(event) => selectDraft(event.target.value)}>{!selectedId && <option value="">{draftName}</option>}{savedDrafts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+            : <b className="brk">{draftName}</b>}
+          {dirty ? <span className="tag am">{L('Kaydedilmedi', 'Not saved')}</span> : selectedId ? <span className="tag ok"><Ic n="ok" s={14} />{L('Kaydedildi', 'Saved')}</span> : null}</div>
+        <div className="row"><button type="button" onClick={startNewDraft} className="btn t">{L('Yeni CV başlat', 'Start a new CV')}</button><button type="button" disabled={saving} onClick={saveDraft} className="btn p">{saving ? L('Kaydediliyor...', 'Saving...') : L('Kaydet', 'Save')}</button></div>
       </div>
-      {saveMessage && <p role={saveFailed ? 'alert' : 'status'} className={`mt-3 rounded-md border px-4 py-3 text-base leading-7 ${saveFailed ? 'border-danger/40 bg-danger-bg text-danger' : 'border-line bg-wash text-ink'}`}>{saveMessage}</p>}
-
-      <nav aria-label={L('Adımlar', 'Steps')} className="mt-8">
-        <p className="text-base font-semibold text-muted md:hidden">{L(`Adım ${step + 1} / ${steps.length}`, `Step ${step + 1} of ${steps.length}`)} · {pick([current.tr, current.en])}</p>
-        <div className="mt-2 h-2 overflow-hidden rounded-sm bg-wash md:hidden" aria-hidden="true"><div className="h-full bg-accent transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
-        <ol className="hidden gap-2 md:grid md:grid-cols-3 xl:grid-cols-6">{steps.map((item, index) => {
-          const active = index === step;
-          const wrong = Object.keys(errors).some((key) => stepOf(key) === item.id);
-          const done = index < step && !wrong;
-          return <li key={item.id}><button type="button" onClick={() => goTo(index)} aria-current={active ? 'step' : undefined} className={`flex min-h-14 w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-sm font-semibold leading-tight transition-colors ${active ? 'border-ink bg-ink text-white' : wrong ? 'border-danger bg-danger-bg text-danger' : 'border-line-strong bg-surface text-ink hover:bg-wash'}`}>
-            <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm ${wrong ? 'bg-danger text-white' : active ? 'bg-accent text-ink' : done ? 'bg-ok text-white' : 'bg-wash text-ink'}`}>{wrong ? <TriangleAlert size={15} aria-hidden="true" /> : done ? <Check size={15} aria-hidden="true" /> : index + 1}</span>
-            {pick([item.tr, item.en])}{wrong && <span className="sr-only">{L('(düzeltilecek alan var)', '(needs a fix)')}</span>}
-          </button></li>;
-        })}</ol>
-      </nav>
+      {saveMessage && <p role={saveFailed ? 'alert' : 'status'} className={`msg mb-4 ${saveFailed ? 'bad' : 'ok'}`}>{saveMessage}</p>}
+      <nav aria-label={L('Adımlar', 'Steps')}><ol className="bs overflow-x-auto">{steps.map((item, index) => {
+        const active = index === step;
+        const wrong = Object.keys(errors).some((key) => stepOf(key) === item.id);
+        const done = index < step && !wrong;
+        return <li key={item.id}><button type="button" onClick={() => goTo(index)} aria-current={active ? 'step' : undefined} className={wrong ? 'e' : done ? 'd' : ''}><span className="nr">{wrong ? '!' : done ? <Ic n="ok" s={14} /> : index + 1}</span><span>{pick([item.tr, item.en])}</span>{wrong && <span className="sr">{L('(düzeltilecek alan var)', '(needs a fix)')}</span>}</button></li>;
+      })}</ol></nav>
     </div>
 
-    <div className="cv-builder-grid mt-8 grid items-start gap-10 xl:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
-      <div className="cv-editor-pane">
-        <section aria-labelledby="cv-step-title" className="rounded-md border border-line-strong bg-surface p-5 sm:p-7">
-          <h2 id="cv-step-title" className="font-display text-3xl font-semibold text-ink">{step + 1}. {pick([current.tr, current.en])}</h2>
-          <p className="mt-2 text-lg leading-8 text-muted">{pick(stepHelp[current.id])}</p>
+    <div className="cv-builder-grid split">
+      <div className="cv-editor-pane stack g18">
+        <section aria-labelledby="cv-step-title" className="card stack g18">
+          <div className="stack tight2"><h2 id="cv-step-title">{pick([current.tr, current.en])}</h2><p className="sub sm">{pick(stepHelp[current.id])}</p></div>
 
-          <div className="mt-7">
-            {current.id === 'personal' && <div className="space-y-5">
+          {current.id === 'personal' && <>
+            <div className="two">
               <Field name="fullName" error={errors.fullName} label={L('Adın ve soyadın', 'Full name')} value={draft.fullName} onChange={(value) => updateField('fullName', value)} />
               <Field label={L('Mesleğin veya aradığın iş', 'Your job or the job you want')} placeholder={L('Örn. Muhasebeci', 'e.g. Accountant')} value={draft.title} onChange={(value) => updateField('title', value)} />
               <Field label={L('Telefon', 'Phone')} type="tel" placeholder="05xx xxx xx xx" value={draft.phone} onChange={(value) => updateField('phone', value)} />
               <Field name="email" error={errors.email} label={L('E-posta', 'Email')} type="email" value={draft.email} onChange={(value) => updateField('email', value)} />
               <Field label={L('Yaşadığın şehir', 'City')} placeholder={L('Örn. İzmir', 'e.g. Manchester')} value={draft.location} onChange={(value) => updateField('location', value)} />
-              <div className="border-t border-line pt-5">
-                <p className="text-base font-semibold text-ink">{L('Fotoğraf (isteğe bağlı)', 'Photo (optional)')}</p>
-                {draft.photoDataUrl && <img src={draft.photoDataUrl} alt={L('CV fotoğrafın', 'Your CV photo')} className="mt-3 h-28 w-24 rounded-md object-cover" />}
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <label className={`${outlineBtn} cursor-pointer`}>{draft.photoDataUrl ? L('Fotoğrafı değiştir', 'Change photo') : L('Fotoğraf seç', 'Choose a photo')}<input type="file" accept="image/jpeg,image/png" className="sr-only" disabled={photoBusy} onChange={(event) => { selectPhoto(event.target.files?.[0]); event.target.value = ''; }} /></label>
-                  {draft.photoDataUrl && <button type="button" onClick={() => updateField('photoDataUrl', '')} className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 text-base font-semibold text-danger hover:bg-danger-bg"><Trash2 size={18} aria-hidden="true" />{L('Fotoğrafı kaldır', 'Remove photo')}</button>}
-                </div>
-                {photoBusy && <p role="status" className="mt-2 text-base text-muted">{L('Fotoğraf hazırlanıyor...', 'Preparing photo...')}</p>}
-                <p className="mt-2 text-sm text-muted">{L('JPG veya PNG. Yüzünün net göründüğü bir fotoğraf seç.', 'JPG or PNG. Pick a clear photo of your face.')}</p>
-              </div>
-              <details open={Boolean(errors.linkedIn || errors.gitHub || errors.portfolio) || undefined} className="group border-t border-line pt-5">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-link"><ChevronDown size={18} className="transition-transform group-open:rotate-180" aria-hidden="true" />{L('İnternet bağlantıları ekle (isteğe bağlı)', 'Add web links (optional)')}</summary>
-                <div className="mt-4 space-y-5">
-                  <Field name="linkedIn" error={errors.linkedIn} maxLength={cvLimits.link} label="LinkedIn" placeholder="https://www.linkedin.com/in/..." value={draft.linkedIn} onChange={(value) => updateField('linkedIn', value)} />
-                  <Field name="gitHub" error={errors.gitHub} maxLength={cvLimits.link} label="GitHub" placeholder="https://github.com/..." value={draft.gitHub} onChange={(value) => updateField('gitHub', value)} />
-                  <Field name="portfolio" error={errors.portfolio} maxLength={cvLimits.link} label={L('Kişisel web siten', 'Personal website')} placeholder="https://" value={draft.portfolio} onChange={(value) => updateField('portfolio', value)} />
-                </div>
-              </details>
-            </div>}
+              <div className="f"><span>{L('Fotoğraf (isteğe bağlı)', 'Photo (optional)')}</span>
+                {draft.photoDataUrl && <img src={draft.photoDataUrl} alt={L('CV fotoğrafın', 'Your CV photo')} className="cvphoto" />}
+                <label className="btn g cursor-pointer">{draft.photoDataUrl ? L('Fotoğrafı değiştir', 'Change photo') : L('Fotoğraf seç', 'Choose a photo')}<input type="file" accept="image/jpeg,image/png" className="sr-only" disabled={photoBusy} onChange={(event) => { selectPhoto(event.target.files?.[0]); event.target.value = ''; }} /></label>
+                {draft.photoDataUrl && <button type="button" onClick={() => updateField('photoDataUrl', '')} className="btn t sm danger self">{L('Fotoğrafı kaldır', 'Remove photo')}</button>}
+                {photoBusy && <span role="status" className="hint">{L('Fotoğraf hazırlanıyor...', 'Preparing photo...')}</span>}
+                <span className="hint">{L('JPG veya PNG. Yüzünün net göründüğü bir fotoğraf seç.', 'JPG or PNG. Pick a clear photo of your face.')}</span></div>
+            </div>
+            <details open={Boolean(errors.linkedIn || errors.gitHub || errors.portfolio) || undefined}><summary><Ic n="next" s={18} />{L('İnternet bağlantıları ekle (isteğe bağlı)', 'Add web links (optional)')}</summary>
+              <div className="stack how">
+                <Field name="linkedIn" error={errors.linkedIn} maxLength={cvLimits.link} label="LinkedIn" placeholder="https://www.linkedin.com/in/..." value={draft.linkedIn} onChange={(value) => updateField('linkedIn', value)} />
+                <Field name="gitHub" error={errors.gitHub} maxLength={cvLimits.link} label="GitHub" placeholder="https://github.com/..." value={draft.gitHub} onChange={(value) => updateField('gitHub', value)} />
+                <Field name="portfolio" error={errors.portfolio} maxLength={cvLimits.link} label={L('Kişisel web siten', 'Personal website')} placeholder="https://" value={draft.portfolio} onChange={(value) => updateField('portfolio', value)} />
+              </div></details>
+          </>}
 
-            {current.id === 'summary' && <div className="space-y-5">
-              <SectionToggle visible={summaryVisible} onToggle={() => toggleSection('summary')} />
-              <Field label={L('Kendini anlatan kısa yazı', 'A short text about you')} multiline maxLength={cvLimits.summary} placeholder={L('Örn. 10 yıldır perakende sektöründe çalışıyorum. Müşteriyle iletişimim güçlü, düzenli ve güvenilir biriyim. Mağaza sorumlusu olarak çalışabileceğim bir iş arıyorum.', 'e.g. I have worked in retail for 10 years. I am good with customers, organised and reliable. I am looking for a store supervisor role.')} value={draft.summary} onChange={(value) => updateField('summary', value)} />
-              <div className="rounded-md border border-line bg-wash p-4">
-                <p className="text-base text-ink">{L('Yazmakta zorlanıyorsan, kısa bir şey yaz ve yapay zekâya düzelttir.', 'If writing is hard, write something short and let AI polish it.')}</p>
-                <button type="button" disabled={sentenceBusy} onClick={improveSummary} className={`${outlineBtn} mt-3`}><Sparkles size={18} aria-hidden="true" />{sentenceBusy ? L('Düzenleniyor…', 'Improving…') : L('Yazımı düzelt ve güzelleştir', 'Polish my text')}</button>
-              </div>
-            </div>}
+          {current.id === 'summary' && <>
+            <SectionToggle visible={summaryVisible} onToggle={() => toggleSection('summary')} />
+            <Field label={L('Kendini anlatan kısa yazı', 'A short text about you')} multiline maxLength={cvLimits.summary} placeholder={L('Örn. 10 yıldır perakende sektöründe çalışıyorum. Müşteriyle iletişimim güçlü, düzenli ve güvenilir biriyim. Mağaza sorumlusu olarak çalışabileceğim bir iş arıyorum.', 'e.g. I have worked in retail for 10 years. I am good with customers, organised and reliable. I am looking for a store supervisor role.')} value={draft.summary} onChange={(value) => updateField('summary', value)} />
+            <p className="sub sm">{L('Yazmakta zorlanıyorsan, kısa bir şey yaz ve yapay zekâya düzelttir.', 'If writing is hard, write something short and let AI polish it.')}</p>
+            <button type="button" disabled={sentenceBusy} onClick={improveSummary} className="btn g self">{sentenceBusy ? L('Düzenleniyor…', 'Improving…') : L('Yazımı düzelt ve güzelleştir', 'Polish my text')}</button>
+          </>}
 
-            {(current.id === 'experience' || current.id === 'education') && <EntrySection sectionId={current.id} draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} />}
+          {(current.id === 'experience' || current.id === 'education') && <EntrySection sectionId={current.id} draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} />}
 
-            {current.id === 'extras' && <div className="space-y-10">
-              <div><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('certificates')}</h3><EntrySection sectionId="certificates" draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
-              <div className="border-t border-line pt-8"><h3 className="mb-4 text-2xl font-semibold text-ink">{sectionLabel('projects')}</h3><EntrySection sectionId="projects" draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>
-            </div>}
+          {current.id === 'extras' && ['certificates', 'projects'].map((id) => <div key={id} className="stack g18"><h3>{sectionLabel(id)}</h3><EntrySection sectionId={id} draft={draft} errors={errors} updateEntry={updateEntry} removeEntry={removeEntry} addEntry={addEntry} toggleSection={toggleSection} /></div>)}
 
-            {current.id === 'finish' && <div className="space-y-9">
-              <div>
-                <h3 className="text-xl font-semibold text-ink">{L('1. Görünüşü seç', '1. Pick a look')}</h3>
-                <div role="radiogroup" aria-label={L('CV görünüşü', 'CV look')} className="mt-3 grid gap-3 sm:grid-cols-2">{templateDefinitions.map((template) => {
-                  const selected = draft.template === template.id;
-                  return <button key={template.id} type="button" role="radio" aria-checked={selected} onClick={() => updateField('template', template.id)} className={`flex items-center gap-4 rounded-md border-2 p-3 text-left transition-colors ${selected ? 'border-ink bg-wash' : 'border-line hover:border-line-strong'}`}>
-                    <TemplateThumb id={template.id} />
-                    <span className="min-w-0"><span className="flex items-center gap-2 text-lg font-semibold text-ink">{selected && <Check size={18} className="text-ok" aria-hidden="true" />}{i18n.t(template.name)}</span><span className="mt-1 block text-sm leading-5 text-muted">{i18n.t(template.description)}</span></span>
-                  </button>;
-                })}</div>
-              </div>
+          {current.id === 'finish' && <>
+            <div className="stack"><h3>{L('1. Görünüşü seç', '1. Pick a look')}</h3>
+              <div role="radiogroup" aria-label={L('CV görünüşü', 'CV look')} className="two">{templateDefinitions.map((template) => <button key={template.id} type="button" role="radio" aria-checked={draft.template === template.id} onClick={() => updateField('template', template.id)} className="optc"><b>{i18n.t(template.name)}</b><span className="sm dim">{i18n.t(template.description)}</span></button>)}</div></div>
+            <div className="stack"><h3>{L('2. Bölümlerin sırası', '2. Order of sections')}</h3><p className="sub sm">{L('İstersen sırayı değiştir. Tik işaretini kaldırdığın bölüm CV’de görünmez.', 'Change the order if you like. Untick a section to hide it.')}</p>
+              <ol className="list ord">{draft.sections.map((section, index) => <li key={section.id} className="row sp"><label className="ck"><input type="checkbox" checked={section.visible} onChange={() => toggleSection(section.id)} /><span className={section.visible ? undefined : 'line-through'}>{sectionLabel(section.id)}</span></label>
+                <span className="row tight"><button type="button" className="ico sm" disabled={index === 0} onClick={() => moveSection(index, -1)} aria-label={`${sectionLabel(section.id)}: ${L('Yukarı', 'Up')}`}><Ic n="up" s={18} /></button><button type="button" className="ico sm" disabled={index === draft.sections.length - 1} onClick={() => moveSection(index, 1)} aria-label={`${sectionLabel(section.id)}: ${L('Aşağı', 'Down')}`}><Ic n="down" s={18} /></button></span></li>)}</ol></div>
+            <div className="stack"><h3>{L('3. Kaydet', '3. Save')}</h3>
+              <Field name="draftName" error={errors.draftName} label={L('CV’nin adı (yalnızca sen görürsün)', 'Name of this CV (only you see it)')} placeholder={L('Örn. Satış işleri için', 'e.g. For sales jobs')} maxLength={cvLimits.name} value={draftName} onChange={(value) => { setDraftName(value); touch(); }} />
+              <button type="button" disabled={saving} onClick={saveDraft} className="btn p self">{saving ? L('Kaydediliyor...', 'Saving...') : L('CV’mi kaydet', 'Save my CV')}</button></div>
+            <div className="stack"><h3>{L('4. Bilgisayarına indir', '4. Download')}</h3><p className="sub sm">{L('Düğmeye basınca yazdırma penceresi açılır. “Hedef” kısmında “PDF olarak kaydet” seç ve Kaydet’e bas.', 'A print window opens. Choose “Save as PDF” as the destination and press Save.')}</p>
+              <button type="button" onClick={printSinglePage} className="btn a self"><Ic n="load" s={20} />{L('PDF olarak indir', 'Download as PDF')}</button></div>
+            <details><summary><Ic n="next" s={18} />{L('Diğer seçenekler', 'More options')}</summary><div className="row wrap how"><button type="button" onClick={resetFromProfile} className="btn g sm">{L('Bilgileri profilimden yeniden al', 'Copy my profile again')}</button>{selectedId && <button type="button" onClick={deleteDraft} className="btn t sm danger">{L('Bu CV’yi sil', 'Delete this CV')}</button>}</div></details>
+          </>}
 
-              <div>
-                <h3 className="text-xl font-semibold text-ink">{L('2. Bölümlerin sırası', '2. Order of sections')}</h3>
-                <p className="mt-1 text-base text-muted">{L('İstersen sırayı değiştir. Tik işaretini kaldırdığın bölüm CV’de görünmez.', 'Change the order if you like. Untick a section to hide it.')}</p>
-                <ol className="mt-3 divide-y divide-line rounded-md border border-line-strong">{draft.sections.map((section, index) => <li key={section.id} className="flex flex-wrap items-center gap-2 px-3 py-2">
-                  <label className="flex min-h-11 flex-1 cursor-pointer items-center gap-3 text-lg text-ink"><input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={section.visible} onChange={() => toggleSection(section.id)} /><span className={section.visible ? 'font-semibold' : 'text-soft line-through'}>{sectionLabel(section.id)}</span></label>
-                  <button type="button" disabled={index === 0} onClick={() => moveSection(index, -1)} className="inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-base font-semibold text-link hover:bg-wash disabled:opacity-30"><ArrowUp size={17} aria-hidden="true" />{L('Yukarı', 'Up')}</button>
-                  <button type="button" disabled={index === draft.sections.length - 1} onClick={() => moveSection(index, 1)} className="inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-base font-semibold text-link hover:bg-wash disabled:opacity-30"><ArrowDown size={17} aria-hidden="true" />{L('Aşağı', 'Down')}</button>
-                </li>)}</ol>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-semibold text-ink">{L('3. Kaydet', '3. Save')}</h3>
-                <div className="mt-3"><Field name="draftName" error={errors.draftName} label={L('CV’nin adı (yalnızca sen görürsün)', 'Name of this CV (only you see it)')} placeholder={L('Örn. Satış işleri için', 'e.g. For sales jobs')} maxLength={cvLimits.name} value={draftName} onChange={(value) => { setDraftName(value); touch(); }} /></div>
-                <button type="button" disabled={saving} onClick={saveDraft} className={`${primaryBtn} mt-4 w-full`}><Save size={18} aria-hidden="true" />{saving ? L('Kaydediliyor...', 'Saving...') : L('CV’mi kaydet', 'Save my CV')}</button>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-semibold text-ink">{L('4. Bilgisayarına indir', '4. Download')}</h3>
-                <p className="mt-1 text-base leading-7 text-muted">{L('Düğmeye basınca yazdırma penceresi açılır. “Hedef” kısmında “PDF olarak kaydet” seç ve Kaydet’e bas.', 'A print window opens. Choose “Save as PDF” as the destination and press Save.')}</p>
-                <button type="button" onClick={printSinglePage} className="mt-4 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-ink px-6 text-lg font-semibold text-white hover:bg-ink-hover"><FileDown size={22} aria-hidden="true" />{L('PDF olarak indir', 'Download as PDF')}</button>
-              </div>
-
-              <details className="border-t border-line pt-5">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-muted"><ChevronDown size={18} aria-hidden="true" />{L('Diğer seçenekler', 'More options')}</summary>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <button type="button" onClick={resetFromProfile} className={outlineBtn}><RotateCcw size={18} aria-hidden="true" />{L('Bilgileri profilimden yeniden al', 'Copy my profile again')}</button>
-                  {selectedId && <button type="button" onClick={deleteDraft} className="inline-flex min-h-12 items-center gap-2 rounded-md border border-danger/40 px-5 text-base font-semibold text-danger hover:bg-danger-bg"><Trash2 size={18} aria-hidden="true" />{L('Bu CV’yi sil', 'Delete this CV')}</button>}
-                </div>
-              </details>
-            </div>}
-          </div>
-
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-            {step > 0 ? <button type="button" onClick={() => goTo(step - 1)} className={outlineBtn}><ArrowLeft size={18} aria-hidden="true" />{L('Geri', 'Back')}</button> : <span />}
-            {!isLast && <button type="button" onClick={() => goTo(step + 1)} className={primaryBtn}>{L('İleri', 'Next')}: {pick([steps[step + 1].tr, steps[step + 1].en])}<ArrowRight size={18} aria-hidden="true" /></button>}
+          <div className="row wrap stepnav">
+            {step > 0 && <button type="button" onClick={() => goTo(step - 1)} className="btn g">{L('Geri', 'Back')}</button>}
+            {!isLast && <button type="button" onClick={() => goTo(step + 1)} className="btn a">{L('İleri', 'Next')}: {pick([steps[step + 1].tr, steps[step + 1].en])} <Go /></button>}
           </div>
         </section>
-
-        <button type="button" onClick={() => setShowPreview((value) => !value)} className={`${outlineBtn} mt-5 w-full xl:hidden`}><Eye size={18} aria-hidden="true" />{showPreview ? L('Önizlemeyi gizle', 'Hide preview') : L('CV’min son halini gör', 'See my CV')}</button>
+        <button type="button" onClick={() => setShowPreview((value) => !value)} className="btn g cvtoggle"><Ic n="eye" />{showPreview ? L('Önizlemeyi gizle', 'Hide preview') : L('CV’min son halini gör', 'See my CV')}</button>
       </div>
 
-      <section className={`cv-preview-pane min-w-0 xl:sticky xl:top-24 ${showPreview || isLast ? '' : 'max-xl:hidden'}`}>
-        <div className="cv-preview-heading mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><h2 className="font-display text-2xl font-semibold text-ink">{L('CV’nin görünüşü', 'How your CV looks')}</h2><span className="text-base text-muted">{L('Yazdıkça burada güncellenir', 'Updates as you type')}</span></div>
-        <div className="cv-paper-frame rounded-md bg-wash p-3 sm:p-5"><PreviewFrame><CvDocument draft={draft} /></PreviewFrame></div>
+      <section className={`cv-preview-pane stickcol ${showPreview || isLast ? '' : 'away'}`}>
+        <div className="cv-preview-heading row sp wrap"><h2>{L('CV’nin görünüşü', 'How your CV looks')}</h2><span className="sm dim">{L('Yazdıkça burada güncellenir', 'Updates as you type')}</span></div>
+        <div className="cv-paper-frame"><PreviewFrame><CvDocument draft={draft} /></PreviewFrame></div>
       </section>
     </div>
     {confirmDialog}

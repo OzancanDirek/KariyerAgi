@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import { providerName, resourceTitle } from '../../shared/i18n/catalogName.js';
 import i18n from '../../i18n.js';
 import { useEffect, useMemo, useState } from 'react';
@@ -106,7 +107,7 @@ export function ResourceManagementScreen({ runAuthenticated }) {
   return <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
     {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
-    {loading ? <p className="text-base text-muted">{i18n.t('Yükleniyor...')}</p> : failed ? null
+    {loading ? <PathoraLoader message={i18n.t('Kaynaklar getiriliyor…')} /> : failed ? null
       : form ? <ResourceForm key={form.id ?? 'new'} initial={form.values} editingId={form.id} skills={skills} resources={resources} saving={workingId !== null} failure={failure} onCancel={() => { setForm(null); setError(''); setFailure(null); }} onSave={(values) => save(form.id, values, values.active ? L('Kaynak kaydedildi. Adaylar görebilir.', 'Resource saved. Candidates can see it.') : L('Kaynak kaydedildi. Adaylar göremez.', 'Resource saved. Candidates cannot see it.'))} />
         : <>
           <h1 className="sr-only">{i18n.t('Eğitim kaynakları')}</h1>

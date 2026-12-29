@@ -1,3 +1,4 @@
+import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
 import { FieldError, FormFailure, ValidatedForm } from '../../shared/forms/ValidatedForm.jsx';
@@ -118,7 +119,7 @@ export function CompanyWorkspace({ runAuthenticated }) {
   return <main className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 md:py-10">
     {error && <p role="alert" className={`${alertBox} mb-5`}>{error}</p>}
     {message && <p role="status" className={`${noticeBox} mb-5`}>{message}</p>}
-    {loading ? <p className="text-base text-muted">{i18n.t("Yükleniyor...")}</p>
+    {loading ? <PathoraLoader message={i18n.t('Şirket bilgilerin yükleniyor…')} />
       : !hasCompany || creating ? <section className="page-in" aria-labelledby="company-form-title">
         <h1 id="company-form-title" className="font-display text-4xl font-semibold text-ink sm:text-5xl">{hasCompany ? i18n.t("Yeni şirket ekle") : i18n.t("Şirketini tanıt")}</h1>
         <p className="mt-3 max-w-[56ch] text-base leading-7 text-muted">{i18n.t("Şirket bilgilerini kaydet. Yönetici incelemesinden sonra ilan yayımlayabileceksin.")}</p>
