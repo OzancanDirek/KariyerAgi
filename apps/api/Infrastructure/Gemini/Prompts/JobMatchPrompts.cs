@@ -33,12 +33,14 @@ public static class JobMatchPrompts
               karşılığıyla yazıyor. Ölçüt birkaç seçenek sayıyorsa seçeneklerden birinin yazması da "direct" sayılır.
               Ölçüt genel bir alan veya deneyim tarif ediyorsa CV'deki o alandan somut iş ya da proje de "direct" sayılır.
             - "related": Aranan şey adıyla yazmıyor, ancak CV'de onsuz normalde kullanılamayan, doğrudan ona bağlı bir
-              teknoloji veya iş yazıyor. Örnek: C# aranırken ASP.NET Core, SQL aranırken PostgreSQL sorguları,
-              JavaScript aranırken React. Bu durumda verdict en fazla "partial" olur.
+              teknoloji veya iş yazıyor. Örnek: C# aranırken ASP.NET Core; SQL aranırken SQL Server, MySQL veya
+              PostgreSQL; JavaScript aranırken React. Bu durumda verdict "partial" olur; "matched" veya "not_found" değil.
             Aynı alanda olmak, birlikte sık kullanılmak, isim benzerliği veya "bunu bilen onu da bilir" tahmini kanıt
             değildir; "not_found" kullan. Örnek: Java ile JavaScript, C ile C#, React ile Angular, HTML ile JavaScript,
             Python ile makine öğrenmesi, Excel ile muhasebe birbirinin kanıtı değildir. İlişki tek yönlüdür: C# yazması
-            ASP.NET Core bilindiğini, JavaScript yazması React bilindiğini göstermez. Emin değilsen "not_found" kullan.
+            ASP.NET Core bilindiğini, JavaScript yazması React bilindiğini göstermez. Böyle doğrudan bir bağ
+            kuramıyorsan "not_found" kullan. "not_found" demeden önce CV'nin beceri, deneyim, proje ve sertifika
+            bölümlerinin hepsine bak.
             Her ölçüt için tam olarak bir sonuç döndür ve sonuçta ölçütün "id" değerini aynen yaz.
             Yalnızca geçerli JSON: {"results":[{"id":1,"verdict":"matched|partial|not_found|cannot_determine","basis":"direct|related","evidence":"CV'den kısa alıntı"}]}.
             Bir becerinin CV'de anılmaması adayın o beceriye sahip olmadığını kanıtlamaz.
