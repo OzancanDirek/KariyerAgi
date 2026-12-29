@@ -28,3 +28,9 @@ test('WEB-TAS-011 [işveren] P1 Hareket açıkken şirket sahneleri çökmez; ye
   for (const screen of ['company', `employer-jobs?criteria=${boss.job.id}`, 'employer-candidates', 'employer-home']) { await page.goto(`/${screen}`); await settled(page); await page.waitForTimeout(1500); }
   expect(errors).toEqual([]);
 });
+
+test('WEB-TAS-013 [yönetici] P1 Hareket açıkken yönetici sahneleri çizilir ve çökmez', async ({ page }) => {
+  const errors = []; page.on('pageerror', (error) => errors.push(error.message)); await signIn(page, await account('yonetici'), { screen: 'admin-home' });
+  for (const screen of ['admin-home', 'quiz-management', 'resource-management']) { await page.goto(`/${screen}`); await settled(page); await expect(page.locator('.scene.live canvas').first()).toBeVisible({ timeout: 40_000 }); await page.waitForTimeout(1200); }
+  expect(errors).toEqual([]);
+});

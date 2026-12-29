@@ -1,10 +1,11 @@
 import { PathoraLoader } from '../../shared/ui/loader/PathoraLoader.jsx';
 import i18n from '../../i18n.js';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { Scene } from '../../design/Scene.jsx';
+import { Go, Ic } from '../../design/icons.jsx';
 import { useConfirm } from '../../shared/ui/ConfirmDialog.jsx';
 import { request } from '../../shared/api/request.js';
-import { Mark, alertBox, btnOutline, btnPrimary, noticeBox } from '../marketplace/employerUi.jsx';
+import { RetryNote } from '../marketplace/hireUi.jsx';
 import { L } from '../marketplace/recruitment.js';
 import { CourseEditor, newSection, pair } from './CourseEditor.jsx';
 
@@ -86,19 +87,25 @@ export function QuizManagementScreen({ runAuthenticated }) {
   const free = skills.filter((skill) => !taken.has(skill.name.toLocaleLowerCase('tr-TR')));
   const start = (skillName = '') => show({ id: '', version: 1, skillName, title: pair(), published: false, sections: [newSection(), newSection()] }, null);
   const sorted = [...items].sort((left, right) => Number(Boolean(right.practice)) - Number(Boolean(left.practice)) || Number(left.published) - Number(right.published));
-  return <main data-dirty={Boolean(bank) && dirty} className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
-    {error && <div role="alert" className={`${alertBox} mb-5 flex flex-wrap items-center justify-between gap-3`}><span>{error}</span>{failed && <button type="button" onClick={() => setReloadKey((key) => key + 1)} className={btnOutline}>{i18n.t('Yeniden dene')}</button>}</div>}
-    {notice && <p role="status" className={`${noticeBox} mb-5`}>{notice}</p>}
+  const live = items.filter((item) => item.published).length;
+  // Rafta en çok 24 kitap durur; dersler daha fazlaysa oran korunur.
+  const books = Math.min(24, items.length);
+  const ready = live === items.length ? books : Math.min(books - 1, Math.round(live / Math.max(1, items.length) * books));
+  return <main data-dirty={Boolean(bank) && dirty} className="in">
+    {error && (failed ? <RetryNote tone="bad" onRetry={() => setReloadKey((key) => key + 1)}>{error}</RetryNote> : <p role="alert" className="msg bad mb-4">{error}</p>)}
+    {notice && <p role="status" className="msg ok mb-4">{notice}</p>}
     {loading ? <PathoraLoader message={i18n.t('Dersler getiriliyor…')} /> : failed ? null
       : bank ? <CourseEditor bank={bank} isNew={bankId === null} skills={bankId === null ? free : skills} dirty={dirty} busy={busy} onChange={change} onSave={save} onBack={leave} />
         : <>
-          <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="font-display text-3xl font-semibold text-ink">{L(`${items.length} ders`, `${items.length} courses`)}</h1><button type="button" onClick={() => start()} className={btnPrimary}><Plus size={18} aria-hidden="true" />{L('Yeni ders', 'New course')}</button></div>
-          {items.length === 0 ? <p className="mt-5 rounded-md border border-line-strong bg-surface p-8 text-base text-muted">{L('Henüz ders yok.', 'No courses yet.')}</p>
-            : <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sorted.map((item) => <li key={item.id}><button type="button" disabled={busy} onClick={() => edit(item)} className="flex h-full w-full flex-col rounded-md border border-line-strong bg-surface p-5 text-left hover:border-ink disabled:opacity-60">
-              <span className="flex w-full items-center justify-between gap-3"><Mark tone={item.published ? 'bg-ok' : 'bg-accent'}>{item.published ? i18n.t('Yayında') : item.practice ? L('Yapay zekâ hazırladı, onay bekliyor', 'Prepared by AI, needs approval') : i18n.t('Taslak')}</Mark><ArrowRight size={18} className="text-link" aria-hidden="true" /></span>
-              <span className="mt-3 block font-display text-2xl font-semibold leading-tight text-ink [overflow-wrap:anywhere]">{item.skillName ? i18n.t(item.skillName) : item.id}</span><span className="mt-1 block text-base text-muted">{item.title?.[i18n.language === 'en' ? 'en' : 'tr']}</span>
-              <span className="mt-auto flex w-full items-center gap-1 pt-5" aria-hidden="true">{Array.from({ length: item.sections }, (_, index) => <span key={index} className={`h-2 flex-1 rounded-sm ${item.published ? 'bg-stage-3' : 'bg-stage-1'}`} />)}</span><span className="mt-2 text-sm text-soft">{L(`${item.sections} bölüm`, `${item.sections} section${item.sections === 1 ? '' : 's'}`)}</span>
-            </button></li>)}</ul>}
+          <section className="card skh"><div className="stack tx2"><h1>{L(`${items.length} ders`, `${items.length} courses`)}</h1>
+            {items.length > 0 ? <ul className="legend lite"><li>{L(`${live} yayında`, `${live} live`)}</li>{live < items.length && <li className="gl">{L(`${items.length - live} hazırlanıyor`, `${items.length - live} in preparation`)}</li>}</ul> : <p className="sub">{L('Henüz ders yok.', 'No courses yet.')}</p>}
+            <button type="button" onClick={() => start()} className="btn a self"><Ic n="plus" s={20} />{L('Yeni ders', 'New course')}</button></div>
+            <Scene name="shelf" eager state={{ b: Array.from({ length: books }, (_, index) => (index < ready ? 1 : 0)), sel: -1 }} label={L('Ders rafı: yeşil kitaplar yayında', 'Course shelf: green books are live')} /></section>
+          {items.length > 0 && <ul className="cards three sec0">{sorted.map((item) => <li key={item.id} className="flex"><button type="button" disabled={busy} onClick={() => edit(item)} className="card jc">
+            <span className="row sp top"><span className={`tag ${item.published ? 'ok' : 'am'}`}>{item.published ? i18n.t('Yayında') : item.practice ? L('Yapay zekâ hazırladı, onay bekliyor', 'Prepared by AI, needs approval') : i18n.t('Taslak')}</span></span>
+            <span><b className="jt brk">{item.skillName ? i18n.t(item.skillName) : item.id}</b><span className="sub sm">{item.title?.[i18n.language === 'en' ? 'en' : 'tr']}</span></span>
+            <span className="foot row sp"><span className="segs te" aria-hidden="true">{Array.from({ length: item.sections }, (_, index) => <i key={index} className={item.published ? 'x' : ''} />)}</span><span className="sm dim">{L(`${item.sections} bölüm`, `${item.sections} section${item.sections === 1 ? '' : 's'}`)}</span><Go /></span>
+          </button></li>)}</ul>}
         </>}
     {confirmDialog}
   </main>;

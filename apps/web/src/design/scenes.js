@@ -482,6 +482,81 @@ S.team = M => {
   };
 };
 
+/* ---------- admin scenes: what the platform offers and what is still missing ---------- */
+
+// Every skill in the catalog is one block. Tall teal: course and resources. Amber: course only. Blue: resources only. Flat: nothing yet.
+// set({ full: 12, course: 6, resource: 30, none: 40 })
+S.city = M => {
+  const g = new THREE.Group(), MAX = 420, blue = new THREE.MeshStandardMaterial({ color: 0x8fa8d1, roughness: .6, envMapIntensity: .7 }), KINDS = [['none', M.mute, .1], ['resource', blue, .85], ['course', M.amber, 1.5], ['full', M.teal, 2.5]];
+  const slabs = [mesh(slab(1, 1, .5, .06, .02), M.base), mesh(slab(1, 1, .6, .06, .02), M.base2)]; g.add(...slabs);
+  const unit = slab(1, 1, 1, .2, .05).translate(0, 1, 0), dummy = new THREE.Object3D();
+  const sets = KINDS.map(([, m]) => { const e = new THREE.InstancedMesh(unit, m, MAX); e.castShadow = e.receiveShadow = true; e.frustumCulled = false; e.count = 0; g.add(e); return e; });
+  const b = bead(.34, M.amber); g.add(b);
+  let cells = [], grow = 0, peak = V(), st = {};
+  function place(k, t) {
+    sets.forEach(e => { e.count = 0; });
+    cells.forEach((c, i) => { const e = sets[c.kind], wave = still.matches ? 1 : ease(clamp(k * 1.7 - i / cells.length * .7)); dummy.position.set(c.x, 0, c.z); dummy.scale.set(c.s, Math.max(.02, c.h * wave * (c.kind === 3 && !still.matches ? 1 + Math.sin(t * .9 + i) * .02 : 1)), c.s); dummy.updateMatrix(); e.setMatrixAt(e.count++, dummy.matrix); });
+    sets.forEach(e => { e.instanceMatrix.needsUpdate = true; });
+  }
+  g.position.y = -1.5;
+  return {
+    group: g, floor: -2.7, dir: V(-.42, .52, 1), view: () => ({ t: V(0, -.35, 0), w: 15.8, h: 10.4 }),
+    set(s) {
+      st = s; const list = KINDS.flatMap(([key], kind) => Array(s[key] || 0).fill(kind)), scale = list.length > MAX ? MAX / list.length : 1;
+      const shown = scale < 1 ? KINDS.flatMap(([key], kind) => Array(Math.round((s[key] || 0) * scale)).fill(kind)).slice(0, MAX) : list;
+      const cols = Math.max(4, Math.ceil(Math.sqrt(shown.length * 1.7))), rows = Math.max(1, Math.ceil(shown.length / cols)), step = Math.min(12 / cols, 7 / rows, 1.3), W = cols * step + .7, D = rows * step + .7;
+      slabs[0].scale.set(W, 1, D); slabs[1].scale.set(W - .7, 1, D - .7); slabs[1].position.y = -.5;
+      cells = shown.map((kind, i) => { const r = Math.floor(i / cols), n = r === rows - 1 ? shown.length - r * cols : cols; return { kind, x: (i % cols - (n - 1) / 2) * step, z: ((rows - 1) / 2 - r) * step, s: step * .76, h: KINDS[kind][2] * Math.min(1.25, step * 1.7) }; });
+      const last = cells[cells.length - 1]; if (last) peak.set(last.x, last.h, last.z); b.visible = Boolean(last);
+    },
+    update(t, dt) { grow = still.matches ? 1 : Math.min(1, grow + dt * .75); place(grow, t); b.position.set(peak.x, peak.y * grow + .36 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.5)) * .22), peak.z); }
+  };
+};
+
+// Books on a shelf. Teal is ready, amber still needs work; the open one is pulled forward.
+// set({ b: [1, 0, 1], sel: 1 })  at most 24 books
+S.shelf = M => {
+  const g = new THREE.Group(), MAX = 24, W = 11.6;
+  g.add(mesh(slab(W + 1.4, 3.4, .5, .5), M.base, 0, 0, 0), mesh(slab(W + .4, 2.6, .6, .4), M.base2, 0, -.5, 0));
+  for (const x of [-1, 1]) g.add(mesh(plate(2.6, 3, .34, .3, .06).rotateY(PI / 2), M.line, x * (W / 2 + .1), 1.5, 0));
+  const books = [...Array(MAX)].map(() => { const o = new THREE.Group(); o.body = mesh(plate(1, 1, 2, .07, .03), M.teal); o.band = mesh(plate(1, .09, 2.04, .03, .01), M.paper, 0, 0, 0, { cast: false }); o.dot = mesh(new THREE.CylinderGeometry(.5, .5, .05, 28).rotateX(PI / 2), M.paper, 0, 0, 1.02, { cast: false }); o.add(o.body, o.band, o.dot); o.z = 0; g.add(o); return o; });
+  const b = bead(.36, M.amber); g.add(b); g.position.y = -1.9; let st = { b: [], sel: -1 }, bx = null;
+  return {
+    group: g, floor: -3.1, dir: V(-.3, .3, 1), view: () => ({ t: V(0, .05, 0), w: 14.8, h: 8 }),
+    set(s) {
+      st = { b: s.b.slice(0, MAX), sel: s.sel ?? -1 }; const n = st.b.length, w = Math.min(n < 6 ? 1.3 : .92, (W - .5) / Math.max(1, n)), x0 = -(n * w) / 2;
+      books.forEach((o, i) => { o.visible = i < n; if (!o.visible) return; const h = 2.5 + [.5, .15, .75, .3, .6, 0][i % 6]; o.h = h; o.position.set(x0 + (i + .5) * w, h / 2, o.z); o.body.scale.set(w - .07, h, 1); o.band.scale.set(w - .06, 1, 1); o.band.position.y = h * .3; o.dot.scale.set(w * .42, w * .42, 1); o.dot.position.y = -h * .24; o.body.material = i === st.sel ? M.deep : st.b[i] ? M.teal : M.amber; });
+    },
+    update(t, dt) {
+      const k = still.matches ? 1 : 1 - Math.exp(-dt * 6), i = clamp(st.sel, 0, Math.max(0, st.b.length - 1)), at = st.sel >= 0 ? books[i] : null;
+      books.forEach((o, j) => { o.z = lerp(o.z, j === st.sel ? .75 : 0, k); o.position.z = o.z; });
+      b.visible = Boolean(at); if (at) { bx = bx === null ? at.position.x : lerp(bx, at.position.x, k); b.position.set(bx, at.h + .4 + (still.matches ? 0 : Math.abs(Math.sin(t * 1.6)) * .2), .5); }
+    }
+  };
+};
+
+// Resource links as a real chain between two posts. Teal works, amber is due for a check, grey is hidden.
+// set({ live: 40, stale: 3, hidden: 2 })  the nine links share the numbers in proportion
+S.chain = M => {
+  const g = new THREE.Group(), N = 9, SP = 1.16;
+  g.add(mesh(slab(13.4, 3.4, .5, .6), M.base, 0, -2.4, 0), mesh(slab(12.4, 2.6, .6, .5), M.base2, 0, -2.9, 0));
+  for (const x of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(.2, .26, 4.1, 36), M.line, x * 5.7, -.35, 0), ball(.36, M.line, x * 5.7, 1.8, 0));
+  const sag = x => -1.55 * (1 - (x / 5.3) * (x / 5.3)) + 1.35;
+  const links = [...Array(N)].map((_, i) => { const o = new THREE.Group(), x = (i - (N - 1) / 2) * SP, e = torus(.5, .15, M.teal); e.scale.x = 1.5; o.add(e); o.e = e; o.position.set(x, sag(x), 0); o.rotation.z = Math.atan((sag(x + .1) - sag(x - .1)) / .2); e.rotation.x = i % 2 ? PI / 2 : 0; g.add(o); return o; });
+  const b = bead(.27, M.amber); g.add(b);
+  return {
+    group: g, floor: -3.6, dir: V(-.16, .28, 1), view: () => ({ t: V(0, -.75, 0), w: 14.6, h: 7.6 }),
+    set(s) {
+      const all = s.live + s.stale + s.hidden, share = n => n ? Math.max(1, Math.round(n / all * N)) : 0; let bad = all ? share(s.stale) : 0, off = all ? share(s.hidden) : N; if (!s.live && all) off = Math.max(off, N - bad);
+      links.forEach((o, i) => { const j = N - 1 - i; o.e.material = j < off ? M.mute : j < off + bad ? M.amber : M.teal; });
+    },
+    update(t) {
+      links.forEach((o, i) => { o.position.y = sag(o.position.x) + (still.matches ? 0 : Math.sin(t * 1.1 + i * .5) * .05); });
+      const u = still.matches ? .5 : (Math.sin(t * .5) + 1) / 2, x = lerp(-5.3, 5.3, u); b.position.set(x, sag(x) + .95 + (still.matches ? 0 : Math.abs(Math.sin(t * 3)) * .16), 0);
+    }
+  };
+};
+
 // The skills the target job asks for: tall = you have it, low = still to learn, teal cap = test passed.
 // set({ lv: [0, 0, 1, 2] })  0 to learn, 1 yours, 2 yours and tested
 S.skills = (M, port, n) => {

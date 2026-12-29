@@ -10,7 +10,7 @@ const loadStage = () => (stage ??= !has3D() ? Promise.resolve(without3D()) : imp
 
 /**
  * Tasarım paketindeki 3D sahne: hero, stairs, road, match, cv, compass, skills;
- * şirket tarafında hire, tower, office, team.
+ * şirket tarafında hire, tower, office, team; yönetici tarafında city, shelf, chain.
  * Önce hazır resim görünür, sonra canlı sahne yerine geçer. `state` sahneye gerçek veriyi verir; sahne veri üretmez.
  * İçine konan `data-pin` öğelerini sahne kendi noktalarına yerleştirir.
  */

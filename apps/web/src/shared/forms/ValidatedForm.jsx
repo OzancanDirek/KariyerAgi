@@ -1,4 +1,3 @@
-import { newDesign } from '../../design/mode.js';
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { fieldsForError } from './apiFieldErrors.js';
 import { fieldMessage } from './validationMessages.js';
@@ -109,11 +108,11 @@ export const useFormErrors = () => useContext(FormErrors);
 
 export function FieldError({ name }) {
   const { errors, formId } = useContext(FormErrors);
-  return errors[name] ? <span id={`${formId}-${name}`} role="alert" className={newDesign() ? 'err' : 'mt-1.5 block text-sm font-semibold text-danger'}>{errors[name]}</span> : null;
+  return errors[name] ? <span id={`${formId}-${name}`} role="alert" className="err">{errors[name]}</span> : null;
 }
 
 /** API hatası bir alana bağlanabildiyse formun üstünde ikinci kez yazılmaz. */
-export function FormFailure({ failure, className = newDesign() ? 'msg bad' : 'rounded-md border border-danger/40 bg-danger-bg p-3 text-sm text-danger' }) {
+export function FormFailure({ failure, className = 'msg bad' }) {
   const { boundFailure } = useContext(FormErrors);
   if (!failure || failure === boundFailure) return null;
   return <p role="alert" className={className}>{failure.message}</p>;

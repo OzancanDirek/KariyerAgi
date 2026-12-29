@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Clock3, Mail, ShieldCheck, UserRoundX } from 'lucide-react';
-
 import { Go, Ic } from '../../design/icons.jsx';
 
 const EMAIL = 'kariyerbeceri@gmail.com';
@@ -67,13 +65,12 @@ const content = {
   },
 };
 
-export function LegalScreen({ kind, onNavigate, candidate = false }) {
+export function LegalScreen({ kind, onNavigate }) {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'tr';
   const locale = content[language];
   const deletion = kind === 'deletion';
   const page = deletion ? locale.deletion : locale.privacy;
-  const Icon = deletion ? UserRoundX : ShieldCheck;
 
   useEffect(() => {
     const previous = document.title;
@@ -81,44 +78,13 @@ export function LegalScreen({ kind, onNavigate, candidate = false }) {
     return () => { document.title = previous; };
   }, [page.title]);
 
-  if (candidate) return <main className="in">
+  return <main className="in">
     <header className="lh"><Ic n={deletion ? 'me' : 'shield'} s={38} /><h1>{page.title}</h1><p className="sub">{page.intro}</p><p className="meta"><span><Ic n="time" />{locale.common.updated}</span></p></header>
     <div className="lb2">
       <nav className="toc" aria-label={locale.common.contents}><p className="dim sm">{locale.common.contents}</p>{page.sections.map((section) => <button key={section.id} type="button" onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{section.title}</button>)}</nav>
       <div className="ls2">
         {page.sections.map((section) => <section key={section.id} id={section.id}><h2>{section.title}</h2>{section.text?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.steps && <ol className="steps">{section.steps.map((step) => <li key={step}><span>{step}</span></li>)}</ol>}</section>)}
         <div className="row wrap"><a className="btn g brk" href={`mailto:${EMAIL}`}><Ic n="mail" s={20} />{locale.common.contact}: {EMAIL}</a><button type="button" className="btn g" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')}>{page.related} <Go /></button></div>
-      </div>
-    </div>
-  </main>;
-
-  return <main className="min-h-[70vh] bg-wash px-4 py-8 text-ink sm:px-6 sm:py-12">
-    <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-surface ">
-      <div className="border-b border-line bg-wash px-6 py-9 sm:px-10 sm:py-12">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ok-bg text-ok"><Icon size={25} strokeWidth={1.8} /></div>
-        
-        <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">{page.title}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg">{page.intro}</p>
-        <p className="mt-5 flex items-center gap-2 text-sm text-soft"><Clock3 size={16} />{locale.common.updated}</p>
-      </div>
-      <div className="grid gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <p className="text-xs font-bold text-soft">{locale.common.contents}</p>
-          <nav className="mt-4 flex flex-wrap gap-2 lg:flex-col" aria-label={locale.common.contents}>
-            {page.sections.map(section => <a key={section.id} href={`#${section.id}`} className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-wash hover:text-ok">{section.title}</a>)}
-          </nav>
-        </aside>
-        <div>
-          {page.sections.map(section => <section key={section.id} id={section.id} className="scroll-mt-6 border-b border-line py-6 first:pt-0 last:border-0 last:pb-0">
-            <h2 className="flex items-start gap-3 text-xl font-semibold text-ink"><span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-ok" />{section.title}</h2>
-            {section.text?.map(paragraph => <p key={paragraph} className="mt-3 text-[15px] leading-7 text-muted sm:text-base">{paragraph}</p>)}
-            {section.steps && <ol className="mt-5 space-y-3">{section.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-[15px] leading-7 text-muted sm:text-base"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ok-bg text-xs font-bold text-ok">{index + 1}</span><span>{step}</span></li>)}</ol>}
-          </section>)}
-        </div>
-      </div>
-      <div className="flex flex-col gap-4 border-t border-line bg-surface px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-        <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 text-sm font-semibold text-ok hover:underline"><Mail size={17} />{locale.common.contact}: {EMAIL}</a>
-        <button type="button" onClick={() => onNavigate(deletion ? 'legal/privacy' : 'legal/account-deletion')} className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline">{page.related}<ArrowRight size={16} /></button>
       </div>
     </div>
   </main>;

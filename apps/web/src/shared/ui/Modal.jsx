@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { X } from 'lucide-react';
-import { newDesign } from '../../design/mode.js';
 import { Ic } from '../../design/icons.jsx';
 import i18n from '../../i18n.js';
 import { hasUnsavedChanges, unsavedText } from '../forms/unsavedChanges.js';
 
-const widths = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-lg', xl: 'max-w-2xl', '2xl': 'max-w-4xl' };
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 // Üst üste açılan pencerelerde yalnız en üstteki klavyeye yanıt verir.
 const openModals = [];
@@ -52,31 +49,19 @@ function ModalWindow({ onClose, title, subtitle, children, maxWidth }) {
   }, []);
 
   const discard = asking && <ModalWindow onClose={() => setAsking(false)} title={unsavedText().title} maxWidth="sm">
-    <p className="text-base leading-7 text-muted">{unsavedText().message}</p>
-    <div className="mt-6 flex flex-wrap justify-end gap-2">
-      <button type="button" autoFocus onClick={() => setAsking(false)} className="min-h-11 rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-ink-hover">{unsavedText().stay}</button>
-      <button type="button" onClick={() => { setAsking(false); onClose(); }} className="min-h-11 rounded-md border border-line-strong px-4 text-sm font-semibold text-danger hover:bg-danger-bg">{unsavedText().leave}</button>
+    <p className="sub">{unsavedText().message}</p>
+    <div className="row wrap sec1">
+      <button type="button" autoFocus onClick={() => setAsking(false)} className="btn p">{unsavedText().stay}</button>
+      <button type="button" onClick={() => { setAsking(false); onClose(); }} className="btn g danger">{unsavedText().leave}</button>
     </div>
   </ModalWindow>;
 
-  if (newDesign()) return <div className="mveil" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+  return <div className="mveil" role="dialog" aria-modal="true" aria-labelledby={titleId}>
     <div className="fixed inset-0" onClick={requestClose} aria-hidden="true" />
     <div ref={panel} tabIndex={-1} className={`mbox ${maxWidth === 'sm' ? 'ask' : maxWidth === '2xl' ? 'sheet wide' : 'sheet'}`}>
       <div className="mhead"><div className="stack tight2"><h3 id={titleId} className="brk">{title}</h3>{subtitle && <p className="sub sm">{subtitle}</p>}</div>
         <button type="button" onClick={requestClose} className="ico" aria-label={i18n.t('Kapat')}><Ic n="x" /></button></div>
       <div data-modal-body="" className="mbody">{children}</div>
-    </div>
-    {discard}
-  </div>;
-
-  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-    <div className="fixed inset-0" onClick={requestClose} aria-hidden="true" />
-    <div ref={panel} tabIndex={-1} className={`relative z-10 w-full ${widths[maxWidth]} overflow-hidden rounded-md border border-line-strong bg-surface focus:outline-none`}>
-      <div className="flex items-start justify-between gap-3 border-b border-line p-6">
-        <div className="min-w-0"><h3 id={titleId} className="font-display text-xl font-semibold text-ink [overflow-wrap:anywhere]">{title}</h3>{subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}</div>
-        <button type="button" onClick={requestClose} className="-m-1.5 flex size-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-wash hover:text-ink" aria-label={i18n.t('Kapat')}><X className="size-5" aria-hidden="true" /></button>
-      </div>
-      <div data-modal-body="" className="max-h-[75vh] overflow-y-auto p-6">{children}</div>
     </div>
     {discard}
   </div>;

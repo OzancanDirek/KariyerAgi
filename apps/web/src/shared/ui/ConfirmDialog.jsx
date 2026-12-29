@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
 import i18n from '../../i18n.js';
-import { newDesign } from '../../design/mode.js';
 import { Modal } from './Modal.jsx';
 
 // window.confirm yerine uygulama içi onay penceresi.
@@ -21,12 +20,11 @@ export function useConfirm() {
     setState({ message, title, confirmLabel, danger });
   }), []);
 
-  const px = newDesign();
   const dialog = <Modal isOpen={Boolean(state)} onClose={() => settle(false)} title={state?.title ?? i18n.t('Onay gerekli')} maxWidth="sm">
-    <p className={px ? 'sub' : 'text-sm leading-6 text-muted'}>{state?.message}</p>
-    <div className={px ? 'row wrap sec1' : 'mt-6 flex justify-end gap-2'}>
-      <button type="button" autoFocus onClick={() => settle(false)} className={px ? 'btn g' : 'rounded-lg border border-line px-4 py-2 text-sm font-semibold text-muted hover:bg-wash'}>{i18n.t('Vazgeç')}</button>
-      <button type="button" onClick={() => settle(true)} className={px ? `btn ${state?.danger === false ? 'p' : 'del'}` : `rounded-lg px-4 py-2 text-sm font-semibold text-white ${state?.danger === false ? 'bg-ink hover:bg-ink-hover' : 'bg-danger hover:bg-danger'}`}>{state?.confirmLabel ?? i18n.t('Evet, sil')}</button>
+    <p className="sub">{state?.message}</p>
+    <div className="row wrap sec1">
+      <button type="button" autoFocus onClick={() => settle(false)} className="btn g">{i18n.t('Vazgeç')}</button>
+      <button type="button" onClick={() => settle(true)} className={`btn ${state?.danger === false ? 'p' : 'del'}`}>{state?.confirmLabel ?? i18n.t('Evet, sil')}</button>
     </div>
   </Modal>;
 

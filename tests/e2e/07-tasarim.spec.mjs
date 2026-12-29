@@ -10,12 +10,10 @@ test('WEB-TAS-001 [aday] P1 3D desteklenmeyen cihazda hafta düğmeleri görün�
   await pins(page).nth(1).click(); await expect(week(page)).toContainText('2. hafta'); await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-for (const [role, look, title] of [['isveren', true, 'İşveren ekranları yeni tasarımla açılır'], ['yonetici', false, 'Yönetici ekranları eski görünümünde kalır']]) {
-  test(`WEB-TAS-002-${role} [${role}] P0 ${title}`, async ({ page }) => {
-    await signIn(page, await account(role), { screen: SCREENS[role][0] });
-    for (const screen of SCREENS[role].slice(0, 4)) { await page.goto(`/${screen}`); await settled(page); expect(/\bpx\b/.test(await page.locator('html').getAttribute('class') ?? '')).toBe(look); }
-  });
-}
+for (const role of ['aday', 'isveren', 'yonetici']) test(`WEB-TAS-002-${role} [${role}] P1 Bütün ekranlar aynı çerçeveyle açılır: rota menüsü ve başlık`, async ({ page }) => {
+  await signIn(page, await account(role), { screen: SCREENS[role][0] });
+  for (const screen of SCREENS[role].slice(0, 4)) { await page.goto(`/${screen}`); await settled(page); await expect(page.locator('.side .route [aria-current=page]')).toHaveCount(1); await expect(page.locator('main h1').first()).toBeVisible(); }
+});
 
 test('WEB-TAS-005 [aday] P2 Kapanan ilanın başvurusunda teknik ilan kimliği görünmez, geri çekme bir düğmedir', async ({ page }) => {
   const boss = await employer(await account('yonetici')); const user = await account(); const cv = await withCv(user);
@@ -59,4 +57,13 @@ test('WEB-TAS-010 [işveren] P1 Ölçütler: toplam 100 değilken kaydedilemez, 
   const save = page.getByRole('button', { name: 'Ölçütleri kaydet' }); await expect(save).toBeEnabled(); await page.getByLabel('Ölçüt 1 puanı').fill('70'); await expect(save).toBeDisabled(); await expect(page.getByText(/toplamı 100 olmalı/)).toBeVisible();
   await page.getByRole('button', { name: 'Puanları 100’e tamamla' }).click(); await expect(save).toBeEnabled(); const points = await page.getByLabel('Ölçüt 1 puanı').inputValue(); await save.click(); await expect(page.getByRole('status').filter({ hasText: 'Ölçütler kaydedildi' })).toBeVisible();
   await page.reload(); await settled(page); await expect(page.getByLabel('Ölçüt 1 puanı')).toHaveValue(points);
+});
+
+test('WEB-TAS-012 [yönetici] P1 Şirket onayı yeni ekranda çalışır; genel bakıştaki beceri sayıları kataloğun toplamına eşittir', async ({ page }) => {
+  const admin = await account('yonetici'); const made = []; for (const name of ['Birinci Deneme', 'İkinci Deneme']) { const boss = await account('isveren'); made.push(must(await boss.post('/companies', { name: `${name} ${Date.now()}`, description: null, sector: 'Yazılım', location: 'İzmir', website: null }))); }
+  await signIn(page, admin, { screen: 'company-review' }); await page.getByRole('button', { name: made[0].name }).click(); const card = page.locator('.revc'); await expect(card.locator('h2')).toHaveText(made[0].name); await expect(card).toContainText('Yazılmamış');
+  await card.getByRole('button', { name: 'Onayla' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Onayla' }).click(); await expect(page.getByRole('status')).toContainText(`${made[0].name} onaylandı`);
+  await page.getByRole('button', { name: made[1].name }).click(); await card.getByRole('button', { name: 'Reddet' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Reddet' }).click(); await expect(page.getByRole('status')).toContainText(`${made[1].name} reddedildi`);
+  const pending = (await admin.get('/companies/pending')).json.map((item) => item.id); expect(pending).not.toContain(made[0].id); expect(pending).not.toContain(made[1].id);
+  await page.goto('/admin-home'); await settled(page); const total = Number((await page.locator('#coverage-title').innerText()).match(/\d+/)[0]); const counts = await page.locator('.covr .covn').allInnerTexts(); expect(counts.reduce((sum, value) => sum + Number(value), 0)).toBe(total); expect(await page.locator('.cells i').count()).toBe(total);
 });
