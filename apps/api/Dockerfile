@@ -11,5 +11,7 @@ WORKDIR /app
 COPY --from=build /app/publish .
 ENV ASPNETCORE_URLS=http://0.0.0.0:10000
 EXPOSE 10000
+# Ders ve test dosyaları yetkisiz kullanıcıyla yazılır; yeni birim bu sahipliği alır.
+RUN mkdir -p /data/quiz && chown $APP_UID /data/quiz
 USER $APP_UID
 ENTRYPOINT ["dotnet", "CareerPath.Api.dll"]

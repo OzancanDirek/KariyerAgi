@@ -1,0 +1,4 @@
+-- Yayından kalkan üç öğrenme bağlantısını yenisiyle değiştirir. Tekrar çalıştırılabilir.
+update public.egitim_kaynaklari set url = 'https://nptel.ac.in/courses/123105003', son_kontrol_tarihi = date '2026-12-29' where url = 'https://archive.nptel.ac.in/courses/123105003';
+update public.egitim_kaynaklari set url = 'https://who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources', baslik = 'Enfeksiyon Kontrolü Eğitim Kaynakları', saglayici = 'Dünya Sağlık Örgütü', son_kontrol_tarihi = date '2026-12-29' where url = 'https://openwho.org/courses/IPC-INTRO-EN';
+update public.egitim_kaynaklari set url = 'https://depts.washington.edu/edgh/app-ipc/web/', baslik = 'Enfeksiyon Kontrolü ve El Hijyeni Eğitim Paketi', saglayici = 'Washington Üniversitesi', son_kontrol_tarihi = date '2026-12-29' where url = 'https://openwho.org/courses/IPC-HH-en';

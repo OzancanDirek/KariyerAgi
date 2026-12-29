@@ -16,6 +16,7 @@ import { ProfileRecordsScreen } from './features/profile/components/ProfileRecor
 import { CvAnalysisScreen } from './features/cv/components/CvAnalysisScreen.jsx';
 import { CvBuilderScreen } from './features/cv/builder/CvBuilderScreen.jsx';
 import { AuthenticatedLayout } from './shared/ui/AuthenticatedLayout.jsx';
+import { ErrorBoundary } from './shared/ui/ErrorBoundary.jsx';
 import { SkillMapScreen } from './features/skills/SkillMapScreen.jsx';
 import { RoadmapScreen } from './features/roadmap/RoadmapScreen.jsx';
 import { LearningResourcesScreen } from './features/resources/LearningResourcesScreen.jsx';
@@ -263,7 +264,7 @@ export default function App() {
       page = <WelcomeDashboard user={session.user} runAuthenticated={runAuthenticated} selectedRoleId={selectedRoleId} onNavigate={navigateSignedIn} />;
     }
 
-    return <AuthenticatedLayout screen={activeScreen} role={role} user={session.user} onNavigate={navigateSignedIn} onLogout={handleLogout} runAuthenticated={runAuthenticated}>{page}</AuthenticatedLayout>;
+    return <AuthenticatedLayout screen={activeScreen} role={role} user={session.user} onNavigate={navigateSignedIn} onLogout={handleLogout} runAuthenticated={runAuthenticated}><ErrorBoundary key={activeScreen === 'skill' ? window.location.search : activeScreen}>{page}</ErrorBoundary></AuthenticatedLayout>;
   }
 
   if (screen === 'register') {

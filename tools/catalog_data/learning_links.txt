@@ -1,7 +1,7 @@
 # İncelenmiş öğrenme bağlantıları. tools/build_skill_guides.py bu dosyadan sql/migrations/20261229_skill_resources.sql üretir.
 # beceriler (; ile)|başlık|adres|sağlayıcı|tür|dil|seviye|ücretli (0/1)|arama ile görüldü (0/1)
 Maden planlama|Açık Ocak Madencilik Teknolojisi|https://nptel.ac.in/courses/123105007|NPTEL|kurs|en|orta|0|1
-Delme ve patlatma;Kaya mekaniği|Delme ve Patlatma Teknolojisi Dersleri|https://archive.nptel.ac.in/courses/123105003|NPTEL, IIT Kharagpur|kurs|en|orta|0|1
+Delme ve patlatma;Kaya mekaniği|Delme ve Patlatma Teknolojisi Dersleri|https://nptel.ac.in/courses/123105003|NPTEL, IIT Kharagpur|kurs|en|orta|0|1
 Maden havalandırması|Yeraltı Maden Ortamı ve Havalandırma|https://nptel.ac.in/courses/123106002|NPTEL|kurs|en|orta|0|1
 İş sağlığı ve güvenliği|Maden İş Güvenliği Eğitim Materyalleri|https://www.msha.gov/training-resources|MSHA|dokumantasyon|en|baslangic|0|1
 İş sağlığı ve güvenliği;Risk değerlendirmesi|Tehlike Belirleme Eğitim Aracı|https://www.osha.gov/hazfinder/manual|OSHA|uygulama|en|baslangic|0|1
@@ -12,8 +12,8 @@ Süreç iyileştirme;İş süreçleri analizi;Üretim planlama|Operasyon Yöneti
 Microsoft Excel;Power BI|Excel ve Power BI ile Modern Analiz|https://learn.microsoft.com/training/paths/modern-analytics|Microsoft Learn|kurs|en|baslangic|0|1
 İngilizce|A1 Seviye İngilizce|https://www.btkakademi.gov.tr/portal/course/a1-seviye-ingilizce-17583|BTK Akademi|kurs|tr|baslangic|0|1
 İngilizce|A2 Seviye İngilizce|https://www.btkakademi.gov.tr/portal/course/a2-seviye-ingilizce-20003|BTK Akademi|kurs|tr|orta|0|1
-Enfeksiyon kontrolü|Enfeksiyon Önleme ve Kontrolüne Giriş|https://openwho.org/courses/IPC-INTRO-EN|OpenWHO|kurs|en|baslangic|0|1
-Enfeksiyon kontrolü;Hasta güvenliği|Standart Önlemler: El Hijyeni|https://openwho.org/courses/IPC-HH-en|OpenWHO|kurs|en|baslangic|0|1
+Enfeksiyon kontrolü|Enfeksiyon Kontrolü Eğitim Kaynakları|https://who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources|Dünya Sağlık Örgütü|kurs|en|baslangic|0|1
+Enfeksiyon kontrolü;Hasta güvenliği|Enfeksiyon Kontrolü ve El Hijyeni Eğitim Paketi|https://depts.washington.edu/edgh/app-ipc/web/|Washington Üniversitesi|kurs|en|baslangic|0|1
 Kişisel veri koruma|KVKK Rehberleri|https://www.kvkk.gov.tr/Icerik/2030/rehberler|KVKK|dokumantasyon|tr|baslangic|0|1
 Dijital pazarlama;E-posta pazarlaması;İçerik stratejisi;Sosyal medya yönetimi|Ücretsiz Pazarlama Kursları|https://www.hubspot.com/resources/courses/marketing|HubSpot Academy|kurs|en|baslangic|0|1
 CRM yönetimi;Satış görüşmesi yürütme;Potansiyel müşteri bulma|Ücretsiz Satış ve CRM Kursları|https://www.hubspot.com/resources/courses/education|HubSpot Academy|kurs|en|baslangic|0|1

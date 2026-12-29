@@ -5,8 +5,8 @@ insert into public.egitim_kaynaklari
 select b.id, k.baslik, k.url, k.saglayici, k.tur, k.dil, k.seviye, k.ucretli, case when k.goruldu then date '2026-12-29' end
 from (values
   ('Maden planlama', 'Açık Ocak Madencilik Teknolojisi', 'https://nptel.ac.in/courses/123105007', 'NPTEL', 'kurs', 'en', 'orta', false, true),
-  ('Delme ve patlatma', 'Delme ve Patlatma Teknolojisi Dersleri', 'https://archive.nptel.ac.in/courses/123105003', 'NPTEL, IIT Kharagpur', 'kurs', 'en', 'orta', false, true),
-  ('Kaya mekaniği', 'Delme ve Patlatma Teknolojisi Dersleri', 'https://archive.nptel.ac.in/courses/123105003', 'NPTEL, IIT Kharagpur', 'kurs', 'en', 'orta', false, true),
+  ('Delme ve patlatma', 'Delme ve Patlatma Teknolojisi Dersleri', 'https://nptel.ac.in/courses/123105003', 'NPTEL, IIT Kharagpur', 'kurs', 'en', 'orta', false, true),
+  ('Kaya mekaniği', 'Delme ve Patlatma Teknolojisi Dersleri', 'https://nptel.ac.in/courses/123105003', 'NPTEL, IIT Kharagpur', 'kurs', 'en', 'orta', false, true),
   ('Maden havalandırması', 'Yeraltı Maden Ortamı ve Havalandırma', 'https://nptel.ac.in/courses/123106002', 'NPTEL', 'kurs', 'en', 'orta', false, true),
   ('İş sağlığı ve güvenliği', 'Maden İş Güvenliği Eğitim Materyalleri', 'https://www.msha.gov/training-resources', 'MSHA', 'dokumantasyon', 'en', 'baslangic', false, true),
   ('İş sağlığı ve güvenliği', 'Tehlike Belirleme Eğitim Aracı', 'https://www.osha.gov/hazfinder/manual', 'OSHA', 'uygulama', 'en', 'baslangic', false, true),
@@ -26,9 +26,9 @@ from (values
   ('Power BI', 'Excel ve Power BI ile Modern Analiz', 'https://learn.microsoft.com/training/paths/modern-analytics', 'Microsoft Learn', 'kurs', 'en', 'baslangic', false, true),
   ('İngilizce', 'A1 Seviye İngilizce', 'https://www.btkakademi.gov.tr/portal/course/a1-seviye-ingilizce-17583', 'BTK Akademi', 'kurs', 'tr', 'baslangic', false, true),
   ('İngilizce', 'A2 Seviye İngilizce', 'https://www.btkakademi.gov.tr/portal/course/a2-seviye-ingilizce-20003', 'BTK Akademi', 'kurs', 'tr', 'orta', false, true),
-  ('Enfeksiyon kontrolü', 'Enfeksiyon Önleme ve Kontrolüne Giriş', 'https://openwho.org/courses/IPC-INTRO-EN', 'OpenWHO', 'kurs', 'en', 'baslangic', false, true),
-  ('Enfeksiyon kontrolü', 'Standart Önlemler: El Hijyeni', 'https://openwho.org/courses/IPC-HH-en', 'OpenWHO', 'kurs', 'en', 'baslangic', false, true),
-  ('Hasta güvenliği', 'Standart Önlemler: El Hijyeni', 'https://openwho.org/courses/IPC-HH-en', 'OpenWHO', 'kurs', 'en', 'baslangic', false, true),
+  ('Enfeksiyon kontrolü', 'Enfeksiyon Kontrolü Eğitim Kaynakları', 'https://who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources', 'Dünya Sağlık Örgütü', 'kurs', 'en', 'baslangic', false, true),
+  ('Enfeksiyon kontrolü', 'Enfeksiyon Kontrolü ve El Hijyeni Eğitim Paketi', 'https://depts.washington.edu/edgh/app-ipc/web/', 'Washington Üniversitesi', 'kurs', 'en', 'baslangic', false, true),
+  ('Hasta güvenliği', 'Enfeksiyon Kontrolü ve El Hijyeni Eğitim Paketi', 'https://depts.washington.edu/edgh/app-ipc/web/', 'Washington Üniversitesi', 'kurs', 'en', 'baslangic', false, true),
   ('Kişisel veri koruma', 'KVKK Rehberleri', 'https://www.kvkk.gov.tr/Icerik/2030/rehberler', 'KVKK', 'dokumantasyon', 'tr', 'baslangic', false, true),
   ('Dijital pazarlama', 'Ücretsiz Pazarlama Kursları', 'https://www.hubspot.com/resources/courses/marketing', 'HubSpot Academy', 'kurs', 'en', 'baslangic', false, true),
   ('E-posta pazarlaması', 'Ücretsiz Pazarlama Kursları', 'https://www.hubspot.com/resources/courses/marketing', 'HubSpot Academy', 'kurs', 'en', 'baslangic', false, true),

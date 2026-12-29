@@ -1,3 +1,4 @@
+import i18n from '../../../i18n.js';
 import { useEffect, useRef, useState } from 'react';
 import { Award } from 'lucide-react';
 import { certificateApi } from '../api/certificateApi.js';
