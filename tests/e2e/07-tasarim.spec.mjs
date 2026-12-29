@@ -21,3 +21,13 @@ test('WEB-TAS-005 [aday] P2 Kapanan ilanın başvurusunda teknik ilan kimliği g
   await expect(page.getByText('Arşivlenmiş veya kapanmış ilan')).toBeVisible(); expect(await page.locator('main').innerText()).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/);
   await expect(page.getByRole('button', { name: 'Başvuruyu geri çek' })).toHaveCSS('border-top-width', '1px');
 });
+
+test('WEB-TAS-006 [aday] P1 Telefonda sayfanın sonundaki içerik alt menünün arkasında kalmaz', async ({ page }) => {
+  test.setTimeout(180_000); await page.setViewportSize({ width: 390, height: 700 }); await signIn(page, await richCandidate(), { screen: 'dashboard' }); const covered = [];
+  for (const screen of SCREENS.aday) {
+    await page.goto(`/${screen}`); await settled(page);
+    const hidden = await page.evaluate(() => { scrollTo(0, document.documentElement.scrollHeight); const bar = document.querySelector('.tabbar').getBoundingClientRect().top; const last = [...document.querySelectorAll('main button, main a, main input, main p')].filter((item) => item.checkVisibility() && item.getBoundingClientRect().height > 2); return Math.round(Math.max(...last.map((item) => item.getBoundingClientRect().bottom)) - bar); });
+    if (hidden > 0) covered.push(`${screen}: ${hidden}px`);
+  }
+  expect(covered).toEqual([]);
+});

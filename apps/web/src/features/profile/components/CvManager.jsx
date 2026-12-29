@@ -132,7 +132,7 @@ export function CvManager({ runAuthenticated, previewLimit, onShowAll, heading }
         <button type="button" className="ico sm" disabled={busy} onClick={() => download(item)} title={i18n.t("CV'yi indir")} aria-label={i18n.t("CV'yi indir")}><Ic n="load" s={20} /></button>
         <button type="button" className="ico sm" disabled={busy} onClick={() => remove(item)} title={i18n.t("CV'yi sil")} aria-label={i18n.t("CV'yi sil")}><Ic n="bin" s={20} /></button>
       </span></li>)}</ul>}
-    {onShowAll && !loading && <div className="sec1"><More onClick={onShowAll}>{i18n.t('Tümünü gör (')}{items.length})</More></div>}
+    {onShowAll && !loading && items.length > 0 && <div className="sec1"><More onClick={onShowAll}>{i18n.t('Tümünü gör (')}{items.length})</More></div>}
     {confirmDialog}
   </div>;
 }

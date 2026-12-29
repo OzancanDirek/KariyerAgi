@@ -5,11 +5,11 @@ izole kopyasında çalışır (bkz. `tests/README.md`). Otomatikleştirilemeyen 
 
 | Durum | Sayı |
 |---|---|
-| PASS | 369 |
+| PASS | 370 |
 | FAIL | 0 |
 | BLOCKED | 7 |
 | NOT TESTED | 4 |
-| **Toplam** | **380** |
+| **Toplam** | **381** |
 
 ## Otomatik testler
 
@@ -382,6 +382,7 @@ izole kopyasında çalışır (bkz. `tests/README.md`). Otomatikleştirilemeyen 
 | WEB-TAS-001 | Tasarım | aday | 3D desteklenmeyen cihazda hafta düğmeleri görünür ve haftayı açar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/07-tasarim.spec.mjs` | — | — |
 | WEB-TAS-002 | Tasarım | işveren+yönetici | İşveren ve yönetici ekranlarına yeni aday tasarımı karışmaz | Senaryoda yazılan davranış | Beklenen gibi | PASS | P0 | `e2e/07-tasarim.spec.mjs` | — | — |
 | WEB-TAS-005 | Tasarım | aday | Kapanan ilanın başvurusunda teknik ilan kimliği görünmez, geri çekme bir düğmedir | Senaryoda yazılan davranış | Beklenen gibi | PASS | P2 | `e2e/07-tasarim.spec.mjs` | — | — |
+| WEB-TAS-006 | Tasarım | aday | Telefonda sayfanın sonundaki içerik alt menünün arkasında kalmaz | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/07-tasarim.spec.mjs` | — | — |
 | WEB-TAS-003 | Tasarım | aday | Yol haritası sahnesi canlı çizilir, hafta düğmeleri platformlara oturur ve haftayı açar | Senaryoda yazılan davranış | Beklenen gibi | PASS | P1 | `e2e/08-uc-boyut.spec.mjs` | — | — |
 | WEB-TAS-004 | Tasarım | ziyaretçi | Giriş ekranındaki sahne çizilir, form kullanılabilir kalır | Senaryoda yazılan davranış | Beklenen gibi | PASS | P2 | `e2e/08-uc-boyut.spec.mjs` | — | — |
 
