@@ -377,9 +377,9 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
       : view === 'applications' ? <section className="sec0">
         {applications.length === 0 ? <Empty as="h2" title={i18n.t('Henüz başvurun yok.')} text={en ? 'Applications you send will appear here with their progress.' : 'Gönderdiğin başvurular ilerleme durumuyla burada görünür.'}><button type="button" onClick={() => setView('jobs')} className="btn p">{en ? 'Browse jobs' : 'İlanlara göz at'} <Go /></button></Empty>
           : <ul className="stack">{applications.map((item) => { const job = jobs.find((entry) => entry.id === item.jobId); return <li key={item.id} className="card stack appc">
-            <div className="row sp top"><div className="row top"><CompanyLogo name={job?.companyName} /><div><h2 className="h3 brk">{job?.title || i18n.t('Arşivlenmiş veya kapanmış ilan')}</h2><p className="sm dim brk">{job?.companyName || `${i18n.t('İlan kimliği:')} ${item.jobId}`} · {en ? 'Applied' : 'Başvuru'} {formatDate(item.createdAt)}</p></div></div><span className={`tag ${statusTagTone(item.status)}`}>{statusLabels[item.status] ?? item.status}</span></div>
+            <div className="row sp top apphead"><div className="row top"><CompanyLogo name={job?.companyName} /><div><h2 className="h3 brk">{job?.title || i18n.t('Arşivlenmiş veya kapanmış ilan')}</h2><p className="sm dim brk">{job?.companyName && `${job.companyName} · `}{en ? 'Applied' : 'Başvuru'} {formatDate(item.createdAt)}</p></div></div>
+              <div className="row appact"><span className={`tag ${statusTagTone(item.status)}`}>{statusLabels[item.status] ?? item.status}</span>{pipeline.includes(item.status) && <button type="button" disabled={busy} onClick={() => withdraw(item.id)} className="btn g sm danger">{i18n.t('Başvuruyu geri çek')}</button>}</div></div>
             <ApplicationProgress status={item.status} labels={statusLabels} />
-            {pipeline.includes(item.status) && <button type="button" disabled={busy} onClick={() => withdraw(item.id)} className="btn t sm danger">{i18n.t('Başvuruyu geri çek')}</button>}
           </li>; })}</ul>}</section>
       : <>
         <div className="stack filters">

@@ -38,7 +38,6 @@ export const en = {
   'Pazar araştırması': 'Market research',
   'Proje planlama': 'Project planning',
   'ilan': 'job listing',
-  'İlan kimliği:': 'Job ID:',
   'Konum belirtilmedi': 'Location not specified',
   'Birincil': 'Primary',
   'Analiz ediliyor...': 'Analyzing...',

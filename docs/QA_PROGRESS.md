@@ -34,7 +34,7 @@ Yeni bağımlılık: `three` (3D sahneler, ayrı dosyada, sayfa çizildikten son
 | Denetim | Sonuç |
 |---|---|
 | Birim ve API testleri | 220 / 220 |
-| Tarayıcı testleri | 148 / 148 (`WEB-TAS-001` – `004` yeni) |
+| Tarayıcı testleri | 149 / 149 (`WEB-TAS-001` – `005` yeni) |
 | İşveren ve yönetici ekranları, 1440 ve 390 | 24 sayfa ve 8 pencere görüntüsü eskisiyle piksel piksel aynı |
 | CV PDF'i | Metin ve sayfa sayısı aynı |
 
