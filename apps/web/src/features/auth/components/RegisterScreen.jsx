@@ -105,6 +105,7 @@ export function RegisterScreen({ onNavigate, onRegister, isEmployer, onToggleEmp
               </div>}
 
               <FormInput label={i18n.t("Şifreyi tekrar gir")} id="register-confirm" isPassword required autoComplete="new-password" value={form.confirmPassword} onChange={(event) => updateField('confirmPassword', event.target.value)} error={errors.confirmPassword} placeholder="••••••••" />
+              <p className="sm dim">{i18n.language === 'en' ? 'Pathora is for people aged 18 and over. By creating an account you confirm that you are at least 18.' : 'Pathora 18 yaş ve üzeri içindir. Hesap oluşturarak 18 yaşını doldurduğunu onaylarsın.'} <a href="/privacy" target="_blank" rel="noopener noreferrer" className="alink">{i18n.language === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}</a></p>
               <Button type="submit" variant="accent" isLoading={isLoading} className="wide">{isEmployer ? i18n.t("Kurumsal Hesap Oluştur") : i18n.t("Hesap Oluştur")} <Go /></Button>
             </form>
     </AuthFrame>
