@@ -61,15 +61,12 @@ public sealed class InternationalJobFeed(HttpClient http, IMemoryCache cache, IL
         if (string.IsNullOrWhiteSpace(job.Title) || !Uri.TryCreate(job.Url, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps) return null;
         var description = InternationalJobFilter.ToPlainText(job.Description);
         if (!InternationalJobFilter.IsEligible(job.Title, description)) return null;
-        var types = string.Join(' ', job.JobTypes ?? []).ToLowerInvariant();
-        var employment = types.Contains("intern") || job.Title.Contains("intern", StringComparison.OrdinalIgnoreCase) ? "staj"
-            : types.Contains("part") ? "yari_zamanli"
-            : types.Contains("contract") || types.Contains("freelance") ? "sozlesmeli" : "tam_zamanli";
+        var types = job.JobTypes ?? [];
         if (description.Length > 4000) description = description[..4000].TrimEnd() + "…";
         return new InternationalJobResponse(
             $"arbeitnow:{job.Slug}", job.Title.Trim(), (job.CompanyName ?? string.Empty).Trim(),
             string.IsNullOrWhiteSpace(job.Location) ? null : job.Location.Trim(),
-            job.Remote ? "uzaktan" : "ofis", employment, description, job.Tags ?? [],
+            InternationalJobFilter.WorkModel(job.Title, job.Location, types, job.Remote), InternationalJobFilter.EmploymentType(job.Title, types), description, job.Tags ?? [],
             job.CreatedAt > 0 ? DateTimeOffset.FromUnixTimeSeconds(job.CreatedAt) : null,
             url.ToString(), InternationalJobFilter.IsEntryLevel(job.Title), "Arbeitnow", "https://www.arbeitnow.com");
     }

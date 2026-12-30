@@ -164,7 +164,7 @@ dialog{border:0;padding:0;color:inherit;background:var(--bg);max-width:none;max-
 /* ---------- profile ---------- */
 .prof{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}.prof>aside{position:sticky;top:88px}.prof h1{font-size:32px}.prof .list li{padding:11px 0}.goal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:start}.scard{display:grid;gap:14px;box-shadow:var(--s2);padding:clamp(20px,3vw,34px)}.scard .row>svg{width:52px;height:52px}.scard .scene{height:210px}.kart0{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:28px;background:var(--sunk);padding:0;overflow:hidden}.kart0 .scene{height:400px}.kart0>.stack{padding:28px 32px 28px 0;gap:16px}
 /* ---------- legal ---------- */
-.lh{display:grid;gap:12px;padding:clamp(24px,3.4vw,48px);background:var(--sunk);border-radius:var(--r)}.lb2{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;margin-top:32px;align-items:start}.lb2 .toc{position:sticky;top:88px}.ls2{display:grid;gap:34px;max-width:72ch}.ls2 section{display:grid;gap:12px}
+.lh{display:grid;gap:12px;padding:clamp(24px,3.4vw,48px);background:var(--sunk);border-radius:var(--r)}.lb2{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;margin-top:32px;align-items:start}.lb2 .toc{position:sticky;top:88px}.ls2{display:grid;gap:34px;max-width:72ch}.ls2 section{display:grid;gap:12px}.ls2 .plain{display:grid;gap:8px;padding-left:20px;list-style:disc}
 .files .dim,.prof .list .dim{display:block}
 .track.w i{background:var(--teal)!important}
 

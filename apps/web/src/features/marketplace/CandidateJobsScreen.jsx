@@ -38,7 +38,7 @@ function DeadlineLabel({ value }) {
 
 const JobFacts = ({ job }) => <ul className="meta">
   <li><span><Ic n="pin" />{job.location || i18n.t('Konum belirtilmedi')}</span></li>
-  <li><span><Ic n="home" />{i18n.t(workModels[job.workModel] ?? job.workModel)}</span></li>
+  {job.workModel && <li><span><Ic n="home" />{i18n.t(workModels[job.workModel] ?? job.workModel)}</span></li>}
   <li><span><Ic n="jobs" />{i18n.t(employmentTypes[job.employmentType] ?? job.employmentType)}</span></li>
 </ul>;
 
@@ -392,7 +392,7 @@ export function CandidateJobsScreen({ runAuthenticated, onOpenCvs, onOpenRoadmap
           </div>
           <div className="fl overflow-x-auto" role="group" aria-label={en ? 'Filters' : 'Filtreler'}>
             {scope === 'international' && <button type="button" className="chip" aria-pressed={entryOnly} onClick={() => setEntryOnly((value) => !value)}>{en ? `Junior & intern (${entryCount})` : `Junior ve stajyer (${entryCount})`}</button>}
-            {Object.entries(workModels).filter(([key]) => scope === 'local' || key !== 'hibrit').map(([key, label]) => <button key={key} type="button" className="chip" aria-pressed={modelFilter === key} onClick={() => setModelFilter((value) => value === key ? '' : key)}>{i18n.t(label)}</button>)}
+            {Object.entries(workModels).map(([key, label]) => <button key={key} type="button" className="chip" aria-pressed={modelFilter === key} onClick={() => setModelFilter((value) => value === key ? '' : key)}>{i18n.t(label)}</button>)}
             <span className="vr" />
             {Object.entries(employmentTypes).map(([key, label]) => <button key={key} type="button" className="chip" aria-pressed={typeFilter === key} onClick={() => setTypeFilter((value) => value === key ? '' : key)}>{i18n.t(label)}</button>)}
             <span className="vr" />

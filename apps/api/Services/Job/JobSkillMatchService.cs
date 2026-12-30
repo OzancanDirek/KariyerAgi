@@ -16,7 +16,7 @@ public sealed class JobSkillMatchService(
     IJobService jobs, InternationalJobFeed feed, ICareerProfileService profiles, IRoadmapService roadmaps,
     SkillRepository skills, SkillNameCatalog names, CurrentUserContextProvider currentUser)
 {
-    private sealed record Posting(string Id, string Title, string Description, string? Location, string WorkModel);
+    private sealed record Posting(string Id, string Title, string Description, string? Location, string? WorkModel);
     public sealed record SkillTerms(string Name, string[] Terms, bool Owned, bool InRoadmap);
 
     public async Task<List<JobSkillMatch>> MatchLocalAsync(Guid? roleId = null)
@@ -57,7 +57,7 @@ public sealed class JobSkillMatchService(
         {
             var (matched, missing) = Compare(job.Title + "\n" + job.Description, known);
             return new JobSkillMatch(job.Id, matched, missing, SkillTextMatcher.Mentions(job.Title, profile.TargetTitle),
-                profile.WorkModels.Contains(job.WorkModel),
+                job.WorkModel is not null && profile.WorkModels.Contains(job.WorkModel),
                 profile.PreferredLocations.Any(location => SkillTextMatcher.Mentions(job.Location, location)), matched.Count);
         }).OrderByDescending(item => item.MatchedCount).ToList();
     }

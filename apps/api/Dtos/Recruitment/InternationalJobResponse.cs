@@ -5,7 +5,8 @@ public sealed record InternationalJobResponse(
     string Title,
     string CompanyName,
     string? Location,
-    string WorkModel,
+    /// <summary>"uzaktan", "hibrit", "ofis"; kaynak belirtmiyorsa null.</summary>
+    string? WorkModel,
     string EmploymentType,
     string Description,
     IReadOnlyList<string> Tags,

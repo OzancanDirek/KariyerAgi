@@ -39,6 +39,33 @@ public static class InternationalJobFilter
     /// <summary>Başlıkta yeni mezun, stajyer ya da junior ibaresi var mı. Açıklama metni bilerek taranmaz.</summary>
     public static bool IsEntryLevel(string title) => EntryLevel.IsMatch(title);
 
+    private const RegexOptions Ignore = RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+    private static readonly Regex Hybrid = new(@"\bhybrid\b", Ignore);
+    private static readonly Regex Remote = new(@"(?<!\b(no|not|non|kein)[- ])\bremote\b(?![- ](sensing|sensor))|\bhome[- ]?office\b|\bwork from home\b", Ignore);
+    private static readonly Regex OnSite = new(@"\bon[- ]?site\b|\bin[- ]office\b|\boffice[- ]based\b|\bvor ort\b", Ignore);
+    private static readonly Regex OfficeLocation = new(@"(?<!\bhome[- ]?)\boffice\b", Ignore);
+    private static readonly Regex Intern = new(@"\b(interns?|internships?|praktikum|praktikant(in)?|praktikumsvertrag)\b", Ignore);
+    private static readonly Regex PartTime = new(@"\bpart[- ]?time\b|\bteilzeit\b", Ignore);
+    private static readonly Regex Contract = new(@"\b(contract(or)?|freelancer?)\b", Ignore);
+    private static readonly Regex Permanent = new(@"\b(permanent|indefinite|open[- ]ended|unlimited|unbefristet(er|e|es)?)\b", Ignore);
+
+    /// <summary>Başlık, konum ve kaynağın iş türü etiketlerine bakar; hiçbiri söylemiyorsa null döner.</summary>
+    public static string? WorkModel(string title, string? location, IEnumerable<string> types, bool remote)
+    {
+        var text = $"{title}\n{location}\n{string.Join('\n', types)}";
+        if (Hybrid.IsMatch(text)) return "hibrit";
+        if (remote || Remote.IsMatch(text)) return "uzaktan";
+        return OnSite.IsMatch(text) || OfficeLocation.IsMatch(location ?? string.Empty) ? "ofis" : null;
+    }
+
+    /// <summary>Etiketler tek tek değerlendirilir: "Permanent contract" süresiz iştir, sözleşmeli sayılmaz.</summary>
+    public static string EmploymentType(string title, IReadOnlyCollection<string> types)
+    {
+        if (Intern.IsMatch(title) || types.Any(Intern.IsMatch)) return "staj";
+        if (types.Any(PartTime.IsMatch)) return "yari_zamanli";
+        return types.Any(type => Contract.IsMatch(type) && !Permanent.IsMatch(type)) ? "sozlesmeli" : "tam_zamanli";
+    }
+
     public static string ToPlainText(string? html)
     {
         if (string.IsNullOrWhiteSpace(html)) return string.Empty;
